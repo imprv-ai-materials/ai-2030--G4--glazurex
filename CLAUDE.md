@@ -34,6 +34,44 @@ Liczby z tej sekcji sprawdziłem zapytaniami DuckDB do Parquetów z `data/` (202
 | Wady płytek | jakość | Która płytka ma wadę (pęknięcie, odprysk, plama, odcień, wypaczenie) i czy wada krytyczna może dojść do klienta? | `obrazy/`, `mes_*`, `erp_partie`, `erp_reklamacje`, `symulacja_anotatora/` | `instrukcja_wad_jakosc.md` |
 | Liczenie palet | doki | Ile palet i kartonów naprawdę przejechało przez bramę i kto ma rację w sporze z przewoźnikiem? | `wideo/`, `wms_*` | `instrukcja_anotacji_doki_v1.md`: wersja 1, którą IT napisało na przykładach z innych projektów |
 
+## Mapa folderów
+
+```
+api/
+  api/                         pakiet Pythona: logika biznesowa, modele, dostęp do danych
+    contexts_boundaries/       konteksty biznesowe (bounded contexts), jeden katalog na kontekst
+      marketing_bc/            segmenty Glazurex Club, kampanie Mailo         → model ai/segmentacja
+      ryzyko_bc/               zamówienia, zwroty, operacje punktowe, kolejka → model ai/fraud_model
+      jakosc_bc/               wady płytek, partie, MES, reklamacje           → model ai/wady_model
+      doki_bc/                 operacje PZ/WZ, spory z przewoźnikami          → model ai/detektor_dok
+        zalozenia.yaml         (w każdym _bc) wartości od właściciela kontekstu, na start pusty
+    ai/                        modele, jeden katalog na model
+      segmentacja/  fraud_model/  wady_model/  detektor_dok/
+        base.py                (w każdym modelu) kontrakt, od którego zależy kontekst; nie łamiesz go
+        versions/              wersje v1, v2, …; każda spełnia base.py
+        evals/                 ocena wersji: kod, zbiory oceny, wyniki
+        current.yaml           aktywna wersja (`version: vN`; `null`, póki żadnej nie ma)
+    data_platform/             budowa glazurex.duckdb z data/, wspólne zapytania i kontrole danych
+    adapters/                  połączenia ze światem: baza DuckDB, pliki z data/, API modeli, systemy firmy
+    inngest_app.py             funkcje Inngest (zadania w tle); serwer woła app:8101/api/inngest
+  tests/                       testy pytest (`pypyr test`), powstaną z pierwszym kodem
+edge/                          kod przy urządzeniach, poza API
+  sortownia/                   stacja wizyjna na sortowni                     → model ai/wady_model
+  dok/                         kamera nad dokiem                              → model ai/detektor_dok
+ui/                            ekrany (pnpm, `ui/package.json`); panel powstaje w projektach
+docs/                          raporty (zasada 5)
+evals/porownanie.md            porównanie wszystkich wersji wszystkich modeli (zasada 4)
+data/                          dane kursowe, tylko do odczytu (zasada 1)
+glazurex.duckdb                jedna baza ze wszystkimi tabelami z data/
+```
+
+- Kontekst zależy od kontraktu `ai/<model>/base.py`, a nie od konkretnej wersji. Wersję wybiera `current.yaml`,
+  więc awans i wycofanie wersji to zmiana jednej linii.
+- Do bazy i plików kontekst i model sięgają przez `adapters/` i `data_platform/`, a nie bezpośrednio.
+- Nowa wersja modelu to nowy katalog w `versions/`. Starej wersji nie nadpisujesz, bo jej wiersz
+  w `evals/porownanie.md` musi dać się odtworzyć.
+- Gdy dodajesz, przenosisz albo usuwasz folder, poprawiasz tę mapę.
+
 ## Zasady
 
 ### 1. `data/` jest tylko do odczytu
@@ -54,6 +92,9 @@ Liczby z tej sekcji sprawdziłem zapytaniami DuckDB do Parquetów z `data/` (202
 - Nie podajesz liczb z pamięci, z szacunku ani przepisanych z README i dokumentów bez sprawdzenia. Liczby z dokumentów
   firmowych (progi RULES-22, tempo 25 płytek na minutę, 12 person) cytujesz jako deklarację dokumentu. Jeśli wniosek
   na nich stoi, najpierw sprawdzasz je w danych.
+- Jedyny wyjątek to wartości od właścicieli w `contexts_boundaries/<kontekst>_bc/zalozenia.yaml`, np. koszt
+  przeoczonego nadużycia albo minuty pracy analityka. Każda wartość ma tam podane, kto ją dał i kiedy. Tych wartości
+  nie wymyślasz: gdy brakuje potrzebnej, zadajesz pytanie właścicielowi, a w raporcie piszesz, że jej nie ma.
 - Jeśli czegoś nie da się policzyć, piszesz „nie policzono” i dlaczego, zamiast wstawiać przybliżenie.
 - Po zmianie kodu albo danych przeliczasz liczby od nowa, a nie kopiujesz ich ze starszego raportu.
 
@@ -136,8 +177,10 @@ z uzasadnieniem.
 
 ## Środowisko
 
-- Python 3.12 i Poetry (`.venv` w katalogu projektu). Na starcie `dependencies = []`; bibliotekę dodajesz
-  `poetry add <pakiet>` dopiero wtedy, gdy jest potrzebna.
+- Python 3.12 i Poetry (`.venv` w katalogu projektu). Biblioteki do danych: DuckDB, pandas, pyarrow, scikit-learn
+  (wersje w `poetry.lock`). Kolejną bibliotekę dodajesz `poetry add <pakiet>` dopiero wtedy, gdy jest potrzebna.
+- DuckDB uruchamiasz z `.venv` (`poetry run python`), a nie z systemowego `duckdb`: wersja w systemie może być inna
+  niż w projekcie.
 - Zadania pypyr: `poetry run pypyr format | lint | test | precommit`. Kod w `api/api`, testy w `api/tests` (zmienne
   w `pyproject.toml`). Black i isort, linia do 120 znaków.
 - Klucze API trzymasz tylko w `.env`, który jest w `.gitignore`.
