@@ -1,7 +1,7 @@
 # C1: RFM członków Glazurex Club na dzień 2026-09-30
 
-Data raportu: 2026-12-07 · Wersja: RFM dla t0 = 2026-09-30 (cechy pod Segmentację v1, jeszcze bez segmentów) ·
-Stan danych: eksport z 2026-09-30
+Data raportu: 2026-12-07 · Wersja: RFM dla t0 = 2026-09-30 oraz Segmentacja v1 (k-means z k = 5 na surowych R, F, M,
+`versions/v1_rfm_surowe`) · Stan danych: eksport z 2026-09-30
 
 ## Wnioski
 
@@ -9,14 +9,19 @@ Tabela `rfm` w `glazurex.duckdb` obejmuje 214 000 członków Club z co najmniej 
 2026-09-30; typowy z nich kupił ostatnio 161 dni przed 2026-09-30, ma 3 zakupy i 1 521,58 zł netto po zwrotach (to
 mediany), a niezależne przeliczenie w pandas daje dla każdego członka te same liczby co do grosza. Pierwsza dziesiątka
 według liczby zakupów to jednak nie klienci, tylko karty salonowe (sprawdzian obalił hipotezę, że to pojedynczy
-klienci): 84 takie karty, po dwie w każdym z 42 salonów, zajmują miejsca 1-84 z 1 136-1 738 transakcjami, a żadna inna
-karta nie ma więcej niż 138. Karty salonowe robią 11,13% wszystkich transakcji i podnoszą średnią F o 12,5%, a 45 z nich
-dostało w III kwartale 2026 1 654 maile z kampanii. Sprawdzian kompletności zwrotów też obalił hipotezę: zwroty zgłasza
-się do 20 dni po zakupie, więc zakupy z 21-30 września mają na razie 0,86% zwrotów wobec 4,54-5,09% w miesiącach od
-października 2025 do sierpnia 2026, przez co M jest zawyżone u 25 009 członków (11,69%) z zakupem od 11 września. Dla
-Glazurexu znaczy to tyle: zanim podzielimy klientów na segmenty, trzeba wyłączyć karty salonowe (z segmentacji i
-z wysyłek), karty wykonawców potraktować osobno (mediana 15 zakupów wobec 2 na karcie standard) i liczyć segmenty na
-dzień co najmniej 20 dni przed końcem danych albo oznaczyć M najświeższych klientów jako niepełne.
+klienci): 84 takie karty, po dwie w każdym z 42 salonów, zajmują miejsca 1-84 z 1 136-1 738 transakcjami wobec najwyżej
+138 na innych kartach, robią 11,13% wszystkich transakcji, podnoszą średnią F o 12,5%, a 45 z nich dostało w III
+kwartale 2026 1 654 maile z kampanii. Sprawdzian kompletności zwrotów też obalił hipotezę: zwroty zgłasza się do 20 dni
+po zakupie, więc zakupy z 21-30 września mają na razie 0,86% zwrotów wobec 4,54-5,09% w miesiącach od października 2025
+do sierpnia 2026, przez co M jest zawyżone u 25 009 członków (11,69%) z zakupem od 11 września. Segmentacja v1 (k-means
+z k = 5 na surowych R, F, M) ma silhouette 0,727, dużo wyżej niż losowy podział (najwyżej −0,150), ale trzy z pięciu
+sprawdzianów ją obaliły: podział prawie pokrywa się z podziałem według samego M (ARI 0,984), bo odchylenie M to
+11 354,96 zł wobec 207,87 dnia dla R i 28,47 transakcji dla F; 89,33% i 10,60% członków trafia do dwóch klastrów,
+a pozostałe trzy mają po 42, 45 i 62 konta, w tym wszystkie karty salonowe; inne ziarno losowe daje zupełnie inny
+podział (ARI 0,013), i to z wyższym silhouette 0,978. Dla Glazurexu znaczy to tyle, że v1 nie nadaje się do kampanii:
+w praktyce dzieli klientów na wydających mniej i więcej niż około 4 980 zł, a wysokie silhouette to ukrywa; następna
+wersja powinna wyłączyć karty salonowe, sprowadzić R, F i M do porównywalnej skali, osobno potraktować karty wykonawców
+(mediana 15 zakupów wobec 2 na karcie standard) i liczyć segmenty na dzień co najmniej 20 dni przed końcem danych.
 
 ## Tabele
 
@@ -30,16 +35,19 @@ dzień co najmniej 20 dni przed końcem danych albo oznaczyć M najświeższych 
   po numerze transakcji, więc zwrot zakupu sprzed okna nie pomniejsza M.
 
 Tabela `rfm` ma też kolumny pomocnicze (`ostatnia_transakcja`, `sprzedaz_netto_pln`, `zwroty_netto_pln`,
-`liczba_zwrotow`) i kolumnę `t0`, więc może trzymać migawki z różnych dni. To jeszcze nie segmentacja: na tym etapie
-nie ma ani segmentów, ani ich oceny, dlatego w `evals/porownanie.md` nie ma jeszcze wiersza. Mediana i p99 (99. percentyl)
-są liczone z interpolacją liniową (`median`, `quantile_cont`), więc dla R i F mogą wyjść ułamkowe.
+`liczba_zwrotow`) i kolumnę `t0`, więc może trzymać migawki z różnych dni. Sama tabela `rfm` to jeszcze nie
+segmentacja. Pierwszą segmentację na niej (Segmentacja v1) opisują tabele 11-14 i jej wiersz w `evals/porownanie.md`.
+Mediana i p99 (99. percentyl) są liczone z interpolacją liniową (`median`, `quantile_cont`), więc dla R i F mogą wyjść
+ułamkowe.
 
 ### Tabela 1. Sprawdziany
 
 Próg w sprawdzianach 1, 2, 4 i 5 zapisałem przed ich uruchomieniem. Przy sprawdzianie 5 wiedziałem już z rozpoznania
 danych, że zwroty zgłasza się do 20 dni po zakupie. Próg sprawdzianu 3 zapisałem dopiero po tym, jak w rozpoznaniu
 danych zobaczyłem, że karty salonowe mają średnio około 1 400 transakcji, i po podglądzie pięciu pierwszych wierszy
-tabeli, więc ten sprawdzian jest słabszy.
+tabeli, więc ten sprawdzian jest słabszy. Sprawdziany 6-10 dotyczą Segmentacji v1. Ich hipotezy i progi zapisałem
+w opisie `api/api/ai/segmentacja/evals/ocena.py` przed pierwszym uruchomieniem. Po pierwszym uruchomieniu dopisałem do
+wyniku tylko liczebności i silhouette podziałów z innymi ziarnami (tabela 14), a progi zostały bez zmian.
 
 | # | Hipoteza | Sprawdzian | Próg obalenia | Wynik | Werdykt |
 |---|---|---|---|---|---|
@@ -48,6 +56,11 @@ tabeli, więc ten sprawdzian jest słabszy.
 | 3 | Dziesięć kont z największym F to pojedynczy klienci | typ karty i sposób kupowania tych 10 kont (tabele 4 i 5) | choć jedna karta salonowa w pierwszej dziesiątce | 10 z 10 to karty salonowe; wszystkie 84 karty salonowe zajmują miejsca 1-84 | obalił |
 | 4 | Średnia F opisuje typowego członka i nie zależy od garstki kont | średnia F z kartami salonowymi i bez nich (tabela 10) | zmiana średniej o więcej niż 5% | 4,978 wobec 4,425, czyli +12,5%; mediana 3 w obu przypadkach | obalił |
 | 5 | M świeżych zakupów jest tak samo pełne jak starszych | udział zwrotów według okresu zakupu (tabela 7) | któraś dekada września 2026 poniżej najniższego miesiąca z okresu 2025-10..2026-08 (4,54%) | 1-10 IX: 5,16%; 11-20 IX: 3,93%; 21-30 IX: 0,86% | obalił |
+| 6 | Segmentacja v1 znajduje strukturę lepszą niż losowy podział | silhouette tej samej próbki z etykietami losowo przemieszanymi, 20 razy (tabela 12) | silhouette v1 nie wyższe niż najwyższe z losowych | 0,727 wobec najwyżej −0,150 | nie obalił |
+| 7 | Klastry v1 opisują R, F i M razem, a nie tylko M | k-means z k = 5 i tym samym ziarnem na samym M, zgodność podziałów mierzona ARI, gdzie 1 to te same grupy, a 0 to zgodność przypadkowa (tabela 13) | ARI co najmniej 0,9 | ARI 0,984 | obalił |
+| 8 | Podział v1 nie zależy od ziarna ani od tego, na których członkach się uczył | 5 innych ziaren na wszystkich członkach i uczenie na losowej połowie członków, ARI z v1 (tabela 14) | którekolwiek ARI poniżej 0,8 | ziarna 1-5: 0,580 / 0,973 / 0,995 / 0,013 / 0,976; połowa członków: 0,950 | obalił |
+| 9 | Każdy klaster v1 to grupa, do której marketing może osobno mówić | liczebności klastrów (tabela 11) | którykolwiek klaster poniżej 1% członków | 3 z 5 klastrów poniżej 1%: 42, 45 i 62 członków | obalił |
+| 10 | Silhouette v1 nie zależy od wylosowanej próbki | silhouette na dwóch innych próbkach po 20 000 (tabela 12) | różnica od wyniku głównego większa niż 0,05 | 0,732 i 0,734, największa różnica 0,007 | nie obalił |
 
 ### Tabela 2. Rozkłady R, F i M (wszyscy członkowie z zakupem w oknie)
 
@@ -208,6 +221,74 @@ szacunku, a nie liczby z danych.
 | Zmiana średniej | +12,5% |
 | Mediana F wszystkich / bez kart salonowych | 3 / 3 |
 
+### Segmentacja v1: k-means z k = 5 na surowych R, F, M
+
+**Co zrobiliśmy.** k-means z k = 5 uczy się na wszystkich 214 000 wierszach `rfm` dla t0 = 2026-09-30, razem z kartami
+salonowymi. Cechy idą w swoich jednostkach: dni, liczba transakcji i złote. Nie ma skalowania, logarytmu ani
+wyłączania kont, bo zgodnie z poleceniem pokazujemy wynik bez poprawek. Ustawienia k-means są domyślne w scikit-learn
+1.9.1 (k-means++, `n_init='auto'`), ziarno to 0. Silhouette mierzy, jak blisko członek jest swojego klastra
+w porównaniu z najbliższym obcym klastrem (od −1 do 1, im wyżej, tym wyraźniejsze grupy). Liczymy je odległością
+euklidesową w tych samych surowych jednostkach na losowej próbce 20 000 członków (ziarno 0). Tak policzonego silhouette
+nie da się porównać z silhouette wersji, która skaluje cechy, bo mierzy odległość w innej przestrzeni. Następna wersja
+potrzebuje więc wspólnej miary, a jej wiersz w `evals/porownanie.md` nową linię bazową.
+
+### Tabela 11. Segmentacja v1: klastry, liczebności i średnie R, F, M
+
+Klastry są ułożone od najniższej średniej M. Numer klastra to numer nadany przez k-means i nic nie znaczy. Typ karty to
+stan na 2026-09-30, czyli na t0.
+
+| Klaster | Członkowie | % członków | Średnie R, dni | Średnie F | Średnie M, zł | M min.-maks., zł | Karty salonowe | Karty wykonawcy | Karty standard |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 191 173 | 89,333 | 237,0 | 3,97 | 1 628,56 | 0,00-4 982,42 | 0 | 15 803 | 175 370 |
+| 2 | 22 678 | 10,597 | 183,2 | 8,09 | 8 334,45 | 4 977,25-74 312,50 | 0 | 4 282 | 18 396 |
+| 4 | 62 | 0,029 | 56,7 | 54,50 | 141 187,97 | 76 589,70-243 530,77 | 0 | 27 | 35 |
+| 1 | 42 | 0,020 | 0,6 | 1 319,67 | 386 507,13 | 271 104,41-509 089,88 | 39 | 1 | 2 |
+| 3 | 45 | 0,021 | 0,1 | 1 410,53 | 634 076,44 | 515 332,86-759 486,19 | 45 | 0 | 0 |
+
+Klastry to w praktyce przedziały M, ułożone jeden po drugim: do około 4 980 zł, potem do 74 312,50 zł, a dalej trzy
+klastry dla kilkudziesięciu kont z największym M. Dwa z nich to prawie same karty salonowe. Średnie R i F różnią się
+między klastrami, ale wynika to z M: kto wydał więcej, ten zwykle kupował częściej i niedawno.
+
+### Tabela 12. Silhouette Segmentacji v1 i linia bazowa
+
+| Co | Wartość |
+|---|---|
+| Silhouette v1 (próbka 20 000, ziarno 0) | 0,727 |
+| Silhouette losowego podziału o tych samych liczebnościach, 20 permutacji etykiet: najwyższe | −0,150 |
+| To samo: najniższe | −0,534 |
+| Silhouette v1 na innych próbkach 20 000 (ziarna 1 i 2) | 0,732 i 0,734 |
+
+### Tabela 13. Dlaczego decyduje M: rozrzut cech w ich własnych jednostkach
+
+k-means liczy odległość tak, jakby 1 zł, 1 dzień i 1 transakcja były tą samą jednostką. Cecha z największym rozrzutem
+decyduje więc o podziale.
+
+| Cecha | Jednostka | Odchylenie standardowe | Min. | Maks. |
+|---|---|---|---|---|
+| R | dni | 207,87 | 0 | 729 |
+| F | transakcje | 28,47 | 1 | 1 738 |
+| M | zł | 11 354,96 | 0,00 | 759 486,19 |
+| Zgodność v1 z k-means (k = 5, ziarno 0) na samym M, ARI | | 0,984 | | |
+
+### Tabela 14. Stabilność Segmentacji v1: inne ziarna i inna próbka ucząca
+
+ARI porównuje podział z v1 (1 to te same grupy, 0 to zgodność przypadkowa). Silhouette liczymy na tej samej próbce
+20 000 co w v1.
+
+| Wariant | ARI z v1 | Liczebności klastrów od największego | Silhouette |
+|---|---|---|---|
+| v1 (ziarno 0) | 1 | 191 173 / 22 678 / 62 / 45 / 42 | 0,727 |
+| ziarno 1 | 0,580 | 172 012 / 39 549 / 2 320 / 60 / 59 | 0,668 |
+| ziarno 2 | 0,973 | 192 061 / 21 790 / 62 / 45 / 42 | 0,730 |
+| ziarno 3 | 0,995 | 191 348 / 22 498 / 67 / 45 / 42 | 0,728 |
+| ziarno 4 | 0,013 | 213 829 / 79 / 35 / 30 / 27 | 0,978 |
+| ziarno 5 | 0,976 | 191 963 / 21 888 / 62 / 45 / 42 | 0,729 |
+| ziarno 0, uczony na losowej połowie członków | 0,950 | – | – |
+
+Ziarno 4 wrzuca 213 829 z 214 000 członków do jednego klastru i właśnie ono ma najwyższe silhouette (0,978). Wysokie
+silhouette nie oznacza tu więc dobrych segmentów: najwyższą ocenę dostał podział, który prawie wszystkich wrzuca do
+jednego worka.
+
 ## SQL i kod
 
 **Tabela `rfm`.** Zapytanie: `api/api/ai/segmentacja/rfm.sql` (parametr `$t0`). Zapis: `api/api/ai/segmentacja/rfm.py`.
@@ -229,7 +310,7 @@ PYTHONPATH=api poetry run python -c "import sys; from api.adapters.db.polaczenie
 polacz().sql(sys.stdin.read()).show(max_rows=100)" < zapytanie.sql
 ```
 
-Tabela 1 zbiera wyniki tabel 4-10 i nie ma własnego zapytania.
+Tabela 1 zbiera wyniki tabel 4-14 i nie ma własnego zapytania.
 
 ### Zapytanie 2 (tabela 2)
 
@@ -527,3 +608,27 @@ SELECT count(*) FILTER (WHERE typ_karty = 'salonowa') AS karty_salonowe,
        median(f_transakcje) FILTER (WHERE typ_karty <> 'salonowa') AS f_mediana_bez_salonowych
 FROM r
 ```
+
+### Kod 11-14 (Segmentacja v1)
+
+Model: `api/api/ai/segmentacja/versions/v1_rfm_surowe/model.py`. Rdzeń to jedna linia,
+`KMeans(n_clusters=5, random_state=ziarno).fit(cechy[["r_dni", "f_transakcje", "m_netto_pln"]])`, bez skalowania.
+Kontrakt, który wersja spełnia, opisuje `api/api/ai/segmentacja/base.py`. Ocena, czyli silhouette, liczebności, średnie
+i sprawdziany 6-10, leży w `api/api/ai/segmentacja/evals/ocena.py`. Wyniki zapisuje do
+`api/api/ai/segmentacja/evals/wyniki_v1_rfm_surowe.json`. Uruchomienie z katalogu głównego (ok. 1 min; tabela `rfm` dla
+t0 musi już być w bazie):
+
+```bash
+PYTHONPATH=api poetry run python -m api.ai.segmentacja.evals.ocena --wersja v1_rfm_surowe --t0 2026-09-30
+```
+
+Skąd w pliku wyników są liczby z poszczególnych tabel:
+
+| Tabela | Pole w `wyniki_v1_rfm_surowe.json` |
+|---|---|
+| 11 | `klastry` (`czlonkowie`, `udzial_pct`, `r_srednia`, `f_srednia`, `m_srednia`, `m_min`, `m_max`, `karty_*`) |
+| 12 | `silhouette`, `silhouette_losowe` (20 wartości), `sprawdziany.10_silhouette_inne_probki` |
+| 13 | `rozrzut_cech`, `sprawdziany.7_nie_tylko_m.ari_z_kmeans_tylko_na_m` |
+| 14 | `sprawdziany.8_stabilnosc` (`ari_inne_ziarna`, `podzialy_innych_ziaren`, `liczebnosci_wersji`, `ari_polowa_czlonkow`) |
+
+Testy wersji i oceny na małych danych: `api/tests/test_segmentacja_v1_rfm_surowe.py`.

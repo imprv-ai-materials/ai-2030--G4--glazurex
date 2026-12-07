@@ -1,0 +1,247 @@
+{
+  "wersja": "v1_rfm_surowe",
+  "t0": "2026-09-30",
+  "czlonkowie": 214000,
+  "kolumny": [
+    "r_dni",
+    "f_transakcje",
+    "m_netto_pln"
+  ],
+  "probka": 20000,
+  "silhouette": 0.7271137815326664,
+  "silhouette_losowe": [
+    -0.5083827480483425,
+    -0.15028869316797344,
+    -0.5084245699583589,
+    -0.3732684607175873,
+    -0.4787255448019658,
+    -0.3735869148295117,
+    -0.4609416589154839,
+    -0.4552765037771469,
+    -0.42009159536459484,
+    -0.4606756371389453,
+    -0.519494028861714,
+    -0.18678842087979164,
+    -0.4348579304633281,
+    -0.34564224005403393,
+    -0.32534382509713455,
+    -0.23217686639156174,
+    -0.4150726643638509,
+    -0.5339366056150584,
+    -0.31338399363434194,
+    -0.31917655156284763
+  ],
+  "klastry": [
+    {
+      "segment": 0,
+      "czlonkowie": 191173,
+      "r_srednia": 237.03256212958942,
+      "f_srednia": 3.9723287284292237,
+      "m_srednia": 1628.5636714389584,
+      "m_min": 0.0,
+      "m_max": 4982.42,
+      "karty_salonowe": 0,
+      "karty_wykonawcy": 15803,
+      "karty_standard": 175370,
+      "udzial_pct": 89.33317757009345
+    },
+    {
+      "segment": 1,
+      "czlonkowie": 42,
+      "r_srednia": 0.5952380952380952,
+      "f_srednia": 1319.6666666666667,
+      "m_srednia": 386507.12904761906,
+      "m_min": 271104.41,
+      "m_max": 509089.88,
+      "karty_salonowe": 39,
+      "karty_wykonawcy": 1,
+      "karty_standard": 2,
+      "udzial_pct": 0.019626168224299065
+    },
+    {
+      "segment": 2,
+      "czlonkowie": 22678,
+      "r_srednia": 183.2240056442367,
+      "f_srednia": 8.094849634006525,
+      "m_srednia": 8334.4499448805,
+      "m_min": 4977.25,
+      "m_max": 74312.5,
+      "karty_salonowe": 0,
+      "karty_wykonawcy": 4282,
+      "karty_standard": 18396,
+      "udzial_pct": 10.597196261682242
+    },
+    {
+      "segment": 3,
+      "czlonkowie": 45,
+      "r_srednia": 0.13333333333333333,
+      "f_srednia": 1410.5333333333333,
+      "m_srednia": 634076.4446666667,
+      "m_min": 515332.86,
+      "m_max": 759486.19,
+      "karty_salonowe": 45,
+      "karty_wykonawcy": 0,
+      "karty_standard": 0,
+      "udzial_pct": 0.02102803738317757
+    },
+    {
+      "segment": 4,
+      "czlonkowie": 62,
+      "r_srednia": 56.67741935483871,
+      "f_srednia": 54.5,
+      "m_srednia": 141187.9712903226,
+      "m_min": 76589.7,
+      "m_max": 243530.77,
+      "karty_salonowe": 0,
+      "karty_wykonawcy": 27,
+      "karty_standard": 35,
+      "udzial_pct": 0.02897196261682243
+    }
+  ],
+  "centroidy": [
+    {
+      "segment": 0,
+      "r_dni": 237.03586338951985,
+      "f_transakcje": 3.9716231911354143,
+      "m_netto_pln": 1628.0205472371204
+    },
+    {
+      "segment": 1,
+      "r_dni": 0.5952380952380736,
+      "f_transakcje": 1319.6666666666665,
+      "m_netto_pln": 386507.12904761906
+    },
+    {
+      "segment": 2,
+      "r_dni": 183.26967281694294,
+      "f_transakcje": 8.095160509049304,
+      "m_netto_pln": 8329.867240741547
+    },
+    {
+      "segment": 3,
+      "r_dni": 0.13333333333335418,
+      "f_transakcje": 1410.5333333333333,
+      "m_netto_pln": 634076.4446666666
+    },
+    {
+      "segment": 4,
+      "r_dni": 56.67741935483872,
+      "f_transakcje": 54.50000000000002,
+      "m_netto_pln": 141187.9712903226
+    }
+  ],
+  "rozrzut_cech": [
+    {
+      "cecha": "r_dni",
+      "std": 207.87265822325386,
+      "min": 0.0,
+      "max": 729.0
+    },
+    {
+      "cecha": "f_transakcje",
+      "std": 28.465332342510536,
+      "min": 1.0,
+      "max": 1738.0
+    },
+    {
+      "cecha": "m_netto_pln",
+      "std": 11354.961250289805,
+      "min": 0.0,
+      "max": 759486.19
+    }
+  ],
+  "sprawdziany": {
+    "6_lepszy_niz_losowy": {
+      "wynik": 0.7271137815326664,
+      "najwieksze_losowe": -0.15028869316797344,
+      "obalil": false
+    },
+    "7_nie_tylko_m": {
+      "ari_z_kmeans_tylko_na_m": 0.9843071251524601,
+      "obalil": true
+    },
+    "8_stabilnosc": {
+      "ari_inne_ziarna": {
+        "1": 0.5802651749251246,
+        "2": 0.9728896616647255,
+        "3": 0.9946803312646768,
+        "4": 0.013257405066297787,
+        "5": 0.9759060992936963
+      },
+      "podzialy_innych_ziaren": {
+        "1": {
+          "liczebnosci": [
+            172012,
+            39549,
+            2320,
+            60,
+            59
+          ],
+          "silhouette": 0.6679813480517852
+        },
+        "2": {
+          "liczebnosci": [
+            192061,
+            21790,
+            62,
+            45,
+            42
+          ],
+          "silhouette": 0.7295520235082164
+        },
+        "3": {
+          "liczebnosci": [
+            191348,
+            22498,
+            67,
+            45,
+            42
+          ],
+          "silhouette": 0.7277360451741803
+        },
+        "4": {
+          "liczebnosci": [
+            213829,
+            79,
+            35,
+            30,
+            27
+          ],
+          "silhouette": 0.9782055561446977
+        },
+        "5": {
+          "liczebnosci": [
+            191963,
+            21888,
+            62,
+            45,
+            42
+          ],
+          "silhouette": 0.7292967274324045
+        }
+      },
+      "liczebnosci_wersji": [
+        191173,
+        22678,
+        62,
+        45,
+        42
+      ],
+      "ari_polowa_czlonkow": 0.9497517817450776,
+      "obalil": true
+    },
+    "9_wielkosc_klastrow": {
+      "najmniejszy_udzial_pct": 0.019626168224299065,
+      "klastry_ponizej_1_pct": 3,
+      "obalil": true
+    },
+    "10_silhouette_inne_probki": {
+      "silhouette": {
+        "1": 0.7322948671849399,
+        "2": 0.7340775552760757
+      },
+      "najwieksza_roznica": 0.006963773743409285,
+      "obalil": false
+    }
+  }
+}
