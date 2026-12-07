@@ -52,13 +52,16 @@ api/
         evals/                 ocena wersji: kod, zbiory oceny, wyniki
         current.yaml           aktywna wersja (`version: vN`; `null`, póki żadnej nie ma)
     data_platform/             budowa glazurex.duckdb z data/ (budowa_bazy.py), wspólne zapytania i kontrole danych
-    adapters/                  połączenia ze światem: baza DuckDB (db/polaczenie.py), pliki, API modeli, systemy firmy
+    adapters/                  połączenia ze światem: baza DuckDB (db/polaczenie.py), MLflow (mlflow/sledzenie.py),
+                               pliki, API modeli, systemy firmy
     inngest_app.py             funkcje Inngest (zadania w tle); serwer woła app:8101/api/inngest
   tests/                       testy pytest (`pypyr test`); `from api.…` działa dzięki `pythonpath` w pyproject.toml
 edge/                          kod przy urządzeniach, poza API
   sortownia/                   stacja wizyjna na sortowni                     → model ai/wady_model
   dok/                         kamera nad dokiem                              → model ai/detektor_dok
 ui/                            ekrany (pnpm, `ui/package.json`); panel powstaje w projektach
+dev/                           pipeline'y pypyr (install, format, lint, test, precommit, start_mlflow)
+  mlflow/                      baza przebiegów i artefakty MLflow (`pypyr start_mlflow`); lokalnie, poza gitem
 docs/                          raporty (zasada 5)
 evals/porownanie.md            porównanie wszystkich wersji wszystkich modeli (zasada 4)
 data/                          dane kursowe, tylko do odczytu (zasada 1)
@@ -117,6 +120,11 @@ glazurex.duckdb                tabela na każdy Parquet z data/ (schematy main i
 - Każda oceniona wersja (model, zestaw reguł, segmentacja, prompt, próg) dostaje w tabeli nowy wiersz. Wpisujesz też
   wersje gorsze i porzucone. Starych wierszy nie zmieniasz ani nie usuwasz.
 - Wersje nazywasz `<Produkt> vN`, np. `Segmentacja v1`, `Nadużycia v2`.
+- Każdą wersję segmentacji logujemy w MLflow, w eksperymencie `segmentacja`, pod nazwą folderu z `versions/`
+  (np. `v1_rfm_log`). Przy działającym serwerze (`poetry run pypyr start_mlflow`) uruchamiasz
+  `PYTHONPATH=api poetry run python -m api.ai.segmentacja.evals.zapis_mlflow --wersja <folder>`. Nowa wersja
+  potrzebuje własnej funkcji w `WERSJE` w tym pliku. Liczby w MLflow pochodzą z plików wyników oceny
+  (`ai/segmentacja/evals/wyniki_*.json`), czyli tych samych co w raporcie i w `evals/porownanie.md`.
 - Wersje porównujesz tylko na tym samym zbiorze oceny i tą samą metryką. Zmiana zbioru oceny oznacza nową linię bazową
   w osobnym wierszu.
 - Kolumny tabeli:
@@ -198,5 +206,9 @@ z uzasadnieniem.
   `poetry run pytest api/tests`.
 - Zadania pypyr: `poetry run pypyr format | lint | test | precommit`. Kod w `api/api`, testy w `api/tests` (zmienne
   w `pyproject.toml`). Black i isort, linia do 120 znaków.
+- MLflow: `poetry run pypyr start_mlflow` uruchamia serwer z interfejsem na http://127.0.0.1:8102 (port 5000 na
+  macOS zajmuje AirPlay). Dane trzyma w `dev/mlflow/` (baza SQLite i artefakty), poza gitem. Do MLflow sięgasz przez
+  `api.adapters.mlflow.sledzenie`: ustawia adres serwera i wyłącza telemetrię, zanim zaimportuje bibliotekę. Bez
+  tego MLflow 3 zakłada plik `./mlflow.db` w bieżącym katalogu.
 - Klucze API trzymasz tylko w `.env`, który jest w `.gitignore`.
 - Dane leżą w Git LFS. Jeśli Parquet to 3 linie tekstu zamiast danych, brakuje `git lfs pull`.

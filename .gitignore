@@ -20,6 +20,9 @@ node_modules/
 # Edytor
 .vscode
 
+# MLflow: baza przebiegów i artefakty (pypyr start_mlflow) - tylko lokalnie
+/dev/mlflow/
+
 # Klucze API (LLM, model wizyjno-językowy) - tylko lokalnie, nigdy w repozytorium
 .env
 

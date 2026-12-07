@@ -10,10 +10,12 @@
   "overrideCommand": false,
 
   // Porty usług z wnętrza kontenera. VS Code sam wybiera wolne porty na hoście i pokazuje je w zakładce Ports.
-  "forwardPorts": [3100, 8101],
+  "forwardPorts": [3100, 8101, 8102],
   "portsAttributes": {
     "3100": { "label": "Panel (Next.js)", "onAutoForward": "notify" },
     "8101": { "label": "API (FastAPI) + funkcje Inngest" },
+    // Serwer MLflow startuje ręcznie: poetry run pypyr start_mlflow
+    "8102": { "label": "MLflow (eksperymenty modeli)" },
     // Serwer Inngest jest opublikowany na stałym porcie hosta 8688 (zob. compose.yaml).
     "8688": { "label": "Inngest dev dashboard" }
   },

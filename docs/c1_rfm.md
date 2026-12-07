@@ -1176,3 +1176,17 @@ Skąd w pliku wyników są liczby z poszczególnych tabel:
 | 24 | `v2.sprawdziany.15_stabilnosc`, `v2.sprawdziany.19_trwalosc_w_czasie` |
 | 25 | `v2.silhouette`, `v2.davies_bouldin`, `v2.sprawdziany.13_lepszy_niz_losowy`, `14_nie_jedna_cecha`, `17_silhouette_inne_probki` |
 | 1 (sprawdziany 13-19) | `v2.sprawdziany` |
+
+### MLflow
+
+Obie wersje są zapisane w MLflow, w eksperymencie `segmentacja`, jako przebiegi o nazwach folderów z `versions/`:
+`v1_rfm_surowe` i `v1_rfm_log`. Liczby czytamy z tych samych plików wyników co tabele 11-14 i 21-25, modeli nie
+uczymy od nowa. Metryki z prefiksem `wspolny/` pochodzą ze wspólnego zbioru oceny (tabela 23) i tylko je wolno
+porównywać między wersjami. Po zapisie odczytałem przebiegi z serwera: wszystkie metryki, serie i parametry zgadzają się
+z plikami wyników. Podgląd i zapis, z katalogu głównego:
+
+```bash
+poetry run pypyr start_mlflow                                            # interfejs: http://127.0.0.1:8102
+PYTHONPATH=api poetry run python -m api.ai.segmentacja.evals.zapis_mlflow   # w drugim terminalu
+```
+

@@ -1,0 +1,33 @@
+# Serwer MLflow z interfejsem na http://{mlflow_host}:{mlflow_port}. Uruchomienie z katalogu głównego repozytorium:
+#   poetry run pypyr start_mlflow
+# Przebiegi trzyma baza SQLite {mlflow_dir}/mlflow.db, a artefakty katalog {mlflow_dir}/artifacts (oba poza gitem).
+# Serwer pośredniczy w zapisie artefaktów, więc klient nie potrzebuje dostępu do dysku serwera (host i devcontainer).
+# Telemetria MLflow jest wyłączona. Serwer działa, dopóki go nie zatrzymasz (Ctrl+C).
+context_parser: pypyr.parser.keyvaluepairs
+steps:
+  - pypyr.steps.debug
+  - pypyr.steps.configvars
+
+  - name: pypyr.steps.env
+    description: Wyłączenie telemetrii MLflow
+    in:
+      env:
+        set:
+          MLFLOW_DISABLE_TELEMETRY: 'true'
+
+  - name: pypyr.steps.py
+    description: Katalog na dane MLflow
+    in:
+      py: |
+        from pathlib import Path
+        Path(mlflow_dir, 'artifacts').mkdir(parents=True, exist_ok=True)
+
+  - name: pypyr.steps.cmd
+    description: Serwer MLflow na http://{mlflow_host}:{mlflow_port}
+    in:
+      cmd: >-
+        poetry run mlflow server
+        --backend-store-uri sqlite:///{mlflow_dir}/mlflow.db
+        --artifacts-destination {mlflow_dir}/artifacts
+        --host {mlflow_host}
+        --port {mlflow_port}
