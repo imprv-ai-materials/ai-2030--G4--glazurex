@@ -1,0 +1,353 @@
+{
+  "t0": "2026-09-30",
+  "czlonkowie_rfm": 214000,
+  "konta_techniczne": 84,
+  "zbior_oceny": 213916,
+  "probka": 20000,
+  "wersje": {
+    "v1_rfm_surowe": {
+      "liczebnosci": [
+        191173,
+        22678,
+        62,
+        3
+      ],
+      "miary": {
+        "surowe": {
+          "silhouette": 0.725860742260598,
+          "davies_bouldin": 0.46570113184712403
+        },
+        "log_std": {
+          "silhouette": 0.15620547619801808,
+          "davies_bouldin": 1.4987045151049783
+        }
+      },
+      "konta_techniczne_w_klastrach": 84
+    },
+    "v1_rfm_log": {
+      "liczebnosci": [
+        60363,
+        56230,
+        54781,
+        38422,
+        4120
+      ],
+      "miary": {
+        "surowe": {
+          "silhouette": -0.10203592592531555,
+          "davies_bouldin": 10.313388037255509
+        },
+        "log_std": {
+          "silhouette": 0.30734748495993924,
+          "davies_bouldin": 0.9994453721582985
+        }
+      },
+      "konta_techniczne_poza_segmentami": 84
+    }
+  },
+  "v2": {
+    "silhouette": 0.30734748495993924,
+    "davies_bouldin": 0.9994453721582985,
+    "klastry": [
+      {
+        "segment": 0,
+        "czlonkowie": 56230,
+        "r_srednia": 119.57197225680243,
+        "r_mediana": 102.0,
+        "f_srednia": 2.841970478392317,
+        "f_mediana": 3.0,
+        "m_srednia": 693.8364762582252,
+        "m_mediana": 683.69,
+        "m_min": 19.22,
+        "m_max": 1627.29,
+        "karty_wykonawcy": 1261,
+        "karty_standard": 54969,
+        "karty_salonowe": 0,
+        "udzial_pct": 26.286018811122123
+      },
+      {
+        "segment": 1,
+        "czlonkowie": 38422,
+        "r_srednia": 77.70516891364322,
+        "r_mediana": 42.5,
+        "f_srednia": 13.010462755712872,
+        "f_mediana": 11.0,
+        "m_srednia": 3912.2965436468694,
+        "m_mediana": 2955.94,
+        "m_min": 386.92,
+        "m_max": 296974.83,
+        "karty_wykonawcy": 16080,
+        "karty_standard": 22342,
+        "karty_salonowe": 0,
+        "udzial_pct": 17.96125582004151
+      },
+      {
+        "segment": 2,
+        "czlonkowie": 54781,
+        "r_srednia": 526.1793870137457,
+        "r_mediana": 522.0,
+        "f_srednia": 1.9562256986911521,
+        "f_mediana": 2.0,
+        "m_srednia": 1724.9907964440224,
+        "m_mediana": 1161.78,
+        "m_min": 24.22,
+        "m_max": 25816.96,
+        "karty_wykonawcy": 2122,
+        "karty_standard": 52659,
+        "karty_salonowe": 0,
+        "udzial_pct": 25.608650124347875
+      },
+      {
+        "segment": 3,
+        "czlonkowie": 4120,
+        "r_srednia": 364.6097087378641,
+        "r_mediana": 365.0,
+        "f_srednia": 1.1385922330097087,
+        "f_mediana": 1.0,
+        "m_srednia": 0.33887135922330097,
+        "m_mediana": 0.0,
+        "m_min": 0.0,
+        "m_max": 33.04,
+        "karty_wykonawcy": 11,
+        "karty_standard": 4109,
+        "karty_salonowe": 0,
+        "udzial_pct": 1.9259896407935826
+      },
+      {
+        "segment": 4,
+        "czlonkowie": 60363,
+        "r_srednia": 156.33701108294815,
+        "r_mediana": 144.0,
+        "f_srednia": 2.9007007603995825,
+        "f_mediana": 3.0,
+        "m_srednia": 3746.1578369199674,
+        "m_mediana": 2619.03,
+        "m_min": 962.92,
+        "m_max": 77037.17,
+        "karty_wykonawcy": 639,
+        "karty_standard": 59724,
+        "karty_salonowe": 0,
+        "udzial_pct": 28.21808560369491
+      }
+    ],
+    "centroidy": [
+      {
+        "segment": 0,
+        "r_dni": 119.26364618190152,
+        "f_transakcje": 2.5569350799924058,
+        "m_netto_pln": 577.591615602081
+      },
+      {
+        "segment": 1,
+        "r_dni": 77.78685663679911,
+        "f_transakcje": 11.739070518199815,
+        "m_netto_pln": 2911.447679372596
+      },
+      {
+        "segment": 2,
+        "r_dni": 526.2832532563626,
+        "f_transakcje": 1.764295046904561,
+        "m_netto_pln": 1056.3891889464444
+      },
+      {
+        "segment": 3,
+        "r_dni": 364.60970873786414,
+        "f_transakcje": 1.1108437177905368,
+        "m_netto_pln": 0.05101807456866751
+      },
+      {
+        "segment": 4,
+        "r_dni": 156.85202047055702,
+        "f_transakcje": 2.6824805021205482,
+        "m_netto_pln": 2996.702821378742
+      }
+    ],
+    "lokiec": [
+      {
+        "k": 2,
+        "inercja": 422865.6150821033,
+        "silhouette": 0.33224279328214934,
+        "davies_bouldin": 1.215143896939684,
+        "najmniejszy_klaster": 90358
+      },
+      {
+        "k": 3,
+        "inercja": 315509.77468561934,
+        "silhouette": 0.32803293250739096,
+        "davies_bouldin": 1.0924342408948966,
+        "najmniejszy_klaster": 42956
+      },
+      {
+        "k": 4,
+        "inercja": 224585.75379838035,
+        "silhouette": 0.3571207169250915,
+        "davies_bouldin": 0.8594448959990982,
+        "najmniejszy_klaster": 4172
+      },
+      {
+        "k": 5,
+        "inercja": 189425.43604060885,
+        "silhouette": 0.30734748495993924,
+        "davies_bouldin": 0.9994453721582985,
+        "najmniejszy_klaster": 4120
+      },
+      {
+        "k": 6,
+        "inercja": 161452.01345943974,
+        "silhouette": 0.29845250648875643,
+        "davies_bouldin": 1.0249665131224062,
+        "najmniejszy_klaster": 4093
+      },
+      {
+        "k": 7,
+        "inercja": 137277.49067362142,
+        "silhouette": 0.3065278247485752,
+        "davies_bouldin": 0.9973706556957591,
+        "najmniejszy_klaster": 4075
+      },
+      {
+        "k": 8,
+        "inercja": 124315.09508731433,
+        "silhouette": 0.3137547237165381,
+        "davies_bouldin": 0.9737904448741784,
+        "najmniejszy_klaster": 4069
+      },
+      {
+        "k": 9,
+        "inercja": 113014.87019567727,
+        "silhouette": 0.3092421340564433,
+        "davies_bouldin": 1.0073486601057087,
+        "najmniejszy_klaster": 4065
+      },
+      {
+        "k": 10,
+        "inercja": 102858.0511939087,
+        "silhouette": 0.3162404419414234,
+        "davies_bouldin": 0.9616392067353461,
+        "najmniejszy_klaster": 4063
+      }
+    ],
+    "sprawdziany": {
+      "13_lepszy_niz_losowy": {
+        "wynik": 0.30734748495993924,
+        "losowe": [
+          -0.007503689549519481,
+          -0.008438648302762346,
+          -0.019218799208957756,
+          -0.006528347258652465,
+          -0.0064485051755501475,
+          -0.005700173450492706,
+          -0.010858690679761585,
+          -0.012792279982590986,
+          -0.021648886999439086,
+          -0.021676588867220677,
+          -0.007370660698084609,
+          -0.022234841983171386,
+          -0.02646656245969368,
+          -0.012857781185166905,
+          -0.006006591721187911,
+          -0.011596414259607847,
+          -0.02575230182230066,
+          -0.016779054019398887,
+          -0.00962084616296207,
+          -0.02180212363162303
+        ],
+        "obalil": false
+      },
+      "14_nie_jedna_cecha": {
+        "ari_z_kmeans_na_jednej_cesze": {
+          "R": 0.20605198652669854,
+          "log1p(F)": 0.15962713242678503,
+          "log1p(M)": 0.21065714289203732
+        },
+        "obalil": false
+      },
+      "15_stabilnosc": {
+        "ziarna": {
+          "1": {
+            "ari": 0.5327063886813895,
+            "liczebnosci": [
+              76464,
+              56839,
+              50626,
+              25861,
+              4126
+            ],
+            "silhouette": 0.31202887622581865
+          },
+          "2": {
+            "ari": 0.48084710788611007,
+            "liczebnosci": [
+              96963,
+              41411,
+              40007,
+              31422,
+              4113
+            ],
+            "silhouette": 0.3127150358381355
+          },
+          "3": {
+            "ari": 0.480815519540201,
+            "liczebnosci": [
+              96981,
+              41418,
+              39993,
+              31411,
+              4113
+            ],
+            "silhouette": 0.3127350942028367
+          },
+          "4": {
+            "ari": 0.8982780489077251,
+            "liczebnosci": [
+              64451,
+              55002,
+              51901,
+              38444,
+              4118
+            ],
+            "silhouette": 0.30574663219802517
+          },
+          "5": {
+            "ari": 0.9605202271920558,
+            "liczebnosci": [
+              62010,
+              54953,
+              54029,
+              38803,
+              4121
+            ],
+            "silhouette": 0.30702254400034273
+          }
+        },
+        "ari_polowa_czlonkow": 0.5091259403442383,
+        "obalil": true
+      },
+      "16_wielkosc_klastrow": {
+        "najmniejszy_udzial_pct": 1.9259896407935826,
+        "obalil": false
+      },
+      "17_silhouette_inne_probki": {
+        "silhouette": {
+          "1": 0.3072636583019885,
+          "2": 0.30882402863577074
+        },
+        "najwieksza_roznica": 0.0014765436758314987,
+        "obalil": false
+      },
+      "18_k5_na_tle_k_2_10": {
+        "silhouette_k5": 0.30734748495993924,
+        "silhouette_mediana": 0.3137547237165381,
+        "davies_bouldin_k5": 0.9994453721582985,
+        "davies_bouldin_mediana": 0.9994453721582985,
+        "obalil": false
+      },
+      "19_trwalosc_w_czasie": {
+        "t0_wczesniej": "2025-09-30",
+        "czlonkowie_wczesniej": 213972,
+        "ari": 0.491164684003015,
+        "obalil": true
+      }
+    }
+  }
+}

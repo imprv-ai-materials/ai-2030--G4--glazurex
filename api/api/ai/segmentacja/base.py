@@ -4,14 +4,19 @@ Od tego kontraktu zależy kontekst `marketing_bc`. Każda wersja w `versions/` g
 wersję aktywną. Kontrakt ustaliliśmy razem z pierwszą wersją (Segmentacja v1, `versions/v1_rfm_surowe`).
 
 Wejście: cechy członków na jeden dzień migawki t0, czyli DataFrame z indeksem `id_czlonka`, np. wiersze tabeli `rfm`
-dla jednego t0. Wersja bierze z niego tylko kolumny wymienione w `KOLUMNY`.
-Wyjście: numer segmentu (int) dla każdego członka jako Series `segment` z tym samym indeksem.
+dla jednego t0. Wersja bierze z niego tylko kolumny wymienione w `KOLUMNY`. Wersja, która odkłada konta techniczne,
+potrzebuje też kolumny `konto_techniczne` (bool, członek jest w tabeli `konta_techniczne`).
+Wyjście: numer segmentu (int) dla każdego członka jako Series `segment` z tym samym indeksem. Segmenty to liczby od 0.
+Członek odłożony poza segmentację (np. konto techniczne) dostaje `SEGMENT_POZA` (-1).
 Wersja nie sięga sama do bazy: cechy podaje jej kod, który czyta bazę przez `adapters/`.
 """
 
 from abc import ABC, abstractmethod
 
 import pandas as pd
+
+SEGMENT_POZA = -1
+KOLUMNA_TECHNICZNA = "konto_techniczne"
 
 
 class ModelSegmentacji(ABC):

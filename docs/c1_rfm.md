@@ -1,27 +1,32 @@
 # C1: RFM członków Glazurex Club na dzień 2026-09-30
 
-Data raportu: 2026-12-07 · Wersja: RFM dla t0 = 2026-09-30 oraz Segmentacja v1 (k-means z k = 5 na surowych R, F, M,
-`versions/v1_rfm_surowe`) · Stan danych: eksport z 2026-09-30
+Data raportu: 2026-12-07 · Wersja: RFM dla t0 = 2026-09-30, tabela `konta_techniczne`, Segmentacja v1
+(`versions/v1_rfm_surowe`) i Segmentacja v2 (`versions/v1_rfm_log`) · Stan danych: eksport z 2026-09-30
 
 ## Wnioski
 
-Tabela `rfm` w `glazurex.duckdb` obejmuje 214 000 członków Club z co najmniej jednym zakupem od 2024-10-01 do
-2026-09-30; typowy z nich kupił ostatnio 161 dni przed 2026-09-30, ma 3 zakupy i 1 521,58 zł netto po zwrotach (to
-mediany), a niezależne przeliczenie w pandas daje dla każdego członka te same liczby co do grosza. Pierwsza dziesiątka
-według liczby zakupów to jednak nie klienci, tylko karty salonowe (sprawdzian obalił hipotezę, że to pojedynczy
-klienci): 84 takie karty, po dwie w każdym z 42 salonów, zajmują miejsca 1-84 z 1 136-1 738 transakcjami wobec najwyżej
-138 na innych kartach, robią 11,13% wszystkich transakcji, podnoszą średnią F o 12,5%, a 45 z nich dostało w III
-kwartale 2026 1 654 maile z kampanii. Sprawdzian kompletności zwrotów też obalił hipotezę: zwroty zgłasza się do 20 dni
-po zakupie, więc zakupy z 21-30 września mają na razie 0,86% zwrotów wobec 4,54-5,09% w miesiącach od października 2025
-do sierpnia 2026, przez co M jest zawyżone u 25 009 członków (11,69%) z zakupem od 11 września. Segmentacja v1 (k-means
-z k = 5 na surowych R, F, M) ma silhouette 0,727, dużo wyżej niż losowy podział (najwyżej −0,150), ale trzy z pięciu
-sprawdzianów ją obaliły: podział prawie pokrywa się z podziałem według samego M (ARI 0,984), bo odchylenie M to
-11 354,96 zł wobec 207,87 dnia dla R i 28,47 transakcji dla F; 89,33% i 10,60% członków trafia do dwóch klastrów,
-a pozostałe trzy mają po 42, 45 i 62 konta, w tym wszystkie karty salonowe; inne ziarno losowe daje zupełnie inny
-podział (ARI 0,013), i to z wyższym silhouette 0,978. Dla Glazurexu znaczy to tyle, że v1 nie nadaje się do kampanii:
-w praktyce dzieli klientów na wydających mniej i więcej niż około 4 980 zł, a wysokie silhouette to ukrywa; następna
-wersja powinna wyłączyć karty salonowe, sprowadzić R, F i M do porównywalnej skali, osobno potraktować karty wykonawców
-(mediana 15 zakupów wobec 2 na karcie standard) i liczyć segmenty na dzień co najmniej 20 dni przed końcem danych.
+Tabela `rfm` obejmuje 214 000 członków Club z zakupem od 2024-10-01 do 2026-09-30 (mediany: ostatni zakup 161 dni przed
+t0, 3 zakupy, 1 521,58 zł netto po zwrotach) i przeszła niezależne przeliczenie w pandas, ale M zakupów z ostatnich 20
+dni jest zawyżone, bo zwroty zgłasza się do 20 dni po zakupie, co dotyczy 25 009 członków (11,69%). Konta
+z największym F i M to nie klienci, tylko kasy salonów: cała pierwsza dwudziestka według F i według M (37 kont) to
+karty salonowe, a każda z 84 takich kart (po dwie na każdy z 42 salonów) kupuje wyłącznie w swoim salonie, w 487-568
+dniach z 730, w najbardziej ruchliwym dniu 7-14 razy, a dwie karty jednego salonu robią razem 12,61-22,03% jego
+transakcji Club; reguła oparta
+tylko na zachowaniu wskazuje w oknie dokładnie te 84 karty, a najwięksi kupujący spoza nich mają najwyżej 3 transakcje
+dziennie i 123 dni z zakupem (oba sprawdziany nie obaliły). Karty salonowe odłożyliśmy do tabeli `konta_techniczne`;
+zbierają one punkty za opinie (razem 2 146 600 punktów, czyli 107 330,00 zł, bez żadnej wymiany), a jedna z nich, karta
+salonu S18, dostała 125 takich operacji przez aplikację i e-sklep, czyli poza salonem, co warto przekazać zespołowi
+ryzyka. Segmentacja v1 dzieliła w praktyce według samego M (ARI 0,984) i miała trzy klastry po 42-62 konta, a
+Segmentacja v2 (log1p na F i M, standaryzacja, bez kont technicznych, k = 5) daje pięć grup liczących od 1,93% do
+28,22% członków, korzysta ze wszystkich trzech cech (zgodność z podziałem według jednej cechy najwyżej 0,211 ARI) i ma
+silhouette 0,307 wobec najwyżej −0,006 dla losowego podziału; samo silhouette nie rozstrzyga między wersjami, bo każda
+wygrywa w swojej przestrzeni (w surowych jednostkach v1 0,726, v2 −0,102; po przekształceniu v1 0,156, v2 0,307).
+Dwa sprawdziany obaliły jednak trwałość v2 (inne ziarno daje podział zgodny tylko w 0,481-0,961 ARI, model sprzed roku
+w 0,491), a łokieć i obie miary wskazują raczej k = 4 (silhouette 0,357, Davies-Bouldin 0,859), więc dla Glazurexu v2
+to rozsądny opis klientów na dziś (częsti kupujący, w dużej części wykonawcy; okazjonalni z większym i z mniejszym
+koszykiem; uśpieni; ci, którzy prawie wszystko zwrócili), ale jeszcze nie podstawa kampanii: następna wersja powinna
+sprawdzić k = 4 i więcej startów k-means, a karty salonowe trzeba wyjąć z wysyłek Mailo (45 z nich dostało 1 654 maile
+w III kwartale 2026).
 
 ## Tabele
 
@@ -36,7 +41,8 @@ wersja powinna wyłączyć karty salonowe, sprowadzić R, F i M do porównywalne
 
 Tabela `rfm` ma też kolumny pomocnicze (`ostatnia_transakcja`, `sprzedaz_netto_pln`, `zwroty_netto_pln`,
 `liczba_zwrotow`) i kolumnę `t0`, więc może trzymać migawki z różnych dni. Sama tabela `rfm` to jeszcze nie
-segmentacja. Pierwszą segmentację na niej (Segmentacja v1) opisują tabele 11-14 i jej wiersz w `evals/porownanie.md`.
+segmentacja. Segmentacje na niej opisują tabele 11-14 (v1) i 21-25 (v2), konta techniczne tabele 15-20, a każda
+wersja ma wiersz w `evals/porownanie.md`.
 Mediana i p99 (99. percentyl) są liczone z interpolacją liniową (`median`, `quantile_cont`), więc dla R i F mogą wyjść
 ułamkowe.
 
@@ -47,7 +53,12 @@ danych, że zwroty zgłasza się do 20 dni po zakupie. Próg sprawdzianu 3 zapis
 danych zobaczyłem, że karty salonowe mają średnio około 1 400 transakcji, i po podglądzie pięciu pierwszych wierszy
 tabeli, więc ten sprawdzian jest słabszy. Sprawdziany 6-10 dotyczą Segmentacji v1. Ich hipotezy i progi zapisałem
 w opisie `api/api/ai/segmentacja/evals/ocena.py` przed pierwszym uruchomieniem. Po pierwszym uruchomieniu dopisałem do
-wyniku tylko liczebności i silhouette podziałów z innymi ziarnami (tabela 14), a progi zostały bez zmian.
+wyniku tylko liczebności i silhouette podziałów z innymi ziarnami (tabela 14), a progi zostały bez zmian. Sprawdziany
+11 i 12 dotyczą kont technicznych. Ich progi zapisałem przed policzeniem statystyk dziennych, ale znałem już F kart
+salonowych i dzienne maksima pierwszej dziesiątki (tabela 4), więc próg 5 transakcji dziennie nie jest ślepy. Sprawdziany
+13-19 dotyczą Segmentacji v2. Ich hipotezy i progi zapisałem w opisie `api/api/ai/segmentacja/evals/porownanie.py`
+przed pierwszym uruchomieniem. Sprawdzian 18 nie obalił tylko na granicy: Davies-Bouldin dla k = 5 jest dokładnie
+medianą z k = 2..10, a nie powyżej niej.
 
 | # | Hipoteza | Sprawdzian | Próg obalenia | Wynik | Werdykt |
 |---|---|---|---|---|---|
@@ -61,6 +72,15 @@ wyniku tylko liczebności i silhouette podziałów z innymi ziarnami (tabela 14)
 | 8 | Podział v1 nie zależy od ziarna ani od tego, na których członkach się uczył | 5 innych ziaren na wszystkich członkach i uczenie na losowej połowie członków, ARI z v1 (tabela 14) | którekolwiek ARI poniżej 0,8 | ziarna 1-5: 0,580 / 0,973 / 0,995 / 0,013 / 0,976; połowa członków: 0,950 | obalił |
 | 9 | Każdy klaster v1 to grupa, do której marketing może osobno mówić | liczebności klastrów (tabela 11) | którykolwiek klaster poniżej 1% członków | 3 z 5 klastrów poniżej 1%: 42, 45 i 62 członków | obalił |
 | 10 | Silhouette v1 nie zależy od wylosowanej próbki | silhouette na dwóch innych próbkach po 20 000 (tabela 12) | różnica od wyniku głównego większa niż 0,05 | 0,732 i 0,734, największa różnica 0,007 | nie obalił |
+| 11 | Konta techniczne, czyli konta kupujące jak kasa, to dokładnie karty salonowe | reguła niezależna od typu karty: co najmniej 5 transakcji jednego dnia albo zakupy w co najmniej 365 dniach okna (tabela 15) | choć jedna karta innego typu spełnia regułę albo choć jedna karta salonowa jej nie spełnia | w oknie: 84 z 84 kart salonowych, 0 kart standard, 0 kart wykonawcy; na całej historii reguła wskazuje jeszcze 1 kartę standard spoza okna (tabela 20) | nie obalił |
+| 12 | Najwięksi kupujący spoza kart salonowych to klienci | pierwsza dwudziestka według F i według M bez kart salonowych, razem 29 kont (tabela 18) | choć jedno konto z co najmniej 5 transakcjami jednego dnia albo z zakupami w co najmniej 365 dniach | najwięcej 3 transakcje jednego dnia, najwięcej 123 dni z zakupem | nie obalił |
+| 13 | Segmentacja v2 znajduje strukturę lepszą niż losowy podział | silhouette w przestrzeni v2 tej samej próbki z etykietami losowo przemieszanymi, 20 razy (tabela 25) | silhouette v2 nie wyższe niż najwyższe z losowych | 0,307 wobec najwyżej −0,006 | nie obalił |
+| 14 | v2 nie dzieli według jednej cechy, tak jak v1 dzieliła według M | k-means z k = 5 osobno na R, log1p(F) i log1p(M) po standaryzacji, ARI z v2 (tabela 25) | którekolwiek ARI co najmniej 0,9 | 0,206 / 0,160 / 0,211 | nie obalił |
+| 15 | Podział v2 nie zależy od ziarna ani od tego, na których członkach się uczył | ziarna 1-5 i uczenie na losowej połowie członków, ARI z v2 (tabela 24) | którekolwiek ARI poniżej 0,8 | ziarna 1-5: 0,533 / 0,481 / 0,481 / 0,898 / 0,961; połowa członków: 0,509 | obalił |
+| 16 | Każdy klaster v2 to grupa, do której marketing może osobno mówić | liczebności klastrów (tabela 21) | którykolwiek klaster poniżej 1% członków zbioru oceny | najmniejszy klaster: 4 120 członków, 1,93% | nie obalił |
+| 17 | Silhouette v2 nie zależy od wylosowanej próbki | silhouette na próbkach z ziarnami 1 i 2 (tabela 25) | różnica od wyniku głównego większa niż 0,05 | 0,307 i 0,309, największa różnica 0,001 | nie obalił |
+| 18 | k = 5, wybrane z góry, wypada nie gorzej niż typowe k z zakresu 2-10 | silhouette i Davies-Bouldin dla k = 2..10 (tabela 22) | silhouette dla k = 5 poniżej mediany i jednocześnie Davies-Bouldin powyżej mediany | silhouette 0,307 poniżej mediany 0,314; Davies-Bouldin 0,999 równy medianie; najlepsze na obu miarach jest k = 4 | nie obalił (na granicy) |
+| 19 | Segmenty v2 są trwałe w czasie (podział czasowy) | v2 nauczona na migawce 2025-09-30 (213 972 członków, własna standaryzacja) przypisuje członków z 2026-09-30; ARI z v2 nauczoną na 2026-09-30 (tabela 24) | ARI poniżej 0,8 | 0,491 | obalił |
 
 ### Tabela 2. Rozkłady R, F i M (wszyscy członkowie z zakupem w oknie)
 
@@ -289,6 +309,215 @@ Ziarno 4 wrzuca 213 829 z 214 000 członków do jednego klastru i właśnie ono 
 silhouette nie oznacza tu więc dobrych segmentów: najwyższą ocenę dostał podział, który prawie wszystkich wrzuca do
 jednego worka.
 
+### Konta z największym F i M: czy to klienci?
+
+Sprawdzamy, kim są konta na szczycie obu rankingów: jaki mają typ karty w `club_czlonkowie`, w ilu salonach kupują
+i ile transakcji robią dziennie. Wszystkie liczby w tabelach 15-18 dotyczą okna 2024-10-01..2026-09-30 (730 dni).
+
+### Tabela 15. Zachowanie kont według typu karty
+
+„Spełnia regułę kasy” oznacza co najmniej 5 transakcji jednego dnia albo zakupy w co najmniej 365 dniach okna.
+
+| Typ karty | Konta z zakupem | F min.-maks. | Najwięcej transakcji w jednym dniu: mediana / min. / maks. | Dni z zakupem min.-maks. | Transakcji na dzień z zakupem, maks. | Salony, maks. | Spełnia regułę kasy |
+|---|---|---|---|---|---|---|---|
+| salonowa | 84 | 1 136-1 738 | 9 / 7 / 14 | 487-568 | 3,11 | 1 | 84 |
+| standard | 193 803 | 1-138 | 1 / 1 / 4 | 1-123 | 4,00 | 6 | 0 |
+| wykonawca | 20 113 | 1-135 | 1 / 1 / 3 | 1-119 | 3,00 | 6 | 0 |
+
+Najbardziej aktywna karta standard robi do 4 transakcji jednego dnia, więc próg 5 leży blisko tej wartości. Druga część
+reguły rozdziela jednak obie grupy z dużym zapasem: karta salonowa ma co najmniej 487 dni z zakupem, a karta innego
+typu najwyżej 123.
+
+### Tabela 16. Pierwsza dwudziestka według F i pierwsza dwudziestka według M razem
+
+| Co | Wartość |
+|---|---|
+| Konta w obu dwudziestkach razem (bez powtórzeń) | 37 |
+| W tym karty salonowe | 37 |
+| Konta, które są w obu dwudziestkach naraz | 3 |
+| Salony, w których kupuje jedno konto (maks.) | 1 |
+| Udział zamówień e-sklepu (maks.) | 0,0% |
+| Dni z zakupem (min.-maks.) | 498-568 |
+| Najwięcej transakcji w jednym dniu (min.-maks.) | 7-14 |
+| Średnio transakcji na dzień z zakupem (min.-maks.) | 2,33-3,11 |
+| F (min.-maks.) | 1 158-1 738 |
+| M, zł (min.-maks.) | 308 755,14-759 486,19 |
+
+### Tabela 17. Dziesięć kont z największym M
+
+Dziesięć kont z największym F pokazuje tabela 4. Tu, tak jak tam, każde konto to karta salonowa.
+
+| Miejsce M | Miejsce F | Członek | Typ karty | Salon macierzysty | R | F | M, zł | Salony | Zamówienia e-sklepu | Dni z zakupem | Najwięcej w dniu | Transakcji na dzień z zakupem |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 4 | C0093920 | salonowa | S12 | 0 | 1 686 | 759 486,19 | 1 | 0 | 558 | 10 | 3,02 |
+| 2 | 21 | C0312905 | salonowa | S34 | 0 | 1 511 | 752 771,96 | 1 | 0 | 556 | 8 | 2,72 |
+| 3 | 83 | C0091497 | salonowa | S12 | 1 | 1 158 | 744 323,32 | 1 | 0 | 498 | 10 | 2,33 |
+| 4 | 67 | C0278057 | salonowa | S30 | 0 | 1 299 | 740 916,13 | 1 | 0 | 530 | 9 | 2,45 |
+| 5 | 41 | C0130419 | salonowa | S15 | 0 | 1 411 | 731 798,76 | 1 | 0 | 540 | 8 | 2,61 |
+| 6 | 73 | C0226759 | salonowa | S27 | 0 | 1 232 | 728 672,31 | 1 | 0 | 529 | 9 | 2,33 |
+| 7 | 72 | C0003896 | salonowa | S02 | 0 | 1 233 | 728 308,42 | 1 | 0 | 518 | 7 | 2,38 |
+| 8 | 45 | C0176655 | salonowa | S20 | 0 | 1 384 | 717 482,22 | 1 | 0 | 543 | 9 | 2,55 |
+| 9 | 66 | C0216554 | salonowa | S25 | 0 | 1 304 | 712 400,20 | 1 | 0 | 522 | 8 | 2,50 |
+| 10 | 79 | C0335734 | salonowa | S36 | 1 | 1 200 | 702 226,76 | 1 | 0 | 498 | 7 | 2,41 |
+
+### Tabela 18. Najwięksi kupujący po wyłączeniu kart salonowych
+
+Pierwsza dwudziestka według F i pierwsza dwudziestka według M, liczone już bez kart salonowych.
+
+| Co | Wartość |
+|---|---|
+| Konta w obu dwudziestkach razem (bez powtórzeń) | 29 |
+| Karty wykonawcy / karty standard | 17 / 12 |
+| Najwięcej transakcji w jednym dniu (maks.) | 3 |
+| Dni z zakupem (maks.) | 123 |
+| F (min.-maks.) | 21-138 |
+| M, zł (min.-maks.) | 107 477,82-296 974,83 |
+| Spełnia regułę kasy | 0 |
+
+To są klienci, a nie kasy: kupują najwyżej 3 razy dziennie i w najwyżej 123 dniach z 730. Częściej niż inni mają kartę
+wykonawcy.
+
+### Tabela 19. Karty salonowe: gdzie kupują i skąd mają punkty
+
+Saldo punktów to stan na 2026-09-30, czyli na t0. Operacje punktowe są w danych od 2024-01-01.
+
+| Co | Wartość |
+|---|---|
+| Transakcje kart salonowych w oknie | 118 614 |
+| W tym w salonie macierzystym karty | 118 614 |
+| Udział obu kart salonu w transakcjach Club tego salonu: min. / mediana / maks. | 12,61% / 15,99% / 22,03% |
+| Karty, których saldo równa się sumie ich operacji punktowych | 84 z 84 |
+| Operacje punktowe kart salonowych | 10 733 |
+| W tym opinie / wymiany punktów | 10 733 / 0 |
+| Punkty za jedną opinię | 200 |
+| Pierwsza operacja punktowa karty salonowej | 2025-05-01 |
+| Saldo: min. / mediana / maks. | 16 200 / 25 800 / 32 800 |
+| Saldo wszystkich kart salonowych razem | 2 146 600 punktów = 107 330,00 zł |
+| Karty z operacjami poza salonem | 1: C0164792, salon S18 |
+| Operacje tej karty poza salonem | 104 w aplikacji i 21 w e-sklepie (2025-05-04 - 2026-09-30), z 1 urządzenia w każdym kanale |
+
+Saldo karty salonowej składa się wyłącznie z punktów za opinie. Za zakupy karta punktów nie dostaje i żadnych punktów nie
+wymieniła. Dokument mówi, że karta salonowa „nie zbiera punktów”, a w danych zbiera je za opinie. To pytanie do
+właściciela programu. Opinie wystawiane z karty salonowej w aplikacji i w e-sklepie to sprawa dla zespołu ryzyka.
+
+### Tabela 20. Tabela `konta_techniczne` w bazie
+
+Reguła z `api/api/data_platform/konta_techniczne.sql`: karta salonowa albo zachowanie kasy, liczone na całej historii
+sprzedaży od 2023-01-01 (dlatego liczby są większe niż w oknie z tabeli 15).
+
+| Powód | Typ karty | Konta | Salony macierzyste | Transakcje min.-maks. | Dni z zakupem min.-maks. | Najwięcej w dniu min.-maks. | Salony, maks. | Zamówienia e-sklepu, maks. | Pierwszy / ostatni zakup | W `rfm` 2026-09-30 | W `rfm` 2025-09-30 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| karta salonowa i zachowanie kasy | salonowa | 84 | 42 | 1 909-2 927 | 846-972 | 7-14 | 1 | 0 | 2023-04-03 / 2026-09-30 | 84 | 84 |
+| zachowanie kasy | standard | 1 | 0 | 5-5 | 1-1 | 5-5 | 1 | 0 | 2024-09-30 / 2024-09-30 | 0 | 1 |
+
+Konto z drugiego wiersza (C0159410) zarejestrowało się 2024-09-30 i tego samego dnia zrobiło w salonie S10 pięć zakupów
+między 14:57 a 19:43 (od 991,43 do 2 485,93 zł netto, 5-12 pozycji), a potem już nic nie kupiło. Wygląda raczej na
+klienta, który robił zakupy do remontu, niż na kasę. Reguły nie zmieniałem, bo zapisałem ją przed sprawdzeniem, a konto
+nie ma transakcji w oknie 2026 i nie wpływa na v2. Jest za to w migawce 2025-09-30 (sprawdzian 19), gdzie jako konto
+techniczne nie bierze udziału w uczeniu. To 1 z 213 972 członków tej migawki.
+
+**Czy to klienci?** Nie. Konta z największym F i M to 84 karty salonowe. Każda kupuje tylko w swoim salonie, nigdy
+w e-sklepie, przez większość dni w roku i wiele razy dziennie, a dwie karty jednego salonu obsługują 12,61-22,03% jego
+transakcji Club. Tak zachowuje się kasa, przy której sprzedawca nabija kartę salonu klientom bez własnej karty. Nie
+jest to osoba, do której marketing może napisać. Najwięksi kupujący spoza kart salonowych to już klienci (tabela 18).
+W Segmentacji v2 karty salonowe trafiają do tabeli `konta_techniczne` i nie biorą udziału w segmentacji.
+
+### Segmentacja v2: log1p na F i M, standaryzacja, bez kont technicznych
+
+**Co zrobiliśmy.** Katalog wersji to `versions/v1_rfm_log` (nazwa od prowadzącego), a wersja w tabelach porównań nazywa
+się Segmentacja v2. F i M przechodzą przez log1p, czyli log(1 + x), co skraca ich długie ogony, a M = 0 daje 0. R
+zostaje w dniach. Potem standaryzujemy wszystkie trzy cechy (średnia 0, odchylenie 1 na członkach bez kont
+technicznych), żeby dzień, transakcja i złotówka ważyły tyle samo. Konta techniczne z tabeli `konta_techniczne` nie biorą
+udziału w standaryzacji ani w k-means i dostają segment −1. Ustawienia k-means są domyślne w scikit-learn 1.9.1, k = 5,
+ziarno 0. Uczymy na 213 916 członkach `rfm` z 2026-09-30, czyli na wszystkich oprócz 84 kont technicznych. Silhouette
+liczymy na tej samej próbce 20 000 członków (ziarno 0), a Davies-Bouldina na wszystkich 213 916 członkach.
+
+### Tabela 21. Segmentacja v2: klastry, liczebności i R, F, M
+
+Klastry są ułożone od największego. Numer klastra nadał k-means i nic nie znaczy. Kolumna „Nasz opis” to tylko nasza
+interpretacja liczb z wiersza, a nie sprawdzona etykieta ani persona z warsztatu.
+
+| Klaster | Nasz opis | Członkowie | % członków | R, dni: średnia / mediana | F: średnia / mediana | M, zł: średnia / mediana | M min.-maks., zł | Karty wykonawcy | Karty standard |
+|---|---|---|---|---|---|---|---|---|---|
+| 4 | okazjonalni, większy koszyk | 60 363 | 28,22 | 156,3 / 144 | 2,90 / 3 | 3 746,16 / 2 619,03 | 962,92-77 037,17 | 639 | 59 724 |
+| 0 | okazjonalni, mniejszy koszyk | 56 230 | 26,29 | 119,6 / 102 | 2,84 / 3 | 693,84 / 683,69 | 19,22-1 627,29 | 1 261 | 54 969 |
+| 2 | uśpieni | 54 781 | 25,61 | 526,2 / 522 | 1,96 / 2 | 1 724,99 / 1 161,78 | 24,22-25 816,96 | 2 122 | 52 659 |
+| 1 | częsti kupujący, w dużej części wykonawcy | 38 422 | 17,96 | 77,7 / 42,5 | 13,01 / 11 | 3 912,30 / 2 955,94 | 386,92-296 974,83 | 16 080 | 22 342 |
+| 3 | prawie wszystko zwrócili | 4 120 | 1,93 | 364,6 / 365 | 1,14 / 1 | 0,34 / 0,00 | 0,00-33,04 | 11 | 4 109 |
+
+Klaster 3 zawdzięcza swoje istnienie logarytmowi: log1p(0) = 0 leży daleko od typowego log1p(M), więc członkowie, którzy
+zwrócili wszystko, tworzą osobną grupę. Tabela 9 pokazuje 4 052 członków z M = 0.
+
+### Tabela 22. Łokieć, silhouette i Davies-Bouldin dla k od 2 do 10 (przestrzeń v2)
+
+Inercja to suma kwadratów odległości członków od środków ich klastrów. Zawsze spada, gdy rośnie k, a „łokieć” to
+miejsce, w którym dalsze spadki wyraźnie maleją. Silhouette: wyżej lepiej. Davies-Bouldin: niżej lepiej.
+
+| k | Inercja | Silhouette | Davies-Bouldin | Najmniejszy klaster |
+|---|---|---|---|---|
+| 2 | 422 865,62 | 0,332 | 1,215 | 90 358 |
+| 3 | 315 509,77 | 0,328 | 1,092 | 42 956 |
+| 4 | 224 585,75 | 0,357 | 0,859 | 4 172 |
+| 5 | 189 425,44 | 0,307 | 0,999 | 4 120 |
+| 6 | 161 452,01 | 0,298 | 1,025 | 4 093 |
+| 7 | 137 277,49 | 0,307 | 0,997 | 4 075 |
+| 8 | 124 315,10 | 0,314 | 0,974 | 4 069 |
+| 9 | 113 014,87 | 0,309 | 1,007 | 4 065 |
+| 10 | 102 858,05 | 0,316 | 0,962 | 4 063 |
+
+Do k = 4 inercja spada mocno, a dalej wyraźnie wolniej. k = 4 ma też najwyższe silhouette i najniższy Davies-Bouldin
+z całego zakresu. Wszystkie trzy miary wskazują więc raczej k = 4 niż zadane k = 5.
+
+### Tabela 23. Porównanie Segmentacji v1 i v2 na wspólnym zbiorze oceny
+
+Wspólny zbiór oceny to 213 916 członków `rfm` z 2026-09-30 bez 84 kont technicznych. Każdą wersję mierzymy w obu
+przestrzeniach: surowej (R, F, M w swoich jednostkach, przestrzeń v1) i `log_std` (R, log1p(F), log1p(M) po
+standaryzacji, przestrzeń v2). v1 uczy się, tak jak w swojej definicji, na wszystkich 214 000 członkach, a tu oceniamy
+tylko jej przypisania członków ze wspólnego zbioru. Tę samą tabelę generuje kod w
+`api/api/ai/segmentacja/evals/porownanie.md`.
+
+| Wersja | Cechy | Zbiór oceny | Silhouette, surowe | Silhouette, log_std | Davies-Bouldin, surowe | Davies-Bouldin, log_std | Liczebności klastrów od największego |
+|---|---|---|---|---|---|---|---|
+| Segmentacja v1 (`v1_rfm_surowe`) | R, F, M bez skalowania | własny: 214 000 członków | 0,727 | – | – | – | 191 173 / 22 678 / 62 / 45 / 42 |
+| Segmentacja v1 (`v1_rfm_surowe`) | R, F, M bez skalowania | wspólny | 0,726 | 0,156 | 0,466 | 1,499 | 191 173 / 22 678 / 62 / 3 |
+| Segmentacja v2 (`v1_rfm_log`) | R, log1p(F), log1p(M), standaryzacja | wspólny | −0,102 | 0,307 | 10,313 | 0,999 | 60 363 / 56 230 / 54 781 / 38 422 / 4 120 |
+
+Na wspólnym zbiorze v1 ma tylko 4 niepuste klastry, bo jej piąty klaster składał się wyłącznie z kart salonowych,
+a jeden z czterech pozostałych ma 3 członków. Każda wersja wygrywa w przestrzeni, w której się uczyła, więc silhouette
+i Davies-Bouldin nie rozstrzygają, która jest lepsza. O przewadze v2 świadczą sprawdziany: v2 korzysta ze wszystkich
+trzech cech (14) i nie ma klastrów poniżej 1% członków (16), a v1 obaliła oba odpowiedniki (7 i 9).
+
+### Tabela 24. Stabilność Segmentacji v2: inne ziarna, inna próbka ucząca, rok wcześniej
+
+ARI porównuje podział z v2 (1 to te same grupy, 0 to zgodność przypadkowa). Silhouette liczymy w przestrzeni v2 na tej
+samej próbce co v2.
+
+| Wariant | ARI z v2 | Liczebności klastrów od największego | Silhouette |
+|---|---|---|---|
+| v2 (ziarno 0) | 1 | 60 363 / 56 230 / 54 781 / 38 422 / 4 120 | 0,307 |
+| ziarno 1 | 0,533 | 76 464 / 56 839 / 50 626 / 25 861 / 4 126 | 0,312 |
+| ziarno 2 | 0,481 | 96 963 / 41 411 / 40 007 / 31 422 / 4 113 | 0,313 |
+| ziarno 3 | 0,481 | 96 981 / 41 418 / 39 993 / 31 411 / 4 113 | 0,313 |
+| ziarno 4 | 0,898 | 64 451 / 55 002 / 51 901 / 38 444 / 4 118 | 0,306 |
+| ziarno 5 | 0,961 | 62 010 / 54 953 / 54 029 / 38 803 / 4 121 | 0,307 |
+| ziarno 0, uczona na losowej połowie członków | 0,509 | – | – |
+| ziarno 0, uczona na migawce 2025-09-30 (213 972 członków) | 0,491 | – | – |
+
+Różne ziarna dają podziały o niemal tym samym silhouette (0,306-0,313), ale o różnych granicach między klastrami.
+Wygląda więc na to, że dane nie mają pięciu wyraźnie oddzielonych grup, a k-means z jednym startem (`n_init='auto'`)
+za każdym razem wybiera inny z kilku równie dobrych podziałów. W każdym wariancie powtarza się tylko mały klaster
+liczący 4 113-4 126 członków.
+
+### Tabela 25. Segmentacja v2: szczegóły sprawdzianów 13, 14 i 17
+
+| Co | Wartość |
+|---|---|
+| Silhouette v2 (przestrzeń v2, próbka 20 000, ziarno 0) | 0,307 |
+| Davies-Bouldin v2 (przestrzeń v2, 213 916 członków) | 0,999 |
+| Silhouette losowego podziału o tych samych liczebnościach, 20 permutacji: najwyższe / najniższe | −0,006 / −0,026 |
+| ARI v2 z k-means (k = 5) na samym R / samym log1p(F) / samym log1p(M) | 0,206 / 0,160 / 0,211 |
+| Silhouette v2 na próbkach z ziarnami 1 i 2 | 0,307 i 0,309 |
+
 ## SQL i kod
 
 **Tabela `rfm`.** Zapytanie: `api/api/ai/segmentacja/rfm.sql` (parametr `$t0`). Zapis: `api/api/ai/segmentacja/rfm.py`.
@@ -310,7 +539,7 @@ PYTHONPATH=api poetry run python -c "import sys; from api.adapters.db.polaczenie
 polacz().sql(sys.stdin.read()).show(max_rows=100)" < zapytanie.sql
 ```
 
-Tabela 1 zbiera wyniki tabel 4-14 i nie ma własnego zapytania.
+Tabela 1 zbiera wyniki tabel 4-25 i nie ma własnego zapytania.
 
 ### Zapytanie 2 (tabela 2)
 
@@ -632,3 +861,318 @@ Skąd w pliku wyników są liczby z poszczególnych tabel:
 | 14 | `sprawdziany.8_stabilnosc` (`ari_inne_ziarna`, `podzialy_innych_ziaren`, `liczebnosci_wersji`, `ari_polowa_czlonkow`) |
 
 Testy wersji i oceny na małych danych: `api/tests/test_segmentacja_v1_rfm_surowe.py`.
+
+### Konta techniczne (tabele 15-20)
+
+Tabela `konta_techniczne`: zapytanie `api/api/data_platform/konta_techniczne.sql`, zapis
+`api/api/data_platform/konta_techniczne.py`, testy `api/tests/test_konta_techniczne.py`. Uruchomienie z katalogu
+głównego (po budowie bazy, bo budowa od zera usuwa tabelę):
+
+```bash
+PYTHONPATH=api poetry run python -m api.data_platform.konta_techniczne
+```
+
+### Zapytanie 15 (tabela 15)
+
+```sql
+-- Zachowanie kont w oknie 2024-10-01..2026-09-30 według typu karty: transakcje dziennie, dni z zakupem, salony
+WITH t AS (
+    SELECT t.id_czlonka, t.data_czas::DATE AS dzien, t.kanal, t.id_salonu
+    FROM sprzedaz_transakcje t
+    WHERE t.data_czas >= TIMESTAMP '2024-10-01' AND t.data_czas < TIMESTAMP '2026-10-01'
+),
+na_dzien AS (
+    SELECT id_czlonka, dzien, count(*) AS transakcje FROM t GROUP BY ALL
+),
+konto AS (
+    SELECT d.id_czlonka,
+           count(*) AS dni_z_zakupem,
+           sum(d.transakcje) AS transakcje,
+           max(d.transakcje) AS najwiecej_w_dniu,
+           (SELECT count(DISTINCT x.id_salonu) FROM t x WHERE x.id_czlonka = d.id_czlonka) AS salony
+    FROM na_dzien d
+    GROUP BY d.id_czlonka
+)
+SELECT c.typ_karty,
+       count(*) AS konta,
+       max(k.transakcje) AS f_maks,
+       min(k.transakcje) AS f_min,
+       median(k.najwiecej_w_dniu) AS najwiecej_w_dniu_mediana,
+       max(k.najwiecej_w_dniu) AS najwiecej_w_dniu_maks,
+       min(k.najwiecej_w_dniu) AS najwiecej_w_dniu_min,
+       max(k.dni_z_zakupem) AS dni_z_zakupem_maks,
+       min(k.dni_z_zakupem) AS dni_z_zakupem_min,
+       round(max(k.transakcje / k.dni_z_zakupem), 2) AS transakcji_na_dzien_z_zakupem_maks,
+       max(k.salony) AS salony_maks,
+       count(*) FILTER (WHERE k.najwiecej_w_dniu >= 5 OR k.dni_z_zakupem >= 365) AS spelnia_regule_kasy
+FROM konto k
+JOIN club_czlonkowie c USING (id_czlonka)
+GROUP BY c.typ_karty
+ORDER BY c.typ_karty
+```
+
+### Zapytanie 16 (tabela 16)
+
+```sql
+-- Pierwsza dwudziestka według F i pierwsza dwudziestka według M (t0 = 2026-09-30) razem: kim są te konta
+WITH r AS (
+    SELECT r.*, c.typ_karty,
+           row_number() OVER (ORDER BY r.f_transakcje DESC, r.id_czlonka) AS miejsce_f,
+           row_number() OVER (ORDER BY r.m_netto_pln DESC, r.id_czlonka) AS miejsce_m
+    FROM rfm r
+    JOIN club_czlonkowie c USING (id_czlonka)
+    WHERE r.t0 = DATE '2026-09-30'
+),
+wybrane AS (SELECT * FROM r WHERE miejsce_f <= 20 OR miejsce_m <= 20),
+t AS (
+    SELECT t.id_czlonka, t.data_czas::DATE AS dzien, t.kanal, t.id_salonu
+    FROM sprzedaz_transakcje t
+    JOIN wybrane w USING (id_czlonka)
+    WHERE t.data_czas >= TIMESTAMP '2024-10-01' AND t.data_czas < TIMESTAMP '2026-10-01'
+),
+na_dzien AS (SELECT id_czlonka, dzien, count(*) AS transakcje FROM t GROUP BY ALL),
+konto AS (
+    SELECT d.id_czlonka, count(*) AS dni_z_zakupem, max(d.transakcje) AS najwiecej_w_dniu,
+           sum(d.transakcje) / count(*) AS transakcji_na_dzien_z_zakupem
+    FROM na_dzien d GROUP BY d.id_czlonka
+),
+miejsca AS (
+    SELECT id_czlonka, count(DISTINCT id_salonu) AS salony, avg((kanal = 'e-sklep')::INT) AS e_sklep
+    FROM t GROUP BY id_czlonka
+)
+SELECT count(*) AS konta,
+       count(*) FILTER (WHERE w.typ_karty = 'salonowa') AS karty_salonowe,
+       count(*) FILTER (WHERE w.miejsce_f <= 20 AND w.miejsce_m <= 20) AS w_obu_rankingach,
+       max(m.salony) AS salony_maks,
+       round(100 * max(m.e_sklep), 1) AS e_sklep_maks_pct,
+       min(k.dni_z_zakupem) AS dni_z_zakupem_min, max(k.dni_z_zakupem) AS dni_z_zakupem_maks,
+       min(k.najwiecej_w_dniu) AS najwiecej_w_dniu_min, max(k.najwiecej_w_dniu) AS najwiecej_w_dniu_maks,
+       round(min(k.transakcji_na_dzien_z_zakupem), 2) AS na_dzien_z_zakupem_min,
+       round(max(k.transakcji_na_dzien_z_zakupem), 2) AS na_dzien_z_zakupem_maks,
+       min(w.f_transakcje) AS f_min, max(w.f_transakcje) AS f_maks,
+       min(w.m_netto_pln) AS m_min, max(w.m_netto_pln) AS m_maks
+FROM wybrane w
+JOIN konto k USING (id_czlonka)
+JOIN miejsca m USING (id_czlonka)
+```
+
+### Zapytanie 17 (tabela 17)
+
+```sql
+-- Dziesięć kont z największym M (t0 = 2026-09-30)
+WITH r AS (
+    SELECT r.*, c.typ_karty, c.id_salonu_macierzystego,
+           row_number() OVER (ORDER BY r.m_netto_pln DESC, r.id_czlonka) AS miejsce_m,
+           row_number() OVER (ORDER BY r.f_transakcje DESC, r.id_czlonka) AS miejsce_f
+    FROM rfm r
+    JOIN club_czlonkowie c USING (id_czlonka)
+    WHERE r.t0 = DATE '2026-09-30'
+),
+dziesiec AS (SELECT * FROM r WHERE miejsce_m <= 10),
+na_dzien AS (
+    SELECT t.id_czlonka, t.data_czas::DATE AS dzien, count(*) AS transakcje,
+           count(DISTINCT t.id_salonu) AS salony, count(*) FILTER (WHERE t.kanal = 'e-sklep') AS e_sklep
+    FROM sprzedaz_transakcje t
+    JOIN dziesiec d USING (id_czlonka)
+    WHERE t.data_czas >= TIMESTAMP '2024-10-01' AND t.data_czas < TIMESTAMP '2026-10-01'
+    GROUP BY ALL
+),
+konto AS (
+    SELECT id_czlonka, count(*) AS dni_z_zakupem, max(transakcje) AS najwiecej_w_dniu,
+           round(sum(transakcje) / count(*), 2) AS transakcji_na_dzien_z_zakupem, sum(e_sklep) AS zamowienia_esklep
+    FROM na_dzien GROUP BY id_czlonka
+),
+salony AS (
+    SELECT t.id_czlonka, count(DISTINCT t.id_salonu) AS salony
+    FROM sprzedaz_transakcje t JOIN dziesiec d USING (id_czlonka)
+    WHERE t.data_czas >= TIMESTAMP '2024-10-01' AND t.data_czas < TIMESTAMP '2026-10-01'
+    GROUP BY 1
+)
+SELECT d.miejsce_m, d.miejsce_f, d.id_czlonka, d.typ_karty, d.id_salonu_macierzystego AS salon_macierzysty,
+       d.r_dni, d.f_transakcje, d.m_netto_pln, s.salony, k.zamowienia_esklep, k.dni_z_zakupem,
+       k.najwiecej_w_dniu, k.transakcji_na_dzien_z_zakupem
+FROM dziesiec d
+JOIN konto k USING (id_czlonka)
+JOIN salony s USING (id_czlonka)
+ORDER BY d.miejsce_m
+```
+
+### Zapytanie 18 (tabela 18)
+
+```sql
+-- Pierwsza dwudziestka według F i według M po wyłączeniu kart salonowych: czy zachowują się jak klienci
+WITH r AS (
+    SELECT r.*, c.typ_karty,
+           row_number() OVER (ORDER BY r.f_transakcje DESC, r.id_czlonka) AS miejsce_f,
+           row_number() OVER (ORDER BY r.m_netto_pln DESC, r.id_czlonka) AS miejsce_m
+    FROM rfm r
+    JOIN club_czlonkowie c USING (id_czlonka)
+    WHERE r.t0 = DATE '2026-09-30' AND c.typ_karty <> 'salonowa'
+),
+wybrane AS (SELECT * FROM r WHERE miejsce_f <= 20 OR miejsce_m <= 20),
+na_dzien AS (
+    SELECT t.id_czlonka, t.data_czas::DATE AS dzien, count(*) AS transakcje,
+           count(DISTINCT t.id_salonu) AS salony_w_dniu
+    FROM sprzedaz_transakcje t
+    JOIN wybrane w USING (id_czlonka)
+    WHERE t.data_czas >= TIMESTAMP '2024-10-01' AND t.data_czas < TIMESTAMP '2026-10-01'
+    GROUP BY ALL
+),
+konto AS (
+    SELECT id_czlonka, count(*) AS dni_z_zakupem, max(transakcje) AS najwiecej_w_dniu FROM na_dzien GROUP BY 1
+)
+SELECT count(*) AS konta,
+       count(*) FILTER (WHERE w.miejsce_f <= 20) AS z_rankingu_f,
+       count(*) FILTER (WHERE w.miejsce_m <= 20) AS z_rankingu_m,
+       count(*) FILTER (WHERE w.typ_karty = 'wykonawca') AS karty_wykonawcy,
+       count(*) FILTER (WHERE w.typ_karty = 'standard') AS karty_standard,
+       max(k.najwiecej_w_dniu) AS najwiecej_w_dniu_maks,
+       max(k.dni_z_zakupem) AS dni_z_zakupem_maks,
+       min(w.f_transakcje) AS f_min, max(w.f_transakcje) AS f_maks,
+       min(w.m_netto_pln) AS m_min, max(w.m_netto_pln) AS m_maks,
+       count(*) FILTER (WHERE k.najwiecej_w_dniu >= 5 OR k.dni_z_zakupem >= 365) AS spelnia_regule_kasy
+FROM wybrane w
+JOIN konto k USING (id_czlonka)
+```
+
+### Zapytania 19a-19c (tabela 19: salon, punkty, karta z operacjami poza salonem)
+
+```sql
+-- Karty salonowe a punkty i udział w transakcjach Club ich salonu (okno 2024-10-01..2026-09-30)
+WITH salonowe AS (
+    SELECT id_czlonka, id_salonu_macierzystego, punkty_saldo FROM club_czlonkowie WHERE typ_karty = 'salonowa'
+),
+punkty AS (
+    SELECT count(*) AS operacje_punktowe_kart_salonowych
+    FROM club_punkty_operacje p JOIN salonowe s USING (id_czlonka)
+),
+salon AS (
+    SELECT t.id_salonu,
+           count(*) AS transakcje_club_w_salonie,
+           count(*) FILTER (WHERE s.id_czlonka IS NOT NULL) AS na_kartach_salonowych
+    FROM sprzedaz_transakcje t
+    LEFT JOIN salonowe s USING (id_czlonka)
+    WHERE t.kanal = 'salon' AND t.data_czas >= TIMESTAMP '2024-10-01' AND t.data_czas < TIMESTAMP '2026-10-01'
+    GROUP BY t.id_salonu
+),
+zgodnosc AS (
+    SELECT count(*) AS transakcje_kart_salonowych,
+           count(*) FILTER (WHERE t.id_salonu = s.id_salonu_macierzystego) AS w_salonie_macierzystym
+    FROM sprzedaz_transakcje t JOIN salonowe s USING (id_czlonka)
+    WHERE t.data_czas >= TIMESTAMP '2024-10-01' AND t.data_czas < TIMESTAMP '2026-10-01'
+)
+SELECT (SELECT max(punkty_saldo) FROM salonowe) AS saldo_punktow_maks,
+       (SELECT operacje_punktowe_kart_salonowych FROM punkty) AS operacje_punktowe,
+       z.transakcje_kart_salonowych, z.w_salonie_macierzystym,
+       round(100 * min(s.na_kartach_salonowych / s.transakcje_club_w_salonie), 2) AS udzial_w_salonie_min_pct,
+       round(100 * median(s.na_kartach_salonowych / s.transakcje_club_w_salonie), 2) AS udzial_w_salonie_mediana_pct,
+       round(100 * max(s.na_kartach_salonowych / s.transakcje_club_w_salonie), 2) AS udzial_w_salonie_maks_pct
+FROM salon s CROSS JOIN zgodnosc z
+GROUP BY z.transakcje_kart_salonowych, z.w_salonie_macierzystym
+```
+
+```sql
+-- Punkty kart salonowych: skąd się biorą (operacje punktowe od 2024-01-01; saldo to stan na 2026-09-30)
+WITH salonowe AS (
+    SELECT id_czlonka, id_salonu_macierzystego, punkty_saldo FROM club_czlonkowie WHERE typ_karty = 'salonowa'
+),
+operacje AS (
+    SELECT s.id_czlonka,
+           any_value(s.punkty_saldo) AS saldo,
+           coalesce(sum(p.punkty), 0) AS suma_operacji,
+           count(p.id_operacji) AS operacje,
+           count(p.id_operacji) FILTER (WHERE p.typ = 'opinia') AS opinie,
+           count(p.id_operacji) FILTER (WHERE p.typ = 'wymiana') AS wymiany,
+           count(p.id_operacji) FILTER (WHERE p.kanal <> 'salon') AS operacje_poza_salonem
+    FROM salonowe s
+    LEFT JOIN club_punkty_operacje p USING (id_czlonka)
+    GROUP BY s.id_czlonka
+)
+SELECT count(*) AS karty_salonowe,
+       count(*) FILTER (WHERE saldo = suma_operacji) AS saldo_rowne_sumie_operacji,
+       sum(operacje) AS operacje,
+       sum(opinie) AS opinie,
+       sum(wymiany) AS wymiany,
+       (SELECT min(p.data_czas)::DATE FROM club_punkty_operacje p JOIN salonowe s USING (id_czlonka)) AS pierwsza_operacja,
+       min(saldo) AS saldo_min, median(saldo) AS saldo_mediana, max(saldo) AS saldo_maks,
+       sum(saldo) AS saldo_razem_pkt,
+       round(sum(saldo) * 0.05, 2) AS saldo_razem_pln,
+       count(*) FILTER (WHERE operacje_poza_salonem > 0) AS karty_z_operacjami_poza_salonem,
+       max(operacje_poza_salonem) AS operacje_poza_salonem_maks,
+       (SELECT min(abs(p.punkty)) FROM club_punkty_operacje p JOIN salonowe s USING (id_czlonka)) AS punkty_za_opinie_min,
+       (SELECT max(abs(p.punkty)) FROM club_punkty_operacje p JOIN salonowe s USING (id_czlonka)) AS punkty_za_opinie_maks
+FROM operacje
+```
+
+```sql
+-- Karta salonowa z operacjami punktowymi poza salonem (aplikacja, e-sklep)
+SELECT p.id_czlonka, c.id_salonu_macierzystego, p.kanal, count(*) AS opinie, count(DISTINCT p.id_urzadzenia) AS urzadzenia,
+       min(p.data_czas)::DATE AS od, max(p.data_czas)::DATE AS "do"
+FROM club_punkty_operacje p
+JOIN club_czlonkowie c USING (id_czlonka)
+WHERE c.typ_karty = 'salonowa'
+  AND p.id_czlonka IN (SELECT id_czlonka FROM club_punkty_operacje WHERE kanal <> 'salon')
+GROUP BY ALL
+ORDER BY p.kanal
+```
+
+### Zapytania 20a-20b (tabela 20 i opis konta C0159410)
+
+```sql
+-- Zawartość tabeli konta_techniczne (cała historia sprzedaży od 2023-01-01) i obecność kont w migawkach rfm
+SELECT k.powod, k.typ_karty,
+       count(*) AS konta,
+       count(DISTINCT k.id_salonu_macierzystego) AS salony_macierzyste,
+       min(k.transakcje) AS transakcje_min, max(k.transakcje) AS transakcje_maks,
+       min(k.dni_z_zakupem) AS dni_z_zakupem_min, max(k.dni_z_zakupem) AS dni_z_zakupem_maks,
+       min(k.najwiecej_w_dniu) AS najwiecej_w_dniu_min, max(k.najwiecej_w_dniu) AS najwiecej_w_dniu_maks,
+       max(k.salony) AS salony_maks, max(k.zamowienia_esklep) AS zamowienia_esklep_maks,
+       min(k.pierwszy_zakup) AS pierwszy_zakup, max(k.ostatni_zakup) AS ostatni_zakup,
+       count(r26.id_czlonka) AS w_rfm_2026_09_30,
+       count(r25.id_czlonka) AS w_rfm_2025_09_30
+FROM konta_techniczne k
+LEFT JOIN rfm r26 ON r26.id_czlonka = k.id_czlonka AND r26.t0 = DATE '2026-09-30'
+LEFT JOIN rfm r25 ON r25.id_czlonka = k.id_czlonka AND r25.t0 = DATE '2025-09-30'
+GROUP BY ALL
+ORDER BY konta DESC
+```
+
+```sql
+-- Konto spoza kart salonowych, które reguła zachowania kasy wskazała na całej historii sprzedaży
+SELECT k.id_czlonka, c.typ_karty, c.data_rejestracji, c.kanal_pozyskania, t.kanal, t.id_salonu,
+       t.data_czas, t.wartosc_netto, t.liczba_pozycji
+FROM konta_techniczne k
+JOIN club_czlonkowie c USING (id_czlonka)
+JOIN sprzedaz_transakcje t USING (id_czlonka)
+WHERE k.powod = 'zachowanie kasy'
+ORDER BY t.data_czas
+```
+
+### Kod 21-25 (Segmentacja v2 i porównanie wersji)
+
+Model: `api/api/ai/segmentacja/versions/v1_rfm_log/model.py` (log1p na F i M, `StandardScaler`, `KMeans(n_clusters=5,
+random_state=0)` na członkach bez kont technicznych, a konta techniczne dostają segment −1). Kontrakt w
+`api/api/ai/segmentacja/base.py` ma teraz kolumnę `konto_techniczne` i segment `SEGMENT_POZA = -1`; v1 działa po
+staremu. Ocena i porównanie: `api/api/ai/segmentacja/evals/porownanie.py`. Wyniki zapisuje do
+`api/api/ai/segmentacja/evals/wyniki_v1_rfm_log.json` i generuje `api/api/ai/segmentacja/evals/porownanie.md`. Testy:
+`api/tests/test_segmentacja_v1_rfm_log.py`. Uruchomienie z katalogu głównego (ok. 70 s):
+
+```bash
+PYTHONPATH=api poetry run python -m api.data_platform.konta_techniczne
+PYTHONPATH=api poetry run python -m api.ai.segmentacja.rfm --t0 2025-09-30      # migawka do sprawdzianu 19
+PYTHONPATH=api poetry run python -m api.ai.segmentacja.evals.porownanie --t0 2026-09-30
+```
+
+Dwa uruchomienia z rzędu dają pliki JSON różniące się na 14.-15. cyfrze znaczącej (wielowątkowe sumowanie w
+scikit-learn). Wszystkie zaokrąglone liczby w tabelach są w obu uruchomieniach takie same.
+
+Skąd w pliku wyników są liczby z poszczególnych tabel:
+
+| Tabela | Pole w `wyniki_v1_rfm_log.json` |
+|---|---|
+| 21 | `v2.klastry` |
+| 22 | `v2.lokiec` |
+| 23 | `wersje` (`liczebnosci`, `miary.surowe`, `miary.log_std`); wiersz v1 na jej własnym zbiorze: `wyniki_v1_rfm_surowe.json` |
+| 24 | `v2.sprawdziany.15_stabilnosc`, `v2.sprawdziany.19_trwalosc_w_czasie` |
+| 25 | `v2.silhouette`, `v2.davies_bouldin`, `v2.sprawdziany.13_lepszy_niz_losowy`, `14_nie_jedna_cecha`, `17_silhouette_inne_probki` |
+| 1 (sprawdziany 13-19) | `v2.sprawdziany` |
