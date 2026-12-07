@@ -1,0 +1,144 @@
+# CLAUDE.md: Glazurex S.A., „Druga para oczu”
+
+Dla Glazurex S.A. budujemy cztery produkty na danych, do których nikt nie zna gotowych odpowiedzi (kurs „Dostrzegaj to,
+czego inni nie widzą w danych”). Dane i opis tabel: `data/`, [data/README.md](data/README.md). Projekt prowadzimy
+po polsku: raporty, komentarze, nazwy plików i kolumn.
+
+## Firma
+
+Glazurex S.A. z Końskich produkuje płytki ceramiczne i sprzedaje je razem z asortymentem łazienkowym: w salonach,
+w e-sklepie i klientom B2B. Towar wychodzi przez własne centrum dystrybucyjne.
+
+| Obszar | Co wiemy | Gdzie w danych |
+|---|---|---|
+| Produkcja | 3 linie (1, 2, 3); partia = linia × doba × zmiana; MES ma sortownię i audyt wyjściowy, który obejmuje 4,7% płytek z sortowni | `erp_partie`, `mes_*` |
+| Asortyment | 6 800 SKU: płytki z własnej produkcji (`plytki_standard`, `plytki_premium`) i towar handlowy (armatura, akcesoria, ceramika sanitarna, chemia i kleje, meble) | `erp_kartoteka` |
+| Sprzedaż detaliczna | 42 salony i e-sklep | `erp_salony`, `sprzedaz_*`, `esklep_*` |
+| Glazurex Club | 380 000 członków; karty `standard`, `wykonawca`, `salonowa` (salonowa nie zbiera punktów); kampanie e-mail w Mailo | `club_*`, `mail_*` |
+| B2B | sklepy budowlane, firmy wykonawcze, hurtownie, deweloperzy, dystrybutorzy eksportowi, hotele, sieci marketów | `erp_klienci_b2b`, `erp_reklamacje` |
+| Ryzyko e-commerce | 14 reguł RULES-22 wdrożonych 2022-03-14 i od tamtej pory niezmienianych; 4 analityków | `ryzyko_*`, `data/docs/reguly_RULES-22.md` |
+| Centrum dystrybucyjne | 20 doków, 64 przewoźników, kamery nad dokami (VMS) | `wms_*`, `wideo/` |
+
+Osoby z dokumentów firmowych: Grzegorz Lis (kierownik jakości, właściciel instrukcji wad), Halina Mazur (brygadzistka,
+w symulacji ocenia zdjęcia z puli), Robert Malinowski i Kamil Nowicki (właściciele części reguł RULES-22).
+
+Liczby z tej sekcji sprawdziłem zapytaniami DuckDB do Parquetów z `data/` (2026-12-07). Wszystkie dane kończą się
+2026-09-30, w dniu eksportu.
+
+## Cztery produkty
+
+| Produkt | Kontekst | Pytanie robocze | Główne dane | Dokument firmowy (to hipoteza, nie prawda) |
+|---|---|---|---|---|
+| Segmentacja | marketing | Jakie grupy członków Club naprawdę widać w zakupach i jak do nich mówić? | `club_*`, `sprzedaz_*`, `zwroty`, `mail_*`, `erp_kartoteka` | `persony_warsztat_2023.md`: 12 person z warsztatu, bez reguł przypisania |
+| Nadużycia | ryzyko | Które zamówienia, zwroty i operacje punktowe zatrzymać albo dać do przejrzenia 4 analitykom? | `ryzyko_*`, `esklep_*`, `platnosci`, `karty_platnicze`, `urzadzenia` | `reguly_RULES-22.md`: reguły i uzasadnienia z 2022 |
+| Wady płytek | jakość | Która płytka ma wadę (pęknięcie, odprysk, plama, odcień, wypaczenie) i czy wada krytyczna może dojść do klienta? | `obrazy/`, `mes_*`, `erp_partie`, `erp_reklamacje`, `symulacja_anotatora/` | `instrukcja_wad_jakosc.md` |
+| Liczenie palet | doki | Ile palet i kartonów naprawdę przejechało przez bramę i kto ma rację w sporze z przewoźnikiem? | `wideo/`, `wms_*` | `instrukcja_anotacji_doki_v1.md`: wersja 1, którą IT napisało na przykładach z innych projektów |
+
+## Zasady
+
+### 1. `data/` jest tylko do odczytu
+
+- W `data/` niczego nie zapisujesz, nie zmieniasz, nie przenosisz ani nie usuwasz. Dotyczy to też plików tymczasowych,
+  cache, konwersji i wyciętych klatek.
+- Bazę `glazurex.duckdb`, modele, klatki, wyniki i raporty zapisujesz poza `data/`.
+- Zbiorów testowych nie używasz do strojenia. `wideo/klipy_test_gt.parquet` otwierasz jeden raz, do oceny końcowej.
+  Tak samo traktujesz zdjęcia `test_A`, `test_B` i `test_nowa` oraz klatki `wideo/test_noc`: służą tylko do oceny
+  wersji, którą wpisujesz do `evals/porownanie.md`. Do strojenia wydzielasz walidację ze zbioru treningowego.
+- `symulacja_anotatora/oceny_haliny_pula.parquet` czytasz tylko dla zdjęć wybranych w bieżącej rundzie active
+  learningu (filtr po `id_zdjecia` w samym zapytaniu), nigdy w całości.
+
+### 2. Liczby tylko z zapytań do danych
+
+- Każda liczba w raporcie, tabeli, wykresie, `evals/porownanie.md` i odpowiedzi pochodzi z zapytania SQL albo kodu
+  uruchomionego na danych. To zapytanie leży obok liczby: w raporcie albo w repozytorium.
+- Nie podajesz liczb z pamięci, z szacunku ani przepisanych z README i dokumentów bez sprawdzenia. Liczby z dokumentów
+  firmowych (progi RULES-22, tempo 25 płytek na minutę, 12 person) cytujesz jako deklarację dokumentu. Jeśli wniosek
+  na nich stoi, najpierw sprawdzasz je w danych.
+- Jeśli czegoś nie da się policzyć, piszesz „nie policzono” i dlaczego, zamiast wstawiać przybliżenie.
+- Po zmianie kodu albo danych przeliczasz liczby od nowa, a nie kopiujesz ich ze starszego raportu.
+
+### 3. Każdy wynik ma sprawdzian, który mógłby go obalić
+
+- Zanim uruchomisz sprawdzian, zapisz hipotezę, sam sprawdzian i próg obalenia, czyli wynik, przy którym wniosek upada.
+- Przykłady sprawdzianów: ocena na późniejszym okresie niż trening (podział czasowy); porównanie z prostą linią bazową
+  (RULES-22, liczba z dokumentu WMS, najczęstsza klasa, losowy podział); permutacja etykiet albo losowe segmenty;
+  stabilność przy innym ziarnie i na podpróbie; niezależne źródło (reklamacje kontra MES, nagranie kontra WMS,
+  decyzje analityków kontra etykiety).
+- Sprawdzian w raporcie kończy się werdyktem „nie obalił” albo „obalił”. Obalony wynik też zostaje w raporcie
+  i w `evals/porownanie.md`.
+- Wynik bez sprawdzianu podpisujesz „niesprawdzony” i nie podajesz go jako wniosku.
+
+### 4. Każda wersja trafia do `evals/porownanie.md`
+
+- Każda oceniona wersja (model, zestaw reguł, segmentacja, prompt, próg) dostaje w tabeli nowy wiersz. Wpisujesz też
+  wersje gorsze i porzucone. Starych wierszy nie zmieniasz ani nie usuwasz.
+- Wersje nazywasz `<Produkt> vN`, np. `Segmentacja v1`, `Nadużycia v2`.
+- Wersje porównujesz tylko na tym samym zbiorze oceny i tą samą metryką. Zmiana zbioru oceny oznacza nową linię bazową
+  w osobnym wierszu.
+- Kolumny tabeli:
+
+| Data | Produkt | Wersja | Co się zmieniło | Zbiór oceny | Metryka | Wynik | Linia bazowa | Sprawdzian: werdykt | Decyzja | Raport i kod |
+|---|---|---|---|---|---|---|---|---|---|---|
+
+### 5. Raporty w `docs/`
+
+- Raport to plik Markdown w `docs/`, nazwa małymi literami z podkreśleniami, np. `docs/pierwsze_zapytanie.md`.
+- Kolejność sekcji:
+  1. **Wnioski**: 3-5 zdań na samym początku. Co wyszło, jaki sprawdzian przeszło i co z tego wynika dla Glazurexu.
+  2. **Tabele**: liczby, a w nich tabela sprawdzianów (hipoteza, sprawdzian, próg obalenia, werdykt).
+  3. **SQL i kod**: zapytania i kod, które odtwarzają każdą liczbę z raportu, w kolejności tabel.
+- Pod tytułem: data raportu, wersja i stan danych (eksport z 2026-09-30).
+- Piszesz prosto, dla kierownika z Glazurexu, nie dla programisty.
+
+### 6. Odpowiedź
+
+Odpowiedź kończysz listą zmienionych plików i pytaniami do użytkownika. Decyzje podjęte bez niego wypisujesz razem
+z uzasadnieniem.
+
+## Pułapki w danych: sprawdź, zanim użyjesz kolumny
+
+- **Czas.** Kolumny `data_czas` zapisano w czasie lokalnym Europe/Warsaw. Wyjątek: `ryzyko_zdarzenia.data_czas_utc` jest
+  w UTC, a warunki RULES-22 i analizy typu „piątek 18:00-24:00” liczy się w czasie lokalnym. Przeliczenie w DuckDB:
+  `timezone('Europe/Warsaw', data_czas_utc AT TIME ZONE 'UTC')`. Najwcześniejsze zdarzenie ma 2023-12-31 23:10 UTC,
+  czyli 2024-01-01 00:10 czasu lokalnego, więc filtr dat na surowym UTC gubi zdarzenia.
+- **Stan na eksport** (2026-09-30 23:59). Dotyczy pól: `club_czlonkowie` (status, zgody, saldo punktów),
+  `esklep_konta.status`, `esklep_zamowienia.status_zamowienia`, `wms_spory`. To wartości z dnia eksportu, nie z dnia
+  zdarzenia, więc jako cecha do przewidywania przeszłości przemycają przyszłość. Spory z ostatnich dni mają
+  `wynik = w_toku`, bez daty rozstrzygnięcia i bez noty.
+- **Etykiety nadużyć są niepełne i wybiórcze.** `ryzyko_etykiety` ma tylko etykiety, które dotarły do dnia eksportu,
+  więc brak etykiety nie znaczy, że zdarzenie było uczciwe, zwłaszcza w ostatnich tygodniach. `decyzja_analityka` to
+  także etykieta, ale analitycy przeglądają tylko zdarzenia z `decyzja_regul = 'kolejka'`. Zdarzeń zablokowanych
+  ani przepuszczonych przez reguły nikt nie ocenia, a część kolejki przechodzi bez przeglądu (alerty nieprzejrzane
+  w 24 h przechodzą automatycznie). Brak decyzji zapisano jako tekst `brak`, a nie null, więc
+  `count(decyzja_analityka)` liczy wszystkie zdarzenia.
+- **Kwoty.** Wszystko w PLN. Sprzedaż i zamówienia mają kwotę netto i brutto (VAT 23%). `ryzyko_zdarzenia.kwota_pln` to
+  kwota brutto (zamówienie, zwrot) albo wartość punktów: 1 pkt = 0,05 PLN, członek dostaje 1 pkt za 2 PLN netto zakupów.
+- **Sprzedaż to tylko członkowie Club.** `sprzedaz_transakcje` obejmuje paragony z kartą Club i zamówienia e-sklepu
+  członków, nie całą sprzedaż firmy. Kategoria w `sprzedaz_pozycje` pochodzi z kartoteki w dniu sprzedaży i może różnić
+  się od dzisiejszej `erp_kartoteka.kategoria`.
+- **Systemy zaczynają się w różnych dniach.** Pierwsze rekordy: sprzedaż 2023-01-01; punkty, płatności i ryzyko
+  2024-01-01 (ryzyko w czasie lokalnym); partie 2025-01-01, pierwsza reklamacja 2025-01-20; pierwsza kampania Mailo
+  2025-07-03; WMS 2025-10-01; wysyłki maili do członków tylko za Q3 2026 (2026-07-01 do 2026-09-28). Systemy porównujesz
+  tylko na wspólnym okresie.
+- **Persony z 2023** powstały na warsztacie z kilkunastoma klientami i ankiety, bez reguł przypisania. To hipoteza do
+  sprawdzenia, a nie etykiety segmentów.
+- **RULES-22** od 2022-03-14 działają bez zmian, a ich uzasadnienia opisują oszustwa z lutego i marca 2022.
+- **Zdjęcia płytek.** Klasa jest tylko w `metadane_zdjec`, pula nie ma etykiet. W puli `strumien` rozróżnia zdjęcia
+  losowe z taśmy od zdjęć z pojemnika „do decyzji”, a tych drugich nie wolno traktować jak próby losowej. Oceny Haliny
+  mają pomyłki i wartości `nie_wiem` i `inna_wada`. W lewym dolnym rogu zdjęcia jest karta szarości 18% (wzorzec do
+  oceny odcienia).
+- **Wideo a WMS.** Klip (zwykle 30-120 s, tylko ruch w bramie) jest krótszy niż operacja w WMS. `palety_wpisane` wpisuje
+  magazynier, a `palety_wg_dokumentu` pochodzi z dokumentu. Ani jedno, ani drugie nie mówi, co naprawdę przejechało;
+  prawdę zawierają tylko `klipy_*_gt` (liczenie ręczne). Linia licząca jest w pikselach klipu 640 × 360, a klatki mają
+  1280 × 720. Klatki do anotacji dzielisz według klipów (`podzial_grupowy`), nie według klatek.
+- **Dane osobowe.** Nie ma ich: telefony, nazwiska i adresy ulic występują jako skróty SHA-256 z solą, karty jako skróty
+  PAN. Nie próbuj ich odwracać.
+
+## Środowisko
+
+- Python 3.12 i Poetry (`.venv` w katalogu projektu). Na starcie `dependencies = []`; bibliotekę dodajesz
+  `poetry add <pakiet>` dopiero wtedy, gdy jest potrzebna.
+- Zadania pypyr: `poetry run pypyr format | lint | test | precommit`. Kod w `api/api`, testy w `api/tests` (zmienne
+  w `pyproject.toml`). Black i isort, linia do 120 znaków.
+- Klucze API trzymasz tylko w `.env`, który jest w `.gitignore`.
+- Dane leżą w Git LFS. Jeśli Parquet to 3 linie tekstu zamiast danych, brakuje `git lfs pull`.
