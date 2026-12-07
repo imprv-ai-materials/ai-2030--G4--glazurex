@@ -22,8 +22,8 @@ w e-sklepie i klientom B2B. Towar wychodzi przez własne centrum dystrybucyjne.
 Osoby z dokumentów firmowych: Grzegorz Lis (kierownik jakości, właściciel instrukcji wad), Halina Mazur (brygadzistka,
 w symulacji ocenia zdjęcia z puli), Robert Malinowski i Kamil Nowicki (właściciele części reguł RULES-22).
 
-Liczby z tej sekcji sprawdziłem zapytaniami DuckDB do Parquetów z `data/` (2026-12-07). Wszystkie dane kończą się
-2026-09-30, w dniu eksportu.
+Liczby z tej sekcji sprawdziłem zapytaniami DuckDB do Parquetów z `data/` (2026-12-07). Dane kończą się 2026-09-30,
+w dniu eksportu. Jedyny wyjątek to jeden zwrot z `data_przyjecia` 2026-10-02 (`docs/pierwsze_zapytanie.md`).
 
 ## Cztery produkty
 
@@ -51,10 +51,10 @@ api/
         versions/              wersje v1, v2, …; każda spełnia base.py
         evals/                 ocena wersji: kod, zbiory oceny, wyniki
         current.yaml           aktywna wersja (`version: vN`; `null`, póki żadnej nie ma)
-    data_platform/             budowa glazurex.duckdb z data/, wspólne zapytania i kontrole danych
-    adapters/                  połączenia ze światem: baza DuckDB, pliki z data/, API modeli, systemy firmy
+    data_platform/             budowa glazurex.duckdb z data/ (budowa_bazy.py), wspólne zapytania i kontrole danych
+    adapters/                  połączenia ze światem: baza DuckDB (db/polaczenie.py), pliki, API modeli, systemy firmy
     inngest_app.py             funkcje Inngest (zadania w tle); serwer woła app:8101/api/inngest
-  tests/                       testy pytest (`pypyr test`), powstaną z pierwszym kodem
+  tests/                       testy pytest (`pypyr test`); `from api.…` działa dzięki `pythonpath` w pyproject.toml
 edge/                          kod przy urządzeniach, poza API
   sortownia/                   stacja wizyjna na sortowni                     → model ai/wady_model
   dok/                         kamera nad dokiem                              → model ai/detektor_dok
@@ -62,7 +62,7 @@ ui/                            ekrany (pnpm, `ui/package.json`); panel powstaje 
 docs/                          raporty (zasada 5)
 evals/porownanie.md            porównanie wszystkich wersji wszystkich modeli (zasada 4)
 data/                          dane kursowe, tylko do odczytu (zasada 1)
-glazurex.duckdb                jedna baza ze wszystkimi tabelami z data/
+glazurex.duckdb                tabela na każdy Parquet z data/ (schematy main i zamkniete); budowana lokalnie, poza gitem
 ```
 
 - Kontekst zależy od kontraktu `ai/<model>/base.py`, a nie od konkretnej wersji. Wersję wybiera `current.yaml`,
@@ -84,6 +84,9 @@ glazurex.duckdb                jedna baza ze wszystkimi tabelami z data/
   wersji, którą wpisujesz do `evals/porownanie.md`. Do strojenia wydzielasz walidację ze zbioru treningowego.
 - `symulacja_anotatora/oceny_haliny_pula.parquet` czytasz tylko dla zdjęć wybranych w bieżącej rundzie active
   learningu (filtr po `id_zdjecia` w samym zapytaniu), nigdy w całości.
+- W `glazurex.duckdb` oba te pliki leżą w schemacie `zamkniete` (`zamkniete.klipy_test_gt`,
+  `zamkniete.oceny_haliny_pula`). Sięgasz do nich tylko w sytuacjach opisanych wyżej. Liczenie wierszy jest dozwolone,
+  oglądanie wartości nie.
 
 ### 2. Liczby tylko z zapytań do danych
 
@@ -141,17 +144,22 @@ z uzasadnieniem.
 - **Czas.** Kolumny `data_czas` zapisano w czasie lokalnym Europe/Warsaw. Wyjątek: `ryzyko_zdarzenia.data_czas_utc` jest
   w UTC, a warunki RULES-22 i analizy typu „piątek 18:00-24:00” liczy się w czasie lokalnym. Przeliczenie w DuckDB:
   `timezone('Europe/Warsaw', data_czas_utc AT TIME ZONE 'UTC')`. Najwcześniejsze zdarzenie ma 2023-12-31 23:10 UTC,
-  czyli 2024-01-01 00:10 czasu lokalnego, więc filtr dat na surowym UTC gubi zdarzenia.
+  czyli 2024-01-01 00:10 czasu lokalnego, więc filtr dat na surowym UTC gubi zdarzenia. Czas lokalny to zwykły czas
+  z zegara, bez strefy. Zawiera nawet godzinę 02:00-02:59 z dni zmiany czasu na letni, której w Polsce nie ma; bramka
+  zapisała takie zamówienia jako równe 01:00:00 UTC.
 - **Stan na eksport** (2026-09-30 23:59). Dotyczy pól: `club_czlonkowie` (status, zgody, saldo punktów),
   `esklep_konta.status`, `esklep_zamowienia.status_zamowienia`, `wms_spory`. To wartości z dnia eksportu, nie z dnia
   zdarzenia, więc jako cecha do przewidywania przeszłości przemycają przyszłość. Spory z ostatnich dni mają
-  `wynik = w_toku`, bez daty rozstrzygnięcia i bez noty.
+  `wynik = w_toku`, bez daty rozstrzygnięcia i bez noty. Zamówienia z ostatniego miesiąca przed eksportem mają status
+  `wstrzymane` i mniej zwrotów, bo jeszcze trwały. Konta dziś usunięte albo zablokowane mają zrealizowane zamówienia
+  z czasu, gdy były aktywne.
 - **Etykiety nadużyć są niepełne i wybiórcze.** `ryzyko_etykiety` ma tylko etykiety, które dotarły do dnia eksportu,
   więc brak etykiety nie znaczy, że zdarzenie było uczciwe, zwłaszcza w ostatnich tygodniach. `decyzja_analityka` to
   także etykieta, ale analitycy przeglądają tylko zdarzenia z `decyzja_regul = 'kolejka'`. Zdarzeń zablokowanych
   ani przepuszczonych przez reguły nikt nie ocenia, a część kolejki przechodzi bez przeglądu (alerty nieprzejrzane
   w 24 h przechodzą automatycznie). Brak decyzji zapisano jako tekst `brak`, a nie null, więc
-  `count(decyzja_analityka)` liczy wszystkie zdarzenia.
+  `count(decyzja_analityka)` liczy wszystkie zdarzenia. Etykietą jest też `status_zamowienia = 'chargeback'`, ale
+  dociera z opóźnieniem: w lipcu i sierpniu 2026 dotyczy 0,015% zamówień, wcześniej 0,038-0,045%.
 - **Kwoty.** Wszystko w PLN. Sprzedaż i zamówienia mają kwotę netto i brutto (VAT 23%). `ryzyko_zdarzenia.kwota_pln` to
   kwota brutto (zamówienie, zwrot) albo wartość punktów: 1 pkt = 0,05 PLN, członek dostaje 1 pkt za 2 PLN netto zakupów.
 - **Sprzedaż to tylko członkowie Club.** `sprzedaz_transakcje` obejmuje paragony z kartą Club i zamówienia e-sklepu
@@ -161,6 +169,9 @@ z uzasadnieniem.
   2024-01-01 (ryzyko w czasie lokalnym); partie 2025-01-01, pierwsza reklamacja 2025-01-20; pierwsza kampania Mailo
   2025-07-03; WMS 2025-10-01; wysyłki maili do członków tylko za Q3 2026 (2026-07-01 do 2026-09-28). Systemy porównujesz
   tylko na wspólnym okresie.
+- **Daty ucięte i spoza okresu.** 13 375 kart (5,47%) ma `pierwsze_uzycie` równe dokładnie 2023-01-01 00:00:00, czyli
+  początkowi danych, a nie prawdziwej dacie, więc wiek karty liczony z tej kolumny wychodzi za mały. Daty kartotekowe
+  sięgają przed 2023: rejestracje w Club od 2008, konta e-sklepu i urządzenia od 2016, salony od 1999.
 - **Persony z 2023** powstały na warsztacie z kilkunastoma klientami i ankiety, bez reguł przypisania. To hipoteza do
   sprawdzenia, a nie etykiety segmentów.
 - **RULES-22** od 2022-03-14 działają bez zmian, a ich uzasadnienia opisują oszustwa z lutego i marca 2022.
@@ -180,7 +191,11 @@ z uzasadnieniem.
 - Python 3.12 i Poetry (`.venv` w katalogu projektu). Biblioteki do danych: DuckDB, pandas, pyarrow, scikit-learn
   (wersje w `poetry.lock`). Kolejną bibliotekę dodajesz `poetry add <pakiet>` dopiero wtedy, gdy jest potrzebna.
 - DuckDB uruchamiasz z `.venv` (`poetry run python`), a nie z systemowego `duckdb`: wersja w systemie może być inna
-  niż w projekcie.
+  niż w projekcie. W duckdb 2.x relacja (`con.sql(...)`) nie ma `fetchone()`, więc używasz
+  `con.execute(...).fetchone()` albo `fetchall()`.
+- Bazę budujesz od zera z katalogu głównego: `PYTHONPATH=api poetry run python -m api.data_platform.budowa_bazy`.
+  Połączenie daje `api.adapters.db.polaczenie.polacz()`, domyślnie tylko do odczytu. Testy:
+  `poetry run pytest api/tests`.
 - Zadania pypyr: `poetry run pypyr format | lint | test | precommit`. Kod w `api/api`, testy w `api/tests` (zmienne
   w `pyproject.toml`). Black i isort, linia do 120 znaków.
 - Klucze API trzymasz tylko w `.env`, który jest w `.gitignore`.

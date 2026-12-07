@@ -22,3 +22,9 @@ node_modules/
 
 # Klucze API (LLM, model wizyjno-językowy) - tylko lokalnie, nigdy w repozytorium
 .env
+
+# Baza DuckDB budowana z data/ (api/api/data_platform/budowa_bazy.py) razem z plikiem WAL i plikiem roboczym budowy
+/glazurex.duckdb
+/glazurex.duckdb.wal
+/glazurex.duckdb.budowa
+/glazurex.duckdb.budowa.wal

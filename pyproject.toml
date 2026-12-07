@@ -28,6 +28,10 @@ pytest = "*"
 pytest-cov = "*"
 jupyter = "^1.1.1"
 
+[tool.pytest.ini_options]
+# Pakiet `api` leży w api/api, więc na ścieżce importu musi być katalog api/ (import: `from api.adapters...`).
+pythonpath = ["api"]
+
 [tool.black]
 line-length = 120
 target-version = ["py312"]
@@ -35,6 +39,7 @@ target-version = ["py312"]
 [tool.isort]
 profile = "black"
 line_length = 120
+known_first_party = ["api"]
 
 # ---------------------------------------------------------------------------
 # pypyr: `pypyr <nazwa>` uruchamia pipeline z dev/. Uruchamiaj z katalogu głównego repozytorium.
