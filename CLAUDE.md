@@ -55,7 +55,8 @@ api/
         current.yaml           aktywna wersja (`version: vN`; `null`, póki żadnej nie ma)
     data_platform/             budowa glazurex.duckdb z data/ (budowa_bazy.py), wspólne zapytania i kontrole danych
     adapters/                  połączenia ze światem: baza DuckDB (db/polaczenie.py), MLflow (mlflow/sledzenie.py),
-                               pliki, API modeli, systemy firmy
+                               LLM (llm/openai_json.py: OpenAI przez endpoint UE, klucz z .env), pliki, API modeli,
+                               systemy firmy
     inngest_app.py             funkcje Inngest (zadania w tle); serwer woła app:8101/api/inngest
   tests/                       testy pytest (`pypyr test`); `from api.…` działa dzięki `pythonpath` w pyproject.toml
 edge/                          kod przy urządzeniach, poza API

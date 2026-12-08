@@ -1,0 +1,1654 @@
+{
+  "plik_kart": "docs/c1_karty_v1.json",
+  "wersja_polecenia": "karty_v1",
+  "model": "gpt-5.5-2026-04-23",
+  "modele_w_odpowiedziach": [
+    "gpt-5.5-2026-04-23"
+  ],
+  "t0": "2026-09-30",
+  "czlonkowie": 213916,
+  "progi": {
+    "pokrycie_pct": 50.0,
+    "iloraz": 1.5
+  },
+  "sprawdziany": {
+    "1_format": {
+      "karty_z_problemem": 0,
+      "obalil": false
+    },
+    "2_zakazane_tematy": {
+      "trafienia": 0,
+      "obalil": false
+    },
+    "3_prawdziwe_w_segmencie": {
+      "twierdzenia": 60,
+      "obalone": 1
+    },
+    "4_wyrozniaja_segment": {
+      "twierdzenia": 60,
+      "obalone": 18
+    },
+    "5_rozpoznawalnosc": {
+      "karty": 10,
+      "obalone": 3
+    },
+    "6_liczby_ze_zrodla": {
+      "sprawdzone_liczby": 176,
+      "liczby_bez_zrodla": 5,
+      "karty_z_liczba_bez_zrodla": 4,
+      "obalil": true
+    }
+  },
+  "metryka": {
+    "twierdzenia": 60,
+    "przeszly_3_i_4": 42,
+    "przeszly_3_i_4_pct": 70.0,
+    "karty_rozpoznane": 7
+  },
+  "wejscia_zgodne_z_zapisanymi_sha256": "10 z 10",
+  "trafienia_zakazanych_tematow": [],
+  "liczby_bez_zrodla": [
+    {
+      "segment": 9,
+      "pole": "co_wysylac",
+      "liczba": "120",
+      "tekst": "Kampanię reaktywacyjną około 100-120 dni po ostatnim zakupie z krótką ofertą online, bo mediana dni od ostatniego zakupu wynosi 118 i 71,56% wartości zakupów jest w e-sklepie."
+    },
+    {
+      "segment": 7,
+      "pole": "co_wysylac",
+      "liczba": "90",
+      "tekst": "Przypomnienie po około 90-120 dniach od ostatniego zakupu z propozycją kolejnego zakupu łazienkowego, bo mediana dni od ostatniego zakupu w segmencie wynosi 125."
+    },
+    {
+      "segment": 7,
+      "pole": "co_wysylac",
+      "liczba": "120",
+      "tekst": "Przypomnienie po około 90-120 dniach od ostatniego zakupu z propozycją kolejnego zakupu łazienkowego, bo mediana dni od ostatniego zakupu w segmencie wynosi 125."
+    },
+    {
+      "segment": 2,
+      "pole": "co_wysylac",
+      "liczba": "160",
+      "tekst": "Zaproszenie z Mailo do najbliższego salonu, gdy od ostatniego zakupu mija około 160 dni: przegląd kolekcji płytek premium i produktów uzupełniających, bo mediana recency to 162 dni, a 93.6% wartości zakupów odbywa się w salonach."
+    },
+    {
+      "segment": 4,
+      "pole": "co_wysylac",
+      "liczba": "250",
+      "tekst": "Mailo po około 250 dniach od ostatniego zakupu: temat reaktywacyjny z linkiem do e-sklepu i zestawami z płytek standard, armatury i ceramiki sanitarnej, bo mediana dni od ostatniego zakupu to 252, a 99.11% wartości zakupów jest online."
+    }
+  ],
+  "karty": [
+    {
+      "segment": 9,
+      "nazwa": "Promocyjni e-kupujący",
+      "problemy_formatu": [],
+      "twierdzenia": [
+        {
+          "tresc": "Typowy członek segmentu kupuje głównie przez e-sklep.",
+          "kolumna": "udzial_esklepu",
+          "warunek": "udzial_esklepu >= 0.5",
+          "w_segmencie_pct": 80.88996955679437,
+          "poza_segmentem_pct": 12.283720075919916,
+          "iloraz": 6.585136184873262,
+          "w_segmentach_pct": {
+            "9": 80.88996955679437,
+            "7": 13.29269596834563,
+            "1": 1.5135135135135136,
+            "6": 0.0,
+            "8": 1.4170429436064944,
+            "5": 1.339479392624729,
+            "2": 0.9764538656448921,
+            "4": 99.981718464351,
+            "3": 0.8088978766430739,
+            "0": 50.09866798223976
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Typowy członek segmentu często używa kodów promocji przy zakupach.",
+          "kolumna": "udzial_transakcji_z_promocja",
+          "warunek": "udzial_transakcji_z_promocja >= 0.5",
+          "w_segmencie_pct": 89.1294033922429,
+          "poza_segmentem_pct": 19.258556297067287,
+          "iloraz": 4.628041791783511,
+          "w_segmentach_pct": {
+            "9": 89.1294033922429,
+            "7": 14.575981178483586,
+            "1": 0.23063063063063063,
+            "6": 0.0,
+            "8": 80.09895282928235,
+            "5": 0.0,
+            "2": 11.556764106050306,
+            "4": 0.054844606946983544,
+            "3": 100.0,
+            "0": 32.46176615688209
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Typowy członek segmentu ma istotny udział akcesoriów w wartości zakupów.",
+          "kolumna": "udzial_akcesoria",
+          "warunek": "udzial_akcesoria >= 0.25",
+          "w_segmencie_pct": 60.374411892618504,
+          "poza_segmentem_pct": 9.553052103104145,
+          "iloraz": 6.319908155112081,
+          "w_segmentach_pct": {
+            "9": 60.374411892618504,
+            "7": 35.236873061704635,
+            "1": 2.353153153153153,
+            "6": 3.5396487912434047,
+            "8": 2.593909117110193,
+            "5": 1.7787418655097613,
+            "2": 2.3607935232680304,
+            "4": 16.77330895795247,
+            "3": 2.1402089652847995,
+            "0": 19.018253576714354
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Typowy członek segmentu ma wyższą niż bazowa skłonność do zwrotów.",
+          "kolumna": "stopa_zwrotow",
+          "warunek": "stopa_zwrotow > 0.05",
+          "w_segmencie_pct": 51.8305460008698,
+          "poza_segmentem_pct": 12.38719157533827,
+          "iloraz": 4.184204763899795,
+          "w_segmentach_pct": {
+            "9": 51.8305460008698,
+            "7": 19.83388585890992,
+            "1": 15.72972972972973,
+            "6": 0.06693440428380187,
+            "8": 2.8052646748006533,
+            "5": 2.0336225596529283,
+            "2": 10.271305852543106,
+            "4": 1.9744058500914077,
+            "3": 1.6514998314796092,
+            "0": 100.0
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Typowy członek segmentu został pozyskany online.",
+          "kolumna": "pozyskany_online",
+          "warunek": "pozyskany_online == true",
+          "w_segmencie_pct": 81.6075594037876,
+          "poza_segmentem_pct": 28.707524643360067,
+          "iloraz": 2.8427236558225197,
+          "w_segmentach_pct": {
+            "9": 81.6075594037876,
+            "7": 49.196164403094144,
+            "1": 9.106306306306307,
+            "6": 24.41924560989054,
+            "8": 25.97271591891632,
+            "5": 23.649674620390456,
+            "2": 29.930165008343117,
+            "4": 40.073126142595974,
+            "3": 30.06403774856758,
+            "0": 45.01726689689196
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Typowy członek segmentu nie ma karty wykonawcy.",
+          "kolumna": "karta_wykonawcy",
+          "warunek": "karta_wykonawcy == false",
+          "w_segmencie_pct": 99.77068754200768,
+          "poza_segmentem_pct": 87.7566889120186,
+          "iloraz": 1.1369012297402632,
+          "w_segmentach_pct": {
+            "9": 99.77068754200768,
+            "7": 98.25687092289594,
+            "1": 34.5009009009009,
+            "6": 98.60618946373731,
+            "8": 98.37160149870304,
+            "5": 98.15618221258134,
+            "2": 99.74043631419566,
+            "4": 99.07678244972577,
+            "3": 99.30906639703404,
+            "0": 99.72866304884064
+          },
+          "obalil_3": false,
+          "obalil_4": true
+        }
+      ],
+      "srednie_pokrycie_w_segmentach_pct": {
+        "9": 77.26709629805347,
+        "7": 38.39874523223897,
+        "1": 10.572372372372373,
+        "6": 21.105336378192508,
+        "8": 35.20991449706984,
+        "5": 21.159616775126537,
+        "2": 25.80598644500752,
+        "4": 42.9890310786106,
+        "3": 38.99561846983485,
+        "0": 57.72076961026147
+      },
+      "rozpoznawalnosc": {
+        "wlasny_pct": 77.26709629805347,
+        "najlepszy_inny_segment": 0,
+        "najlepszy_inny_pct": 57.72076961026147,
+        "obalil": false
+      }
+    },
+    {
+      "segment": 7,
+      "nazwa": "Armatura wielokanałowo",
+      "problemy_formatu": [],
+      "twierdzenia": [
+        {
+          "tresc": "Typowy członek segmentu robi co najmniej cztery zakupy w analizowanym oknie.",
+          "kolumna": "f_transakcje",
+          "warunek": "f_transakcje >= 4",
+          "w_segmencie_pct": 50.42241471500374,
+          "poza_segmentem_pct": 35.14470335677354,
+          "iloraz": 1.434708786787517,
+          "w_segmentach_pct": {
+            "9": 58.785039338947534,
+            "7": 50.42241471500374,
+            "1": 94.36396396396395,
+            "6": 0.15749271596188677,
+            "8": 10.524546065904506,
+            "5": 6.437093275488069,
+            "2": 31.104381682219888,
+            "4": 2.5685557586837295,
+            "3": 1.7189079878665317,
+            "0": 0.1726689689195856
+          },
+          "obalil_3": false,
+          "obalil_4": true
+        },
+        {
+          "tresc": "Segment ma relatywnie świeży ostatni zakup względem ogółu członków.",
+          "kolumna": "r_dni",
+          "warunek": "r_dni <= 125",
+          "w_segmencie_pct": 50.09802873132998,
+          "poza_segmentem_pct": 41.76355702856405,
+          "iloraz": 1.1995632627045056,
+          "w_segmentach_pct": {
+            "9": 52.15672320404855,
+            "7": 50.09802873132998,
+            "1": 72.73873873873875,
+            "6": 21.55681549728325,
+            "8": 36.60293976366606,
+            "5": 20.3470715835141,
+            "2": 41.26444595513256,
+            "4": 29.74405850091408,
+            "3": 26.980114593865856,
+            "0": 23.507646768623584
+          },
+          "obalil_3": false,
+          "obalil_4": true
+        },
+        {
+          "tresc": "Armatura jest główną kategorią w koszyku typowego członka tego segmentu.",
+          "kolumna": "udzial_armatura",
+          "warunek": "udzial_armatura >= 0.3",
+          "w_segmencie_pct": 57.184614836202904,
+          "poza_segmentem_pct": 15.25370837659997,
+          "iloraz": 3.7488991807347816,
+          "w_segmentach_pct": {
+            "9": 27.34551061558534,
+            "7": 57.184614836202904,
+            "1": 2.8396396396396395,
+            "6": 15.186235136624932,
+            "8": 8.305312710154674,
+            "5": 8.942516268980476,
+            "2": 9.30103207465546,
+            "4": 26.215722120658135,
+            "3": 11.611054937647456,
+            "0": 19.73359644795264
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Płytki premium mają marginalny udział w zakupach typowego członka segmentu.",
+          "kolumna": "udzial_plytki_premium",
+          "warunek": "udzial_plytki_premium <= 0.05",
+          "w_segmencie_pct": 89.9226464192778,
+          "poza_segmentem_pct": 73.30937303282525,
+          "iloraz": 1.2266186805200712,
+          "w_segmentach_pct": {
+            "9": 89.0088166686435,
+            "7": 89.9226464192778,
+            "1": 84.04684684684685,
+            "6": 78.19513347507677,
+            "8": 70.43904313574791,
+            "5": 73.17245119305856,
+            "2": 0.2595636858043384,
+            "4": 88.59232175502743,
+            "3": 71.80653859116953,
+            "0": 82.33843117908238
+          },
+          "obalil_3": false,
+          "obalil_4": true
+        },
+        {
+          "tresc": "Typowy członek segmentu nie ma karty wykonawcy.",
+          "kolumna": "karta_wykonawcy",
+          "warunek": "karta_wykonawcy == false",
+          "w_segmencie_pct": 98.25687092289594,
+          "poza_segmentem_pct": 89.44168554257705,
+          "iloraz": 1.0985579076114638,
+          "w_segmentach_pct": {
+            "9": 99.77068754200768,
+            "7": 98.25687092289594,
+            "1": 34.5009009009009,
+            "6": 98.60618946373731,
+            "8": 98.37160149870304,
+            "5": 98.15618221258134,
+            "2": 99.74043631419566,
+            "4": 99.07678244972577,
+            "3": 99.30906639703404,
+            "0": 99.72866304884064
+          },
+          "obalil_3": false,
+          "obalil_4": true
+        },
+        {
+          "tresc": "E-sklep jest zauważalną częścią ścieżki zakupowej tego segmentu.",
+          "kolumna": "udzial_esklepu",
+          "warunek": "udzial_esklepu > 0.05",
+          "w_segmencie_pct": 77.6850960681567,
+          "poza_segmentem_pct": 54.54770449201831,
+          "iloraz": 1.4241680157140977,
+          "w_segmentach_pct": {
+            "9": 96.60380342387221,
+            "7": 77.6850960681567,
+            "1": 64.45045045045045,
+            "6": 0.9646428852665564,
+            "8": 20.107599193006052,
+            "5": 32.38069414316703,
+            "2": 45.2197021197701,
+            "4": 100.0,
+            "3": 9.032692955847658,
+            "0": 51.825357671435626
+          },
+          "obalil_3": false,
+          "obalil_4": true
+        }
+      ],
+      "srednie_pokrycie_w_segmentach_pct": {
+        "9": 70.61176346551747,
+        "7": 70.59494528214451,
+        "1": 58.82342342342343,
+        "6": 35.777751528991786,
+        "8": 40.725173727863705,
+        "5": 39.9060014461316,
+        "2": 37.814926971963,
+        "4": 57.69957343083485,
+        "3": 36.74306257723851,
+        "0": 46.217727347475744
+      },
+      "rozpoznawalnosc": {
+        "wlasny_pct": 70.59494528214451,
+        "najlepszy_inny_segment": 9,
+        "najlepszy_inny_pct": 70.61176346551747,
+        "obalil": true
+      }
+    },
+    {
+      "segment": 1,
+      "nazwa": "Częste zakupy wykonawcze",
+      "problemy_formatu": [],
+      "twierdzenia": [
+        {
+          "tresc": "Typowy członek segmentu kupuje w oknie wiele razy.",
+          "kolumna": "f_transakcje",
+          "warunek": "f_transakcje >= 10",
+          "w_segmencie_pct": 76.2018018018018,
+          "poza_segmentem_pct": 0.6870212605953826,
+          "iloraz": 110.91622075241779,
+          "w_segmentach_pct": {
+            "9": 2.267425769975883,
+            "7": 0.41350301215556273,
+            "1": 76.2018018018018,
+            "6": 0.0,
+            "8": 0.009607070804111826,
+            "5": 0.010845986984815618,
+            "2": 0.06798096532970768,
+            "4": 0.009140767824497258,
+            "3": 0.0,
+            "0": 0.0
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Ostatni zakup typowego członka jest relatywnie niedawny.",
+          "kolumna": "r_dni",
+          "warunek": "r_dni <= 60",
+          "w_segmencie_pct": 58.414414414414416,
+          "poza_segmentem_pct": 21.76068669896759,
+          "iloraz": 2.6844012425943258,
+          "w_segmentach_pct": {
+            "9": 31.40789941881153,
+            "7": 28.403379317720027,
+            "1": 58.414414414414416,
+            "6": 12.363178203008111,
+            "8": 19.238159285233934,
+            "5": 9.582429501084597,
+            "2": 22.69946233236512,
+            "4": 17.29433272394881,
+            "3": 13.36366700370745,
+            "0": 12.185495806610755
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Zakupy typowego członka są skoncentrowane w salonach, a nie w e-sklepie.",
+          "kolumna": "udzial_esklepu",
+          "warunek": "udzial_esklepu <= 0.25",
+          "w_segmencie_pct": 87.41981981981982,
+          "poza_segmentem_pct": 57.38480710763512,
+          "iloraz": 1.523396596173075,
+          "w_segmentach_pct": {
+            "9": 6.986122642628395,
+            "7": 57.61237657291556,
+            "1": 87.41981981981982,
+            "6": 99.79919678714859,
+            "8": 92.95801710058603,
+            "5": 91.74620390455532,
+            "2": 90.74840862740251,
+            "4": 0.0,
+            "3": 95.82069430401079,
+            "0": 49.235323137641835
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Koszyk typowego członka opiera się na chemii i klejach oraz płytkach standard.",
+          "kolumna": "udzial_chemia_kleje",
+          "warunek": "udzial_chemia_kleje >= 0.3 and udzial_plytki_standard >= 0.25",
+          "w_segmencie_pct": 51.03783783783784,
+          "poza_segmentem_pct": 1.9069002932866366,
+          "iloraz": 26.764817236391323,
+          "w_segmentach_pct": {
+            "9": 1.672399478116475,
+            "7": 0.192492781520693,
+            "1": 51.03783783783784,
+            "6": 3.44909047956532,
+            "8": 2.9685848784705544,
+            "5": 2.754880694143167,
+            "2": 0.0,
+            "4": 2.2394881170018284,
+            "3": 3.10077519379845,
+            "0": 3.0093734583127776
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Typowy członek rzadko korzysta z kodów promocji.",
+          "kolumna": "udzial_transakcji_z_promocja",
+          "warunek": "udzial_transakcji_z_promocja <= 0.1",
+          "w_segmencie_pct": 83.36576576576576,
+          "poza_segmentem_pct": 47.08485974882632,
+          "iloraz": 1.770542934830422,
+          "w_segmentach_pct": {
+            "9": 3.09769501443087,
+            "7": 48.26578262574412,
+            "1": 83.36576576576576,
+            "6": 99.98425072840381,
+            "8": 0.06244596022672687,
+            "5": 99.72342733188721,
+            "2": 69.89061244669674,
+            "4": 99.39670932358318,
+            "3": 0.0,
+            "0": 67.24222989639863
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Karta wykonawcy jest w tym segmencie dużo częstsza niż w całej bazie członków z segmentem.",
+          "kolumna": "karta_wykonawcy",
+          "warunek": "karta_wykonawcy == true",
+          "w_segmencie_pct": 65.4990990990991,
+          "poza_segmentem_pct": 1.0404692586186521,
+          "iloraz": 62.95149862097513,
+          "w_segmentach_pct": {
+            "9": 0.22931245799232988,
+            "7": 1.7431290771040533,
+            "1": 65.4990990990991,
+            "6": 1.3938105362626978,
+            "8": 1.6283985012969546,
+            "5": 1.843817787418655,
+            "2": 0.2595636858043384,
+            "4": 0.923217550274223,
+            "3": 0.6909336029659588,
+            "0": 0.2713369511593488
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        }
+      ],
+      "srednie_pokrycie_w_segmentach_pct": {
+        "9": 7.610142463659248,
+        "7": 22.771777231193337,
+        "1": 70.32312312312312,
+        "6": 36.16492112239809,
+        "8": 19.477535466103053,
+        "5": 34.27693420101229,
+        "2": 30.611004676266404,
+        "4": 19.977148080438756,
+        "3": 18.829345017413775,
+        "0": 21.990626541687224
+      },
+      "rozpoznawalnosc": {
+        "wlasny_pct": 70.32312312312312,
+        "najlepszy_inny_segment": 6,
+        "najlepszy_inny_pct": 36.16492112239809,
+        "obalil": false
+      }
+    },
+    {
+      "segment": 6,
+      "nazwa": "Jednorazowy salonowy koszyk",
+      "problemy_formatu": [],
+      "twierdzenia": [
+        {
+          "tresc": "Typowy członek segmentu robi jeden zakup o relatywnie wysokiej wartości.",
+          "kolumna": "aov_netto_pln",
+          "warunek": "aov_netto_pln >= 1000.0 and f_transakcje == 1",
+          "w_segmencie_pct": 65.04449169225923,
+          "poza_segmentem_pct": 3.3455691233728344,
+          "iloraz": 19.44198110804079,
+          "w_segmentach_pct": {
+            "9": 0.4526944213814099,
+            "7": 0.8840409225394789,
+            "1": 0.5441441441441441,
+            "6": 65.04449169225923,
+            "8": 0.01441060620616774,
+            "5": 0.05422993492407809,
+            "2": 11.074717260985107,
+            "4": 1.3345521023765996,
+            "3": 41.47286821705426,
+            "0": 25.777010360138135
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Zakupy tego segmentu są salonowe, a e-sklep prawie nie bierze udziału w wartości koszyka.",
+          "kolumna": "udzial_esklepu",
+          "warunek": "udzial_esklepu == 0.0",
+          "w_segmencie_pct": 98.97236002834869,
+          "poza_segmentem_pct": 30.899436658568412,
+          "iloraz": 3.203047392804285,
+          "w_segmentach_pct": {
+            "9": 3.295378167872534,
+            "7": 19.352653905108188,
+            "1": 23.282882882882884,
+            "6": 98.97236002834869,
+            "8": 77.89893361514075,
+            "5": 64.60412147505423,
+            "2": 42.42630245349484,
+            "4": 0.0,
+            "3": 90.73137849679811,
+            "0": 48.1253083374445
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "W koszyku zwykle przeważają płytki standard.",
+          "kolumna": "udzial_plytki_standard",
+          "warunek": "udzial_plytki_standard >= 0.5",
+          "w_segmencie_pct": 52.86636743050634,
+          "poza_segmentem_pct": 21.956524045449243,
+          "iloraz": 2.4077748973869815,
+          "w_segmentach_pct": {
+            "9": 8.788993002016369,
+            "7": 0.6131251559547998,
+            "1": 16.216216216216218,
+            "6": 52.86636743050634,
+            "8": 54.19348640599482,
+            "5": 58.47071583514099,
+            "2": 1.538841851554292,
+            "4": 33.79341864716636,
+            "3": 51.230198854061335,
+            "0": 30.192402565367537
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Typowy zakup odbywa się bez kodu promocji.",
+          "kolumna": "udzial_transakcji_z_promocja",
+          "warunek": "udzial_transakcji_z_promocja == 0.0",
+          "w_segmencie_pct": 99.98425072840381,
+          "poza_segmentem_pct": 41.14832535885167,
+          "iloraz": 2.4298498142135347,
+          "w_segmentach_pct": {
+            "9": 3.09176451982762,
+            "7": 48.180230278401595,
+            "1": 55.29369369369369,
+            "6": 99.98425072840381,
+            "8": 0.05764242482467096,
+            "5": 99.71800433839479,
+            "2": 69.86589209566776,
+            "4": 99.38756855575869,
+            "3": 0.0,
+            "0": 67.24222989639863
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Zwroty w tym segmencie zwykle nie występują.",
+          "kolumna": "stopa_zwrotow",
+          "warunek": "stopa_zwrotow == 0.0",
+          "w_segmencie_pct": 99.91731632412001,
+          "poza_segmentem_pct": 72.28275284057756,
+          "iloraz": 1.3823119955667926,
+          "w_segmentach_pct": {
+            "9": 45.66480844502431,
+            "7": 77.57459095283927,
+            "1": 73.2864864864865,
+            "6": 99.91731632412001,
+            "8": 96.65673936016908,
+            "5": 97.41323210412148,
+            "2": 86.45942772387369,
+            "4": 97.91590493601463,
+            "3": 98.09571958206944,
+            "0": 0.0
+          },
+          "obalil_3": false,
+          "obalil_4": true
+        },
+        {
+          "tresc": "Ostatni zakup jest zwykle dalszy w czasie niż u ogółu członków z segmentacją.",
+          "kolumna": "r_dni",
+          "warunek": "r_dni >= 180.0",
+          "w_segmencie_pct": 70.12363178203009,
+          "poza_segmentem_pct": 43.7623993464815,
+          "iloraz": 1.6023717353072422,
+          "w_segmentach_pct": {
+            "9": 36.36776973866287,
+            "7": 37.290129397925355,
+            "1": 22.396396396396394,
+            "6": 70.12363178203009,
+            "8": 49.73100201748487,
+            "5": 70.30368763557485,
+            "2": 46.48662011000556,
+            "4": 61.170018281535654,
+            "3": 61.89753960229187,
+            "0": 69.21558954119388
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        }
+      ],
+      "srednie_pokrycie_w_segmentach_pct": {
+        "9": 16.276901382464185,
+        "7": 30.64912843546145,
+        "1": 31.836636636636637,
+        "6": 81.15140299761136,
+        "8": 46.42536907163673,
+        "5": 65.0939985538684,
+        "2": 42.97530024926354,
+        "4": 48.93357708714199,
+        "3": 57.23795079204584,
+        "0": 40.09209011675711
+      },
+      "rozpoznawalnosc": {
+        "wlasny_pct": 81.15140299761136,
+        "najlepszy_inny_segment": 5,
+        "najlepszy_inny_pct": 65.0939985538684,
+        "obalil": false
+      }
+    },
+    {
+      "segment": 8,
+      "nazwa": "Salonowe koszyki płytek",
+      "problemy_formatu": [],
+      "twierdzenia": [
+        {
+          "tresc": "Segment kupuje przede wszystkim poza e-sklepem.",
+          "kolumna": "udzial_esklepu",
+          "warunek": "udzial_esklepu == 0.0",
+          "w_segmencie_pct": 77.89893361514075,
+          "poza_segmentem_pct": 34.785963603973116,
+          "iloraz": 2.2393783453002705,
+          "w_segmentach_pct": {
+            "9": 3.295378167872534,
+            "7": 19.352653905108188,
+            "1": 23.282882882882884,
+            "6": 98.97236002834869,
+            "8": 77.89893361514075,
+            "5": 64.60412147505423,
+            "2": 42.42630245349484,
+            "4": 0.0,
+            "3": 90.73137849679811,
+            "0": 48.1253083374445
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Typowy członek ma niewiele transakcji w oknie zakupowym.",
+          "kolumna": "f_transakcje",
+          "warunek": "f_transakcje <= 2",
+          "w_segmencie_pct": 60.64943798635796,
+          "poza_segmentem_pct": 45.91192037203907,
+          "iloraz": 1.3209954516146578,
+          "w_segmentach_pct": {
+            "9": 24.838888229945045,
+            "7": 24.560653049584715,
+            "1": 3.5999999999999996,
+            "6": 99.36215450035436,
+            "8": 60.64943798635796,
+            "5": 71.42082429501085,
+            "2": 42.99487052716149,
+            "4": 87.35831809872029,
+            "3": 90.09100101112234,
+            "0": 98.32264430192403
+          },
+          "obalil_3": false,
+          "obalil_4": true
+        },
+        {
+          "tresc": "Płytki standard stanowią dużą część wartości zakupów typowego członka.",
+          "kolumna": "udzial_plytki_standard",
+          "warunek": "udzial_plytki_standard >= 0.45",
+          "w_segmencie_pct": 61.6581804207897,
+          "poza_segmentem_pct": 26.542998891754443,
+          "iloraz": 2.3229545641108302,
+          "w_segmentach_pct": {
+            "9": 10.872573439291504,
+            "7": 1.15852137026343,
+            "1": 24.140540540540538,
+            "6": 58.60697692731711,
+            "8": 61.6581804207897,
+            "5": 66.58893709327549,
+            "2": 2.9046412459056916,
+            "4": 37.0109689213894,
+            "3": 57.04415234243343,
+            "0": 33.20177602368032
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Zakupy z kodem promocji są dla tej grupy częste.",
+          "kolumna": "udzial_transakcji_z_promocja",
+          "warunek": "udzial_transakcji_z_promocja >= 0.5",
+          "w_segmencie_pct": 80.09895282928235,
+          "poza_segmentem_pct": 31.00342831101306,
+          "iloraz": 2.5835514713329153,
+          "w_segmentach_pct": {
+            "9": 89.1294033922429,
+            "7": 14.575981178483586,
+            "1": 0.23063063063063063,
+            "6": 0.0,
+            "8": 80.09895282928235,
+            "5": 0.0,
+            "2": 11.556764106050306,
+            "4": 0.054844606946983544,
+            "3": 100.0,
+            "0": 32.46176615688209
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Typowy członek nie zgłasza zwrotów w analizowanym oknie.",
+          "kolumna": "stopa_zwrotow",
+          "warunek": "stopa_zwrotow == 0.0",
+          "w_segmencie_pct": 96.65673936016908,
+          "poza_segmentem_pct": 73.28972853162642,
+          "iloraz": 1.3188306369351497,
+          "w_segmentach_pct": {
+            "9": 45.66480844502431,
+            "7": 77.57459095283927,
+            "1": 73.2864864864865,
+            "6": 99.91731632412001,
+            "8": 96.65673936016908,
+            "5": 97.41323210412148,
+            "2": 86.45942772387369,
+            "4": 97.91590493601463,
+            "3": 98.09571958206944,
+            "0": 0.0
+          },
+          "obalil_3": false,
+          "obalil_4": true
+        },
+        {
+          "tresc": "Większość segmentu została pozyskana do Club w salonie.",
+          "kolumna": "kanal_pozyskania",
+          "warunek": "kanal_pozyskania == 'salon'",
+          "w_segmencie_pct": 65.40974156979537,
+          "poza_segmentem_pct": 47.76486550870543,
+          "iloraz": 1.3694111953036707,
+          "w_segmentach_pct": {
+            "9": 14.201557743249122,
+            "7": 40.99026842048979,
+            "1": 76.56576576576578,
+            "6": 67.02496259547996,
+            "8": 65.40974156979537,
+            "5": 67.90130151843817,
+            "2": 52.65434769173722,
+            "4": 49.57952468007313,
+            "3": 60.448264239973035,
+            "0": 46.176615688209175
+          },
+          "obalil_3": false,
+          "obalil_4": true
+        }
+      ],
+      "srednie_pokrycie_w_segmentach_pct": {
+        "9": 31.333768236270902,
+        "7": 29.702111479461497,
+        "1": 33.51771771771772,
+        "6": 70.64729506260336,
+        "8": 73.72866429692253,
+        "5": 61.32140274765004,
+        "2": 39.832725624703876,
+        "4": 45.319926873857405,
+        "3": 82.73508594539939,
+        "0": 43.048018418023354
+      },
+      "rozpoznawalnosc": {
+        "wlasny_pct": 73.72866429692253,
+        "najlepszy_inny_segment": 3,
+        "najlepszy_inny_pct": 82.73508594539939,
+        "obalil": true
+      }
+    },
+    {
+      "segment": 5,
+      "nazwa": "Duże koszyki salonowe",
+      "problemy_formatu": [],
+      "twierdzenia": [
+        {
+          "tresc": "Typowy członek segmentu kupuje przede wszystkim w salonie, a nie w e-sklepie.",
+          "kolumna": "udzial_esklepu",
+          "warunek": "udzial_esklepu <= 0.1",
+          "w_segmencie_pct": 75.53145336225596,
+          "poza_segmentem_pct": 45.939654996009736,
+          "iloraz": 1.6441449847374023,
+          "w_segmentach_pct": {
+            "9": 3.8409836713715255,
+            "7": 30.68477524685417,
+            "1": 54.68828828828829,
+            "6": 99.26765887077723,
+            "8": 84.07628014218464,
+            "5": 75.53145336225596,
+            "2": 69.89061244669674,
+            "4": 0.0,
+            "3": 91.94472531176272,
+            "0": 48.3719782930439
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Typowy członek segmentu ma duży udział płytek standard w wartości zakupów.",
+          "kolumna": "udzial_plytki_standard",
+          "warunek": "udzial_plytki_standard >= 0.5",
+          "w_segmencie_pct": 58.47071583514099,
+          "poza_segmentem_pct": 22.528085289242668,
+          "iloraz": 2.5954587389218204,
+          "w_segmentach_pct": {
+            "9": 8.788993002016369,
+            "7": 0.6131251559547998,
+            "1": 16.216216216216218,
+            "6": 52.86636743050634,
+            "8": 54.19348640599482,
+            "5": 58.47071583514099,
+            "2": 1.538841851554292,
+            "4": 33.79341864716636,
+            "3": 51.230198854061335,
+            "0": 30.192402565367537
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Typowy członek segmentu robi niewiele zakupów w oknie, najczęściej około dwóch.",
+          "kolumna": "f_transakcje",
+          "warunek": "f_transakcje <= 2",
+          "w_segmencie_pct": 71.42082429501085,
+          "poza_segmentem_pct": 45.07509873334834,
+          "iloraz": 1.5844851437268377,
+          "w_segmentach_pct": {
+            "9": 24.838888229945045,
+            "7": 24.560653049584715,
+            "1": 3.5999999999999996,
+            "6": 99.36215450035436,
+            "8": 60.64943798635796,
+            "5": 71.42082429501085,
+            "2": 42.99487052716149,
+            "4": 87.35831809872029,
+            "3": 90.09100101112234,
+            "0": 98.32264430192403
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Typowy członek segmentu ma wysoką średnią wartość pojedynczego zakupu.",
+          "kolumna": "aov_netto_pln",
+          "warunek": "aov_netto_pln >= 1000.0",
+          "w_segmencie_pct": 63.56290672451193,
+          "poza_segmentem_pct": 25.697272299412717,
+          "iloraz": 2.4735273839147744,
+          "w_segmentach_pct": {
+            "9": 0.9548096311232357,
+            "7": 5.67497237372117,
+            "1": 1.7621621621621624,
+            "6": 66.276872194661,
+            "8": 49.72139494668076,
+            "5": 63.56290672451193,
+            "2": 84.94530622334837,
+            "4": 2.230347349177331,
+            "3": 57.128412537917086,
+            "0": 27.7503700049334
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Typowy członek segmentu nie korzysta z kodów promocji przy zakupach.",
+          "kolumna": "udzial_transakcji_z_promocja",
+          "warunek": "udzial_transakcji_z_promocja == 0.0",
+          "w_segmencie_pct": 99.71800433839479,
+          "poza_segmentem_pct": 43.267715729808266,
+          "iloraz": 2.304674574481787,
+          "w_segmentach_pct": {
+            "9": 3.09176451982762,
+            "7": 48.180230278401595,
+            "1": 55.29369369369369,
+            "6": 99.98425072840381,
+            "8": 0.05764242482467096,
+            "5": 99.71800433839479,
+            "2": 69.86589209566776,
+            "4": 99.38756855575869,
+            "3": 0.0,
+            "0": 67.24222989639863
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Typowy członek segmentu trafił do Club przez salon.",
+          "kolumna": "kanal_pozyskania",
+          "warunek": "kanal_pozyskania == 'salon'",
+          "w_segmencie_pct": 67.90130151843817,
+          "poza_segmentem_pct": 47.744480140784546,
+          "iloraz": 1.4221811886571398,
+          "w_segmentach_pct": {
+            "9": 14.201557743249122,
+            "7": 40.99026842048979,
+            "1": 76.56576576576578,
+            "6": 67.02496259547996,
+            "8": 65.40974156979537,
+            "5": 67.90130151843817,
+            "2": 52.65434769173722,
+            "4": 49.57952468007313,
+            "3": 60.448264239973035,
+            "0": 46.176615688209175
+          },
+          "obalil_3": false,
+          "obalil_4": true
+        }
+      ],
+      "srednie_pokrycie_w_segmentach_pct": {
+        "9": 9.286166132922153,
+        "7": 25.117337420834374,
+        "1": 34.68768768768769,
+        "6": 80.79704438669712,
+        "8": 52.35133057930637,
+        "5": 72.76753434562545,
+        "2": 53.64831180602764,
+        "4": 45.391529555149305,
+        "3": 58.473766992472754,
+        "0": 53.00937345831278
+      },
+      "rozpoznawalnosc": {
+        "wlasny_pct": 72.76753434562545,
+        "najlepszy_inny_segment": 6,
+        "najlepszy_inny_pct": 80.79704438669712,
+        "obalil": true
+      }
+    },
+    {
+      "segment": 2,
+      "nazwa": "Salonowe koszyki premium",
+      "problemy_formatu": [],
+      "twierdzenia": [
+        {
+          "tresc": "Typowy członek segmentu ma ponad połowę wartości zakupów w płytkach premium.",
+          "kolumna": "udzial_plytki_premium",
+          "warunek": "udzial_plytki_premium > 0.5",
+          "w_segmencie_pct": 59.0383783449725,
+          "poza_segmentem_pct": 1.565731913925203,
+          "iloraz": 37.706568934247855,
+          "w_segmentach_pct": {
+            "9": 1.6921677934606412,
+            "7": 0.010694043417816277,
+            "1": 0.08648648648648649,
+            "6": 0.7047799039294432,
+            "8": 0.24017677010279564,
+            "5": 0.0,
+            "2": 59.0383783449725,
+            "4": 0.41133455210237657,
+            "3": 5.628581058308056,
+            "0": 6.19141588554514
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Typowy członek segmentu kupuje głównie poza e-sklepem.",
+          "kolumna": "udzial_esklepu",
+          "warunek": "udzial_esklepu < 0.2",
+          "w_segmencie_pct": 86.47796798714542,
+          "poza_segmentem_pct": 55.66085923078868,
+          "iloraz": 1.5536585166351569,
+          "w_segmentach_pct": {
+            "9": 5.570711263986084,
+            "7": 49.44925676398246,
+            "1": 80.54414414414414,
+            "6": 99.68501456807623,
+            "8": 90.55144586415602,
+            "5": 88.11279826464208,
+            "2": 86.47796798714542,
+            "4": 0.0,
+            "3": 94.74216380182003,
+            "0": 48.93931919092255
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Typowy członek segmentu ma wysoką średnią wartość jednego zakupu.",
+          "kolumna": "aov_netto_pln",
+          "warunek": "aov_netto_pln >= 1000.0",
+          "w_segmencie_pct": 84.94530622334837,
+          "poza_segmentem_pct": 24.380104685564014,
+          "iloraz": 3.4842059670747156,
+          "w_segmentach_pct": {
+            "9": 0.9548096311232357,
+            "7": 5.67497237372117,
+            "1": 1.7621621621621624,
+            "6": 66.276872194661,
+            "8": 49.72139494668076,
+            "5": 63.56290672451193,
+            "2": 84.94530622334837,
+            "4": 2.230347349177331,
+            "3": 57.128412537917086,
+            "0": 27.7503700049334
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Typowy członek segmentu ma wysoką wartość netto zakupów w oknie po zwrotach.",
+          "kolumna": "m_netto_pln",
+          "warunek": "m_netto_pln >= 4000.0",
+          "w_segmencie_pct": 62.913293368765835,
+          "poza_segmentem_pct": 12.106607327989481,
+          "iloraz": 5.19660807229747,
+          "w_segmentach_pct": {
+            "9": 0.3004783932313288,
+            "7": 4.452286742950843,
+            "1": 39.16036036036036,
+            "6": 5.224820852035593,
+            "8": 20.592756268613698,
+            "5": 28.665943600867678,
+            "2": 62.913293368765835,
+            "4": 0.054844606946983544,
+            "3": 7.751937984496124,
+            "0": 0.0
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Typowy członek segmentu nie korzysta z kodów promocyjnych w zakupach z okna.",
+          "kolumna": "udzial_transakcji_z_promocja",
+          "warunek": "udzial_transakcji_z_promocja == 0.0",
+          "w_segmencie_pct": 69.86589209566776,
+          "poza_segmentem_pct": 46.35547576301616,
+          "iloraz": 1.5071766807624687,
+          "w_segmentach_pct": {
+            "9": 3.09176451982762,
+            "7": 48.180230278401595,
+            "1": 55.29369369369369,
+            "6": 99.98425072840381,
+            "8": 0.05764242482467096,
+            "5": 99.71800433839479,
+            "2": 69.86589209566776,
+            "4": 99.38756855575869,
+            "3": 0.0,
+            "0": 67.24222989639863
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Typowy członek segmentu nie ma karty wykonawcy.",
+          "kolumna": "karta_wykonawcy",
+          "warunek": "karta_wykonawcy == false",
+          "w_segmencie_pct": 99.74043631419566,
+          "poza_segmentem_pct": 89.84954610969227,
+          "iloraz": 1.1100828065667483,
+          "w_segmentach_pct": {
+            "9": 99.77068754200768,
+            "7": 98.25687092289594,
+            "1": 34.5009009009009,
+            "6": 98.60618946373731,
+            "8": 98.37160149870304,
+            "5": 98.15618221258134,
+            "2": 99.74043631419566,
+            "4": 99.07678244972577,
+            "3": 99.30906639703404,
+            "0": 99.72866304884064
+          },
+          "obalil_3": false,
+          "obalil_4": true
+        }
+      ],
+      "srednie_pokrycie_w_segmentach_pct": {
+        "9": 18.563436523939433,
+        "7": 34.33738518756164,
+        "1": 35.224624624624624,
+        "6": 61.74698795180723,
+        "8": 43.2558362955135,
+        "5": 63.03597252349963,
+        "2": 77.16354572234926,
+        "4": 33.526812918951855,
+        "3": 44.09336029659588,
+        "0": 41.641999671106724
+      },
+      "rozpoznawalnosc": {
+        "wlasny_pct": 77.16354572234926,
+        "najlepszy_inny_segment": 5,
+        "najlepszy_inny_pct": 63.03597252349963,
+        "obalil": false
+      }
+    },
+    {
+      "segment": 4,
+      "nazwa": "Rzadcy kupujący online",
+      "problemy_formatu": [],
+      "twierdzenia": [
+        {
+          "tresc": "Typowy członek tego segmentu kupuje prawie wyłącznie w e-sklepie.",
+          "kolumna": "udzial_esklepu",
+          "warunek": "udzial_esklepu >= 0.9",
+          "w_segmencie_pct": 98.6563071297989,
+          "poza_segmentem_pct": 14.846582847233169,
+          "iloraz": 6.645051467057596,
+          "w_segmentach_pct": {
+            "9": 51.334361285731234,
+            "7": 0.2673510854454069,
+            "1": 0.13333333333333333,
+            "6": 0.0,
+            "8": 0.0,
+            "5": 0.0,
+            "2": 0.0,
+            "4": 98.6563071297989,
+            "3": 0.016852039096730706,
+            "0": 49.679329057720764
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Typowy członek robi mało zakupów w badanym oknie.",
+          "kolumna": "f_transakcje",
+          "warunek": "f_transakcje <= 2",
+          "w_segmencie_pct": 87.35831809872029,
+          "poza_segmentem_pct": 45.18957906353461,
+          "iloraz": 1.9331518440545383,
+          "w_segmentach_pct": {
+            "9": 24.838888229945045,
+            "7": 24.560653049584715,
+            "1": 3.5999999999999996,
+            "6": 99.36215450035436,
+            "8": 60.64943798635796,
+            "5": 71.42082429501085,
+            "2": 42.99487052716149,
+            "4": 87.35831809872029,
+            "3": 90.09100101112234,
+            "0": 98.32264430192403
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Typowy członek ma niską średnią wartość jednego zakupu na tle bazy.",
+          "kolumna": "aov_netto_pln",
+          "warunek": "aov_netto_pln <= 350.0",
+          "w_segmencie_pct": 68.54661791590495,
+          "poza_segmentem_pct": 39.727356928898,
+          "iloraz": 1.7254260845639995,
+          "w_segmentach_pct": {
+            "9": 80.41552998853437,
+            "7": 33.771789113463804,
+            "1": 82.97297297297297,
+            "6": 4.563351444995669,
+            "8": 5.9083485445287725,
+            "5": 4.398047722342733,
+            "2": 2.4782151906557073,
+            "4": 68.54661791590495,
+            "3": 8.982136838557466,
+            "0": 47.705969412925505
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Typowy członek nie korzysta z kodów promocji w swoich zakupach.",
+          "kolumna": "udzial_transakcji_z_promocja",
+          "warunek": "udzial_transakcji_z_promocja == 0.0",
+          "w_segmencie_pct": 99.38756855575869,
+          "poza_segmentem_pct": 45.37137395554154,
+          "iloraz": 2.1905346894089317,
+          "w_segmentach_pct": {
+            "9": 3.09176451982762,
+            "7": 48.180230278401595,
+            "1": 55.29369369369369,
+            "6": 99.98425072840381,
+            "8": 0.05764242482467096,
+            "5": 99.71800433839479,
+            "2": 69.86589209566776,
+            "4": 99.38756855575869,
+            "3": 0.0,
+            "0": 67.24222989639863
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Typowy członek nie zwraca zakupów w badanym oknie.",
+          "kolumna": "stopa_zwrotow",
+          "warunek": "stopa_zwrotow == 0.0",
+          "w_segmencie_pct": 97.91590493601463,
+          "poza_segmentem_pct": 74.35903752167744,
+          "iloraz": 1.3167989823358028,
+          "w_segmentach_pct": {
+            "9": 45.66480844502431,
+            "7": 77.57459095283927,
+            "1": 73.2864864864865,
+            "6": 99.91731632412001,
+            "8": 96.65673936016908,
+            "5": 97.41323210412148,
+            "2": 86.45942772387369,
+            "4": 97.91590493601463,
+            "3": 98.09571958206944,
+            "0": 0.0
+          },
+          "obalil_3": false,
+          "obalil_4": true
+        },
+        {
+          "tresc": "Typowy członek nie ma karty wykonawcy.",
+          "kolumna": "karta_wykonawcy",
+          "warunek": "karta_wykonawcy == false",
+          "w_segmencie_pct": 99.07678244972577,
+          "poza_segmentem_pct": 90.14070629039887,
+          "iloraz": 1.0991347475194868,
+          "w_segmentach_pct": {
+            "9": 99.77068754200768,
+            "7": 98.25687092289594,
+            "1": 34.5009009009009,
+            "6": 98.60618946373731,
+            "8": 98.37160149870304,
+            "5": 98.15618221258134,
+            "2": 99.74043631419566,
+            "4": 99.07678244972577,
+            "3": 99.30906639703404,
+            "0": 99.72866304884064
+          },
+          "obalil_3": false,
+          "obalil_4": true
+        }
+      ],
+      "srednie_pokrycie_w_segmentach_pct": {
+        "9": 50.85267333517837,
+        "7": 47.101914233771794,
+        "1": 41.63123123123123,
+        "6": 67.07221041026853,
+        "8": 43.60729496909726,
+        "5": 61.85104844540853,
+        "2": 50.256473641925716,
+        "4": 91.8235831809872,
+        "3": 49.415795977980004,
+        "0": 60.44647261963493
+      },
+      "rozpoznawalnosc": {
+        "wlasny_pct": 91.8235831809872,
+        "najlepszy_inny_segment": 6,
+        "najlepszy_inny_pct": 67.07221041026853,
+        "obalil": false
+      }
+    },
+    {
+      "segment": 3,
+      "nazwa": "Promocyjne koszyki salonowe",
+      "problemy_formatu": [],
+      "twierdzenia": [
+        {
+          "tresc": "Typowy członek kupuje prawie wyłącznie poza e-sklepem.",
+          "kolumna": "udzial_esklepu",
+          "warunek": "udzial_esklepu == 0.0",
+          "w_segmencie_pct": 90.73137849679811,
+          "poza_segmentem_pct": 37.50516871652355,
+          "iloraz": 2.419169986477753,
+          "w_segmentach_pct": {
+            "9": 3.295378167872534,
+            "7": 19.352653905108188,
+            "1": 23.282882882882884,
+            "6": 98.97236002834869,
+            "8": 77.89893361514075,
+            "5": 64.60412147505423,
+            "2": 42.42630245349484,
+            "4": 0.0,
+            "3": 90.73137849679811,
+            "0": 48.1253083374445
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Typowy członek używa kodu promocji przy wszystkich zakupach w oknie.",
+          "kolumna": "udzial_transakcji_z_promocja",
+          "warunek": "udzial_transakcji_z_promocja == 1.0",
+          "w_segmencie_pct": 99.88203572632288,
+          "poza_segmentem_pct": 9.278687578732775,
+          "iloraz": 10.764672792223072,
+          "w_segmentach_pct": {
+            "9": 35.061084094413474,
+            "7": 0.1425872455708837,
+            "1": 0.0,
+            "6": 0.0,
+            "8": 0.3698722259583053,
+            "5": 0.0,
+            "2": 0.11124157963043074,
+            "4": 0.0,
+            "3": 99.88203572632288,
+            "0": 26.369018253576716
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Typowy członek robi mało zakupów w oknie.",
+          "kolumna": "f_transakcje",
+          "warunek": "f_transakcje <= 2",
+          "w_segmencie_pct": 90.09100101112234,
+          "poza_segmentem_pct": 46.126587877797114,
+          "iloraz": 1.9531251964658622,
+          "w_segmentach_pct": {
+            "9": 24.838888229945045,
+            "7": 24.560653049584715,
+            "1": 3.5999999999999996,
+            "6": 99.36215450035436,
+            "8": 60.64943798635796,
+            "5": 71.42082429501085,
+            "2": 42.99487052716149,
+            "4": 87.35831809872029,
+            "3": 90.09100101112234,
+            "0": 98.32264430192403
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "W koszyku typowego członka dominują płytki standard.",
+          "kolumna": "udzial_plytki_standard",
+          "warunek": "udzial_plytki_standard >= 0.5",
+          "w_segmencie_pct": 51.230198854061335,
+          "poza_segmentem_pct": 24.895904453269996,
+          "iloraz": 2.057776167570904,
+          "w_segmentach_pct": {
+            "9": 8.788993002016369,
+            "7": 0.6131251559547998,
+            "1": 16.216216216216218,
+            "6": 52.86636743050634,
+            "8": 54.19348640599482,
+            "5": 58.47071583514099,
+            "2": 1.538841851554292,
+            "4": 33.79341864716636,
+            "3": 51.230198854061335,
+            "0": 30.192402565367537
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Typowy członek nie ma zwrotów w oknie.",
+          "kolumna": "stopa_zwrotow",
+          "warunek": "stopa_zwrotow == 0.0",
+          "w_segmencie_pct": 98.09571958206944,
+          "poza_segmentem_pct": 74.92090661691877,
+          "iloraz": 1.3093237123203376,
+          "w_segmentach_pct": {
+            "9": 45.66480844502431,
+            "7": 77.57459095283927,
+            "1": 73.2864864864865,
+            "6": 99.91731632412001,
+            "8": 96.65673936016908,
+            "5": 97.41323210412148,
+            "2": 86.45942772387369,
+            "4": 97.91590493601463,
+            "3": 98.09571958206944,
+            "0": 0.0
+          },
+          "obalil_3": false,
+          "obalil_4": true
+        },
+        {
+          "tresc": "Typowy członek nie ma karty wykonawcy.",
+          "kolumna": "karta_wykonawcy",
+          "warunek": "karta_wykonawcy == false",
+          "w_segmencie_pct": 99.30906639703404,
+          "poza_segmentem_pct": 90.34916483157195,
+          "iloraz": 1.0991697220684336,
+          "w_segmentach_pct": {
+            "9": 99.77068754200768,
+            "7": 98.25687092289594,
+            "1": 34.5009009009009,
+            "6": 98.60618946373731,
+            "8": 98.37160149870304,
+            "5": 98.15618221258134,
+            "2": 99.74043631419566,
+            "4": 99.07678244972577,
+            "3": 99.30906639703404,
+            "0": 99.72866304884064
+          },
+          "obalil_3": false,
+          "obalil_4": true
+        }
+      ],
+      "srednie_pokrycie_w_segmentach_pct": {
+        "9": 36.23663991354657,
+        "7": 36.75008020532564,
+        "1": 25.147747747747747,
+        "6": 74.95406462451112,
+        "8": 64.69001184872066,
+        "5": 65.01084598698482,
+        "2": 45.54518674165174,
+        "4": 53.0240706886045,
+        "3": 88.22323334456803,
+        "0": 50.456339417858906
+      },
+      "rozpoznawalnosc": {
+        "wlasny_pct": 88.22323334456803,
+        "najlepszy_inny_segment": 6,
+        "najlepszy_inny_pct": 74.95406462451112,
+        "obalil": false
+      }
+    },
+    {
+      "segment": 0,
+      "nazwa": "Zwroty po zakupie",
+      "problemy_formatu": [],
+      "twierdzenia": [
+        {
+          "tresc": "Typowy członek segmentu zwrócił całą wartość zakupów z okna.",
+          "kolumna": "stopa_zwrotow",
+          "warunek": "stopa_zwrotow == 1.0",
+          "w_segmencie_pct": 99.95066600888012,
+          "poza_segmentem_pct": 0.0,
+          "iloraz": Infinity,
+          "w_segmentach_pct": {
+            "9": 0.0,
+            "7": 0.0,
+            "1": 0.0,
+            "6": 0.0,
+            "8": 0.0,
+            "5": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "3": 0.0,
+            "0": 99.95066600888012
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Po odjęciu zwrotów typowy członek nie zostawia wartości netto zakupów w oknie.",
+          "kolumna": "m_netto_pln",
+          "warunek": "m_netto_pln == 0.0",
+          "w_segmencie_pct": 99.95066600888012,
+          "poza_segmentem_pct": 0.0,
+          "iloraz": Infinity,
+          "w_segmentach_pct": {
+            "9": 0.0,
+            "7": 0.0,
+            "1": 0.0,
+            "6": 0.0,
+            "8": 0.0,
+            "5": 0.0,
+            "2": 0.0,
+            "4": 0.0,
+            "3": 0.0,
+            "0": 99.95066600888012
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Typowy członek zrobił tylko jeden zakup w badanym oknie.",
+          "kolumna": "f_transakcje",
+          "warunek": "f_transakcje <= 1",
+          "w_segmencie_pct": 88.01184015786878,
+          "poza_segmentem_pct": 21.123404904175125,
+          "iloraz": 4.166555560390403,
+          "w_segmentach_pct": {
+            "9": 8.854228442652119,
+            "7": 4.074430542188001,
+            "1": 1.6396396396396395,
+            "6": 96.9367666745413,
+            "8": 0.019214141608223653,
+            "5": 0.0596529284164859,
+            "2": 12.879302886100982,
+            "4": 59.588665447897625,
+            "3": 62.15032018874284,
+            "0": 88.01184015786878
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "Zakup typowego członka jest dawny na tle całej bazy z segmentem.",
+          "kolumna": "r_dni",
+          "warunek": "r_dni >= 300",
+          "w_segmencie_pct": 56.53675382338431,
+          "poza_segmentem_pct": 32.052015133754566,
+          "iloraz": 1.7639063749175763,
+          "w_segmentach_pct": {
+            "9": 23.08939232198632,
+            "7": 21.897836238548464,
+            "1": 15.672072072072071,
+            "6": 55.99259784234979,
+            "8": 27.97579018157364,
+            "5": 54.3709327548807,
+            "2": 30.443112292194552,
+            "4": 45.75868372943327,
+            "3": 44.674755645433095,
+            "0": 56.53675382338431
+          },
+          "obalil_3": false,
+          "obalil_4": false
+        },
+        {
+          "tresc": "W koszyku typowego członka ważną część stanowią płytki standard.",
+          "kolumna": "udzial_plytki_standard",
+          "warunek": "udzial_plytki_standard >= 0.3",
+          "w_segmencie_pct": 41.489886531820424,
+          "poza_segmentem_pct": 44.33532511841115,
+          "iloraz": 0.9358200581817974,
+          "w_segmentach_pct": {
+            "9": 19.9383228561262,
+            "7": 5.347021708908138,
+            "1": 57.65045045045045,
+            "6": 73.74202693125443,
+            "8": 80.67537707752906,
+            "5": 85.80802603036877,
+            "2": 10.994376120140906,
+            "4": 45.59414990859232,
+            "3": 71.38523761375126,
+            "0": 41.489886531820424
+          },
+          "obalil_3": true,
+          "obalil_4": true
+        },
+        {
+          "tresc": "Typowy członek nie ma karty wykonawcy.",
+          "kolumna": "karta_wykonawcy",
+          "warunek": "karta_wykonawcy == false",
+          "w_segmencie_pct": 99.72866304884064,
+          "poza_segmentem_pct": 90.42132448942638,
+          "iloraz": 1.1029330040448881,
+          "w_segmentach_pct": {
+            "9": 99.77068754200768,
+            "7": 98.25687092289594,
+            "1": 34.5009009009009,
+            "6": 98.60618946373731,
+            "8": 98.37160149870304,
+            "5": 98.15618221258134,
+            "2": 99.74043631419566,
+            "4": 99.07678244972577,
+            "3": 99.30906639703404,
+            "0": 99.72866304884064
+          },
+          "obalil_3": false,
+          "obalil_4": true
+        }
+      ],
+      "srednie_pokrycie_w_segmentach_pct": {
+        "9": 25.275438527128717,
+        "7": 21.596026568756756,
+        "1": 18.243843843843845,
+        "6": 54.212930151980466,
+        "8": 34.506997149902325,
+        "5": 39.73246565437455,
+        "2": 25.676204602105347,
+        "4": 41.66971358927483,
+        "3": 46.253229974160206,
+        "0": 80.94474592994574
+      },
+      "rozpoznawalnosc": {
+        "wlasny_pct": 80.94474592994574,
+        "najlepszy_inny_segment": 6,
+        "najlepszy_inny_pct": 54.212930151980466,
+        "obalil": false
+      }
+    }
+  ]
+}
