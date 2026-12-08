@@ -1,0 +1,1077 @@
+{
+ "przygotowanie": {
+  "chwila_stanu": "2026-04-01 00:00:00",
+  "zdarzenia_od_do": [
+   "2026-04-01 00:00:00",
+   "2026-04-08 00:00:00"
+  ],
+  "rozruch": {
+   "poczatek": "2026-04-01 00:00:00",
+   "historia": 1247123,
+   "platnosci": 951,
+   "weryfikacje": 28756,
+   "sekundy": 42.2
+  },
+  "migawka_grafu": {
+   "konta": 42830,
+   "obiekty": 45716
+  },
+  "zapytania": 12469,
+  "zapytania_z_r05_r14": 7,
+  "zapytania_awaryjne": 14
+ },
+ "p1_paczki_1proces": {
+  "ustawienia": {
+   "uzytkownicy": 50,
+   "czas": "2m",
+   "sekundy": 120,
+   "opoznienie_ms": 0,
+   "zapytania": "/Users/maciejsobczak/projects/imprv-materials/ai-2030--G4--glazurex/dev/obciazenie/dane/zapytania.jsonl",
+   "procesy": 1,
+   "watki": 8,
+   "pomijaj_spoznione": false,
+   "profil": "paczki"
+  },
+  "zapytania": 6000,
+  "bledy_http": 0,
+  "czas_trwania_s": 119.0,
+  "zapytan_na_sekunde": 50.41,
+  "klient_ms": {
+   "p50": 137.86,
+   "p90": 180.0,
+   "p95": 193.88,
+   "p99": 225.38,
+   "max": 295.05,
+   "srednia": 141.33
+  },
+  "serwer_ms": {
+   "p50": 112.34,
+   "p90": 148.99,
+   "p95": 164.63,
+   "p99": 196.4,
+   "max": 234.25,
+   "srednia": 113.98
+  },
+  "zrodlo": {
+   "reguly_r05_r14": 4986,
+   "model": 1014
+  },
+  "decyzja": {
+   "kolejka": 5002,
+   "przepusc": 993,
+   "blokada": 5
+  },
+  "do_kolejki": 5006,
+  "awaryjne_pct": 83.1,
+  "etapy_ms_p50_p99": {
+   "cechy_ms": [
+    3.67,
+    19.75
+   ],
+   "model_ms": [
+    53.14,
+    82.65
+   ],
+   "decyzja_ms": [
+    0.0,
+    3.19
+   ],
+   "powody_ms": [
+    0.02,
+    0.04
+   ]
+  },
+  "awaryjne": {
+   "z_r05_r14": 4,
+   "blokada_przy_r05_r14": 4,
+   "blokada_bez_r05_r14": 0,
+   "bez_do_kolejki": 0
+  },
+  "locust": {
+   "zapytania": 6000,
+   "bledy": 0,
+   "p50_ms": 140.0,
+   "p99_ms": 230.0,
+   "zapytan_na_sekunde": 50.33
+  },
+  "locust_kod_wyjscia": 0,
+  "zapytania_w_czesciach_sekundy": [
+   5811,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   189
+  ]
+ },
+ "p1_awaryjny": {
+  "ustawienia": {
+   "uzytkownicy": 10,
+   "czas": "30s",
+   "sekundy": 30,
+   "opoznienie_ms": 150,
+   "zapytania": "/Users/maciejsobczak/projects/imprv-materials/ai-2030--G4--glazurex/dev/obciazenie/dane/zapytania_awaryjne.jsonl",
+   "procesy": 1,
+   "watki": 8,
+   "pomijaj_spoznione": false,
+   "profil": "paczki"
+  },
+  "zapytania": 300,
+  "bledy_http": 0,
+  "czas_trwania_s": 29.0,
+  "zapytan_na_sekunde": 10.34,
+  "klient_ms": {
+   "p50": 105.95,
+   "p90": 108.24,
+   "p95": 108.7,
+   "p99": 110.87,
+   "max": 115.6,
+   "srednia": 105.97
+  },
+  "serwer_ms": {
+   "p50": 97.75,
+   "p90": 98.97,
+   "p95": 99.25,
+   "p99": 99.74,
+   "max": 99.92,
+   "srednia": 97.66
+  },
+  "zrodlo": {
+   "reguly_r05_r14": 300
+  },
+  "decyzja": {
+   "blokada": 150,
+   "kolejka": 150
+  },
+  "do_kolejki": 300,
+  "awaryjne_pct": 100.0,
+  "awaryjne": {
+   "z_r05_r14": 150,
+   "blokada_przy_r05_r14": 150,
+   "blokada_bez_r05_r14": 0,
+   "bez_do_kolejki": 0
+  },
+  "locust": {
+   "zapytania": 300,
+   "bledy": 0,
+   "p50_ms": 110.0,
+   "p99_ms": 110.0,
+   "zapytan_na_sekunde": 10.3
+  },
+  "locust_kod_wyjscia": 0,
+  "zapytania_w_czesciach_sekundy": [
+   299,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ]
+ },
+ "sprawdziany": {
+  "p1_paczki_1proces": {
+   "L1": {
+    "p99_ms": 225.38,
+    "prog": 100.0,
+    "obalil": true,
+    "werdykt": "obalił"
+   },
+   "L2": {
+    "zapytania": 6000,
+    "bledy_http": 0,
+    "obalil": false,
+    "werdykt": "nie obalił"
+   },
+   "L3": {
+    "awaryjne_pct": 83.1,
+    "obalil": true,
+    "werdykt": "obalił"
+   }
+  },
+  "p1_awaryjny": {
+   "L4": {
+    "zapytania": 300,
+    "z_modelu": 0,
+    "z_r05_r14": 150,
+    "blokada_bez_r05_r14": 0,
+    "bez_blokady_mimo_r05_r14": 0,
+    "bez_do_kolejki": 0,
+    "p99_ms": 110.87,
+    "obalil": false,
+    "werdykt": "nie obalił"
+   }
+  },
+  "p2_rownomierny_1proces": {
+   "L1": {
+    "p99_ms": 169.34,
+    "prog": 100.0,
+    "obalil": true,
+    "werdykt": "obalił"
+   },
+   "L2": {
+    "zapytania": 6000,
+    "bledy_http": 0,
+    "obalil": false,
+    "werdykt": "nie obalił"
+   },
+   "L3": {
+    "awaryjne_pct": 71.3,
+    "obalil": true,
+    "werdykt": "obalił"
+   }
+  },
+  "p2_rownomierny_4procesy": {
+   "L1": {
+    "p99_ms": 136.1,
+    "prog": 100.0,
+    "obalil": true,
+    "werdykt": "obalił"
+   },
+   "L2": {
+    "zapytania": 6000,
+    "bledy_http": 0,
+    "obalil": false,
+    "werdykt": "nie obalił"
+   },
+   "L3": {
+    "awaryjne_pct": 33.6,
+    "obalil": true,
+    "werdykt": "obalił"
+   }
+  },
+  "p2_paczki_4procesy": {
+   "L1": {
+    "p99_ms": 156.95,
+    "prog": 100.0,
+    "obalil": true,
+    "werdykt": "obalił"
+   },
+   "L2": {
+    "zapytania": 6000,
+    "bledy_http": 0,
+    "obalil": false,
+    "werdykt": "nie obalił"
+   },
+   "L3": {
+    "awaryjne_pct": 48.65,
+    "obalil": true,
+    "werdykt": "obalił"
+   }
+  },
+  "p2_awaryjny": {
+   "L4": {
+    "zapytania": 300,
+    "z_modelu": 0,
+    "z_r05_r14": 150,
+    "blokada_bez_r05_r14": 0,
+    "bez_blokady_mimo_r05_r14": 0,
+    "bez_do_kolejki": 0,
+    "p99_ms": 142.74,
+    "obalil": true,
+    "werdykt": "obalił"
+   }
+  },
+  "p3_rownomierny_1proces": {
+   "L1": {
+    "p99_ms": 20.21,
+    "prog": 100.0,
+    "obalil": false,
+    "werdykt": "nie obalił"
+   },
+   "L2": {
+    "zapytania": 5892,
+    "bledy_http": 0,
+    "obalil": false,
+    "werdykt": "nie obalił"
+   },
+   "L3": {
+    "awaryjne_pct": 0.0,
+    "obalil": false,
+    "werdykt": "nie obalił"
+   }
+  },
+  "p3_rownomierny_4procesy": {
+   "L1": {
+    "p99_ms": 18.85,
+    "prog": 100.0,
+    "obalil": false,
+    "werdykt": "nie obalił"
+   },
+   "L2": {
+    "zapytania": 5892,
+    "bledy_http": 0,
+    "obalil": false,
+    "werdykt": "nie obalił"
+   },
+   "L3": {
+    "awaryjne_pct": 0.0,
+    "obalil": false,
+    "werdykt": "nie obalił"
+   }
+  },
+  "p3_paczki_8procesow": {
+   "L1": {
+    "p99_ms": 143.5,
+    "prog": 100.0,
+    "obalil": true,
+    "werdykt": "obalił"
+   },
+   "L2": {
+    "zapytania": 5900,
+    "bledy_http": 0,
+    "obalil": false,
+    "werdykt": "nie obalił"
+   },
+   "L3": {
+    "awaryjne_pct": 17.932,
+    "obalil": true,
+    "werdykt": "obalił"
+   }
+  },
+  "p3_awaryjny": {
+   "L4": {
+    "zapytania": 279,
+    "z_modelu": 0,
+    "z_r05_r14": 140,
+    "blokada_bez_r05_r14": 0,
+    "bez_blokady_mimo_r05_r14": 0,
+    "bez_do_kolejki": 0,
+    "p99_ms": 109.12,
+    "obalil": false,
+    "werdykt": "nie obalił"
+   }
+  }
+ },
+ "p2_rownomierny_1proces": {
+  "ustawienia": {
+   "uzytkownicy": 50,
+   "czas": "2m",
+   "sekundy": 120,
+   "opoznienie_ms": 0,
+   "zapytania": "/Users/maciejsobczak/projects/imprv-materials/ai-2030--G4--glazurex/dev/obciazenie/dane/zapytania.jsonl",
+   "watki": 2,
+   "pomijaj_spoznione": true,
+   "procesy": 1,
+   "profil": "rownomierny"
+  },
+  "zapytania": 6000,
+  "bledy_http": 0,
+  "czas_trwania_s": 119.0,
+  "zapytan_na_sekunde": 50.42,
+  "klient_ms": {
+   "p50": 113.01,
+   "p90": 130.39,
+   "p95": 141.89,
+   "p99": 169.34,
+   "max": 183.76,
+   "srednia": 107.17
+  },
+  "serwer_ms": {
+   "p50": 98.32,
+   "p90": 103.52,
+   "p95": 106.79,
+   "p99": 122.12,
+   "max": 147.67,
+   "srednia": 87.71
+  },
+  "zrodlo": {
+   "reguly_r05_r14": 4278,
+   "model": 1722
+  },
+  "decyzja": {
+   "kolejka": 4296,
+   "przepusc": 1699,
+   "blokada": 5
+  },
+  "do_kolejki": 4300,
+  "awaryjne_pct": 71.3,
+  "etapy_ms_p50_p99": {
+   "cechy_ms": [
+    1.35,
+    6.77
+   ],
+   "model_ms": [
+    10.62,
+    23.16
+   ],
+   "decyzja_ms": [
+    0.0,
+    0.53
+   ],
+   "powody_ms": [
+    0.02,
+    0.04
+   ]
+  },
+  "awaryjne": {
+   "z_r05_r14": 4,
+   "blokada_przy_r05_r14": 4,
+   "blokada_bez_r05_r14": 0,
+   "bez_do_kolejki": 0
+  },
+  "locust": {
+   "zapytania": 6000,
+   "bledy": 0,
+   "p50_ms": 110.0,
+   "p99_ms": 170.0,
+   "zapytan_na_sekunde": 50.36
+  },
+  "locust_kod_wyjscia": 0,
+  "zapytania_w_czesciach_sekundy": [
+   1045,
+   6,
+   5,
+   6,
+   5,
+   8,
+   6,
+   3,
+   3,
+   4913
+  ]
+ },
+ "p2_rownomierny_4procesy": {
+  "ustawienia": {
+   "uzytkownicy": 50,
+   "czas": "2m",
+   "sekundy": 120,
+   "opoznienie_ms": 0,
+   "zapytania": "/Users/maciejsobczak/projects/imprv-materials/ai-2030--G4--glazurex/dev/obciazenie/dane/zapytania.jsonl",
+   "watki": 2,
+   "pomijaj_spoznione": true,
+   "procesy": 4,
+   "profil": "rownomierny"
+  },
+  "zapytania": 6000,
+  "bledy_http": 0,
+  "czas_trwania_s": 119.0,
+  "zapytan_na_sekunde": 50.42,
+  "klient_ms": {
+   "p50": 90.33,
+   "p90": 123.2,
+   "p95": 128.07,
+   "p99": 136.1,
+   "max": 166.65,
+   "srednia": 85.6
+  },
+  "serwer_ms": {
+   "p50": 69.88,
+   "p90": 99.8,
+   "p95": 101.22,
+   "p99": 105.91,
+   "max": 111.16,
+   "srednia": 66.79
+  },
+  "zrodlo": {
+   "model": 3984,
+   "reguly_r05_r14": 2016
+  },
+  "decyzja": {
+   "przepusc": 3925,
+   "kolejka": 2069,
+   "blokada": 6
+  },
+  "do_kolejki": 2070,
+  "awaryjne_pct": 33.6,
+  "etapy_ms_p50_p99": {
+   "cechy_ms": [
+    1.51,
+    8.29
+   ],
+   "model_ms": [
+    12.36,
+    28.17
+   ],
+   "decyzja_ms": [
+    0.0,
+    0.59
+   ],
+   "powody_ms": [
+    0.02,
+    0.05
+   ]
+  },
+  "awaryjne": {
+   "z_r05_r14": 1,
+   "blokada_przy_r05_r14": 1,
+   "blokada_bez_r05_r14": 0,
+   "bez_do_kolejki": 0
+  },
+  "locust": {
+   "zapytania": 6000,
+   "bledy": 0,
+   "p50_ms": 90.0,
+   "p99_ms": 140.0,
+   "zapytan_na_sekunde": 50.36
+  },
+  "locust_kod_wyjscia": 0,
+  "zapytania_w_czesciach_sekundy": [
+   609,
+   4,
+   5,
+   6,
+   5,
+   8,
+   7,
+   2,
+   3,
+   5351
+  ]
+ },
+ "p2_paczki_4procesy": {
+  "ustawienia": {
+   "uzytkownicy": 50,
+   "czas": "2m",
+   "sekundy": 120,
+   "opoznienie_ms": 0,
+   "zapytania": "/Users/maciejsobczak/projects/imprv-materials/ai-2030--G4--glazurex/dev/obciazenie/dane/zapytania.jsonl",
+   "watki": 2,
+   "pomijaj_spoznione": true,
+   "procesy": 4,
+   "profil": "paczki"
+  },
+  "zapytania": 6000,
+  "bledy_http": 0,
+  "czas_trwania_s": 119.0,
+  "zapytan_na_sekunde": 50.41,
+  "klient_ms": {
+   "p50": 110.04,
+   "p90": 132.05,
+   "p95": 136.99,
+   "p99": 156.95,
+   "max": 180.88,
+   "srednia": 94.06
+  },
+  "serwer_ms": {
+   "p50": 91.94,
+   "p90": 101.92,
+   "p95": 104.03,
+   "p99": 109.78,
+   "max": 123.78,
+   "srednia": 71.72
+  },
+  "zrodlo": {
+   "model": 3081,
+   "reguly_r05_r14": 2919
+  },
+  "decyzja": {
+   "przepusc": 3043,
+   "kolejka": 2952,
+   "blokada": 5
+  },
+  "do_kolejki": 2955,
+  "awaryjne_pct": 48.65,
+  "etapy_ms_p50_p99": {
+   "cechy_ms": [
+    1.59,
+    8.47
+   ],
+   "model_ms": [
+    12.06,
+    28.18
+   ],
+   "decyzja_ms": [
+    0.0,
+    0.55
+   ],
+   "powody_ms": [
+    0.02,
+    0.05
+   ]
+  },
+  "awaryjne": {
+   "z_r05_r14": 3,
+   "blokada_przy_r05_r14": 3,
+   "blokada_bez_r05_r14": 0,
+   "bez_do_kolejki": 0
+  },
+  "locust": {
+   "zapytania": 6000,
+   "bledy": 0,
+   "p50_ms": 110.0,
+   "p99_ms": 160.0,
+   "zapytan_na_sekunde": 50.36
+  },
+  "locust_kod_wyjscia": 0,
+  "zapytania_w_czesciach_sekundy": [
+   5819,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   181
+  ]
+ },
+ "p2_awaryjny": {
+  "ustawienia": {
+   "uzytkownicy": 10,
+   "czas": "30s",
+   "sekundy": 30,
+   "opoznienie_ms": 150,
+   "zapytania": "/Users/maciejsobczak/projects/imprv-materials/ai-2030--G4--glazurex/dev/obciazenie/dane/zapytania_awaryjne.jsonl",
+   "watki": 2,
+   "pomijaj_spoznione": true,
+   "procesy": 4,
+   "profil": "paczki"
+  },
+  "zapytania": 300,
+  "bledy_http": 0,
+  "czas_trwania_s": 29.0,
+  "zapytan_na_sekunde": 10.34,
+  "klient_ms": {
+   "p50": 103.8,
+   "p90": 112.64,
+   "p95": 114.49,
+   "p99": 142.74,
+   "max": 150.56,
+   "srednia": 105.82
+  },
+  "serwer_ms": {
+   "p50": 97.1,
+   "p90": 100.62,
+   "p95": 101.95,
+   "p99": 105.39,
+   "max": 105.53,
+   "srednia": 97.69
+  },
+  "zrodlo": {
+   "reguly_r05_r14": 300
+  },
+  "decyzja": {
+   "kolejka": 150,
+   "blokada": 150
+  },
+  "do_kolejki": 300,
+  "awaryjne_pct": 100.0,
+  "awaryjne": {
+   "z_r05_r14": 150,
+   "blokada_przy_r05_r14": 150,
+   "blokada_bez_r05_r14": 0,
+   "bez_do_kolejki": 0
+  },
+  "locust": {
+   "zapytania": 300,
+   "bledy": 0,
+   "p50_ms": 100.0,
+   "p99_ms": 140.0,
+   "zapytan_na_sekunde": 10.3
+  },
+  "locust_kod_wyjscia": 0,
+  "zapytania_w_czesciach_sekundy": [
+   298,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2
+  ]
+ },
+ "p3_rownomierny_1proces": {
+  "ustawienia": {
+   "uzytkownicy": 50,
+   "czas": "2m",
+   "sekundy": 120,
+   "opoznienie_ms": 0,
+   "zapytania": "/Users/maciejsobczak/projects/imprv-materials/ai-2030--G4--glazurex/dev/obciazenie/dane/zapytania.jsonl",
+   "watki": 2,
+   "pomijaj_spoznione": true,
+   "procesy": 1,
+   "profil": "rownomierny",
+   "takt": "staly"
+  },
+  "zapytania": 5892,
+  "bledy_http": 0,
+  "czas_trwania_s": 117.8,
+  "zapytan_na_sekunde": 50.01,
+  "klient_ms": {
+   "p50": 8.91,
+   "p90": 10.47,
+   "p95": 12.1,
+   "p99": 20.21,
+   "max": 62.29,
+   "srednia": 9.34
+  },
+  "serwer_ms": {
+   "p50": 7.94,
+   "p90": 9.12,
+   "p95": 10.18,
+   "p99": 16.09,
+   "max": 61.12,
+   "srednia": 8.2
+  },
+  "zrodlo": {
+   "model": 5892
+  },
+  "decyzja": {
+   "przepusc": 5814,
+   "kolejka": 72,
+   "blokada": 6
+  },
+  "do_kolejki": 72,
+  "awaryjne_pct": 0.0,
+  "zapytania_w_czesciach_sekundy": [
+   585,
+   589,
+   585,
+   591,
+   584,
+   602,
+   573,
+   606,
+   576,
+   601
+  ],
+  "etapy_ms_p50_p99": {
+   "cechy_ms": [
+    0.72,
+    2.34
+   ],
+   "model_ms": [
+    6.97,
+    13.76
+   ],
+   "decyzja_ms": [
+    0.0,
+    0.31
+   ],
+   "powody_ms": [
+    0.02,
+    0.04
+   ]
+  },
+  "locust": {
+   "zapytania": 5892,
+   "bledy": 0,
+   "p50_ms": 9.0,
+   "p99_ms": 20.0,
+   "zapytan_na_sekunde": 49.17
+  },
+  "locust_kod_wyjscia": 0
+ },
+ "p3_rownomierny_4procesy": {
+  "ustawienia": {
+   "uzytkownicy": 50,
+   "czas": "2m",
+   "sekundy": 120,
+   "opoznienie_ms": 0,
+   "zapytania": "/Users/maciejsobczak/projects/imprv-materials/ai-2030--G4--glazurex/dev/obciazenie/dane/zapytania.jsonl",
+   "watki": 2,
+   "pomijaj_spoznione": true,
+   "procesy": 4,
+   "profil": "rownomierny",
+   "takt": "staly"
+  },
+  "zapytania": 5892,
+  "bledy_http": 0,
+  "czas_trwania_s": 117.8,
+  "zapytan_na_sekunde": 50.01,
+  "klient_ms": {
+   "p50": 9.15,
+   "p90": 10.72,
+   "p95": 11.92,
+   "p99": 18.85,
+   "max": 46.97,
+   "srednia": 9.5
+  },
+  "serwer_ms": {
+   "p50": 8.14,
+   "p90": 9.33,
+   "p95": 10.08,
+   "p99": 15.22,
+   "max": 45.65,
+   "srednia": 8.34
+  },
+  "zrodlo": {
+   "model": 5892
+  },
+  "decyzja": {
+   "przepusc": 5814,
+   "kolejka": 72,
+   "blokada": 6
+  },
+  "do_kolejki": 72,
+  "awaryjne_pct": 0.0,
+  "zapytania_w_czesciach_sekundy": [
+   576,
+   598,
+   592,
+   590,
+   581,
+   596,
+   579,
+   602,
+   580,
+   598
+  ],
+  "etapy_ms_p50_p99": {
+   "cechy_ms": [
+    0.8,
+    2.29
+   ],
+   "model_ms": [
+    7.05,
+    12.96
+   ],
+   "decyzja_ms": [
+    0.0,
+    0.31
+   ],
+   "powody_ms": [
+    0.02,
+    0.04
+   ]
+  },
+  "locust": {
+   "zapytania": 5892,
+   "bledy": 0,
+   "p50_ms": 9.0,
+   "p99_ms": 19.0,
+   "zapytan_na_sekunde": 49.17
+  },
+  "locust_kod_wyjscia": 0
+ },
+ "p3_paczki_8procesow": {
+  "ustawienia": {
+   "uzytkownicy": 50,
+   "czas": "2m",
+   "sekundy": 120,
+   "opoznienie_ms": 0,
+   "zapytania": "/Users/maciejsobczak/projects/imprv-materials/ai-2030--G4--glazurex/dev/obciazenie/dane/zapytania.jsonl",
+   "watki": 2,
+   "pomijaj_spoznione": true,
+   "procesy": 8,
+   "profil": "paczki",
+   "takt": "staly"
+  },
+  "zapytania": 5900,
+  "bledy_http": 0,
+  "czas_trwania_s": 117.0,
+  "zapytan_na_sekunde": 50.42,
+  "klient_ms": {
+   "p50": 73.18,
+   "p90": 119.99,
+   "p95": 126.13,
+   "p99": 143.5,
+   "max": 221.07,
+   "srednia": 78.59
+  },
+  "serwer_ms": {
+   "p50": 51.75,
+   "p90": 97.75,
+   "p95": 99.88,
+   "p99": 103.12,
+   "max": 110.08,
+   "srednia": 57.61
+  },
+  "zrodlo": {
+   "model": 4842,
+   "reguly_r05_r14": 1058
+  },
+  "decyzja": {
+   "przepusc": 4781,
+   "kolejka": 1113,
+   "blokada": 6
+  },
+  "do_kolejki": 1113,
+  "awaryjne_pct": 17.932,
+  "zapytania_w_czesciach_sekundy": [
+   5277,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   623
+  ],
+  "etapy_ms_p50_p99": {
+   "cechy_ms": [
+    2.0,
+    13.26
+   ],
+   "model_ms": [
+    14.41,
+    35.04
+   ],
+   "decyzja_ms": [
+    0.0,
+    0.46
+   ],
+   "powody_ms": [
+    0.02,
+    0.07
+   ]
+  },
+  "awaryjne": {
+   "z_r05_r14": 0,
+   "blokada_przy_r05_r14": 0,
+   "blokada_bez_r05_r14": 0,
+   "bez_do_kolejki": 0
+  },
+  "locust": {
+   "zapytania": 5900,
+   "bledy": 0,
+   "p50_ms": 73.0,
+   "p99_ms": 140.0,
+   "zapytan_na_sekunde": 49.52
+  },
+  "locust_kod_wyjscia": 0
+ },
+ "p3_awaryjny": {
+  "ustawienia": {
+   "uzytkownicy": 10,
+   "czas": "30s",
+   "sekundy": 30,
+   "opoznienie_ms": 150,
+   "zapytania": "/Users/maciejsobczak/projects/imprv-materials/ai-2030--G4--glazurex/dev/obciazenie/dane/zapytania_awaryjne.jsonl",
+   "watki": 2,
+   "pomijaj_spoznione": true,
+   "procesy": 4,
+   "profil": "rownomierny",
+   "takt": "staly"
+  },
+  "zapytania": 279,
+  "bledy_http": 0,
+  "czas_trwania_s": 27.8,
+  "zapytan_na_sekunde": 10.04,
+  "klient_ms": {
+   "p50": 100.12,
+   "p90": 102.55,
+   "p95": 103.11,
+   "p99": 109.12,
+   "max": 125.47,
+   "srednia": 100.47
+  },
+  "serwer_ms": {
+   "p50": 96.61,
+   "p90": 97.21,
+   "p95": 97.24,
+   "p99": 97.36,
+   "max": 100.47,
+   "srednia": 96.44
+  },
+  "zrodlo": {
+   "reguly_r05_r14": 279
+  },
+  "decyzja": {
+   "blokada": 140,
+   "kolejka": 139
+  },
+  "do_kolejki": 279,
+  "awaryjne_pct": 100.0,
+  "zapytania_w_czesciach_sekundy": [
+   27,
+   31,
+   25,
+   28,
+   29,
+   28,
+   28,
+   29,
+   26,
+   28
+  ],
+  "awaryjne": {
+   "z_r05_r14": 140,
+   "blokada_przy_r05_r14": 140,
+   "blokada_bez_r05_r14": 0,
+   "bez_do_kolejki": 0
+  },
+  "locust": {
+   "zapytania": 279,
+   "bledy": 0,
+   "p50_ms": 100.0,
+   "p99_ms": 110.0,
+   "zapytan_na_sekunde": 9.32
+  },
+  "locust_kod_wyjscia": 0
+ },
+ "przyklady": {
+  "zapytania": 500,
+  "decyzje": {
+   "blokada": 1,
+   "kolejka": 4,
+   "przepusc": 495
+  },
+  "przyklady": [
+   {
+    "id_zdarzenia": "E01000384",
+    "decyzja": "blokada",
+    "p": 0.25,
+    "progi": {
+     "blokada": 0.1543011230852721,
+     "kolejka": 0.007289541230246213
+    },
+    "powody": [
+     "kwota 6 025,98 zł",
+     "płatność BLIK-iem",
+     "kwota 24,0 razy wyższa niż zwykle na tym koncie"
+    ],
+    "wersja_modelu": "v4_kalibracja_typow"
+   },
+   {
+    "id_zdarzenia": "E01000292",
+    "decyzja": "kolejka",
+    "p": 0.010917030567685589,
+    "progi": {
+     "blokada": 0.1543011230852721,
+     "kolejka": 0.007289541230246213
+    },
+    "powody": [
+     "kwota 2 650,12 zł",
+     "kwota 217,6 razy wyższa niż zwykle na tym koncie",
+     "nowe urządzenie dla tego konta"
+    ],
+    "wersja_modelu": "v4_kalibracja_typow"
+   },
+   {
+    "id_zdarzenia": "E01000361",
+    "decyzja": "przepusc",
+    "p": 0.017699115044247787,
+    "progi": {
+     "blokada": 0.7229096636933408,
+     "kolejka": 0.10423402635509707
+    },
+    "powody": [
+     "zdarzenie między 9:00 a 9:59",
+     "konto bez powiązań w grafie z ostatnich 30 dni",
+     "rodzaj zdarzenia: operacja punktowa Club"
+    ],
+    "wersja_modelu": "v4_kalibracja_typow"
+   },
+   {
+    "id_zdarzenia": "E01000617",
+    "decyzja": "przepusc",
+    "p": 0.0,
+    "progi": {
+     "blokada": 0.7229096636933408,
+     "kolejka": 0.10423402635509707
+    },
+    "powody": [
+     "kwota 74,00 zł",
+     "kwota 1,7 razy wyższa niż zwykle na tym koncie",
+     "konto założone 1 853 dni temu"
+    ],
+    "wersja_modelu": "v4_kalibracja_typow"
+   }
+  ]
+ }
+}

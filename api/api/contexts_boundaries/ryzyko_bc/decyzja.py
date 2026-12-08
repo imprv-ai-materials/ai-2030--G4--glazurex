@@ -38,6 +38,24 @@ def progi_kolejki(par: ParametryDecyzji) -> dict[str, float]:
     return {t: par.koszt_przegladu_pln / (par.l_pln[t] * par.skutecznosc) for t in TYPY}
 
 
+def decyduj_jedno(p: float, typ: str, par: ParametryDecyzji, kolejka_pelna: bool = False) -> str:
+    """Decyzja o jednym zdarzeniu na żywo (POST /score): te same progi co `decyduj`, ale bez rankingu dnia.
+
+    Na żywo dzień się jeszcze nie skończył, więc kolejka przyjmuje zdarzenia w kolejności przyjścia, dopóki ma miejsce
+    (`kolejka_pelna` liczy `ocena.py` licznikiem dnia w Redis). W Q1 2026 warunek kosztu przepuszczał do kolejki
+    średnio 15,6 zdarzenia dziennie, więc limit 95 nie działał i obie wersje kolejki dają to samo (docs/c2_decyzja.md).
+    """
+    if typ not in TYPY:
+        raise ValueError(f"Nieznany typ zdarzenia {typ}")
+    if not 0 <= p <= 1:
+        raise ValueError("p musi być prawdopodobieństwem z przedziału [0, 1].")
+    if p > progi_blokady(par)[typ]:
+        return "blokada"
+    if p * par.l_pln[typ] * par.skutecznosc > par.koszt_przegladu_pln and not kolejka_pelna:
+        return "kolejka"
+    return "przepusc"
+
+
 def decyduj(
     zdarzenia: pd.DataFrame,
     par: ParametryDecyzji,

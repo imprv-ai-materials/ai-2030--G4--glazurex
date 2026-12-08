@@ -38,3 +38,6 @@ node_modules/
 
 # Listy segmentów dla Mailo z miesięcznego przeliczenia (marketing_bc/przeliczenie_miesieczne.py) - tylko lokalnie
 /eksport/
+
+# Test obciążenia POST /score: treść zapytań (z glazurex.duckdb) i czasy z locusta, odtwarza ryzyko_bc/obciazenie.py
+/dev/obciazenie/dane/

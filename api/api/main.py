@@ -14,8 +14,17 @@ Endpointy:
   wobec grupy kontrolnej, 14 dni) albo powód, dla którego go nie ma.
 - `GET /segmenty/{kod}/lista.csv`: lista segmentu (np. S9) z ostatniego przeliczenia w formacie importu Mailo
   (`id_czlonka`, `segment`, `grupa`) jako plik do pobrania.
+- `POST /score`: ocena zdarzenia ryzyka na żywo (`ryzyko_bc/ocena.py`): cechy z Redis (stan konsumenta strumienia
+  i migawka grafu), p aktywnej wersji modelu nadużyć z `ai/fraud_model/current.yaml`, decyzja z `ryzyko_bc/decyzja.py`
+  (blokada, kolejka albo przepuść) i trzy powody prostym językiem. Gdy odpowiedź nie powstanie w 100 ms albo ocena się
+  nie uda, decydują same reguły R05 i R14 z pola `reguly_trafione`, a zdarzenie trafia do kolejki. Redis musi działać
+  (`poetry run pypyr start_strumien`) i mieć stan cech (`ryzyko_bc/strumien/`). Przy starcie API wczytuje model
+  i parametry decyzji z glazurex.duckdb (`GLAZUREX_SCORE_ROZGRZEJ=0` wyłącza to rozgrzewanie).
 """
 
+import asyncio
+import os
+from contextlib import asynccontextmanager
 from dataclasses import asdict
 from datetime import date, datetime
 from typing import Annotated, Literal
@@ -27,13 +36,24 @@ from pydantic import BaseModel, Field
 from api import inngest_app
 from api.contexts_boundaries.marketing_bc import karty_segmentow as ks
 from api.contexts_boundaries.marketing_bc import segment_czlonka as sc
+from api.contexts_boundaries.ryzyko_bc import ocena
 
 WZOR_ID_CZLONKA = r"^C\d{7}$"
 WZOR_KODU_SEGMENTU = r"^S\d{1,3}$"
 
+
+@asynccontextmanager
+async def start_api(app: fastapi.FastAPI):
+    """Przed pierwszym zapytaniem: model nadużyć, parametry decyzji i jedno próbne zdarzenie (POST /score)."""
+    if os.environ.get("GLAZUREX_SCORE_ROZGRZEJ", "1") == "1":
+        await asyncio.to_thread(ocena.SERWIS.rozgrzej)
+    yield
+
+
 app = fastapi.FastAPI(
     title="Glazurex API",
     description="Endpointy dla systemów Glazurex S.A. i funkcje Inngest (zadania w tle).",
+    lifespan=start_api,
 )
 inngest.fast_api.serve(app, inngest_app.klient, inngest_app.FUNKCJE)
 
@@ -216,3 +236,25 @@ def lista_segmentu(
         media_type="text/csv; charset=utf-8",
         headers={"Content-Disposition": f'attachment; filename="{nazwa}"'},
     )
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# Ocena zdarzenia ryzyka na żywo
+# --------------------------------------------------------------------------------------------------------------------
+
+
+def serwis_oceny() -> ocena.Serwis:
+    return ocena.SERWIS
+
+
+@app.post(
+    "/score",
+    response_model=ocena.OcenaOdpowiedz,
+    summary="Decyzja o zdarzeniu ryzyka (blokada, kolejka, przepuść) z trzema powodami",
+    tags=["nadużycia"],
+)
+async def score(
+    zdarzenie: ocena.ZdarzenieDoOceny,
+    serwis: Annotated[ocena.Serwis, fastapi.Depends(serwis_oceny)],
+) -> dict:
+    return await serwis.ocen(zdarzenie)

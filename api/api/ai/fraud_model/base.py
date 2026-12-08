@@ -68,6 +68,15 @@ class ModelNaduzyc(ABC):
         """Model zapisany przez wersję (artefakty), bez uczenia."""
         raise NotImplementedError(f"{cls.__name__} nie zapisuje artefaktów.")
 
+    def wplyw_cech(self, cechy: pd.DataFrame) -> pd.DataFrame:
+        """Wkład każdej cechy wejścia w wynik zdarzenia: dodatni pcha w stronę nadużycia (powody decyzji w API).
+
+        Rozszerzenie z 2026-12-08 (endpoint POST /score), opcjonalne: wersja, która go nie ma, rzuca
+        `NotImplementedError`, a API podaje wtedy powody bez wkładów modelu. Indeks jak `cechy`, kolumny to cechy
+        wejścia modelu.
+        """
+        raise NotImplementedError(f"{type(self).__name__} nie podaje wkładu cech.")
+
 
 class ModelNadzorowany(ModelNaduzyc):
     """Model uczony na etykietach znanych w dniu wdrożenia T; priorytet, blokada i wczytaj jak w `ModelNaduzyc`."""

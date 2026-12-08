@@ -190,7 +190,7 @@ def test_kalibracja_w_typach_zachowuje_kolejnosc_w_typie_i_daje_p_z_przedzialu()
 
 
 def test_aktywna_wersja_daje_prawdopodobienstwo_a_wersje_z_przeciekiem_sa_odrzucane():
-    assert aktywny.aktywna_wersja() == "v3_lgbm_graf"
+    assert aktywny.aktywna_wersja() == "v4_kalibracja_typow"
     assert aktywny.daje_prawdopodobienstwo(aktywny.modul_wersji())
     assert aktywny.daje_prawdopodobienstwo(aktywny.modul_wersji("v4_kalibracja_typow"))
     assert not aktywny.daje_prawdopodobienstwo(aktywny.modul_wersji("v0_reguly"))

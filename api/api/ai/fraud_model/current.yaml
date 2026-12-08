@@ -1,7 +1,11 @@
 # Aktywna wersja z versions/ (np. v1). null: żadna wersja nie jest jeszcze aktywna.
 # 2026-12-08: v3_lgbm_graf (Nadużycia v3, LightGBM z cechami grafu) z decyzji prowadzącego projekt, podjętej przed
-# Nadużyciami v4: najlepsza uczciwa wersja w porównaniu wersji trzeciej (161 z 225 nadużyć w top 100 dziennie
-# w Q1 2026, docs/c2_przecieki.md; wiersz „Nadużycia v3, LightGBM z cechami grafu (`v3_lgbm_graf`)” w
-# evals/porownanie.md). Wersji z przeciekiem (`*_przeciek_*`) nie wolno tu wpisać (test api/tests/test_przecieki.py).
-# Z tej wersji bierze prawdopodobieństwo nadużycia decyzja w contexts_boundaries/ryzyko_bc/decyzja.py.
-version: v3_lgbm_graf
+# Nadużyciami v4: najlepsza uczciwa wersja w porównaniu wersji trzeciej (docs/c2_przecieki.md).
+# 2026-12-08, później: v4_kalibracja_typow (Nadużycia v4) z decyzji prowadzącego projekt po pierwszym kroku v4:
+# kalibracja izotoniczna osobno w każdym typie zdarzenia wygrała w Brier score ze wspólną kalibracją Platta
+# (sprawdziany K2 i K5 w docs/c2_decyzja.md; wiersz „Nadużycia v4, kalibracja izotoniczna w typach (wybrana,
+# `v4_kalibracja_typow`)” w evals/porownanie.md). Klasyfikator LightGBM jest ten sam co w v3_lgbm_graf.
+# Wersji z przeciekiem (`*_przeciek_*`) nie wolno tu wpisać (test api/tests/test_przecieki.py).
+# Z tej wersji biorą prawdopodobieństwo nadużycia decyzja w contexts_boundaries/ryzyko_bc/decyzja.py i endpoint
+# POST /score w api/api/main.py (contexts_boundaries/ryzyko_bc/ocena.py).
+version: v4_kalibracja_typow

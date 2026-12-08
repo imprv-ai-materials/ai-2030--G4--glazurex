@@ -50,6 +50,10 @@ api/
                                blokada, gdy p > K / (L + K) w typie; kolejka do 95 dziennie po p × L, o ile
                                p × L × skuteczność > koszt przeglądu (Nadużycia v4, docs/c2_decyzja.md)
         parametry.py           K, L i koszt przeglądu liczone z danych wzorami właścicieli z zalozenia.yaml (`wzory`)
+        ocena.py               ocena jednego zdarzenia dla POST /score: cechy z Redis (stan strumienia i migawka grafu),
+                               p aktywnej wersji przez base.py, decyzja, limit 100 ms z trybem awaryjnym reguł R05 i R14
+        powody.py              trzy powody decyzji prostym językiem z wkładów cech (`wplyw_cech` z base.py)
+        obciazenie.py          test obciążenia POST /score locustem (dev/obciazenie/locustfile.py), docs/c2_latencja.md
         strumien/              cechy aktywnego modelu online (docs/c2_strumien.md): producent odtwarza zdarzenia do
                                Redpandy (temat `ryzyko.strumien`), konsument po każdym zdarzeniu liczy w Redis liczniki
                                prędkości i historię konta (stan.py), graf_w_tle.py co 15 minut czasu zdarzeń zapisuje
@@ -88,7 +92,7 @@ api/
                                API Kafki, GLAZUREX_KAFKA; strumien/redis_cechy.py: Redis z cechami, GLAZUREX_REDIS),
                                pliki, API modeli, systemy firmy
     main.py                    API FastAPI (`pypyr start_api`, port 8101): endpointy, np. GET /segment/{id_czlonka},
-                               i funkcje Inngest pod /api/inngest
+                               POST /score (decyzja o zdarzeniu ryzyka), i funkcje Inngest pod /api/inngest
     inngest_app.py             funkcje Inngest (zadania w tle); serwuje je main.py, serwer Inngest woła
                                app:8101/api/inngest
   tests/                       testy pytest (`pypyr test`); `from api.…` działa dzięki `pythonpath` w pyproject.toml
@@ -103,6 +107,7 @@ dev/                           pipeline'y pypyr (install, format, lint, test, pr
   mlflow/                      baza przebiegów i artefakty MLflow (`pypyr start_mlflow`); lokalnie, poza gitem
   strumien/compose.yaml        Redpanda (localhost:19092) i Redis (localhost:16379) w Docker Compose
                                (`pypyr start_strumien`); bez trwałych wolumenów
+  obciazenie/locustfile.py     locust dla POST /score; obciazenie/dane/ (zapytania i czasy) lokalnie, poza gitem
 docs/                          raporty (zasada 5)
   img/                         wykresy do raportów (np. mapa segmentów w HTML z Plotly)
 evals/porownanie.md            porównanie wszystkich wersji wszystkich modeli (zasada 4)
@@ -278,5 +283,9 @@ z uzasadnieniem.
   porównanie cech: `PYTHONPATH=api poetry run python -m api.contexts_boundaries.ryzyko_bc.strumien.odtworzenie
   --tempo 20000` (rozruch stanu z glazurex.duckdb ok. 2 min; usuwa wcześniejsze klucze `ryzyko:*` w Redis). Testy
   strumienia używają fakeredis, bez Dockera.
+- POST /score potrzebuje Redis ze stanem cech (strumień albo rozruch) i przy starcie API wczytuje aktywny model
+  nadużyć i parametry decyzji z glazurex.duckdb (`GLAZUREX_SCORE_ROZGRZEJ=0` wyłącza). Test obciążenia:
+  `PYTHONPATH=api poetry run python -m api.contexts_boundaries.ryzyko_bc.obciazenie przygotuj`, potem `uruchom`
+  (API na porcie 8111, locust 50 zapytań na sekundę przez 2 min; `przygotuj` usuwa klucze `ryzyko:*` w Redis).
 - Klucze API trzymasz tylko w `.env`, który jest w `.gitignore`.
 - Dane leżą w Git LFS. Jeśli Parquet to 3 linie tekstu zamiast danych, brakuje `git lfs pull`.

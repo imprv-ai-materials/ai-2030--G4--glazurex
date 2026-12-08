@@ -84,6 +84,18 @@ class Model(graf.Model):
         p = self.kalibracja_typow.p(self.wynik(cechy).to_numpy(), cechy["typ_zdarzenia"].to_numpy())
         return pd.Series(p, index=cechy.index, name="priorytet")
 
+    def wplyw_cech(self, cechy: pd.DataFrame) -> pd.DataFrame:
+        """Wkłady cech w surowy wynik LightGBM (logit przed kalibracją, metoda TreeSHAP z `pred_contrib`).
+
+        Kalibracja izotoniczna w typie jest niemalejąca, więc cecha, która podnosi surowy wynik, nie obniża p.
+        Suma wkładów i wyrazu wolnego (ostatnia kolumna LightGBM, tu pominięta) to logit surowego prawdopodobieństwa.
+        """
+        if self.klasyfikator is None:
+            raise ValueError("Model nie jest dopasowany: najpierw wczytaj().")
+        x = self.macierz(cechy)
+        wklady = self.klasyfikator.predict(x, pred_contrib=True)
+        return pd.DataFrame(wklady[:, :-1], index=cechy.index, columns=list(x.columns))
+
     def zapisz_v4(self) -> dict:
         """Zapisuje `artefakty/model.joblib` i opis z sumami SHA-256 (także modelu bazowego) w `artefakty.json`."""
         katalog = self.KATALOG / "artefakty"
