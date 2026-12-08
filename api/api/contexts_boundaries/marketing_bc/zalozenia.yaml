@@ -34,3 +34,34 @@ polityka_wysylki:
   karty_zatwierdzila: Agnieszka Wróbel
   kto: prowadzący projekt (polecenie z 2026-12-08), decyzja Agnieszki Wróbel o kartach
   kiedy: 2026-12-08
+
+przeliczenie_miesieczne:
+  opis: >-
+    Co miesiąc segmenty członków na ostatni dzień poprzedniego miesiąca (aktywny model z
+    ai/segmentacja/current.yaml, bez uczenia), porównanie z poprzednim miesiącem, grupa kontrolna i lista dla Mailo
+    (marketing_bc/przeliczenie_miesieczne.py, harmonogram w inngest_app.py).
+  harmonogram:
+    wartosc: 1. dnia miesiąca, 02:00 Europe/Warsaw
+    kto: prowadzący projekt (polecenie z 2026-12-08)
+    kiedy: 2026-12-08
+  grupa_kontrolna_pct:
+    wartosc: 10
+    opis: >-
+      odsetek członków każdego segmentu (także szumu) losowany co miesiąc do grupy kontrolnej, która służy do
+      pomiaru efektu kampanii; co dokładnie Mailo wysyła grupie kontrolnej, ustala marketing
+    kto: prowadzący projekt (polecenie z 2026-12-08)
+    kiedy: 2026-12-08
+  ziarno_losowania:
+    wartosc: miesiąc przeliczenia jako liczba RRRRMM (np. 202609)
+    kto: prowadzący projekt (polecenie z 2026-12-08)
+    kiedy: 2026-12-08
+  alert_stabilnosc_min_pct:
+    wartosc: 80
+    opis: alert, gdy stabilność segmentów wobec poprzedniego miesiąca jest niższa
+    kto: prowadzący projekt (polecenie z 2026-12-08)
+    kiedy: 2026-12-08
+  alert_szum_max_pct:
+    wartosc: 12
+    opis: alert, gdy odsetek członków poza segmentami (szum, segment −1) jest wyższy
+    kto: prowadzący projekt (polecenie z 2026-12-08)
+    kiedy: 2026-12-08

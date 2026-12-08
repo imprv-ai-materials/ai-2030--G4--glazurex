@@ -41,6 +41,8 @@ api/
   api/                         pakiet Pythona: logika biznesowa, modele, dostęp do danych
     contexts_boundaries/       konteksty biznesowe (bounded contexts), jeden katalog na kontekst
       marketing_bc/            segmenty Glazurex Club, kampanie Mailo         → model ai/segmentacja
+        przeliczenie_miesieczne.py  co miesiąc: cechy, segmenty aktywnym modelem, stabilność, grupa kontrolna,
+                               lista dla Mailo; tabele segmenty_historia i segmenty_przeliczenia (uruchamia Inngest)
       ryzyko_bc/               zamówienia, zwroty, operacje punktowe, kolejka → model ai/fraud_model
       jakosc_bc/               wady płytek, partie, MES, reklamacje           → model ai/wady_model
       doki_bc/                 operacje PZ/WZ, spory z przewoźnikami          → model ai/detektor_dok
@@ -53,23 +55,27 @@ api/
                                w gicie tylko <wersja>/artefakty.json z sumami SHA-256; odtwarza je kod wersji
         evals/                 ocena wersji: kod, zbiory oceny, wyniki
         current.yaml           aktywna wersja (`version: vN`; `null`, póki żadnej nie ma)
+        aktywny.py             (segmentacja) wczytuje model aktywnej wersji z artefaktów, bez uczenia
     data_platform/             budowa glazurex.duckdb z data/ (budowa_bazy.py), wspólne zapytania i kontrole danych
     adapters/                  połączenia ze światem: baza DuckDB (db/polaczenie.py), MLflow (mlflow/sledzenie.py),
-                               LLM (llm/openai_json.py: OpenAI przez endpoint UE, klucz z .env), pliki, API modeli,
-                               systemy firmy
-    inngest_app.py             funkcje Inngest (zadania w tle); serwer woła app:8101/api/inngest
+                               LLM (llm/openai_json.py: OpenAI przez endpoint UE, klucz z .env), Mailo
+                               (mailo/lista_segmentow.py: CSV importu list), pliki, API modeli, systemy firmy
+    inngest_app.py             FastAPI z funkcjami Inngest (zadania w tle, `pypyr start_api`); serwer Inngest woła
+                               app:8101/api/inngest
   tests/                       testy pytest (`pypyr test`); `from api.…` działa dzięki `pythonpath` w pyproject.toml
 edge/                          kod przy urządzeniach, poza API
   sortownia/                   stacja wizyjna na sortowni                     → model ai/wady_model
   dok/                         kamera nad dokiem                              → model ai/detektor_dok
 ui/                            ekrany (pnpm, `ui/package.json`); panel powstaje w projektach
-dev/                           pipeline'y pypyr (install, format, lint, test, precommit, start_mlflow)
+dev/                           pipeline'y pypyr (install, format, lint, test, precommit, start_mlflow, start_api)
   mlflow/                      baza przebiegów i artefakty MLflow (`pypyr start_mlflow`); lokalnie, poza gitem
 docs/                          raporty (zasada 5)
   img/                         wykresy do raportów (np. mapa segmentów w HTML z Plotly)
 evals/porownanie.md            porównanie wszystkich wersji wszystkich modeli (zasada 4)
 data/                          dane kursowe, tylko do odczytu (zasada 1)
-glazurex.duckdb                tabela na każdy Parquet z data/ (schematy main i zamkniete); budowana lokalnie, poza gitem
+eksport/mailo/                 listy segmentów dla Mailo (segmenty_RRRR-MM.csv); lokalnie, poza gitem
+glazurex.duckdb                tabela na każdy Parquet z data/ (schematy main i zamkniete) i tabele pochodne (np. cechy,
+                               segmenty_historia); budowana lokalnie, poza gitem; budowa od zera usuwa tabele pochodne
 ```
 
 - Kontekst zależy od kontraktu `ai/<model>/base.py`, a nie od konkretnej wersji. Wersję wybiera `current.yaml`,
@@ -214,5 +220,9 @@ z uzasadnieniem.
   macOS zajmuje AirPlay). Dane trzyma w `dev/mlflow/` (baza SQLite i artefakty), poza gitem. Do MLflow sięgasz przez
   `api.adapters.mlflow.sledzenie`: ustawia adres serwera i wyłącza telemetrię, zanim zaimportuje bibliotekę. Bez
   tego MLflow 3 zakłada plik `./mlflow.db` w bieżącym katalogu.
+- API i funkcje Inngest: `poetry run pypyr start_api` (uvicorn, port 8101, `api/api/inngest_app.py`); panel Inngest
+  z devcontainera: http://localhost:8688. SDK potrzebuje `INNGEST_DEV` (ustawia je `.devcontainer/compose.yaml`),
+  bez niej szuka chmury Inngest i klucza podpisu. Przeliczenie segmentów ręcznie, bez Inngest:
+  `PYTHONPATH=api poetry run python -m api.contexts_boundaries.marketing_bc.przeliczenie_miesieczne --miesiac RRRR-MM`.
 - Klucze API trzymasz tylko w `.env`, który jest w `.gitignore`.
 - Dane leżą w Git LFS. Jeśli Parquet to 3 linie tekstu zamiast danych, brakuje `git lfs pull`.

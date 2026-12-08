@@ -9,6 +9,10 @@ potrzebuje też kolumny `konto_techniczne` (bool, członek jest w tabeli `konta_
 Wyjście: numer segmentu (int) dla każdego członka jako Series `segment` z tym samym indeksem. Segmenty to liczby od 0.
 Członek odłożony poza segmentację (np. konto techniczne) dostaje `SEGMENT_POZA` (-1).
 Wersja nie sięga sama do bazy: cechy podaje jej kod, który czyta bazę przez `adapters/`.
+
+Rozszerzenie z 2026-12-08: `wczytaj()` zwraca model zapisany przez wersję (artefakty w `versions/<wersja>/artefakty/`)
+bez uczenia. Wersja bez zapisanych artefaktów go nie nadpisuje i rzuca `NotImplementedError`. Przeliczenie miesięczne
+w `marketing_bc` używa tylko wersji, które to umieją (`ai/segmentacja/aktywny.py`).
 """
 
 from abc import ABC, abstractmethod
@@ -34,3 +38,8 @@ class ModelSegmentacji(ABC):
     @abstractmethod
     def przypisz(self, cechy: pd.DataFrame) -> pd.Series:
         """Zwraca segment każdego członka: Series[int] o nazwie `segment` z indeksem `id_czlonka`."""
+
+    @classmethod
+    def wczytaj(cls) -> "ModelSegmentacji":
+        """Model zapisany przez wersję, gotowy do `przypisz` bez uczenia."""
+        raise NotImplementedError(f"{cls.__module__} nie zapisuje modelu, więc nie da się go wczytać bez uczenia.")
