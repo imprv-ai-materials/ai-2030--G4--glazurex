@@ -1,0 +1,64 @@
+{
+  "ziarno": 0,
+  "min_cluster_size": 4000,
+  "min_samples": 10,
+  "wymiary_umap": 10,
+  "umap": {
+    "n_neighbors": 30,
+    "min_dist": 0.0,
+    "metric": "euclidean",
+    "compatibility_layout": false,
+    "optimizer": "adam"
+  },
+  "kolumny": [
+    "log_r_dni",
+    "log_f_transakcje",
+    "log_m_netto_pln",
+    "udzial_esklepu",
+    "udzial_plytki_standard",
+    "udzial_plytki_premium",
+    "udzial_ceramika_sanitarna",
+    "udzial_armatura",
+    "udzial_chemia_kleje",
+    "udzial_akcesoria",
+    "stopa_zwrotow",
+    "udzial_transakcji_z_promocja"
+  ],
+  "czlonkowie_uczacy": 213916,
+  "liczebnosci": {
+    "-1": 5762,
+    "0": 4054,
+    "1": 27750,
+    "2": 16181,
+    "3": 5934,
+    "4": 10940,
+    "5": 18440,
+    "6": 25398,
+    "7": 28053,
+    "8": 20818,
+    "9": 50586
+  },
+  "etykiety_sha256": "01adf7a739c1c59cbac83b3ce0a57f9ced0455fae46a4794a7e9672835785059",
+  "biblioteki": {
+    "umap-learn": "0.6.0",
+    "hdbscan": "0.8.44"
+  },
+  "pliki": {
+    "skaler.joblib": {
+      "bajty": 739,
+      "sha256": "5dec19c8e6db00f1bcc4ec76266c76572f92a0d0d94527075d77e96eb8a63a5b"
+    },
+    "umap_10d.joblib": {
+      "bajty": 164707507,
+      "sha256": "f7896993d7f2adfb420b1d595f91dd7fb41b7d92acfd8a749963eb6649ad4674"
+    },
+    "hdbscan.joblib": {
+      "bajty": 38593968,
+      "sha256": "af332e95985a723925c737497228b12dc4c3da40d33d942bd16b1021fd4a9659"
+    },
+    "indeks_uczacy.joblib": {
+      "bajty": 761274,
+      "sha256": "ca291849b22cbafb54faa9e68c5cde330c1e9be5b478a15d853601fb7837b8df"
+    }
+  }
+}

@@ -49,6 +49,8 @@ api/
       segmentacja/  fraud_model/  wady_model/  detektor_dok/
         base.py                (w każdym modelu) kontrakt, od którego zależy kontekst; nie łamiesz go
         versions/              wersje v1, v2, …; każda spełnia base.py
+          <wersja>/artefakty/  zapisany model wersji (np. skaler, UMAP, HDBSCAN); poza gitem, kopia w MLflow,
+                               w gicie tylko <wersja>/artefakty.json z sumami SHA-256; odtwarza je kod wersji
         evals/                 ocena wersji: kod, zbiory oceny, wyniki
         current.yaml           aktywna wersja (`version: vN`; `null`, póki żadnej nie ma)
     data_platform/             budowa glazurex.duckdb z data/ (budowa_bazy.py), wspólne zapytania i kontrole danych
@@ -63,6 +65,7 @@ ui/                            ekrany (pnpm, `ui/package.json`); panel powstaje 
 dev/                           pipeline'y pypyr (install, format, lint, test, precommit, start_mlflow)
   mlflow/                      baza przebiegów i artefakty MLflow (`pypyr start_mlflow`); lokalnie, poza gitem
 docs/                          raporty (zasada 5)
+  img/                         wykresy do raportów (np. mapa segmentów w HTML z Plotly)
 evals/porownanie.md            porównanie wszystkich wersji wszystkich modeli (zasada 4)
 data/                          dane kursowe, tylko do odczytu (zasada 1)
 glazurex.duckdb                tabela na każdy Parquet z data/ (schematy main i zamkniete); budowana lokalnie, poza gitem

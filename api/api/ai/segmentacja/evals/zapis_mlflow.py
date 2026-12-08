@@ -26,8 +26,9 @@ import sklearn
 from sklearn.cluster import KMeans
 
 from api.adapters.mlflow.sledzenie import KATALOG_GLOWNY, eksperyment, mlflow
+from api.ai.segmentacja.cechy import CECHY_GRUPOWANIA
 from api.ai.segmentacja.evals.ocena import PROBKA, ZIARNO_PROBKI
-from api.ai.segmentacja.versions import v1_rfm_log, v1_rfm_surowe
+from api.ai.segmentacja.versions import v1_rfm_log, v1_rfm_surowe, v2_hdbscan, v2_kmeans
 
 EKSPERYMENT = "segmentacja"
 KATALOG = Path(__file__).resolve().parent
@@ -44,6 +45,9 @@ class Zapis:
     serie: dict[str, list[tuple[int, float]]] = field(default_factory=dict)
     tagi: dict[str, str] = field(default_factory=dict)
     pliki: list[Path] = field(default_factory=list)
+    raport: str = RAPORT
+    wykresy: list[Path] = field(default_factory=list)
+    model: list[Path] = field(default_factory=list)
 
 
 def _czytaj(nazwa: str) -> dict:
@@ -193,11 +197,134 @@ def zapis_v1_rfm_log() -> Zapis:
     )
 
 
-WERSJE = {"v1_rfm_surowe": zapis_v1_rfm_surowe, "v1_rfm_log": zapis_v1_rfm_log}
+def _parametry_cech12(wyniki: dict) -> dict[str, object]:
+    """Parametry wspólne Segmentacji v3 i v4: zbiór oceny `cechy_segmentacji` i 12 cech po standaryzacji."""
+    return {
+        "t0": wyniki["t0"],
+        "kolumny": ",".join(CECHY_GRUPOWANIA),
+        "zbior_uczacy": "cechy_segmentacji t0 (bez kont technicznych)",
+        "przeksztalcenie": "log1p na R, F i M w tabeli cechy_segmentacji; udziały bez zmian",
+        "skalowanie": "StandardScaler na 12 cechach",
+        "probka_silhouette": wyniki["probka"],
+        "ziarno_probki": wyniki["ziarno_probki"],
+        "scikit_learn": sklearn.__version__,
+    }
 
 
-def zapisz(wersja: str, adres: str | None = None, katalog_artefaktow: Path | None = None) -> tuple[str, bool]:
-    """Zapisuje wersję jako przebieg o nazwie `wersja`; zwraca (id przebiegu, czy powstał nowy)."""
+def _liczebnosci_klastrow(liczebnosci: dict[str, int]) -> list[int]:
+    return [n for k, n in liczebnosci.items() if k != "-1"]
+
+
+def zapis_v2_kmeans() -> Zapis:
+    wyniki = _czytaj("wyniki_v2_hdbscan.json")
+    v3 = wyniki["v3"]
+    s = v3["sprawdziany"]
+    klastry = _liczebnosci_klastrow(v3["liczebnosci"])
+    domyslne = KMeans().get_params()
+    return Zapis(
+        nazwa_w_porownaniu="Segmentacja v3",
+        opis="k-means z k = 5 na 12 cechach zachowania po standaryzacji (linia bazowa dla v2_hdbscan). "
+        "Raport: docs/c1_hdbscan.md.",
+        parametry={
+            **_parametry_cech12(wyniki),
+            "k": v2_kmeans.model.K,
+            "ziarno": 0,
+            "kmeans_init": domyslne["init"],
+            "kmeans_n_init": domyslne["n_init"],
+        },
+        metryki={
+            "cechy12/czlonkowie": wyniki["czlonkowie"],
+            "cechy12/liczba_klastrow": v3["liczba_klastrow"],
+            "cechy12/najmniejszy_klaster": min(klastry),
+            "cechy12/silhouette": v3["silhouette"],
+            "wlasny/silhouette_losowe_max": max(s["1_lepsza_niz_losowa"]["losowe"]),
+            "wlasny/ari_ziarno_min": min(z["ari"] for z in s["2_stabilnosc_ziarna"]["ziarna"].values()),
+        },
+        serie={
+            "cechy12/liczebnosc": list(enumerate(klastry, start=1)),
+            "stabilnosc/ari_ziarno": [(int(z), d["ari"]) for z, d in s["2_stabilnosc_ziarna"]["ziarna"].items()],
+        },
+        tagi={
+            "liczebnosci/cechy12": " / ".join(str(n) for n in klastry),
+            "sprawdzian/01_lepsza_niz_losowa": _werdykt(s["1_lepsza_niz_losowa"]),
+            "sprawdzian/02_stabilnosc_ziarna": _werdykt(s["2_stabilnosc_ziarna"]),
+        },
+        pliki=[KATALOG / "wyniki_v2_hdbscan.json"],
+        raport="docs/c1_hdbscan.md",
+    )
+
+
+def zapis_v2_hdbscan() -> Zapis:
+    wyniki = _czytaj("wyniki_v2_hdbscan.json")
+    wy = wyniki["wybrana"]
+    s = wy["sprawdziany"]
+    klastry = _liczebnosci_klastrow(wy["liczebnosci"])
+    katalog = KATALOG_SEGMENTACJI / "versions" / "v2_hdbscan"
+    return Zapis(
+        nazwa_w_porownaniu="Segmentacja v4",
+        opis="Standaryzacja 12 cech zachowania, UMAP do 10 wymiarów, HDBSCAN (prediction_data=True); min_cluster_size "
+        "wybrany w siatce 1 000-6 000. Raport: docs/c1_hdbscan.md.",
+        parametry={
+            **_parametry_cech12(wyniki),
+            "min_cluster_size": wy["min_cluster_size"],
+            "min_samples": v2_hdbscan.model.MIN_SAMPLES,
+            "umap_wymiary": v2_hdbscan.model.WYMIARY,
+            **{f"umap_{k}": v for k, v in v2_hdbscan.model.UMAP_PARAMETRY.items()},
+            "ziarno": 0,
+            "siatka_min_cluster_size": ",".join(str(w["min_cluster_size"]) for w in wyniki["siatka"]),
+            "regula_wyboru": "najwyższe silhouette bez szumu wśród wariantów z >= 3 klastrami i szumem <= 20%",
+            "umap_learn": wy["artefakty"]["biblioteki"]["umap-learn"],
+            "hdbscan": wy["artefakty"]["biblioteki"]["hdbscan"],
+        },
+        metryki={
+            "cechy12/czlonkowie": wyniki["czlonkowie"],
+            "cechy12/liczba_klastrow": wy["liczba_klastrow"],
+            "cechy12/najmniejszy_klaster": min(klastry),
+            "cechy12/szum_pct": wy["szum_pct"],
+            "cechy12/silhouette_bez_szumu": wy["silhouette"],
+            "cechy12/silhouette_v3_te_same_osoby": s["4_lepsza_niz_kmeans"]["silhouette_v3"],
+            "wlasny/silhouette_losowe_max": s["3_lepsza_niz_losowa"]["losowe_max"],
+            "wlasny/ari_prosta_regula": s["5_nie_prosta_regula"]["ari"],
+            "wlasny/ari_ziarno_min": min(z["ari"] for z in s["6_stabilnosc_ziarna"]["ziarna"].values()),
+            "wlasny/ari_polowa_czlonkow": s["7_polowa_czlonkow"]["ari"],
+            "wlasny/ari_min_samples_50": s["8_min_samples_50"]["ari"],
+            "wlasny/ari_rok_wczesniej": s["9_trwalosc_w_czasie"]["ari"],
+            "wlasny/ari_zapisany_model": s["10_zapisany_model"]["ari"],
+            "wlasny/najmniejszy_udzial_pct": s["11_wielkosc_klastrow"]["najmniejszy_pct"],
+        },
+        serie={
+            "cechy12/liczebnosc": list(enumerate(klastry, start=1)),
+            "siatka/liczba_klastrow": [(w["min_cluster_size"], w["liczba_klastrow"]) for w in wyniki["siatka"]],
+            "siatka/szum_pct": [(w["min_cluster_size"], w["szum_pct"]) for w in wyniki["siatka"]],
+            "siatka/silhouette_bez_szumu": [
+                (w["min_cluster_size"], w["silhouette"]) for w in wyniki["siatka"] if w["silhouette"] is not None
+            ],
+        },
+        tagi={
+            "liczebnosci/cechy12": " / ".join(str(n) for n in klastry),
+            **{f"sprawdzian/{int(k.split('_')[0]):02d}_{k.split('_', 1)[1]}": _werdykt(v) for k, v in s.items()},
+        },
+        pliki=[KATALOG / "wyniki_v2_hdbscan.json"],
+        raport="docs/c1_hdbscan.md",
+        wykresy=[KATALOG_GLOWNY / wy["mapa"]["plik"]],
+        model=[katalog / "artefakty.json", *(katalog / "artefakty" / plik for plik in wy["artefakty"]["pliki"])],
+    )
+
+
+WERSJE = {
+    "v1_rfm_surowe": zapis_v1_rfm_surowe,
+    "v1_rfm_log": zapis_v1_rfm_log,
+    "v2_kmeans": zapis_v2_kmeans,
+    "v2_hdbscan": zapis_v2_hdbscan,
+}
+
+
+def zapisz(
+    wersja: str, adres: str | None = None, katalog_artefaktow: Path | None = None, z_modelem: bool = False
+) -> tuple[str, bool]:
+    """Zapisuje wersję jako przebieg o nazwie `wersja`; zwraca (id przebiegu, czy powstał nowy).
+
+    `z_modelem` dokłada do przebiegu pliki modelu (np. skaler, UMAP i HDBSCAN wersji v2_hdbscan, kilkaset MB)."""
     if wersja not in WERSJE:
         raise KeyError(f"Nie znam wersji {wersja}. Znane: {', '.join(WERSJE)}")
     if not (KATALOG_SEGMENTACJI / "versions" / wersja).is_dir():
@@ -215,7 +342,7 @@ def zapisz(wersja: str, adres: str | None = None, katalog_artefaktow: Path | Non
     tagi = {
         "wersja": wersja,
         "nazwa_w_porownaniu": zapis.nazwa_w_porownaniu,
-        "raport": RAPORT,
+        "raport": zapis.raport,
         "aktywna_w_current_yaml": "tak" if _aktywna_wersja() == wersja else "nie",
         "wyniki_sha256": skrot,
         "zrodlo_wynikow": ", ".join(p.name for p in zapis.pliki),
@@ -230,6 +357,10 @@ def zapisz(wersja: str, adres: str | None = None, katalog_artefaktow: Path | Non
                 mlflow.log_metric(nazwa, float(wartosc), step=int(krok))
         for plik in zapis.pliki:
             mlflow.log_artifact(str(plik), artifact_path="wyniki")
+        for plik in zapis.wykresy:
+            mlflow.log_artifact(str(plik), artifact_path="wykresy")
+        for plik in zapis.model if z_modelem else []:
+            mlflow.log_artifact(str(plik), artifact_path="model")
         return run.info.run_id, True
 
 
@@ -263,8 +394,10 @@ def main() -> None:
     parser.add_argument(
         "--wersja", action="append", choices=list(WERSJE), help="folder z versions/; domyślnie wszystkie"
     )
-    for wersja in parser.parse_args().wersja or list(WERSJE):
-        id_przebiegu, nowy = zapisz(wersja)
+    parser.add_argument("--bez-modelu", action="store_true", help="nie dokładaj plików modelu (artefakty wersji)")
+    argumenty = parser.parse_args()
+    for wersja in argumenty.wersja or list(WERSJE):
+        id_przebiegu, nowy = zapisz(wersja, z_modelem=not argumenty.bez_modelu)
         print(f"{wersja}: {'zapisano przebieg' if nowy else 'już był przebieg'} {id_przebiegu}")
 
 

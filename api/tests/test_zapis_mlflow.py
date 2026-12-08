@@ -26,8 +26,24 @@ def test_kazda_wersja_ma_przebieg_o_nazwie_folderu_z_versions(adres, tmp_path):
     for wersja in WERSJE:
         (przebieg,) = przebiegi(wersja)
         assert przebieg.info.run_name == wersja
-        assert przebieg.data.params["k"] == "5"
+        if wersja == "v2_hdbscan":
+            assert int(przebieg.data.params["min_cluster_size"]) >= 1000
+        else:
+            assert przebieg.data.params["k"] == "5"
         assert (tmp_path / "artefakty" / EKSPERYMENT).is_dir()
+
+
+def test_v2_hdbscan_ma_siatke_mape_i_raport(adres, tmp_path):
+    zapisz("v2_hdbscan", adres, tmp_path / "artefakty")
+    wyniki = json.loads((KATALOG / "wyniki_v2_hdbscan.json").read_text(encoding="utf-8"))
+
+    (przebieg,) = przebiegi("v2_hdbscan")
+    assert przebieg.data.tags["raport"] == "docs/c1_hdbscan.md"
+    assert przebieg.data.metrics["cechy12/silhouette_bez_szumu"] == wyniki["wybrana"]["silhouette"]
+    siatka = mlflow.MlflowClient().get_metric_history(przebieg.info.run_id, "siatka/szum_pct")
+    assert [m.step for m in siatka] == [w["min_cluster_size"] for w in wyniki["siatka"]]
+    pliki = [a.path for a in mlflow.MlflowClient().list_artifacts(przebieg.info.run_id, "wykresy")]
+    assert pliki == ["wykresy/c1_hdbscan_mapa_2d.html"]
 
 
 def test_metryki_w_mlflow_to_liczby_z_plikow_wynikow(adres, tmp_path):

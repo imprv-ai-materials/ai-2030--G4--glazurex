@@ -23,6 +23,10 @@ node_modules/
 # MLflow: baza przebiegów i artefakty (pypyr start_mlflow) - tylko lokalnie
 /dev/mlflow/
 
+# Artefakty wersji modeli (np. skaler, UMAP i HDBSCAN segmentacji, ponad 200 MB): odtwarza je kod wersji, kopia trafia
+# do MLflow. W gicie zostaje opis z sumami SHA-256 (versions/<wersja>/artefakty.json).
+/api/api/ai/*/versions/*/artefakty/
+
 # Klucze API (LLM, model wizyjno-językowy) - tylko lokalnie, nigdy w repozytorium
 .env
 
