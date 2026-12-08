@@ -142,6 +142,10 @@ glazurex.duckdb                tabela na każdy Parquet z data/ (schematy main i
   `PYTHONPATH=api poetry run python -m api.ai.segmentacja.evals.zapis_mlflow --wersja <folder>`. Nowa wersja
   potrzebuje własnej funkcji w `WERSJE` w tym pliku. Liczby w MLflow pochodzą z plików wyników oceny
   (`ai/segmentacja/evals/wyniki_*.json`), czyli tych samych co w raporcie i w `evals/porownanie.md`.
+- Każdą wersję nadużyć oceniasz w `api/api/ai/fraud_model/evals/porownanie.py` (okres testowy Q1 2026, 100 zdarzeń
+  dziennie do przeglądu; generuje `porownanie.md` obok) i logujesz w MLflow, w eksperymencie `fraud`, pod nazwą
+  folderu z `versions/` (np. `v0_reguly`): `PYTHONPATH=api poetry run python -m api.ai.fraud_model.evals.zapis_mlflow
+  --wersja <folder>`. Nowa wersja potrzebuje wpisu w `WERSJE` w obu plikach.
 - Wersje porównujesz tylko na tym samym zbiorze oceny i tą samą metryką. Zmiana zbioru oceny oznacza nową linię bazową
   w osobnym wierszu.
 - Kolumny tabeli:

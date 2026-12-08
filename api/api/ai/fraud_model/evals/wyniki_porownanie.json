@@ -1,0 +1,68 @@
+{
+ "okres": {
+  "od": "2026-01-01",
+  "do_wylacznie": "2026-04-01",
+  "opis": "Q1 2026 (2026-01-01 – 2026-03-31, czas lokalny)",
+  "etykiety_na": "2026-09-30"
+ },
+ "top_n": 100,
+ "zbior": {
+  "zdarzenia": 127181,
+  "dni": 90,
+  "naduzycia": 225,
+  "wartosc_naduzyc_pln": 323588.49
+ },
+ "wersje": {
+  "v0_reguly": {
+   "nazwa": "Nadużycia v0",
+   "opis": "Reguły RULES-22 z 2022-03-14 (14 reguł), decyzje zapisane w danych; priorytet: blokada > kolejka > przepuść.",
+   "miary": {
+    "dni": 90,
+    "zdarzenia": 127181,
+    "naduzycia": 225,
+    "wartosc_naduzyc_pln": 323588.49,
+    "wybrane": 9000,
+    "wybrane_na_dzien": 100.0,
+    "blokady": 564,
+    "zlapane": 41.86,
+    "zlapana_wartosc_pln": 96451.94,
+    "recall": 0.1861,
+    "precyzja": 0.00465,
+    "recall_wartosc": 0.2981,
+    "uczciwe_blokady": 550
+   },
+   "sprawdziany": {
+    "T1": {
+     "oczekiwane": 41.86,
+     "srednia_losowan": 41.85,
+     "blad_standardowy": 0.0631,
+     "p2_5": 38.0,
+     "p97_5": 46.0,
+     "obalil": false,
+     "werdykt": "nie obalił"
+    },
+    "T2": {
+     "zlapane": 41.86,
+     "losowo": {
+      "oczekiwane": 15.97,
+      "srednia": 15.96,
+      "p97_5": 24.0,
+      "max": 31
+     },
+     "obalil": false,
+     "werdykt": "nie obalił"
+    },
+    "T3": {
+     "zdarzenia": 9038,
+     "z_etykieta": 41,
+     "blokady": 564,
+     "przejrzane": 8474,
+     "p2_5": 38.0,
+     "p97_5": 46.0,
+     "obalil": false,
+     "werdykt": "nie obalił"
+    }
+   }
+  }
+ }
+}
