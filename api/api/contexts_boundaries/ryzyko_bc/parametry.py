@@ -27,6 +27,10 @@ OKRES_Q1_2026 = ("2026-01-01", "2026-04-01")
 ROK_PRZEGLADOW = 2025
 # Dzień po eksporcie: liczą się wszystkie etykiety, które do niego dotarły.
 PO_EKSPORCIE = "2026-10-01"
+# Remis p × L na granicy kolejki: `wynik` = surowy wynik modelu (od 2026-12-09), `czas` = wcześniejsze zdarzenie.
+REMISY = ("wynik", "czas")
+REMISY_Z_ZALOZEN = {"surowy_wynik": "wynik", "czas": "czas"}
+WARUNKI_KOSZTU = ("tylko_raport", "ogranicza_kolejke")
 
 
 class BrakZalozenia(KeyError):
@@ -45,6 +49,16 @@ def wartosc(zalozenia: dict, sekcja: str, klucz: str) -> float:
     if not wpis.get("podal") or not wpis.get("data"):
         raise BrakZalozenia(f"{sekcja}.{klucz} nie ma podanego właściciela albo daty.")
     return float(wpis["wartosc"])
+
+
+def ustawienie(zalozenia: dict, sekcja: str, klucz: str, dozwolone: tuple[str, ...]) -> str:
+    """Ustawienie tekstowe z `zalozenia.yaml` (np. `warunek_kosztu`), z właścicielem i datą, z listy dozwolonych."""
+    wpis = (zalozenia.get(sekcja) or {}).get(klucz)
+    if not wpis or wpis.get("wartosc") is None or not wpis.get("podal") or not wpis.get("data"):
+        raise BrakZalozenia(f"Brak {sekcja}.{klucz} z właścicielem i datą w {SCIEZKA_ZALOZEN.name}.")
+    if wpis["wartosc"] not in dozwolone:
+        raise ValueError(f"{sekcja}.{klucz} = {wpis['wartosc']!r}; dozwolone: {dozwolone}")
+    return str(wpis["wartosc"])
 
 
 ZAPYTANIE_PRZEGLADOW = f"""
@@ -151,6 +165,11 @@ class ParametryDecyzji:
     kolejka_dziennie: int
     pojemnosc_dziennie: int
     zrodla: dict = field(default_factory=dict, compare=False)
+    # Od 2026-12-09 (Robert Malinowski i Joanna Pietrzak, prowadzący): warunek kosztu tylko w raporcie, remis na
+    # granicy kolejki rozstrzyga surowy wynik modelu, 5 miejsc dziennie na eksplorację.
+    warunek_kosztu: bool = False
+    remis: str = "wynik"
+    eksploracja_dziennie: int = 0
 
     def __post_init__(self) -> None:
         if set(self.l_pln) != set(TYPY) or min(self.l_pln.values()) <= 0:
@@ -159,6 +178,10 @@ class ParametryDecyzji:
             raise ValueError("K, koszt przeglądu i skuteczność muszą być dodatnie (skuteczność najwyżej 1).")
         if not 0 <= self.kolejka_dziennie <= self.pojemnosc_dziennie:
             raise ValueError("Kolejka dziennie nie może przekraczać pojemności przeglądów.")
+        if not 0 <= self.kolejka_dziennie + self.eksploracja_dziennie <= self.pojemnosc_dziennie:
+            raise ValueError("Kolejka z eksploracją nie może przekraczać pojemności przeglądów.")
+        if self.remis not in REMISY:
+            raise ValueError(f"Nieznany sposób rozstrzygania remisu {self.remis}; znane: {REMISY}")
 
     def opis(self) -> dict:
         return asdict(self)
@@ -185,4 +208,7 @@ def parametry_decyzji(
         kolejka_dziennie=int(wartosc(zalozenia, "decyzja", "kolejka_dziennie")),
         pojemnosc_dziennie=int(wartosc(zalozenia, "analitycy", "pojemnosc_przegladow_dziennie")),
         zrodla={"koszt_przegladu": przeglad, "k": k, "l": straty},
+        warunek_kosztu=ustawienie(zalozenia, "decyzja", "warunek_kosztu", WARUNKI_KOSZTU) == "ogranicza_kolejke",
+        remis=REMISY_Z_ZALOZEN[ustawienie(zalozenia, "decyzja", "remis_na_granicy", tuple(REMISY_Z_ZALOZEN))],
+        eksploracja_dziennie=int(wartosc(zalozenia, "decyzja", "eksploracja_dziennie")),
     )

@@ -88,3 +88,47 @@ export type KartySegmentow = {
   srednio_w_club: Miary;
   segmenty: KartaSegmentu[];
 };
+
+// Typy odpowiedzi GET /kolejka i GET /kolejka/dni (modele KolejkaDnia, DzienKolejki w api/api/main.py).
+// Odpowiedź celowo nie ma p, oczekiwanej straty ani oznaczenia eksploracji: analityk ocenia zgłoszenie bez nich.
+
+export type WezelGrafu = {
+  id: string;
+  rodzaj: "konto" | "urzadzenie" | "karta" | "telefon" | "adres" | "paczkomat" | string;
+  zdarzenie: boolean;
+  etykieta: boolean;
+};
+
+export type GrafPowiazan = { wezly: WezelGrafu[]; krawedzie: [string, string][]; obciete: boolean };
+
+export type DecyzjaAnalityka = {
+  analityk: string;
+  kiedy: string;
+  decyzja: "oszustwo" | "uczciwe";
+  powod: string | null;
+};
+
+export type Zgloszenie = {
+  pozycja: number;
+  id_zdarzenia: string;
+  typ_zdarzenia: string;
+  rodzaj_zdarzenia: string | null;
+  kwota_pln: number | null;
+  metoda_platnosci: string | null;
+  czas_lokalny: string;
+  powody: string[];
+  graf: GrafPowiazan;
+  decyzja: DecyzjaAnalityka | null;
+};
+
+export type Analityk = { id_analityka: string; imie: string };
+
+export type KolejkaDnia = {
+  dzien: string;
+  zbudowano: string;
+  zdecydowane: number;
+  zgloszenia: Zgloszenie[];
+  analitycy: Analityk[];
+};
+
+export type DzienKolejki = { dzien: string; zgloszenia: number; zdecydowane: number };

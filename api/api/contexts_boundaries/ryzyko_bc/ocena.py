@@ -5,8 +5,9 @@
    migawki grafu w tle. API tylko czyta stan; dopisuje go konsument, gdy zdarzenie przejdzie przez strumień.
 2. **Model**: aktywna wersja z `ai/fraud_model/current.yaml` przez kontrakt `ai/fraud_model/base.py` (`Model.wczytaj`,
    `priorytet`, `wplyw_cech`); tylko wersja, której priorytet to prawdopodobieństwo (`PRAWDOPODOBIENSTWO`).
-3. **Decyzja**: `decyzja.decyduj_jedno` z progami K / (L + K) i warunkiem kosztu przeglądu (`parametry.py`); kolejka
-   przyjmuje najwyżej `kolejka_dziennie` (95) zdarzeń dnia w kolejności przyjścia (licznik `ryzyko:kolejka:{dzień}`).
+3. **Decyzja**: `decyzja.decyduj_jedno`: blokada, gdy p > K / (L + K), inaczej przepuść. Kolejkę analityka układa
+   po końcu dnia `kolejka.py` (95 zdarzeń z najwyższym p × L i 5 losowych), bo to ranking całego dnia; odpowiedź
+   podaje p × L (oczekiwaną stratę) i warunek kosztu przeglądu, który od 2026-12-09 tylko raportujemy.
 4. **Powody**: trzy cechy o największym wkładzie w wynik (`powody.py`).
 
 Limit czasu: ocena biegnie w puli wątków; jeśli nie skończy się w 100 ms od wejścia do endpointu (z zapasem 5 ms na
@@ -28,7 +29,7 @@ import pandas as pd
 from pydantic import BaseModel, Field
 
 from api.contexts_boundaries.ryzyko_bc import powody as pw
-from api.contexts_boundaries.ryzyko_bc.decyzja import decyduj_jedno, progi_blokady, progi_kolejki
+from api.contexts_boundaries.ryzyko_bc.decyzja import decyduj_jedno, oplaca_sie_przeglad, progi_blokady, progi_kolejki
 from api.contexts_boundaries.ryzyko_bc.parametry import ParametryDecyzji
 from api.contexts_boundaries.ryzyko_bc.strumien import stan
 from api.contexts_boundaries.ryzyko_bc.strumien.konsument import (
@@ -41,7 +42,6 @@ from api.contexts_boundaries.ryzyko_bc.strumien.wiadomosci import chwila, lokaln
 
 LIMIT_S = 0.100
 ZAPAS_S = 0.005  # na zbudowanie i wysłanie odpowiedzi po ocenie
-KOLEJKA_DNIA = "ryzyko:kolejka:"
 # Ocena to głównie kod Pythona (pandas, przygotowanie wejścia), który trzyma blokadę interpretera (GIL), więc więcej
 # wątków nie przyspiesza, a tylko wydłuża każdą ocenę (docs/c2_latencja.md). Równoległość dają procesy uvicorn.
 WATKI = 2
@@ -128,11 +128,19 @@ class OcenaOdpowiedz(BaseModel):
     id_zdarzenia: str
     decyzja: Literal["blokada", "kolejka", "przepusc"]
     zrodlo: Literal["model", "reguly_r05_r14"] = Field(description="model albo tryb awaryjny: same reguły R05 i R14")
-    do_kolejki: bool = Field(description="czy zdarzenie trafia do przeglądu analityka")
+    do_kolejki: bool = Field(
+        description="czy zdarzenie trafia od razu do przeglądu analityka (tryb awaryjny); kolejkę dnia z rankingu "
+        "p × L układa ryzyko_bc/kolejka.py"
+    )
     p: float | None = Field(default=None, description="prawdopodobieństwo nadużycia z aktywnej wersji modelu")
     wersja_modelu: str | None = None
     progi: dict[str, float] | None = Field(
-        default=None, description="progi p dla typu zdarzenia: blokada (K / (L + K)) i kolejka (koszt przeglądu)"
+        default=None,
+        description="progi p dla typu zdarzenia: blokada (K / (L + K)) i opłacalność przeglądu (koszt przeglądu)",
+    )
+    oczekiwana_strata: float | None = Field(default=None, description="p × L: według niej układamy kolejkę dnia")
+    oplaca_sie_przeglad: bool | None = Field(
+        default=None, description="p × L × skuteczność analityka > koszt przeglądu (od 2026-12-09 tylko w raporcie)"
     )
     powody: list[str] = Field(description="trzy powody prostym językiem")
     powody_szczegoly: list[Powod]
@@ -244,7 +252,7 @@ class Ocena:
         if self.pomijaj_spoznione and termin is not None and time.perf_counter() > termin:
             raise TimeoutError("ocena spóźniona: endpoint odpowiedział już trybem awaryjnym")
 
-    def ocen(self, z: ZdarzenieDoOceny, rezerwuj_kolejke: bool = True, termin: float | None = None) -> dict:
+    def ocen(self, z: ZdarzenieDoOceny, termin: float | None = None) -> dict:
         """Pełna ocena (biegnie w wątku puli); po `termin` przerywa przed kolejnym etapem."""
         start = time.perf_counter()
         self._sprawdz_termin(termin)
@@ -265,19 +273,7 @@ class Ocena:
 
         typ = z.typ_zdarzenia
         decyzja = decyduj_jedno(p, typ, self.par)
-        uwagi = None
-        self._sprawdz_termin(termin)  # spóźniona ocena nie zajmuje miejsca w kolejce dnia
-        if decyzja == "kolejka" and rezerwuj_kolejke:
-            klucz = KOLEJKA_DNIA + chwila(w["czas"]).date().isoformat()
-            p_redis = self.r.pipeline(transaction=False)
-            p_redis.incr(klucz)
-            p_redis.expire(klucz, 3 * 86_400)
-            zajete = p_redis.execute()[0]
-            if zajete > self.par.kolejka_dziennie:
-                decyzja = decyduj_jedno(p, typ, self.par, kolejka_pelna=True)
-                uwagi = (
-                    f"kolejka na ten dzień jest pełna ({self.par.kolejka_dziennie} zdarzeń), zdarzenie przepuszczone"
-                )
+        uwagi = None if decyzja == "blokada" else "kolejkę dnia układa ranking p × L po końcu dnia (kolejka.py)"
         t_decyzja = time.perf_counter()
 
         szczegoly = pw.trzy_powody(cechy, wplyw, decyzja)
@@ -286,8 +282,10 @@ class Ocena:
             "id_zdarzenia": z.id_zdarzenia,
             "decyzja": decyzja,
             "zrodlo": "model",
-            "do_kolejki": decyzja == "kolejka",
+            "do_kolejki": False,
             "p": p,
+            "oczekiwana_strata": p * self.par.l_pln[typ],
+            "oplaca_sie_przeglad": oplaca_sie_przeglad(p, typ, self.par),
             "wersja_modelu": self.wersja,
             "progi": self.progi[typ],
             "powody": [s["tekst"] for s in szczegoly],
@@ -375,7 +373,7 @@ class Serwis:
         )
         try:
             for _ in range(3):
-                ocena.ocen(proba, rezerwuj_kolejke=False)
+                ocena.ocen(proba)
         except Exception as blad:
             self.blad = f"rozgrzewka: {type(blad).__name__}: {blad}"
 

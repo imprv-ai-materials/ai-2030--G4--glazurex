@@ -6,6 +6,11 @@ z `v3_lgbm_graf` bez zmian i kalibracja izotoniczna osobno w każdym typie zdarz
 sprzed tej wersji) · Stan danych: eksport z 2026-09-30 · Zbiór oceny: zdarzenia z 2026-01-01 – 2026-03-31, czas lokalny
 Europe/Warsaw, etykiety z eksportu
 
+Uwaga z 2026-12-09: Robert Malinowski i Joanna Pietrzak zdecydowali, że zespół zostaje bez zmian, więc kolejka
+wypełnia wszystkie 95 miejsc po p × L, a warunek kosztu przeglądu tylko raportujemy. Remis na granicy rozstrzyga
+surowy wynik modelu, a 5 miejsc dziennie zajmuje eksploracja (docs/c2_kolejka.md). Liczby tego raportu dotyczą
+reguły z 2026-12-08; `c2_decyzja.py` liczy ją nadal jawnymi opcjami (`warunek_kosztu=True`, `remis="czas"`).
+
 ## Wnioski
 
 W Q1 2026 decyzja kosztowa na p z kalibracją izotoniczną w typach blokuje 162 zdarzenia (71 nadużyć i 91 uczciwych;

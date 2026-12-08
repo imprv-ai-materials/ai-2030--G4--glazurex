@@ -104,6 +104,9 @@
   "skutecznosc": 0.92,
   "kolejka_dziennie": 95,
   "pojemnosc_dziennie": 100,
+  "warunek_kosztu": false,
+  "remis": "wynik",
+  "eksploracja_dziennie": 5,
   "zrodla": {
    "koszt_przegladu": {
     "rok": 2025,

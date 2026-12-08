@@ -14,6 +14,11 @@ Endpointy:
   wobec grupy kontrolnej, 14 dni) albo powód, dla którego go nie ma.
 - `GET /segmenty/{kod}/lista.csv`: lista segmentu (np. S9) z ostatniego przeliczenia w formacie importu Mailo
   (`id_czlonka`, `segment`, `grupa`) jako plik do pobrania.
+- `GET /kolejka?dzien=RRRR-MM-DD`: kolejka analityka na dzień (domyślnie najnowsza), 100 zgłoszeń w kolejności listy:
+  typ, kwota, trzy powody, mini-graf powiązanych kont i ostatnia decyzja analityka (`ryzyko_bc/kolejka.py`). Bez p,
+  oczekiwanej straty i oznaczenia eksploracji: te są tylko w bazie operacyjnej. `GET /kolejka/dni`: dni z kolejką.
+- `POST /kolejka/{id_zdarzenia}/decyzja`: decyzja analityka (`oszustwo` albo `uczciwe`, powód) zapisana w
+  `decyzje_analitykow` w `ryzyko_operacje.duckdb`; to etykiety do retreningu. Zajęta baza daje 503 z Retry-After.
 - `POST /score`: ocena zdarzenia ryzyka na żywo (`ryzyko_bc/ocena.py`): cechy z Redis (stan konsumenta strumienia
   i migawka grafu), p aktywnej wersji modelu nadużyć z `ai/fraud_model/current.yaml`, decyzja z `ryzyko_bc/decyzja.py`
   (blokada, kolejka albo przepuść) i trzy powody prostym językiem. Gdy odpowiedź nie powstanie w 100 ms albo ocena się
@@ -29,6 +34,7 @@ from dataclasses import asdict
 from datetime import date, datetime
 from typing import Annotated, Literal
 
+import duckdb
 import fastapi
 import inngest.fast_api
 from pydantic import BaseModel, Field
@@ -36,6 +42,7 @@ from pydantic import BaseModel, Field
 from api import inngest_app
 from api.contexts_boundaries.marketing_bc import karty_segmentow as ks
 from api.contexts_boundaries.marketing_bc import segment_czlonka as sc
+from api.contexts_boundaries.ryzyko_bc import kolejka as kol
 from api.contexts_boundaries.ryzyko_bc import ocena
 
 WZOR_ID_CZLONKA = r"^C\d{7}$"
@@ -258,3 +265,134 @@ async def score(
     serwis: Annotated[ocena.Serwis, fastapi.Depends(serwis_oceny)],
 ) -> dict:
     return await serwis.ocen(zdarzenie)
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# Kolejka analityka ryzyka
+# --------------------------------------------------------------------------------------------------------------------
+
+
+class WezelGrafu(BaseModel):
+    id: str = Field(description="konto (K…, C…) albo obiekt z przedrostkiem rodzaju, np. urzadzenie:D…")
+    rodzaj: str = Field(description="konto, urzadzenie, karta, telefon, adres albo paczkomat")
+    zdarzenie: bool = Field(description="konto, którego dotyczy zgłoszenie")
+    etykieta: bool = Field(description="konto z potwierdzonym nadużyciem sprzed dnia zdarzenia")
+
+
+class GrafPowiazan(BaseModel):
+    wezly: list[WezelGrafu]
+    krawedzie: list[list[str]] = Field(description="pary [konto, obiekt]")
+    obciete: bool = Field(description="czy pokazano tylko część powiązań (najwyżej 8 obiektów i 5 kont na obiekt)")
+
+
+class DecyzjaAnalityka(BaseModel):
+    analityk: str
+    kiedy: datetime
+    decyzja: Literal["oszustwo", "uczciwe"]
+    powod: str | None
+
+
+class Zgloszenie(BaseModel):
+    pozycja: int
+    id_zdarzenia: str
+    typ_zdarzenia: str
+    rodzaj_zdarzenia: str | None
+    kwota_pln: float | None
+    metoda_platnosci: str | None
+    czas_lokalny: datetime
+    powody: list[str] = Field(description="trzy powody prostym językiem")
+    graf: GrafPowiazan
+    decyzja: DecyzjaAnalityka | None = Field(description="ostatnia decyzja analityka, jeśli już jest")
+
+
+class Analityk(BaseModel):
+    id_analityka: str
+    imie: str
+
+
+class KolejkaDnia(BaseModel):
+    dzien: date
+    zbudowano: datetime
+    zdecydowane: int
+    zgloszenia: list[Zgloszenie]
+    analitycy: list[Analityk]
+
+
+class DzienKolejki(BaseModel):
+    dzien: date
+    zgloszenia: int
+    zdecydowane: int
+
+
+class NowaDecyzja(BaseModel):
+    analityk: str = Field(pattern=r"^A\d+$", examples=["A1"])
+    decyzja: Literal["oszustwo", "uczciwe"]
+    powod: str | None = Field(default=None, max_length=500, description="krótko: co przesądziło")
+
+
+class ZapisanaDecyzja(DecyzjaAnalityka):
+    id_decyzji: int
+    id_zdarzenia: str
+    dzien_kolejki: date
+
+
+def zrodlo_kolejki() -> kol.ZrodloKolejki:
+    return kol.ZrodloKolejki()
+
+
+def _blad_kolejki(blad: Exception) -> fastapi.HTTPException:
+    if isinstance(blad, kol.BrakKolejki):
+        return fastapi.HTTPException(status_code=404, detail=str(blad))
+    if isinstance(blad, ValueError):
+        return fastapi.HTTPException(status_code=422, detail=str(blad))
+    return fastapi.HTTPException(
+        status_code=503,
+        detail="Baza kolejki jest chwilowo zajęta (zapis innego procesu). Spróbuj za kilka sekund.",
+        headers={"Retry-After": "5"},
+    )
+
+
+@app.get(
+    "/kolejka",
+    response_model=KolejkaDnia,
+    responses={404: {"model": Blad}, 503: {"model": Blad}},
+    summary="Kolejka analityka ryzyka na dzień",
+    tags=["nadużycia"],
+)
+def kolejka_dnia(
+    zrodlo: Annotated[kol.ZrodloKolejki, fastapi.Depends(zrodlo_kolejki)],
+    dzien: Annotated[
+        date | None, fastapi.Query(description="dzień kolejki (czas lokalny); domyślnie najnowszy")
+    ] = None,
+) -> dict:
+    try:
+        return zrodlo.kolejka(dzien)
+    except (kol.BrakKolejki, duckdb.IOException) as blad:
+        raise _blad_kolejki(blad) from blad
+
+
+@app.get("/kolejka/dni", response_model=list[DzienKolejki], summary="Dni z kolejką analityka", tags=["nadużycia"])
+def dni_kolejki(zrodlo: Annotated[kol.ZrodloKolejki, fastapi.Depends(zrodlo_kolejki)]) -> list[dict]:
+    try:
+        return zrodlo.dni()
+    except duckdb.IOException as blad:
+        raise _blad_kolejki(blad) from blad
+
+
+@app.post(
+    "/kolejka/{id_zdarzenia}/decyzja",
+    response_model=ZapisanaDecyzja,
+    status_code=201,
+    responses={404: {"model": Blad}, 422: {"model": Blad}, 503: {"model": Blad}},
+    summary="Decyzja analityka o zgłoszeniu z kolejki (etykieta do retreningu)",
+    tags=["nadużycia"],
+)
+def decyzja_analityka(
+    id_zdarzenia: Annotated[str, fastapi.Path(pattern=r"^E\d+$", description="numer zdarzenia, np. E01302381")],
+    nowa: NowaDecyzja,
+    zrodlo: Annotated[kol.ZrodloKolejki, fastapi.Depends(zrodlo_kolejki)],
+) -> dict:
+    try:
+        return zrodlo.zapisz(id_zdarzenia, nowa.analityk, nowa.decyzja, nowa.powod)
+    except (kol.BrakKolejki, ValueError, duckdb.IOException) as blad:
+        raise _blad_kolejki(blad) from blad

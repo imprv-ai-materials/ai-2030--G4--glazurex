@@ -28,7 +28,10 @@ w wersjach v0 i v2) dziedziczy po `ModelNadzorowany`:
   T model nie widzi, tak jak nie widziałby ich w dniu wdrożenia;
 - `priorytet`, `blokada` i `wczytaj` działają tak samo jak wyżej, więc kontekst nie odróżnia wersji nadzorowanej
   od wersji bez nadzoru.
-Żaden model nie dostaje decyzji reguł ani analityków.
+Żaden model nie dostaje decyzji reguł ani analityków jako cech. Od 2026-12-09 (comiesięczny retrening,
+`versions/v4_retrening`) decyzja analityka z nowej kolejki (`decyzje_analitykow` w ryzyko_operacje.duckdb, ostatnia
+sprzed dnia retreningu T) może być etykietą: „oszustwo” daje 1 w `etykiety`, „uczciwe” nie kasuje etykiety
+z `ryzyko_etykiety`. Do `dopasuj` trafia nadal tylko Series 0/1.
 
 Wersja, której `priorytet` to skalibrowane prawdopodobieństwo nadużycia (od 0 do 1, w jednej skali dla wszystkich
 typów), ustawia w module `PRAWDOPODOBIENSTWO = True` (rozszerzenie z 2026-12-08 dla Nadużyć v4, nie zmienia niczego
@@ -67,6 +70,14 @@ class ModelNaduzyc(ABC):
     def wczytaj(cls) -> "ModelNaduzyc":
         """Model zapisany przez wersję (artefakty), bez uczenia."""
         raise NotImplementedError(f"{cls.__name__} nie zapisuje artefaktów.")
+
+    def wynik_surowy(self, cechy: pd.DataFrame) -> pd.Series:
+        """Wynik modelu przed kalibracją (wyżej = bardziej podejrzane); rozstrzyga remis p na granicy kolejki.
+
+        Rozszerzenie z 2026-12-09 (kolejka analityka, `ryzyko_bc/decyzja.py`), opcjonalne: domyślnie to sam
+        `priorytet`, więc wersja bez osobnego surowego wyniku zostawia remisy rozstrzygane `id_zdarzenia`.
+        """
+        return self.priorytet(cechy)
 
     def wplyw_cech(self, cechy: pd.DataFrame) -> pd.DataFrame:
         """Wkład każdej cechy wejścia w wynik zdarzenia: dodatni pcha w stronę nadużycia (powody decyzji w API).

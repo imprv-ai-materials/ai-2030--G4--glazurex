@@ -1,5 +1,14 @@
-"""Połączenie z bazą `glazurex.duckdb` w katalogu głównym repozytorium."""
+"""Połączenia z bazami DuckDB w katalogu głównym repozytorium.
 
+- `glazurex.duckdb` (`polacz`): dane z `data/` i tabele pochodne; budowa od zera usuwa plik razem z tabelami pochodnymi.
+- `ryzyko_operacje.duckdb` (`polacz_operacje`): dane, które powstają w pracy zespołu ryzyka i nie dają się odtworzyć
+  z `data/`: kolejka analityka dnia, decyzje analityków (etykiety do retreningu) i raporty dojrzałości etykiet.
+  Osobny plik, bo budowa `glazurex.duckdb` od zera nie może ich skasować, a zapis z API nie może blokować bazy
+  analitycznej. Plik powstaje przy pierwszym połączeniu; jest poza gitem. `GLAZUREX_OPERACJE` wskazuje inny plik
+  (np. kopię do próby panelu, żeby próbne decyzje nie trafiły do etykiet).
+"""
+
+import os
 from pathlib import Path
 
 import duckdb
@@ -7,6 +16,7 @@ import duckdb
 KATALOG_GLOWNY = Path(__file__).resolve().parents[4]
 KATALOG_DANYCH = KATALOG_GLOWNY / "data"
 SCIEZKA_BAZY = KATALOG_GLOWNY / "glazurex.duckdb"
+SCIEZKA_OPERACJI = Path(os.environ.get("GLAZUREX_OPERACJE") or KATALOG_GLOWNY / "ryzyko_operacje.duckdb")
 
 
 def polacz(sciezka_bazy: Path = SCIEZKA_BAZY, tylko_odczyt: bool = True) -> duckdb.DuckDBPyConnection:
@@ -17,3 +27,14 @@ def polacz(sciezka_bazy: Path = SCIEZKA_BAZY, tylko_odczyt: bool = True) -> duck
             "PYTHONPATH=api poetry run python -m api.data_platform.budowa_bazy"
         )
     return duckdb.connect(str(sciezka_bazy), read_only=tylko_odczyt)
+
+
+def polacz_operacje(sciezka: Path = SCIEZKA_OPERACJI, tylko_odczyt: bool = False) -> duckdb.DuckDBPyConnection:
+    """Baza operacyjna zespołu ryzyka, domyślnie do zapisu.
+
+    W jednym procesie połączenia z tym plikiem muszą mieć ten sam tryb, więc API i funkcje Inngest zawsze piszą.
+    `tylko_odczyt=True` jest dla osobnego procesu, który tylko czyta (np. retrening); gdy pliku nie ma, zwraca None.
+    """
+    if tylko_odczyt:
+        return duckdb.connect(str(sciezka), read_only=True) if Path(sciezka).exists() else None
+    return duckdb.connect(str(sciezka), read_only=False)

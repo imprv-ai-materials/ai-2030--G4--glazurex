@@ -415,7 +415,7 @@ def przyklady(n: int = 500) -> dict:
 
     ocena = Ocena(magazyn.polacz())
     zapytania = [json.loads(linia) for linia in SCIEZKA_ZAPYTAN.read_text(encoding="utf-8").splitlines()[:n]]
-    odpowiedzi = [ocena.ocen(ZdarzenieDoOceny(**z), rezerwuj_kolejke=False) for z in zapytania]
+    odpowiedzi = [ocena.ocen(ZdarzenieDoOceny(**z)) for z in zapytania]
     odpowiedzi.sort(key=lambda o: -o["p"])
     wybrane = [
         next(o for o in odpowiedzi if o["decyzja"] == d)

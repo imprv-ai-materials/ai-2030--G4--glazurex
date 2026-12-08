@@ -427,6 +427,82 @@ def zapis_v4_kalibracja_typow() -> Zapis:
     )
 
 
+def zapis_v4_retrening() -> Zapis:
+    """Nadużycia v4, comiesięczny retrening: top 100 (Q1 2026) i ocena kolejki, eksploracji i retreningu.
+
+    Metryki `top100/` z `wyniki_porownanie.json` (porównywalne z innymi wersjami), reszta z `wyniki_c2_kolejka.json`:
+    `decyzja/` to reguła od 2026-12-09 na p tej wersji, `retrening/` sprawdziany R2-R4, `kolejka/` remisy (D11)
+    i eksploracja (E1-E3) na p aktywnej `v4_kalibracja_typow`. Model w MLflow: modele z T oceny (Q1 2026).
+    """
+    from api.ai.fraud_model.versions.v4_retrening import model as retr
+
+    wersja = "v4_retrening"
+    parametry, metryki, tagi = _top100(wersja)
+    w = _czytaj(KATALOG / "wyniki_c2_kolejka.json")
+    s = w["sprawdziany"]
+    katalog = KATALOG_MODELU / "versions" / wersja
+    artefakty = _czytaj(katalog / "artefakty.json")
+    przepis = artefakty["przepis"]
+    oceny = [str(t) for t in retr.T_OCENY]
+    parametry.update(
+        {
+            "dni_dojrzalosci": przepis["dni_dojrzalosci"],
+            "dni_kalibracji": przepis["dni_kalibracji"],
+            "wariant": przepis["wariant"],
+            "kalibracja": przepis["kalibracja"],
+            "ziarno": przepis["ziarno"],
+            "T_oceny": ", ".join(oceny),
+            **{f"T_{t}_sha256": artefakty["modele"][t]["plik"]["sha256"] for t in oceny},
+            **{f"T_{t}_etykiety_uczenia": artefakty["modele"][t]["etykiety_uczenia"]["razem"] for t in oceny},
+            **{f"decyzja_{k}": v for k, v in w["parametry"].items() if not isinstance(v, dict)},
+            **{f"biblioteka_{b}": v for b, v in artefakty["biblioteki"].items()},
+        }
+    )
+    for miara in (
+        "blokady",
+        "blokady_naduzycia",
+        "uczciwe_blokady",
+        "kolejka_naduzycia",
+        "zatrzymane",
+        "recall",
+        "recall_wartosc",
+        "koszt_calkowity_pln",
+    ):
+        metryki[f"decyzja/{miara}"] = w["regula_v4_retrening"][miara]
+        metryki[f"decyzja_v4_kalibracja_typow/{miara}"] = w["regula_v4"][miara]
+    metryki["retrening/roznica_zlapanych"] = s["R2"]["roznica_zlapanych"]["roznica"]
+    metryki["retrening/roznica_zlapanych_p2_5"] = s["R2"]["roznica_zlapanych"]["p2_5"]
+    metryki["retrening/roznica_zlapanych_p97_5"] = s["R2"]["roznica_zlapanych"]["p97_5"]
+    metryki["retrening/brier_e3"] = s["R3"]["v4_retrening"]["brier_e3"]
+    metryki["retrening/brier_e3_v4_kalibracja_typow"] = s["R3"]["v4_kalibracja_typow"]["brier_e3"]
+    metryki["retrening/iloraz_brier"] = s["R3"]["iloraz_brier"]
+    metryki["retrening/etykiety_kalibracji_znane_min_pct"] = min(
+        r["znane_pct"] for r in s["R4"]["wiersze"] if r["okres"] == "kalibracja" and r["typ"] == "razem"
+    )
+    for k in ("surowy_wynik", "czas_zdarzenia", "los_oczekiwane", "miejsca_rozstrzygane_remisem_dziennie"):
+        metryki[f"kolejka/remis/{k}"] = s["D11"][k]
+    for k in ("strata_naduzycia_pct", "strata_wartosci_pct", "eksploracja_oczekiwane_naduzycia"):
+        metryki[f"kolejka/eksploracja/{k}"] = s["E1"][k]
+    metryki["kolejka/eksploracja/szansa_zera_pct"] = s["E2"]["szansa_zera_pct"]
+    metryki["kolejka/eksploracja/auc_rozpoznania"] = s["E3"]["auc_poza_proba"]
+    metryki["kolejka/warunek_kosztu/nie_oplaca_sie_dziennie"] = w["warunek_kosztu_tylko_raport"][
+        "nie_oplaca_sie_dziennie"
+    ]
+    tagi.update({f"sprawdzian/{kod}": v["werdykt"] for kod, v in s.items()})
+    return Zapis(
+        nazwa_w_porownaniu="Nadużycia v4, comiesięczny retrening na zdarzeniach starszych niż 120 dni",
+        opis="Przepis v4_kalibracja_typow uczony od nowa 1. dnia miesiąca na zdarzeniach starszych niż 120 dni, "
+        "z etykietami i decyzjami analityków sprzed dnia retreningu; Q1 2026 oceniają modele z 2026-01-01, 02-01 "
+        "i 03-01. Raport: docs/c2_kolejka.md.",
+        parametry=parametry,
+        metryki=metryki,
+        tagi=tagi,
+        pliki=[WYNIKI_POROWNANIA, KATALOG / "wyniki_c2_kolejka.json"],
+        raport="docs/c2_kolejka.md",
+        model=[katalog / "artefakty.json", *(katalog / "artefakty" / t / "model.joblib" for t in oceny)],
+    )
+
+
 WERSJE = {
     "v0_reguly": zapis_v0_reguly,
     "v2_if": zapis_v2_if,
@@ -435,6 +511,7 @@ WERSJE = {
     "v3_lgbm": zapis_v3_lgbm,
     **{w: (lambda w=w: _zapis_v3_rodzina(w)) for w in NAZWY_RODZINY_V3},
     "v4_kalibracja_typow": zapis_v4_kalibracja_typow,
+    "v4_retrening": zapis_v4_retrening,
 }
 
 

@@ -58,13 +58,40 @@ decyzja:
   kolejka_dziennie:
     wartosc: 95
     opis: >-
-      Ile zdarzeń dziennie (czas lokalny) z najwyższym p × L trafia do kolejki, o ile spełniają warunek kosztu
-      przeglądu.
+      Ile zdarzeń dziennie (czas lokalny) z najwyższym p × L trafia do kolejki analityka. Od 2026-12-09 wszystkie
+      95 miejsc jest wypełnionych (`warunek_kosztu`), a pozostałe 5 z pojemności 100 to eksploracja
+      (`eksploracja_dziennie`).
     podal: prowadzący projekt (polecenie Nadużyć v4)
     data: 2026-12-08
     uwagi: >-
-      Mniej niż pojemność 100 (Robert Malinowski). Nie wiemy, na co jest pozostałe 5 przeglądów dziennie
-      (pytanie w docs/c2_decyzja.md).
+      2026-12-08 kolejka brała tylko zdarzenia spełniające warunek kosztu przeglądu i nie było wiadomo, na co jest
+      pozostałe 5 przeglądów; 2026-12-09 prowadzący przeznaczył je na eksplorację.
+  warunek_kosztu:
+    wartosc: tylko_raport
+    opis: >-
+      Warunek p × L × skuteczność analityka > koszt przeglądu nie ogranicza kolejki; decyzja go tylko raportuje
+      (kolumna `oplaca_sie_przeglad`). Druga możliwa wartość, `ogranicza_kolejke`, to reguła z 2026-12-08.
+    podal: Robert Malinowski i Joanna Pietrzak
+    data: 2026-12-09
+    uwagi: >-
+      Zespół 4 analityków zostaje bez zmian, więc przegląd w ramach pojemności nie kosztuje nic ponad pensje
+      (sprawdzian D10 w docs/c2_decyzja.md).
+  remis_na_granicy:
+    wartosc: surowy_wynik
+    opis: >-
+      Remis p × L na granicy kolejki rozstrzyga surowy wynik modelu przed kalibracją (wyższy pierwszy), potem
+      `id_zdarzenia`. Kalibracja izotoniczna daje schodki, więc wiele zdarzeń ma to samo p. Druga możliwa wartość,
+      `czas`, to reguła z 2026-12-08 (wcześniejsze zdarzenie pierwsze).
+    podal: prowadzący projekt (polecenie Nadużyć v4)
+    data: 2026-12-09
+  eksploracja_dziennie:
+    wartosc: 5
+    opis: >-
+      Ile ze 100 miejsc kolejki dnia dostają zdarzenia wylosowane spoza rankingu (nie zablokowane i nie w 95
+      z rankingu). W bazie są oznaczone (`kolejka_analityka.eksploracja`), na ekranie nie; stoją na losowych miejscach
+      listy, żeby analityk ich nie rozpoznał.
+    podal: prowadzący projekt (polecenie Nadużyć v4)
+    data: 2026-12-09
 
 # Wzory, według których ryzyko_bc/parametry.py liczy wartości z danych. Wzór ma właściciela tak jak liczba.
 wzory:

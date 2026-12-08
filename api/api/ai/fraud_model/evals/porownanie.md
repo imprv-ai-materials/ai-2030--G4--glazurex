@@ -28,6 +28,7 @@ Jak liczymy (szczegóły w opisie `porownanie.py`):
 | Nadużycia v3, przeciek (a): sąsiedzi z etykietą z eksportu (PRZECIEK - nie wdrażać) (`v3_lgbm_przeciek_sasiedzi`) | Q1 2026 (2026-01-01 – 2026-03-31, czas lokalny) | 160,00 z 225 | 71,1% | 1,78% | 94,4% | 0 |
 | Nadużycia v3, przeciek (b): status zamówienia z eksportu (PRZECIEK - nie wdrażać) (`v3_lgbm_przeciek_status`) | Q1 2026 (2026-01-01 – 2026-03-31, czas lokalny) | 173,00 z 225 | 76,9% | 1,92% | 96,1% | 0 |
 | Nadużycia v4, LightGBM z grafem, kalibracja izotoniczna w typach (`v4_kalibracja_typow`) | Q1 2026 (2026-01-01 – 2026-03-31, czas lokalny) | 189,48 z 225 | 84,2% | 2,10% | 94,6% | 0 |
+| Nadużycia v4, comiesięczny retrening na zdarzeniach starszych niż 120 dni (`v4_retrening`) | Q1 2026 (2026-01-01 – 2026-03-31, czas lokalny) | 190,82 z 225 | 84,8% | 2,12% | 96,0% | 0 |
 
 ## Sprawdziany
 
@@ -59,3 +60,6 @@ Jak liczymy (szczegóły w opisie `porownanie.py`):
 - **Nadużycia v4, LightGBM z grafem, kalibracja izotoniczna w typach (`v4_kalibracja_typow`)**: wybrane zdarzenia: 9 000 (100,00 dziennie), w tym blokady: 0; złapana wartość: 306 184,19 zł.
   - T1, wartość oczekiwana zgodna z losowaniami: średnia z 1 000 losowań 189,457 wobec 189,48 (błąd standardowy 0,0349; przedział 2,5.-97,5. percentyla 188-192): nie obalił.
   - T2, lepiej niż 100 losowych zdarzeń dziennie: 189,48 wobec średnio 15,96 i 97,5. percentyla 24 przy losowym wyborze: nie obalił.
+- **Nadużycia v4, comiesięczny retrening na zdarzeniach starszych niż 120 dni (`v4_retrening`)**: wybrane zdarzenia: 9 000 (100,00 dziennie), w tym blokady: 0; złapana wartość: 310 675,11 zł.
+  - T1, wartość oczekiwana zgodna z losowaniami: średnia z 1 000 losowań 190,773 wobec 190,82 (błąd standardowy 0,0290; przedział 2,5.-97,5. percentyla 189-192): nie obalił.
+  - T2, lepiej niż 100 losowych zdarzeń dziennie: 190,82 wobec średnio 15,96 i 97,5. percentyla 24 przy losowym wyborze: nie obalił.

@@ -4,6 +4,10 @@ Data raportu: 2026-12-09 · Wersja: endpoint POST /score (`api/api/main.py`, `ry
 `v4_kalibracja_typow` (od tego dnia w `api/api/ai/fraud_model/current.yaml`) · Stan danych: eksport z 2026-09-30; stan
 cech w Redis na 2026-04-01 00:00:00 (zaraz po odtworzonym Q1 2026), zapytania to zdarzenia z 2026-04-01 – 2026-04-07
 
+Uwaga z 2026-12-09 (później): od decyzji Roberta Malinowskiego i Joanny Pietrzak POST /score już nie kieruje zdarzeń
+do kolejki (tylko blokada albo przepuszczenie), a kolejkę dnia układa ranking p × L (docs/c2_kolejka.md). Liczby tego
+raportu dotyczą reguły z dnia testu.
+
 ## Wnioski
 
 Przy 50 zapytaniach na sekundę rozłożonych w czasie (jedno co 20 ms) endpoint odpowiada w p50 8,91 ms i p99

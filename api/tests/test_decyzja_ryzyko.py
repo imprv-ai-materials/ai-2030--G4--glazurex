@@ -73,7 +73,7 @@ def test_blokada_dopiero_powyzej_progu_typu_i_nie_zajmuje_miejsca_w_kolejce():
     assert df.loc["a", "decyzja"] == "kolejka" and df.loc["c", "decyzja"] == "kolejka"
 
 
-def test_kolejka_po_p_razy_l_z_limitem_dziennym_i_warunkiem_kosztu():
+def test_regula_z_2026_12_08_kolejka_po_p_razy_l_z_limitem_dziennym_i_warunkiem_kosztu():
     wiersze = [
         ("z1", "zamowienie", D1, 10, 0.05),  # p × L = 45
         ("p1", "punkty", D1, 10, 0.3),  # p × L = 30
@@ -81,7 +81,7 @@ def test_kolejka_po_p_razy_l_z_limitem_dziennym_i_warunkiem_kosztu():
         ("z3", "zamowienie", D1, 12, 0.02),  # p × L = 18 → 18 × 0,5 = 9 < 10: nie opłaca się przegląd
         ("z4", "zamowienie", D2, 9, 0.021),  # p × L = 18,9 → 9,45 < 10
     ]
-    df = dec.decyduj(zdarzenia(wiersze), parametry(kolejka=2)).set_index("id_zdarzenia")
+    df = dec.decyduj(zdarzenia(wiersze), parametry(kolejka=2), warunek_kosztu=True).set_index("id_zdarzenia")
 
     assert list(df.loc[["z1", "p1", "z2", "z3", "z4"], "decyzja"]) == [
         "kolejka",
@@ -91,7 +91,9 @@ def test_kolejka_po_p_razy_l_z_limitem_dziennym_i_warunkiem_kosztu():
         "przepusc",
     ]
 
-    samo_p = dec.decyduj(zdarzenia(wiersze), parametry(kolejka=2), porzadek="p").set_index("id_zdarzenia")
+    samo_p = dec.decyduj(zdarzenia(wiersze), parametry(kolejka=2), porzadek="p", warunek_kosztu=True).set_index(
+        "id_zdarzenia"
+    )
     assert set(samo_p.index[samo_p["decyzja"] == "kolejka"]) == {"p1", "z1"}
 
     bez_warunku = dec.decyduj(zdarzenia(wiersze), parametry(kolejka=2), warunek_kosztu=False).set_index("id_zdarzenia")
@@ -99,17 +101,56 @@ def test_kolejka_po_p_razy_l_z_limitem_dziennym_i_warunkiem_kosztu():
     assert (bez_warunku.groupby("dzien")["decyzja"].apply(lambda d: (d == "kolejka").sum()) <= 2).all()
 
 
-def test_remis_w_kolejce_rozstrzyga_wczesniejszy_czas_i_wartosc_oczekiwana_dzieli_miejsca():
+def test_regula_z_2026_12_08_remis_rozstrzyga_wczesniejszy_czas_i_wartosc_oczekiwana_dzieli_miejsca():
     wiersze = [
         ("x", "zamowienie", D1, 15, 0.05),
         ("y", "zamowienie", D1, 9, 0.05),
         ("z", "zamowienie", D1, 12, 0.05),
     ]
-    df = dec.decyduj(zdarzenia(wiersze), parametry(kolejka=2))
+    df = dec.decyduj(zdarzenia(wiersze), parametry(kolejka=2), warunek_kosztu=True, remis="czas")
 
     assert set(df.loc[df["decyzja"] == "kolejka", "id_zdarzenia"]) == {"y", "z"}
     szansa = oczekiwane_w_kolejce(df, parametry(kolejka=2), "p_razy_l", True)
     assert szansa.to_numpy() == pytest.approx([2 / 3] * 3)
+
+
+def test_od_2026_12_09_kolejka_wypelnia_wszystkie_miejsca_a_warunek_kosztu_tylko_raportuje():
+    wiersze = [
+        ("z1", "zamowienie", D1, 10, 0.05),  # p × L = 45
+        ("z3", "zamowienie", D1, 12, 0.02),  # p × L = 18: przegląd się nie opłaca, ale jest miejsce
+        ("z4", "zamowienie", D1, 13, 0.001),  # p × L = 0,9
+    ]
+    df = dec.decyduj(zdarzenia(wiersze), parametry(kolejka=2)).set_index("id_zdarzenia")
+
+    assert list(df.loc[["z1", "z3", "z4"], "decyzja"]) == ["kolejka", "kolejka", "przepusc"]
+    assert list(df.loc[["z1", "z3", "z4"], "oplaca_sie_przeglad"]) == [True, False, False]
+    assert list(df.loc[["z1", "z3", "z4"], "miejsce_w_rankingu"]) == [1, 2, 3]
+
+
+def test_od_2026_12_09_remis_rozstrzyga_surowy_wynik_modelu_a_nie_czas():
+    wiersze = [
+        ("x", "zamowienie", D1, 9, 0.05),  # najwcześniejsze, ale najniższy surowy wynik
+        ("y", "zamowienie", D1, 15, 0.05),
+        ("z", "zamowienie", D1, 12, 0.05),
+    ]
+    wejscie = zdarzenia(wiersze).assign(wynik_surowy=[0.10, 0.30, 0.20])
+    df = dec.decyduj(wejscie, parametry(kolejka=2))
+
+    assert set(df.loc[df["decyzja"] == "kolejka", "id_zdarzenia"]) == {"y", "z"}
+    bez_surowego = dec.decyduj(zdarzenia(wiersze), parametry(kolejka=2))  # bez surowego wyniku: id_zdarzenia
+    assert set(bez_surowego.loc[bez_surowego["decyzja"] == "kolejka", "id_zdarzenia"]) == {"x", "y"}
+
+
+def test_ustawienia_decyzji_z_zalozen_wlascicieli():
+    z = wczytaj_zalozenia()
+    assert z["decyzja"]["warunek_kosztu"]["wartosc"] == "tylko_raport"
+    assert "Robert Malinowski" in z["decyzja"]["warunek_kosztu"]["podal"]
+    assert "Joanna Pietrzak" in z["decyzja"]["warunek_kosztu"]["podal"]
+    assert z["decyzja"]["remis_na_granicy"]["wartosc"] == "surowy_wynik"
+    assert wartosc(z, "decyzja", "eksploracja_dziennie") == 5
+    assert wartosc(z, "decyzja", "kolejka_dziennie") + wartosc(z, "decyzja", "eksploracja_dziennie") == wartosc(
+        z, "analitycy", "pojemnosc_przegladow_dziennie"
+    )
 
 
 @pytest.mark.parametrize(

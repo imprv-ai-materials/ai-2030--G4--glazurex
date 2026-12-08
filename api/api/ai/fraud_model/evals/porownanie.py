@@ -74,6 +74,7 @@ WERSJE = {
         "v3_lgbm_przeciek_sasiedzi",
         "v3_lgbm_przeciek_status",
         "v4_kalibracja_typow",
+        "v4_retrening",
     )
 }
 

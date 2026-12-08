@@ -47,11 +47,19 @@ api/
         karty_segmentow.py     karty segmentów dla ekranu ui/ (GET /segmenty) i lista segmentu do Mailo (CSV)
       ryzyko_bc/               zamówienia, zwroty, operacje punktowe, kolejka → model ai/fraud_model
         decyzja.py             blokada / kolejka / przepuść z p aktywnej wersji (tylko wersja z `PRAWDOPODOBIENSTWO`):
-                               blokada, gdy p > K / (L + K) w typie; kolejka do 95 dziennie po p × L, o ile
-                               p × L × skuteczność > koszt przeglądu (Nadużycia v4, docs/c2_decyzja.md)
-        parametry.py           K, L i koszt przeglądu liczone z danych wzorami właścicieli z zalozenia.yaml (`wzory`)
+                               blokada, gdy p > K / (L + K) w typie; kolejka: 95 dziennie po p × L, remis rozstrzyga
+                               surowy wynik modelu, warunek kosztu przeglądu tylko w raporcie (od 2026-12-09;
+                               docs/c2_decyzja.md, docs/c2_kolejka.md)
+        parametry.py           K, L i koszt przeglądu liczone z danych wzorami właścicieli z zalozenia.yaml (`wzory`);
+                               ustawienia decyzji (sekcja `decyzja`: kolejka, eksploracja, remis, warunek kosztu)
+        kolejka.py             kolejka analityka dnia: 95 z rankingu + 5 losowych spośród przepuszczonych (eksploracja,
+                               ziarno = dzień, oznaczona tylko w bazie), trzy powody, mini-graf powiązanych kont;
+                               decyzje analityków (GET /kolejka, POST /kolejka/{id}/decyzja); tabele w ryzyko_operacje.duckdb
+        retrening.py           comiesięczny retrening (dzień T, uruchomienie versions/v4_retrening w osobnym procesie)
+        dojrzalosc.py          codzienny raport dojrzałości etykiet (metoda c2_dojrzalosc) w ryzyko_operacje.duckdb
         ocena.py               ocena jednego zdarzenia dla POST /score: cechy z Redis (stan strumienia i migawka grafu),
-                               p aktywnej wersji przez base.py, decyzja, limit 100 ms z trybem awaryjnym reguł R05 i R14
+                               p aktywnej wersji przez base.py, blokada albo przepuść i p × L (kolejkę układa
+                               kolejka.py), limit 100 ms z trybem awaryjnym reguł R05 i R14
         powody.py              trzy powody decyzji prostym językiem z wkładów cech (`wplyw_cech` z base.py)
         obciazenie.py          test obciążenia POST /score locustem (dev/obciazenie/locustfile.py), docs/c2_latencja.md
         strumien/              cechy aktywnego modelu online (docs/c2_strumien.md): producent odtwarza zdarzenia do
@@ -67,7 +75,8 @@ api/
         base.py                (w każdym modelu) kontrakt, od którego zależy kontekst; nie łamiesz go
         versions/              wersje v1, v2, …; każda spełnia base.py
           <wersja>/artefakty/  zapisany model wersji (np. skaler, UMAP, HDBSCAN); poza gitem, kopia w MLflow,
-                               w gicie tylko <wersja>/artefakty.json z sumami SHA-256; odtwarza je kod wersji
+                               w gicie tylko <wersja>/artefakty.json z sumami SHA-256; odtwarza je kod wersji;
+                               (fraud_model/versions/v4_retrening) artefakty/<T>/ na każdy comiesięczny retrening
         evals/                 ocena wersji: kod, zbiory oceny, wyniki
         current.yaml           aktywna wersja (`version: vN`; `null`, póki żadnej nie ma)
         aktywny.py             (segmentacja) model aktywnej wersji z artefaktów (bez uczenia) i opisy segmentów
@@ -92,15 +101,19 @@ api/
                                API Kafki, GLAZUREX_KAFKA; strumien/redis_cechy.py: Redis z cechami, GLAZUREX_REDIS),
                                pliki, API modeli, systemy firmy
     main.py                    API FastAPI (`pypyr start_api`, port 8101): endpointy, np. GET /segment/{id_czlonka},
-                               POST /score (decyzja o zdarzeniu ryzyka), i funkcje Inngest pod /api/inngest
+                               POST /score (decyzja o zdarzeniu ryzyka), GET /kolejka i POST /kolejka/{id}/decyzja
+                               (kolejka analityka), i funkcje Inngest pod /api/inngest
     inngest_app.py             funkcje Inngest (zadania w tle); serwuje je main.py, serwer Inngest woła
-                               app:8101/api/inngest
+                               app:8101/api/inngest; segmenty co miesiąc, kolejka analityka codziennie o 00:30,
+                               raport dojrzałości etykiet o 06:00, retrening nadużyć 1. dnia miesiąca o 03:00
   tests/                       testy pytest (`pypyr test`); `from api.…` działa dzięki `pythonpath` w pyproject.toml
 edge/                          kod przy urządzeniach, poza API
   sortownia/                   stacja wizyjna na sortowni                     → model ai/wady_model
   dok/                         kamera nad dokiem                              → model ai/detektor_dok
-ui/                            panel Next.js dla marketingu (pnpm, `ui/package.json`, port 3100); dane tylko z API
+ui/                            panel Next.js (pnpm, `ui/package.json`, port 3100); dane tylko z API
   app/segmenty/                ekran kart segmentów; app/lista/[kod]/ pobiera listę do Mailo przez API
+  app/kolejka/                 kolejka analityka ryzyka (100 zgłoszeń dnia, bez p i oznaczenia eksploracji);
+                               app/kolejka/decyzja/ przekazuje decyzję analityka do API
   components/  lib/  tests/    komponenty, typy odpowiedzi API i formatowanie po polsku, testy vitest
 dev/                           pipeline'y pypyr (install, format, lint, test, precommit, start_mlflow, start_api,
                                start_strumien, stop_strumien)
@@ -116,6 +129,9 @@ eksport/mailo/                 listy segmentów dla Mailo (segmenty_RRRR-MM.csv)
 glazurex.duckdb                tabela na każdy Parquet z data/ (schematy main i zamkniete) i tabele pochodne (np. cechy,
                                cechy_zdarzen, cechy_grafu, segmenty_historia); budowana lokalnie, poza gitem; budowa od zera usuwa
                                tabele pochodne
+ryzyko_operacje.duckdb         dane pracy zespołu ryzyka, których nie da się odtworzyć z data/: kolejka_analityka,
+                               decyzje_analitykow (etykiety do retreningu), dojrzalosc_*; poza gitem, budowa
+                               glazurex.duckdb go nie rusza (`polacz_operacje`, inny plik: GLAZUREX_OPERACJE)
 ```
 
 - Kontekst zależy od kontraktu `ai/<model>/base.py`, a nie od konkretnej wersji. Wersję wybiera `current.yaml`,
@@ -276,13 +292,18 @@ z uzasadnieniem.
   bez niej szuka chmury Inngest i klucza podpisu. Przeliczenie segmentów ręcznie, bez Inngest:
   `PYTHONPATH=api poetry run python -m api.contexts_boundaries.marketing_bc.przeliczenie_miesieczne --miesiac RRRR-MM`.
 - Panel (`ui/`, Node ≥ 20.19, pnpm): `pnpm --dir ui install`, potem `pnpm --dir ui dev` (http://localhost:3100,
-  karty segmentów pod /segmenty) albo `build` i `start`; testy `pnpm --dir ui test`, typy `pnpm --dir ui typecheck`.
+  karty segmentów pod /segmenty, kolejka analityka pod /kolejka) albo `build` i `start`; testy `pnpm --dir ui test`, typy `pnpm --dir ui typecheck`.
   Panel bierze dane z API (`GLAZUREX_API_URL`, domyślnie http://127.0.0.1:8101), więc najpierw `pypyr start_api`.
 - Strumień zdarzeń ryzyka: `poetry run pypyr start_strumien` stawia Redpandę (API Kafki, localhost:19092) i Redis
   (localhost:16379); porty hosta nie są domyślne, bo 6379 zajmują usługi innych projektów. Odtworzenie Q1 2026 i
   porównanie cech: `PYTHONPATH=api poetry run python -m api.contexts_boundaries.ryzyko_bc.strumien.odtworzenie
   --tempo 20000` (rozruch stanu z glazurex.duckdb ok. 2 min; usuwa wcześniejsze klucze `ryzyko:*` w Redis). Testy
   strumienia używają fakeredis, bez Dockera.
+- Kolejka analityka, retrening i raport dojrzałości ręcznie, bez Inngest (z katalogu głównego):
+  `PYTHONPATH=api poetry run python -m api.contexts_boundaries.ryzyko_bc.kolejka --dzien RRRR-MM-DD` (dzień z kolejką
+  zostaje; kolejki z decyzjami analityków nie podmienia nawet `--nadpisz`), `...ryzyko_bc.retrening --miesiac RRRR-MM`,
+  `...ryzyko_bc.dojrzalosc`. Ekran: `pnpm --dir ui dev`, potem http://localhost:3100/kolejka. Do próby ekranu ustaw
+  `GLAZUREX_OPERACJE` na kopię `ryzyko_operacje.duckdb`, żeby próbne decyzje nie trafiły do etykiet.
 - POST /score potrzebuje Redis ze stanem cech (strumień albo rozruch) i przy starcie API wczytuje aktywny model
   nadużyć i parametry decyzji z glazurex.duckdb (`GLAZUREX_SCORE_ROZGRZEJ=0` wyłącza). Test obciążenia:
   `PYTHONPATH=api poetry run python -m api.contexts_boundaries.ryzyko_bc.obciazenie przygotuj`, potem `uruchom`

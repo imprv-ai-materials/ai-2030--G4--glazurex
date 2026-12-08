@@ -63,3 +63,11 @@ export function dniTemu(dni: number): string {
 function jakoUtc(iso: string): Date {
   return new Date(iso.length === 10 ? `${iso}T00:00:00Z` : `${iso}Z`);
 }
+
+/** Forma rzeczownika po liczbie: 1 konto, 2 konta, 5 kont, 12 kont, 22 konta. */
+export function formaLiczby(n: number, jeden: string, kilka: string, wiele: string): string {
+  const m = Math.abs(n);
+  if (m === 1) return jeden;
+  if ([2, 3, 4].includes(m % 10) && ![12, 13, 14].includes(m % 100)) return kilka;
+  return wiele;
+}

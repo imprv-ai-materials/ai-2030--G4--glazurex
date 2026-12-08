@@ -14,9 +14,20 @@ Funkcje:
   nie sięgają końca miesiąca), kończy przebieg bez ponawiania. Alert (stabilność < 80% albo szum > 12%) to krok
   `alert`, który wysyła zdarzenie `marketing/segmenty.alert` z podsumowaniem. Naraz działa jedno przeliczenie, bo
   DuckDB przyjmuje jednego piszącego.
+- `naduzycia-kolejka-dnia`: codziennie o 00:30 czasu Europe/Warsaw albo na zdarzenie `ryzyko/kolejka.zbuduj`
+  z `{"dzien": "RRRR-MM-DD", "nadpisz": false}`: kolejka analityka za wczoraj (nie później niż ostatni dzień danych),
+  `contexts_boundaries/ryzyko_bc/kolejka.py`. Dzień z kolejką zostaje bez zmian; kolejki z decyzjami analityków
+  nie podmieniamy nigdy.
+- `naduzycia-dojrzalosc-etykiet`: codziennie o 06:00 albo na zdarzenie `ryzyko/dojrzalosc.policz`: raport dojrzałości
+  etykiet na wczoraj (`ryzyko_bc/dojrzalosc.py`), zapis w `ryzyko_operacje.duckdb`.
+- `naduzycia-retrening-miesieczny`: 1. dnia miesiąca o 03:00 albo na zdarzenie `ryzyko/naduzycia.retrening`
+  z `{"miesiac": "RRRR-MM", "nadpisz": false}`: retrening `v4_retrening` na zdarzeniach starszych niż 120 dni
+  (`ryzyko_bc/retrening.py`; uczenie w osobnym procesie). Model nie staje się sam aktywny (`current.yaml`).
+Funkcje nadużyć nie ponawiają błędu, którego ponawianie nie naprawi (brak zdarzeń dnia, kolejka z decyzjami).
 """
 
 import logging
+from datetime import date
 from typing import Any, Callable
 
 import inngest
@@ -24,6 +35,12 @@ import inngest
 from api.contexts_boundaries.marketing_bc import przeliczenie_miesieczne as przeliczenie
 
 HARMONOGRAM_SEGMENTOW = "TZ=Europe/Warsaw 0 2 1 * *"
+HARMONOGRAM_KOLEJKI = "TZ=Europe/Warsaw 30 0 * * *"
+HARMONOGRAM_DOJRZALOSCI = "TZ=Europe/Warsaw 0 6 * * *"
+HARMONOGRAM_RETRENINGU = "TZ=Europe/Warsaw 0 3 1 * *"
+ZDARZENIE_KOLEJKI = "ryzyko/kolejka.zbuduj"
+ZDARZENIE_DOJRZALOSCI = "ryzyko/dojrzalosc.policz"
+ZDARZENIE_RETRENINGU = "ryzyko/naduzycia.retrening"
 
 logger = logging.getLogger("uvicorn")
 klient = inngest.Inngest(app_id="glazurex", logger=logger)
@@ -62,4 +79,72 @@ def przeliczenie_segmentow(ctx: inngest.ContextSync) -> dict:
     return przeliczenie.uruchom(KrokiInngest(ctx.step), ctx.event.data, ctx.logger)
 
 
-FUNKCJE = [przeliczenie_segmentow]
+def _bez_ponawiania(funkcja: Callable[[], Any], *bledy: type[Exception]) -> Callable[[], Any]:
+    """Krok, którego błędy z listy kończą przebieg bez ponawiania (ponowienie ich nie naprawi)."""
+
+    def krok() -> Any:
+        try:
+            return funkcja()
+        except bledy as blad:
+            raise inngest.NonRetriableError(str(blad)) from blad
+
+    return krok
+
+
+def _dane(ctx: inngest.ContextSync) -> dict:
+    return dict(ctx.event.data or {}) if ctx.event.name != "inngest/scheduled.timer" else {}
+
+
+@klient.create_function(
+    fn_id="naduzycia-kolejka-dnia",
+    name="Nadużycia: kolejka analityka dnia",
+    trigger=[inngest.TriggerCron(cron=HARMONOGRAM_KOLEJKI), inngest.TriggerEvent(event=ZDARZENIE_KOLEJKI)],
+    concurrency=[inngest.Concurrency(limit=1)],
+    retries=2,
+)
+def kolejka_dnia(ctx: inngest.ContextSync) -> dict:
+    from api.contexts_boundaries.ryzyko_bc import kolejka as kol
+    from api.contexts_boundaries.ryzyko_bc.retrening import koniec_danych
+
+    dane = _dane(ctx)
+
+    def ustal_dzien() -> str:
+        if dane.get("dzien"):
+            return str(date.fromisoformat(dane["dzien"]))
+        return str(kol.dzien_kolejki(kol.teraz_lokalnie().date(), koniec_danych()))
+
+    dzien = ctx.step.run("dzien", ustal_dzien)
+    zbuduj = lambda: kol.zbuduj(date.fromisoformat(dzien), nadpisz=bool(dane.get("nadpisz", False)))  # noqa: E731
+    return ctx.step.run("zbuduj", _bez_ponawiania(zbuduj, kol.BrakKolejki, ValueError))
+
+
+@klient.create_function(
+    fn_id="naduzycia-dojrzalosc-etykiet",
+    name="Nadużycia: raport dojrzałości etykiet",
+    trigger=[inngest.TriggerCron(cron=HARMONOGRAM_DOJRZALOSCI), inngest.TriggerEvent(event=ZDARZENIE_DOJRZALOSCI)],
+    concurrency=[inngest.Concurrency(limit=1)],
+    retries=2,
+)
+def dojrzalosc_etykiet(ctx: inngest.ContextSync) -> dict:
+    from api.contexts_boundaries.ryzyko_bc import dojrzalosc
+
+    dane = _dane(ctx)
+    odciecie = date.fromisoformat(dane["odciecie"]) if dane.get("odciecie") else None
+    return ctx.step.run("raport", lambda: dojrzalosc.raport(odciecie=odciecie))
+
+
+@klient.create_function(
+    fn_id="naduzycia-retrening-miesieczny",
+    name="Nadużycia: comiesięczny retrening (v4_retrening)",
+    trigger=[inngest.TriggerCron(cron=HARMONOGRAM_RETRENINGU), inngest.TriggerEvent(event=ZDARZENIE_RETRENINGU)],
+    concurrency=[inngest.Concurrency(limit=1)],
+    retries=1,
+)
+def retrening_miesieczny(ctx: inngest.ContextSync) -> dict:
+    from api.contexts_boundaries.ryzyko_bc import retrening
+
+    dane = _dane(ctx)
+    return ctx.step.run("retrening", _bez_ponawiania(lambda: retrening.uruchom(dane), ValueError))
+
+
+FUNKCJE = [przeliczenie_segmentow, kolejka_dnia, dojrzalosc_etykiet, retrening_miesieczny]

@@ -1,0 +1,746 @@
+{
+ "okres": {
+  "od": "2026-01-01",
+  "do_wylacznie": "2026-04-01"
+ },
+ "parametry": {
+  "k_pln": 521.67,
+  "l_pln": {
+   "zamowienie": 2859.19,
+   "zwrot": 849.24,
+   "punkty": 199.96
+  },
+  "koszt_przegladu_pln": 19.1748,
+  "skutecznosc": 0.92,
+  "kolejka_dziennie": 95,
+  "eksploracja_dziennie": 5,
+  "warunek_kosztu": false,
+  "remis": "wynik"
+ },
+ "regula_v4": {
+  "blokady": 162,
+  "blokady_naduzycia": 71,
+  "uczciwe_blokady": 91,
+  "blokady_wartosc_pln": 218395.48,
+  "bilans_blokad_pln": 170923.48,
+  "piatek_18_24_blokady": 12,
+  "piatek_18_24_naduzycia": 2,
+  "piatek_18_24_uczciwe": 10,
+  "kolejka": 8550,
+  "kolejka_dziennie": 95.0,
+  "dni_z_pelna_kolejka": 90,
+  "kolejka_max_dziennie": 95,
+  "etaty_na_srednia_kolejke": 3.8,
+  "etaty_na_najwieksza_kolejke": 3.8,
+  "kolejka_naduzycia": 91,
+  "kolejka_zlapane": 83.72,
+  "kolejka_wartosc_pln": 87592.96,
+  "zatrzymane": 154.72,
+  "recall": 0.6876,
+  "zatrzymana_wartosc_pln": 298981.0,
+  "recall_wartosc": 0.924,
+  "recall_wartosc_bez_skutecznosci": 0.9456,
+  "koszt_uczciwych_blokad_pln": 47472.0,
+  "koszt_przegladow_pln": 163944.53,
+  "niezatrzymana_wartosc_pln": 24607.49,
+  "koszt_calkowity_pln": 236024.02,
+  "koszt_przy_stalym_zespole_pln": 240079.49,
+  "blokady_suma_p": 78.4,
+  "blokady_suma_p_od": 69.14,
+  "blokady_suma_p_do": 87.67
+ },
+ "regula_v4_retrening": {
+  "blokady": 132,
+  "blokady_naduzycia": 71,
+  "uczciwe_blokady": 61,
+  "blokady_wartosc_pln": 217714.61,
+  "bilans_blokad_pln": 185892.72,
+  "piatek_18_24_blokady": 9,
+  "piatek_18_24_naduzycia": 1,
+  "piatek_18_24_uczciwe": 8,
+  "kolejka": 8550,
+  "kolejka_dziennie": 95.0,
+  "dni_z_pelna_kolejka": 90,
+  "kolejka_max_dziennie": 95,
+  "etaty_na_srednia_kolejke": 3.8,
+  "etaty_na_najwieksza_kolejke": 3.8,
+  "kolejka_naduzycia": 104,
+  "kolejka_zlapane": 95.68,
+  "kolejka_wartosc_pln": 93891.51,
+  "zatrzymane": 166.68,
+  "recall": 0.7408,
+  "zatrzymana_wartosc_pln": 304094.8,
+  "recall_wartosc": 0.9398,
+  "recall_wartosc_bez_skutecznosci": 0.963,
+  "koszt_uczciwych_blokad_pln": 31821.89,
+  "koszt_przegladow_pln": 163944.53,
+  "niezatrzymana_wartosc_pln": 19493.69,
+  "koszt_calkowity_pln": 215260.11,
+  "koszt_przy_stalym_zespole_pln": 219315.58,
+  "blokady_suma_p": 79.92,
+  "blokady_suma_p_od": 71.48,
+  "blokady_suma_p_do": 88.35
+ },
+ "warunek_kosztu_tylko_raport": {
+  "kolejka": 8550,
+  "nie_oplaca_sie": 7142,
+  "nie_oplaca_sie_dziennie": 79.36,
+  "nie_oplaca_sie_naduzycia": 35,
+  "nie_oplaca_sie_wartosc_pln": 20123.79,
+  "nie_oplaca_sie_przeglady_wg_kosztu_pln": 136946.41
+ },
+ "kolejki_q1": {
+  "dni": 90,
+  "zgloszenia": 9000,
+  "z_eksploracji": 450,
+  "pozycje_eksploracji_srednio": 48.3
+ },
+ "sprawdziany": {
+  "D11": {
+   "surowy_wynik": 91,
+   "czas_zdarzenia": 90,
+   "los_oczekiwane": 89.34,
+   "surowy_wynik_wartosc_pln": 87592.96,
+   "czas_zdarzenia_wartosc_pln": 87256.75,
+   "los_oczekiwane_wartosc_pln": 86459.16,
+   "dni_z_remisem_na_granicy": 90,
+   "miejsca_rozstrzygane_remisem": 3327,
+   "miejsca_rozstrzygane_remisem_dziennie": 36.97,
+   "zdarzenia_w_remisach": 7436,
+   "naduzycia_w_remisach": 9,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "E1": {
+   "kolejka_100_z_rankingu_naduzycia": 92,
+   "kolejka_100_z_rankingu_wartosc_pln": 88426.26,
+   "ranking_95_naduzycia": 91,
+   "ranking_95_wartosc_pln": 87592.96,
+   "miejsca_96_100_naduzycia": 1,
+   "eksploracja_oczekiwane_naduzycia": 0.249,
+   "eksploracja_oczekiwana_wartosc_pln": 67.39,
+   "eksploracja_ziarno_dnia_naduzycia": 0,
+   "eksploracja_ziarno_dnia_wartosc_pln": 0.0,
+   "kolejka_z_eksploracja_naduzycia": 91.249,
+   "kolejka_z_eksploracja_wartosc_pln": 87660.35,
+   "strata_naduzycia_pct": 0.82,
+   "strata_wartosci_pct": 0.87,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "E2": {
+   "dni": 90,
+   "przepuszczone_dziennie": 1316.3,
+   "naduzycia_wsrod_przepuszczonych": 63,
+   "odsetek_naduzyc_wsrod_przepuszczonych_pct": 0.0532,
+   "oczekiwane_w_kwartale": 0.249,
+   "srednia_losowan": 0.242,
+   "p5": 0.0,
+   "p95": 1.0,
+   "szansa_zera_pct": 78.3,
+   "ziarno_dnia_naduzycia": 0,
+   "dni_eksploracji_do_jednej_etykiety": 361.0,
+   "obalil": true,
+   "werdykt": "obalił"
+  },
+  "E3": {
+   "zgloszenia": 9000,
+   "z_eksploracji": 450,
+   "auc_poza_proba": 0.947,
+   "auc_sama_kwota": 0.9196,
+   "mediana_kwoty_eksploracja_pln": 80.54,
+   "mediana_kwoty_ranking_pln": 615.93,
+   "udzialy_eksploracja_pct": {
+    "punkty": 36.0,
+    "zamowienie blik": 28.9,
+    "zamowienie karta": 14.0,
+    "zamowienie pobranie": 3.6,
+    "zamowienie przelew": 11.8,
+    "zamowienie raty": 0.4,
+    "zwrot": 5.3
+   },
+   "udzialy_ranking_pct": {
+    "punkty": 2.8,
+    "zamowienie blik": 71.4,
+    "zamowienie karta": 8.8,
+    "zamowienie pobranie": 0.1,
+    "zamowienie raty": 7.4,
+    "zwrot": 9.5
+   },
+   "obalil": true,
+   "werdykt": "obalił"
+  },
+  "R1": {
+   "modele": [
+    {
+     "T": "2026-01-01",
+     "granica_zdarzen": "2025-09-03",
+     "ostatnie_zdarzenie": "2025-09-02 23:59:57",
+     "ostatnia_etykieta": "2025-12-31",
+     "ostatnia_decyzja_analityka": null,
+     "etykiety_uczenia": 1023,
+     "etykiety_kalibracji": 246,
+     "decyzje_oszustwo": 0,
+     "zdarzenia_uczenia": 571661,
+     "do_oceny": true,
+     "naruszenie": false
+    },
+    {
+     "T": "2026-02-01",
+     "granica_zdarzen": "2025-10-04",
+     "ostatnie_zdarzenie": "2025-10-03 23:57:27",
+     "ostatnia_etykieta": "2026-01-31",
+     "ostatnia_decyzja_analityka": null,
+     "etykiety_uczenia": 1115,
+     "etykiety_kalibracji": 241,
+     "decyzje_oszustwo": 0,
+     "zdarzenia_uczenia": 622633,
+     "do_oceny": true,
+     "naruszenie": false
+    },
+    {
+     "T": "2026-03-01",
+     "granica_zdarzen": "2025-11-01",
+     "ostatnie_zdarzenie": "2025-10-31 23:59:14",
+     "ostatnia_etykieta": "2026-02-28",
+     "ostatnia_decyzja_analityka": null,
+     "etykiety_uczenia": 1188,
+     "etykiety_kalibracji": 244,
+     "decyzje_oszustwo": 0,
+     "zdarzenia_uczenia": 661609,
+     "do_oceny": true,
+     "naruszenie": false
+    },
+    {
+     "T": "2026-10-01",
+     "granica_zdarzen": "2026-06-03",
+     "ostatnie_zdarzenie": "2026-06-02 23:55:24",
+     "ostatnia_etykieta": "2026-09-29",
+     "ostatnia_decyzja_analityka": null,
+     "etykiety_uczenia": 1707,
+     "etykiety_kalibracji": 289,
+     "decyzje_oszustwo": 0,
+     "zdarzenia_uczenia": 950122,
+     "do_oceny": false,
+     "naruszenie": false
+    }
+   ],
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "R2": {
+   "v4_retrening": {
+    "zlapane": 190.82,
+    "recall": 0.8481,
+    "recall_wartosc": 0.9601
+   },
+   "v4_kalibracja_typow": {
+    "zlapane": 189.48,
+    "recall": 0.8421,
+    "recall_wartosc": 0.9462
+   },
+   "roznica_zlapanych": {
+    "roznica": 1.35,
+    "p2_5": -6.32,
+    "p97_5": 8.52
+   },
+   "roznica_wartosci_pln": {
+    "roznica": 4490.92,
+    "p2_5": -887.68,
+    "p97_5": 14138.82
+   },
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "R3": {
+   "v4_kalibracja_typow": {
+    "brier_e3": 1.2959,
+    "suma_p": 226.91,
+    "suma_p_punkty": 67.19,
+    "suma_p_zamowienie": 106.66,
+    "suma_p_zwrot": 53.06
+   },
+   "v4_retrening": {
+    "brier_e3": 1.3136,
+    "suma_p": 248.74,
+    "suma_p_punkty": 75.09,
+    "suma_p_zamowienie": 116.3,
+    "suma_p_zwrot": 57.36
+   },
+   "etykiety": {
+    "razem": 225,
+    "punkty": 90,
+    "zamowienie": 95,
+    "zwrot": 40
+   },
+   "iloraz_brier": 1.0137,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "R4": {
+   "wiersze": [
+    {
+     "T": "2026-01-01",
+     "okres": "uczenie",
+     "od": "2024-01-01",
+     "do_wylacznie": "2025-06-03",
+     "typ": "blik",
+     "etykiety_w_eksporcie": 236,
+     "znane_w_T": 236,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-01-01",
+     "okres": "uczenie",
+     "od": "2024-01-01",
+     "do_wylacznie": "2025-06-03",
+     "typ": "karta",
+     "etykiety_w_eksporcie": 183,
+     "znane_w_T": 183,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-01-01",
+     "okres": "uczenie",
+     "od": "2024-01-01",
+     "do_wylacznie": "2025-06-03",
+     "typ": "punkty",
+     "etykiety_w_eksporcie": 4,
+     "znane_w_T": 4,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-01-01",
+     "okres": "uczenie",
+     "od": "2024-01-01",
+     "do_wylacznie": "2025-06-03",
+     "typ": "raty",
+     "etykiety_w_eksporcie": 133,
+     "znane_w_T": 133,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-01-01",
+     "okres": "uczenie",
+     "od": "2024-01-01",
+     "do_wylacznie": "2025-06-03",
+     "typ": "zwrot",
+     "etykiety_w_eksporcie": 467,
+     "znane_w_T": 467,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-01-01",
+     "okres": "uczenie",
+     "od": "2024-01-01",
+     "do_wylacznie": "2025-06-03",
+     "typ": "razem",
+     "etykiety_w_eksporcie": 1023,
+     "znane_w_T": 1023,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-01-01",
+     "okres": "kalibracja",
+     "od": "2025-06-03",
+     "do_wylacznie": "2025-09-03",
+     "typ": "blik",
+     "etykiety_w_eksporcie": 65,
+     "znane_w_T": 65,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-01-01",
+     "okres": "kalibracja",
+     "od": "2025-06-03",
+     "do_wylacznie": "2025-09-03",
+     "typ": "karta",
+     "etykiety_w_eksporcie": 28,
+     "znane_w_T": 28,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-01-01",
+     "okres": "kalibracja",
+     "od": "2025-06-03",
+     "do_wylacznie": "2025-09-03",
+     "typ": "punkty",
+     "etykiety_w_eksporcie": 34,
+     "znane_w_T": 34,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-01-01",
+     "okres": "kalibracja",
+     "od": "2025-06-03",
+     "do_wylacznie": "2025-09-03",
+     "typ": "raty",
+     "etykiety_w_eksporcie": 35,
+     "znane_w_T": 34,
+     "znane_pct": 97.14
+    },
+    {
+     "T": "2026-01-01",
+     "okres": "kalibracja",
+     "od": "2025-06-03",
+     "do_wylacznie": "2025-09-03",
+     "typ": "zwrot",
+     "etykiety_w_eksporcie": 85,
+     "znane_w_T": 85,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-01-01",
+     "okres": "kalibracja",
+     "od": "2025-06-03",
+     "do_wylacznie": "2025-09-03",
+     "typ": "razem",
+     "etykiety_w_eksporcie": 247,
+     "znane_w_T": 246,
+     "znane_pct": 99.6
+    },
+    {
+     "T": "2026-02-01",
+     "okres": "uczenie",
+     "od": "2024-01-01",
+     "do_wylacznie": "2025-07-04",
+     "typ": "blik",
+     "etykiety_w_eksporcie": 262,
+     "znane_w_T": 262,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-02-01",
+     "okres": "uczenie",
+     "od": "2024-01-01",
+     "do_wylacznie": "2025-07-04",
+     "typ": "karta",
+     "etykiety_w_eksporcie": 193,
+     "znane_w_T": 193,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-02-01",
+     "okres": "uczenie",
+     "od": "2024-01-01",
+     "do_wylacznie": "2025-07-04",
+     "typ": "punkty",
+     "etykiety_w_eksporcie": 12,
+     "znane_w_T": 12,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-02-01",
+     "okres": "uczenie",
+     "od": "2024-01-01",
+     "do_wylacznie": "2025-07-04",
+     "typ": "raty",
+     "etykiety_w_eksporcie": 147,
+     "znane_w_T": 147,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-02-01",
+     "okres": "uczenie",
+     "od": "2024-01-01",
+     "do_wylacznie": "2025-07-04",
+     "typ": "zwrot",
+     "etykiety_w_eksporcie": 501,
+     "znane_w_T": 501,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-02-01",
+     "okres": "uczenie",
+     "od": "2024-01-01",
+     "do_wylacznie": "2025-07-04",
+     "typ": "razem",
+     "etykiety_w_eksporcie": 1115,
+     "znane_w_T": 1115,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-02-01",
+     "okres": "kalibracja",
+     "od": "2025-07-04",
+     "do_wylacznie": "2025-10-04",
+     "typ": "blik",
+     "etykiety_w_eksporcie": 60,
+     "znane_w_T": 60,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-02-01",
+     "okres": "kalibracja",
+     "od": "2025-07-04",
+     "do_wylacznie": "2025-10-04",
+     "typ": "karta",
+     "etykiety_w_eksporcie": 28,
+     "znane_w_T": 28,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-02-01",
+     "okres": "kalibracja",
+     "od": "2025-07-04",
+     "do_wylacznie": "2025-10-04",
+     "typ": "punkty",
+     "etykiety_w_eksporcie": 46,
+     "znane_w_T": 46,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-02-01",
+     "okres": "kalibracja",
+     "od": "2025-07-04",
+     "do_wylacznie": "2025-10-04",
+     "typ": "raty",
+     "etykiety_w_eksporcie": 31,
+     "znane_w_T": 30,
+     "znane_pct": 96.77
+    },
+    {
+     "T": "2026-02-01",
+     "okres": "kalibracja",
+     "od": "2025-07-04",
+     "do_wylacznie": "2025-10-04",
+     "typ": "zwrot",
+     "etykiety_w_eksporcie": 77,
+     "znane_w_T": 77,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-02-01",
+     "okres": "kalibracja",
+     "od": "2025-07-04",
+     "do_wylacznie": "2025-10-04",
+     "typ": "razem",
+     "etykiety_w_eksporcie": 242,
+     "znane_w_T": 241,
+     "znane_pct": 99.59
+    },
+    {
+     "T": "2026-03-01",
+     "okres": "uczenie",
+     "od": "2024-01-01",
+     "do_wylacznie": "2025-08-01",
+     "typ": "blik",
+     "etykiety_w_eksporcie": 281,
+     "znane_w_T": 281,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-03-01",
+     "okres": "uczenie",
+     "od": "2024-01-01",
+     "do_wylacznie": "2025-08-01",
+     "typ": "karta",
+     "etykiety_w_eksporcie": 202,
+     "znane_w_T": 202,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-03-01",
+     "okres": "uczenie",
+     "od": "2024-01-01",
+     "do_wylacznie": "2025-08-01",
+     "typ": "punkty",
+     "etykiety_w_eksporcie": 22,
+     "znane_w_T": 22,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-03-01",
+     "okres": "uczenie",
+     "od": "2024-01-01",
+     "do_wylacznie": "2025-08-01",
+     "typ": "raty",
+     "etykiety_w_eksporcie": 157,
+     "znane_w_T": 157,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-03-01",
+     "okres": "uczenie",
+     "od": "2024-01-01",
+     "do_wylacznie": "2025-08-01",
+     "typ": "zwrot",
+     "etykiety_w_eksporcie": 526,
+     "znane_w_T": 526,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-03-01",
+     "okres": "uczenie",
+     "od": "2024-01-01",
+     "do_wylacznie": "2025-08-01",
+     "typ": "razem",
+     "etykiety_w_eksporcie": 1188,
+     "znane_w_T": 1188,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-03-01",
+     "okres": "kalibracja",
+     "od": "2025-08-01",
+     "do_wylacznie": "2025-11-01",
+     "typ": "blik",
+     "etykiety_w_eksporcie": 59,
+     "znane_w_T": 59,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-03-01",
+     "okres": "kalibracja",
+     "od": "2025-08-01",
+     "do_wylacznie": "2025-11-01",
+     "typ": "karta",
+     "etykiety_w_eksporcie": 29,
+     "znane_w_T": 29,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-03-01",
+     "okres": "kalibracja",
+     "od": "2025-08-01",
+     "do_wylacznie": "2025-11-01",
+     "typ": "punkty",
+     "etykiety_w_eksporcie": 55,
+     "znane_w_T": 55,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-03-01",
+     "okres": "kalibracja",
+     "od": "2025-08-01",
+     "do_wylacznie": "2025-11-01",
+     "typ": "raty",
+     "etykiety_w_eksporcie": 31,
+     "znane_w_T": 30,
+     "znane_pct": 96.77
+    },
+    {
+     "T": "2026-03-01",
+     "okres": "kalibracja",
+     "od": "2025-08-01",
+     "do_wylacznie": "2025-11-01",
+     "typ": "zwrot",
+     "etykiety_w_eksporcie": 71,
+     "znane_w_T": 71,
+     "znane_pct": 100.0
+    },
+    {
+     "T": "2026-03-01",
+     "okres": "kalibracja",
+     "od": "2025-08-01",
+     "do_wylacznie": "2025-11-01",
+     "typ": "razem",
+     "etykiety_w_eksporcie": 245,
+     "znane_w_T": 244,
+     "znane_pct": 99.59
+    }
+   ],
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "M1": {
+   "miesiace": 9,
+   "porownane_komorki": 63,
+   "roznice": [],
+   "raport": [
+    {
+     "miesiac": "2026-01",
+     "zdarzenia": 33519,
+     "obserwowane": 59,
+     "szacunek": 59.0,
+     "przedzial_od": 59.0,
+     "przedzial_do": 59.0,
+     "doszlo_pct": 100.0,
+     "stopa_szacowana_pct": 0.176
+    },
+    {
+     "miesiac": "2026-02",
+     "zdarzenia": 40314,
+     "obserwowane": 71,
+     "szacunek": 71.0,
+     "przedzial_od": 71.0,
+     "przedzial_do": 71.0,
+     "doszlo_pct": 100.0,
+     "stopa_szacowana_pct": 0.176
+    },
+    {
+     "miesiac": "2026-03",
+     "zdarzenia": 53348,
+     "obserwowane": 95,
+     "szacunek": 95.0,
+     "przedzial_od": 95.0,
+     "przedzial_do": 95.0,
+     "doszlo_pct": 100.0,
+     "stopa_szacowana_pct": 0.178
+    },
+    {
+     "miesiac": "2026-04",
+     "zdarzenia": 53354,
+     "obserwowane": 96,
+     "szacunek": 96.0,
+     "przedzial_od": 96.0,
+     "przedzial_do": 96.0,
+     "doszlo_pct": 100.0,
+     "stopa_szacowana_pct": 0.18
+    },
+    {
+     "miesiac": "2026-05",
+     "zdarzenia": 55495,
+     "obserwowane": 100,
+     "szacunek": 100.6,
+     "przedzial_od": 100.0,
+     "przedzial_do": 102.0,
+     "doszlo_pct": 99.4,
+     "stopa_szacowana_pct": 0.181
+    },
+    {
+     "miesiac": "2026-06",
+     "zdarzenia": 53504,
+     "obserwowane": 95,
+     "szacunek": 97.8,
+     "przedzial_od": 95.0,
+     "przedzial_do": 102.0,
+     "doszlo_pct": 97.2,
+     "stopa_szacowana_pct": 0.183
+    },
+    {
+     "miesiac": "2026-07",
+     "zdarzenia": 46421,
+     "obserwowane": 71,
+     "szacunek": 77.0,
+     "przedzial_od": 73.0,
+     "przedzial_do": 84.0,
+     "doszlo_pct": 92.2,
+     "stopa_szacowana_pct": 0.166
+    },
+    {
+     "miesiac": "2026-08",
+     "zdarzenia": 46048,
+     "obserwowane": 60,
+     "szacunek": 83.0,
+     "przedzial_od": 74.0,
+     "przedzial_do": 93.0,
+     "doszlo_pct": 72.3,
+     "stopa_szacowana_pct": 0.18
+    },
+    {
+     "miesiac": "2026-09",
+     "zdarzenia": 49091,
+     "obserwowane": 24,
+     "szacunek": 86.2,
+     "przedzial_od": 73.0,
+     "przedzial_do": 103.0,
+     "doszlo_pct": 27.8,
+     "stopa_szacowana_pct": 0.176
+    }
+   ],
+   "obalil": false,
+   "werdykt": "nie obalił"
+  }
+ }
+}

@@ -1,0 +1,339 @@
+{
+  "wersja": "v4_retrening",
+  "modele": {
+    "2026-01-01": {
+      "T": "2026-01-01",
+      "dni_dojrzalosci": 120,
+      "okres_uczenia": {
+        "od": "2024-01-01",
+        "do_wylacznie": "2025-06-03"
+      },
+      "okres_kalibracji": {
+        "od": "2025-06-03",
+        "do_wylacznie": "2025-09-03"
+      },
+      "etykiety_uczenia": {
+        "z_ryzyko_etykiety": 1023,
+        "decyzje_oszustwo": 0,
+        "decyzje_oszustwo_bez_etykiety": 0,
+        "decyzje_uczciwe": 0,
+        "decyzje_uczciwe_wbrew_etykiecie": 0,
+        "razem": 1023
+      },
+      "etykiety_kalibracji": {
+        "z_ryzyko_etykiety": 246,
+        "decyzje_oszustwo": 0,
+        "decyzje_oszustwo_bez_etykiety": 0,
+        "decyzje_uczciwe": 0,
+        "decyzje_uczciwe_wbrew_etykiecie": 0,
+        "razem": 246
+      },
+      "ostatnie_zdarzenie_w_danych_modelu": "2025-09-02 23:59:57",
+      "ostatnia_data_etykiety": "2025-12-31",
+      "ostatnia_decyzja_analityka": null,
+      "uczenie": {
+        "zdarzenia": 571661,
+        "naduzycia": 1023,
+        "uczciwe": 570638,
+        "wiersze_uczace": 21483,
+        "uczciwe_w_uczeniu": 20460,
+        "scale_pos_weight": null
+      },
+      "kalibracja": {
+        "zdarzenia": 136547,
+        "naduzycia": 246,
+        "naduzycia_w_typach": {
+          "punkty": 34,
+          "zamowienie": 127,
+          "zwrot": 85
+        },
+        "wariant": "izotoniczna_w_typach",
+        "zamowienie": {
+          "punkty": 38,
+          "schodki": 19
+        },
+        "zwrot": {
+          "punkty": 32,
+          "schodki": 16
+        },
+        "punkty": {
+          "punkty": 22,
+          "schodki": 11
+        }
+      },
+      "plik": {
+        "bajty": 290190,
+        "sha256": "baac06954b580fa9873939b7305d79950dafae5ccaff89985559b4ec4101c118"
+      }
+    },
+    "2026-02-01": {
+      "T": "2026-02-01",
+      "dni_dojrzalosci": 120,
+      "okres_uczenia": {
+        "od": "2024-01-01",
+        "do_wylacznie": "2025-07-04"
+      },
+      "okres_kalibracji": {
+        "od": "2025-07-04",
+        "do_wylacznie": "2025-10-04"
+      },
+      "etykiety_uczenia": {
+        "z_ryzyko_etykiety": 1115,
+        "decyzje_oszustwo": 0,
+        "decyzje_oszustwo_bez_etykiety": 0,
+        "decyzje_uczciwe": 0,
+        "decyzje_uczciwe_wbrew_etykiecie": 0,
+        "razem": 1115
+      },
+      "etykiety_kalibracji": {
+        "z_ryzyko_etykiety": 241,
+        "decyzje_oszustwo": 0,
+        "decyzje_oszustwo_bez_etykiety": 0,
+        "decyzje_uczciwe": 0,
+        "decyzje_uczciwe_wbrew_etykiecie": 0,
+        "razem": 241
+      },
+      "ostatnie_zdarzenie_w_danych_modelu": "2025-10-03 23:57:27",
+      "ostatnia_data_etykiety": "2026-01-31",
+      "ostatnia_decyzja_analityka": null,
+      "uczenie": {
+        "zdarzenia": 622633,
+        "naduzycia": 1115,
+        "uczciwe": 621518,
+        "wiersze_uczace": 23415,
+        "uczciwe_w_uczeniu": 22300,
+        "scale_pos_weight": null
+      },
+      "kalibracja": {
+        "zdarzenia": 133081,
+        "naduzycia": 241,
+        "naduzycia_w_typach": {
+          "punkty": 46,
+          "zamowienie": 118,
+          "zwrot": 77
+        },
+        "wariant": "izotoniczna_w_typach",
+        "zamowienie": {
+          "punkty": 46,
+          "schodki": 23
+        },
+        "zwrot": {
+          "punkty": 30,
+          "schodki": 15
+        },
+        "punkty": {
+          "punkty": 28,
+          "schodki": 14
+        }
+      },
+      "plik": {
+        "bajty": 290650,
+        "sha256": "0f0ef90eae7f483678f7173bbf3afa330e4ca506e1bd1376fedb6e307b611528"
+      }
+    },
+    "2026-03-01": {
+      "T": "2026-03-01",
+      "dni_dojrzalosci": 120,
+      "okres_uczenia": {
+        "od": "2024-01-01",
+        "do_wylacznie": "2025-08-01"
+      },
+      "okres_kalibracji": {
+        "od": "2025-08-01",
+        "do_wylacznie": "2025-11-01"
+      },
+      "etykiety_uczenia": {
+        "z_ryzyko_etykiety": 1188,
+        "decyzje_oszustwo": 0,
+        "decyzje_oszustwo_bez_etykiety": 0,
+        "decyzje_uczciwe": 0,
+        "decyzje_uczciwe_wbrew_etykiecie": 0,
+        "razem": 1188
+      },
+      "etykiety_kalibracji": {
+        "z_ryzyko_etykiety": 244,
+        "decyzje_oszustwo": 0,
+        "decyzje_oszustwo_bez_etykiety": 0,
+        "decyzje_uczciwe": 0,
+        "decyzje_uczciwe_wbrew_etykiecie": 0,
+        "razem": 244
+      },
+      "ostatnie_zdarzenie_w_danych_modelu": "2025-10-31 23:59:14",
+      "ostatnia_data_etykiety": "2026-02-28",
+      "ostatnia_decyzja_analityka": null,
+      "uczenie": {
+        "zdarzenia": 661609,
+        "naduzycia": 1188,
+        "uczciwe": 660421,
+        "wiersze_uczace": 24948,
+        "uczciwe_w_uczeniu": 23760,
+        "scale_pos_weight": null
+      },
+      "kalibracja": {
+        "zdarzenia": 136852,
+        "naduzycia": 244,
+        "naduzycia_w_typach": {
+          "punkty": 55,
+          "zamowienie": 118,
+          "zwrot": 71
+        },
+        "wariant": "izotoniczna_w_typach",
+        "zamowienie": {
+          "punkty": 42,
+          "schodki": 21
+        },
+        "zwrot": {
+          "punkty": 28,
+          "schodki": 14
+        },
+        "punkty": {
+          "punkty": 28,
+          "schodki": 14
+        }
+      },
+      "plik": {
+        "bajty": 290121,
+        "sha256": "9cf51e2585fc97a2194f9ba4312d06fbc9a8278ade70d6350628154251066390"
+      }
+    },
+    "2026-10-01": {
+      "T": "2026-10-01",
+      "dni_dojrzalosci": 120,
+      "okres_uczenia": {
+        "od": "2024-01-01",
+        "do_wylacznie": "2026-03-03"
+      },
+      "okres_kalibracji": {
+        "od": "2026-03-03",
+        "do_wylacznie": "2026-06-03"
+      },
+      "etykiety_uczenia": {
+        "z_ryzyko_etykiety": 1707,
+        "decyzje_oszustwo": 0,
+        "decyzje_oszustwo_bez_etykiety": 0,
+        "decyzje_uczciwe": 0,
+        "decyzje_uczciwe_wbrew_etykiecie": 0,
+        "razem": 1707
+      },
+      "etykiety_kalibracji": {
+        "z_ryzyko_etykiety": 289,
+        "decyzje_oszustwo": 0,
+        "decyzje_oszustwo_bez_etykiety": 0,
+        "decyzje_uczciwe": 0,
+        "decyzje_uczciwe_wbrew_etykiecie": 0,
+        "razem": 289
+      },
+      "ostatnie_zdarzenie_w_danych_modelu": "2026-06-02 23:55:24",
+      "ostatnia_data_etykiety": "2026-09-29",
+      "ostatnia_decyzja_analityka": null,
+      "uczenie": {
+        "zdarzenia": 950122,
+        "naduzycia": 1707,
+        "uczciwe": 948415,
+        "wiersze_uczace": 35847,
+        "uczciwe_w_uczeniu": 34140,
+        "scale_pos_weight": null
+      },
+      "kalibracja": {
+        "zdarzenia": 162367,
+        "naduzycia": 289,
+        "naduzycia_w_typach": {
+          "punkty": 121,
+          "zamowienie": 119,
+          "zwrot": 49
+        },
+        "wariant": "izotoniczna_w_typach",
+        "zamowienie": {
+          "punkty": 42,
+          "schodki": 21
+        },
+        "zwrot": {
+          "punkty": 30,
+          "schodki": 15
+        },
+        "punkty": {
+          "punkty": 20,
+          "schodki": 10
+        }
+      },
+      "plik": {
+        "bajty": 291261,
+        "sha256": "862ec766819a0c187241db8ffee484067c384a9b9115b838138115f44292cff8"
+      }
+    }
+  },
+  "przepis": {
+    "wariant": "probkowanie",
+    "ziarno": 0,
+    "parametry_lgbm": {
+      "n_estimators": 400,
+      "learning_rate": 0.03,
+      "num_leaves": 15,
+      "min_child_samples": 50,
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.8,
+      "reg_lambda": 1.0,
+      "deterministic": true,
+      "force_row_wise": true,
+      "n_jobs": 4,
+      "verbose": -1
+    },
+    "uczciwe_na_naduzycie_w_probkowaniu": 20,
+    "kalibracja": "izotoniczna_w_typach",
+    "dni_dojrzalosci": 120,
+    "dni_kalibracji": 92,
+    "cechy_liczbowe": [
+      "kwota_pln",
+      "godzina_lokalna",
+      "zamowienia_urzadzenia_1h",
+      "zamowienia_urzadzenia_24h",
+      "konta_urzadzenia_7d",
+      "karty_konta_24h",
+      "odmowy_urzadzenia_60min",
+      "wiek_konta_dni",
+      "wczesniejsze_zdarzenia_konta",
+      "kwota_do_mediany_konta",
+      "nowe_urzadzenie_konta",
+      "zmiana_adresu_na_paczkomat",
+      "zwroty_konta_90d",
+      "polecenia_czlonka_bez_weryfikacji",
+      "wymiany_punktow_czlonka_24h",
+      "konta_urzadzenia_30d",
+      "konta_karty_30d",
+      "wezly_komponentu",
+      "konta_komponentu",
+      "polecenia_w_komponencie",
+      "wiek_najmlodszego_konta_dni",
+      "sasiedzi_30d",
+      "sasiedzi_z_etykieta"
+    ],
+    "cechy_kategorialne": {
+      "typ_zdarzenia": [
+        "zamowienie",
+        "zwrot",
+        "punkty"
+      ],
+      "rodzaj_zdarzenia": [
+        "zamowienie",
+        "zwrot",
+        "wymiana",
+        "polecenie",
+        "opinia"
+      ],
+      "metoda_platnosci": [
+        "karta",
+        "blik",
+        "przelew",
+        "raty",
+        "pobranie"
+      ]
+    }
+  },
+  "biblioteki": {
+    "lightgbm": "4.7.0",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  }
+}

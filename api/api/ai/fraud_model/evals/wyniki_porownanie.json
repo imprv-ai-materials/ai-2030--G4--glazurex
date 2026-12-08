@@ -391,6 +391,47 @@
      "werdykt": "nie obalił"
     }
    }
+  },
+  "v4_retrening": {
+   "nazwa": "Nadużycia v4, comiesięczny retrening na zdarzeniach starszych niż 120 dni",
+   "opis": "Przepis v4_kalibracja_typow (LightGBM z grafem, kalibracja izotoniczna w typach) uczony od nowa 1. dnia każdego miesiąca T na zdarzeniach starszych niż T - 120 dni, z etykietami sprzed T i decyzjami analityków „oszustwo” sprzed T; każde zdarzenie ocenia model z ostatniego retreningu przed jego miesiącem; bez blokad.",
+   "miary": {
+    "dni": 90,
+    "zdarzenia": 127181,
+    "naduzycia": 225,
+    "wartosc_naduzyc_pln": 323588.49,
+    "wybrane": 9000,
+    "wybrane_na_dzien": 100.0,
+    "blokady": 0,
+    "zlapane": 190.82,
+    "zlapana_wartosc_pln": 310675.11,
+    "recall": 0.8481,
+    "precyzja": 0.0212,
+    "recall_wartosc": 0.9601,
+    "uczciwe_blokady": 0
+   },
+   "sprawdziany": {
+    "T1": {
+     "oczekiwane": 190.82,
+     "srednia_losowan": 190.773,
+     "blad_standardowy": 0.029,
+     "p2_5": 189.0,
+     "p97_5": 192.0,
+     "obalil": false,
+     "werdykt": "nie obalił"
+    },
+    "T2": {
+     "zlapane": 190.82,
+     "losowo": {
+      "oczekiwane": 15.97,
+      "srednia": 15.96,
+      "p97_5": 24.0,
+      "max": 31
+     },
+     "obalil": false,
+     "werdykt": "nie obalił"
+    }
+   }
   }
  }
 }

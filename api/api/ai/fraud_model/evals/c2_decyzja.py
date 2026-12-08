@@ -93,11 +93,13 @@ KALIBRACJE = {
     "platt_wspolna": "v3_lgbm_graf",
     "platt_w_typach": None,
 }
+# Reguły z 2026-12-08: remis na granicy kolejki rozstrzyga wcześniejsze zdarzenie (`remis="czas"`); od 2026-12-09
+# domyślnie surowy wynik modelu (docs/c2_kolejka.md), więc te warianty podają remis jawnie.
 WARIANTY = {
-    "decyzja": {"porzadek": "p_razy_l", "warunek_kosztu": True},
-    "samo_p": {"porzadek": "p", "warunek_kosztu": False},
-    "samo_p_z_warunkiem": {"porzadek": "p", "warunek_kosztu": True},
-    "p_razy_l_bez_warunku": {"porzadek": "p_razy_l", "warunek_kosztu": False},
+    "decyzja": {"porzadek": "p_razy_l", "warunek_kosztu": True, "remis": "czas"},
+    "samo_p": {"porzadek": "p", "warunek_kosztu": False, "remis": "czas"},
+    "samo_p_z_warunkiem": {"porzadek": "p", "warunek_kosztu": True, "remis": "czas"},
+    "p_razy_l_bez_warunku": {"porzadek": "p_razy_l", "warunek_kosztu": False, "remis": "czas"},
 }
 OPISY_WARIANTOW = {
     "decyzja": "kolejka po p × L z warunkiem kosztu (polecenie)",
@@ -155,7 +157,9 @@ def prawdopodobienstwa(con) -> dict[str, pd.Series]:
 # ----------------------------------------------------------------------------- miary
 
 
-def oczekiwane_w_kolejce(df: pd.DataFrame, par: ParametryDecyzji, porzadek: str, warunek_kosztu: bool) -> pd.Series:
+def oczekiwane_w_kolejce(
+    df: pd.DataFrame, par: ParametryDecyzji, porzadek: str, warunek_kosztu: bool, remis: str | None = None
+) -> pd.Series:
     """Szansa, że zdarzenie trafi do kolejki, gdy remisy na granicy 95 dziennie rozstrzyga los (wartość oczekiwana)."""
     klucz = "p_razy_l" if porzadek == "p_razy_l" else "p"
     kandydat = df["decyzja"] != "blokada"
@@ -354,8 +358,10 @@ def ocen(con) -> dict:
 
     # Ścieżka produkcyjna kontekstu (aktywna wersja z current.yaml i v4) daje te same decyzje co ocena.
     zgodnosc = {}
-    for kal, wersja in (("platt_wspolna", None), ("izotoniczna_w_typach", "v4_kalibracja_typow")):
-        produkcja = dec.decyzje_okresu(con, OD, DO, par, wersja=wersja).set_index("id_zdarzenia")["decyzja"]
+    for kal, wersja in (("platt_wspolna", "v3_lgbm_graf"), ("izotoniczna_w_typach", "v4_kalibracja_typow")):
+        produkcja = dec.decyzje_okresu(con, OD, DO, par, wersja=wersja, **WARIANTY["decyzja"]).set_index(
+            "id_zdarzenia"
+        )["decyzja"]
         ocena = decyzje[f"{kal}/decyzja"].set_index("id_zdarzenia")["decyzja"]
         zgodnosc[kal] = int((produkcja.reindex(ocena.index) != ocena).sum())
     if any(zgodnosc.values()):

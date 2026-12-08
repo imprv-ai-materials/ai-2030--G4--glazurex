@@ -75,3 +75,65 @@ def test_blad_bez_szans_na_naprawe_nie_jest_ponawiany(inngest_app):
 
     with pytest.raises(inngest.NonRetriableError, match="2026-09-30"):
         inngest_app.KrokiInngest(_Krok()).run("cechy", krok)
+
+
+# ----------------------------------------------------------------------------- nadużycia
+
+
+@pytest.mark.parametrize(
+    "nazwa, cron, zdarzenie",
+    [
+        ("kolejka_dnia", "TZ=Europe/Warsaw 30 0 * * *", "ryzyko/kolejka.zbuduj"),
+        ("dojrzalosc_etykiet", "TZ=Europe/Warsaw 0 6 * * *", "ryzyko/dojrzalosc.policz"),
+        ("retrening_miesieczny", "TZ=Europe/Warsaw 0 3 1 * *", "ryzyko/naduzycia.retrening"),
+    ],
+)
+def test_funkcje_naduzyc_maja_harmonogram_zdarzenie_reczne_i_jedno_uruchomienie_naraz(
+    inngest_app, nazwa, cron, zdarzenie
+):
+    f = getattr(inngest_app, nazwa)
+
+    assert [t.cron for t in f._triggers if isinstance(t, inngest.TriggerCron)] == [cron]
+    assert [t.event for t in f._triggers if isinstance(t, inngest.TriggerEvent)] == [zdarzenie]
+    assert [c.limit for c in f._opts.concurrency] == [1]
+    assert f in inngest_app.FUNKCJE
+
+
+def test_kolejka_dnia_buduje_kolejke_dnia_z_kroku_dzien(inngest_app):
+    wynik = mocked.trigger(
+        inngest_app.kolejka_dnia,
+        inngest.Event(name=inngest_app.ZDARZENIE_KOLEJKI, data={}),
+        _KlientNagrywajacy(),
+        step_stubs={"dzien": "2026-09-30", "zbuduj": {"dzien": "2026-09-30", "pominieto": False, "eksploracja": 5}},
+    )
+
+    assert wynik.status is mocked.Status.COMPLETED, wynik.error
+    assert wynik.output["eksploracja"] == 5
+
+
+def test_dojrzalosc_i_retrening_oddaja_podsumowanie_kroku(inngest_app):
+    raport = mocked.trigger(
+        inngest_app.dojrzalosc_etykiet,
+        inngest.Event(name=inngest_app.ZDARZENIE_DOJRZALOSCI, data={}),
+        _KlientNagrywajacy(),
+        step_stubs={"raport": {"odciecie": "2026-09-30"}},
+    )
+    model = mocked.trigger(
+        inngest_app.retrening_miesieczny,
+        inngest.Event(name=inngest_app.ZDARZENIE_RETRENINGU, data={"miesiac": "2026-10"}),
+        _KlientNagrywajacy(),
+        step_stubs={"retrening": {"T": "2026-10-01", "pominieto": False}},
+    )
+
+    assert raport.output == {"odciecie": "2026-09-30"}
+    assert model.output == {"T": "2026-10-01", "pominieto": False}
+
+
+def test_brak_zdarzen_dnia_konczy_kolejke_bez_ponawiania(inngest_app):
+    from api.contexts_boundaries.ryzyko_bc.kolejka import BrakKolejki
+
+    def krok():
+        raise BrakKolejki("W dniu 2026-10-01 nie ma zdarzeń ryzyka")
+
+    with pytest.raises(inngest.NonRetriableError, match="2026-10-01"):
+        inngest_app._bez_ponawiania(krok, BrakKolejki)()

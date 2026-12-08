@@ -84,6 +84,10 @@ class Model(graf.Model):
         p = self.kalibracja_typow.p(self.wynik(cechy).to_numpy(), cechy["typ_zdarzenia"].to_numpy())
         return pd.Series(p, index=cechy.index, name="priorytet")
 
+    def wynik_surowy(self, cechy: pd.DataFrame) -> pd.Series:
+        """Prawdopodobieństwo z LightGBM przed kalibracją; rozróżnia zdarzenia z tym samym schodkiem kalibracji."""
+        return self.wynik(cechy).rename("wynik_surowy")
+
     def wplyw_cech(self, cechy: pd.DataFrame) -> pd.DataFrame:
         """Wkłady cech w surowy wynik LightGBM (logit przed kalibracją, metoda TreeSHAP z `pred_contrib`).
 

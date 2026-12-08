@@ -23,7 +23,7 @@ from api.adapters.db.polaczenie import KATALOG_GLOWNY
 from api.ai.fraud_model.versions.v3_lgbm_graf import model as graf
 from api.contexts_boundaries.ryzyko_bc import ocena as oc
 from api.contexts_boundaries.ryzyko_bc import powody as pw
-from api.contexts_boundaries.ryzyko_bc.decyzja import decyduj_jedno
+from api.contexts_boundaries.ryzyko_bc.decyzja import decyduj_jedno, oplaca_sie_przeglad
 from api.contexts_boundaries.ryzyko_bc.parametry import ParametryDecyzji
 from api.contexts_boundaries.ryzyko_bc.strumien.rozruch import rozruch
 from api.contexts_boundaries.ryzyko_bc.strumien.wiadomosci import wiadomosci_cech
@@ -136,22 +136,21 @@ def test_cechy_z_redis_takie_jak_w_sql_dla_zdarzen_z_chwili_stanu(con):  # noqa:
 
 def test_decyzja_jednego_zdarzenia_z_progow_k_l_i_kosztu_przegladu():
     assert decyduj_jedno(0.2, "zamowienie", PAR) == "blokada"  # próg K / (L + K) = 0,1
-    assert decyduj_jedno(0.05, "zamowienie", PAR) == "kolejka"  # 0,05 × 900 × 0,5 = 22,5 > 10
-    assert decyduj_jedno(0.05, "zamowienie", PAR, kolejka_pelna=True) == "przepusc"
-    assert decyduj_jedno(0.01, "zamowienie", PAR) == "przepusc"  # 4,5 < 10
-    assert decyduj_jedno(0.4, "punkty", PAR) == "kolejka"  # próg blokady punktów 0,5; 0,4 × 100 × 0,5 = 20 > 10
-    assert decyduj_jedno(0.1, "punkty", PAR) == "przepusc"  # 0,1 × 100 × 0,5 = 5 < 10
+    # na żywo nie ma kolejki: układa ją ranking p × L dnia (kolejka.py)
+    assert decyduj_jedno(0.05, "zamowienie", PAR) == "przepusc"
+    assert decyduj_jedno(0.4, "punkty", PAR) == "przepusc"  # próg blokady punktów 0,5
+    assert oplaca_sie_przeglad(0.05, "zamowienie", PAR)  # 0,05 × 900 × 0,5 = 22,5 > 10
+    assert not oplaca_sie_przeglad(0.01, "zamowienie", PAR)  # 4,5 < 10
     with pytest.raises(ValueError):
         decyduj_jedno(1.5, "zamowienie", PAR)
 
 
-def test_kolejka_przyjmuje_najwyzej_limit_dziennie_potem_przepuszcza():
-    o = ocena_testowa(ModelTestowy(p=0.05))
-    decyzje = [ocen(o, zdarzenie(id_zdarzenia=f"E{i}"))["decyzja"] for i in range(3)]
-    inny_dzien = ocen(o, zdarzenie(id_zdarzenia="E9", data_czas_utc=datetime(2026, 4, 2, 10)))
+def test_ocena_na_zywo_nie_kieruje_do_kolejki_tylko_podaje_oczekiwana_strate():
+    wynik = ocen(ocena_testowa(ModelTestowy(p=0.05)), zdarzenie())
 
-    assert decyzje == ["kolejka", "kolejka", "przepusc"]
-    assert inny_dzien["decyzja"] == "kolejka"
+    assert wynik["decyzja"] == "przepusc" and wynik["do_kolejki"] is False
+    assert wynik["oczekiwana_strata"] == pytest.approx(45.0)  # 0,05 × 900
+    assert wynik["oplaca_sie_przeglad"] is True
 
 
 def test_trzy_powody_z_najwiekszym_wkladem_w_strone_decyzji():
@@ -257,8 +256,9 @@ def test_endpoint_score_zwraca_decyzje_p_progi_i_trzy_powody(klient):
 
     assert odp.status_code == 200
     d = odp.json()
-    assert d["decyzja"] == "kolejka" and d["zrodlo"] == "model" and d["do_kolejki"] is True
+    assert d["decyzja"] == "przepusc" and d["zrodlo"] == "model" and d["do_kolejki"] is False
     assert d["p"] == 0.05 and d["progi"] == {"blokada": 0.1, "kolejka": pytest.approx(10 / 450)}
+    assert d["oczekiwana_strata"] == pytest.approx(45.0) and d["oplaca_sie_przeglad"] is True
     assert len(d["powody"]) == 3 and d["powody"][0] == "kwota 500,00 zł"
     assert set(d["czasy_ms"]) == {"cechy", "model", "decyzja", "powody"}
 
