@@ -1,0 +1,2211 @@
+{
+  "sprawdzian_1": {
+    "2026-08-31": {
+      "czlonkowie_tabela": 217641,
+      "czlonkowie_pandas": 217641,
+      "czlonkowie_wspolni": 217641,
+      "kolumny": {
+        "r_dni": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 0.0
+        },
+        "f_transakcje": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 0.0
+        },
+        "m_netto_pln": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 0.0
+        },
+        "log_r_dni": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 0.0
+        },
+        "log_f_transakcje": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 0.0
+        },
+        "log_m_netto_pln": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 1.7763568394002505e-15
+        },
+        "udzial_esklepu": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 4.440892098500626e-16
+        },
+        "udzial_plytki_standard": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 5.551115123125783e-16
+        },
+        "udzial_plytki_premium": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 4.440892098500626e-16
+        },
+        "udzial_ceramika_sanitarna": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 3.3306690738754696e-16
+        },
+        "udzial_armatura": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 4.440892098500626e-16
+        },
+        "udzial_chemia_kleje": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 4.440892098500626e-16
+        },
+        "udzial_akcesoria": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 4.440892098500626e-16
+        },
+        "stopa_zwrotow": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 3.3306690738754696e-16
+        },
+        "udzial_transakcji_z_promocja": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 0.0
+        },
+        "sprzedaz_netto_pln": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 0.0
+        },
+        "zwroty_netto_pln": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 0.0
+        },
+        "pozyskany_online": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 0.0
+        },
+        "karta_wykonawcy": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 0.0
+        }
+      },
+      "roznice_razem": 0,
+      "suma_sprzedazy_tabela": 535170343.39,
+      "suma_sprzedazy_pandas": 535170343.39,
+      "obalil": false
+    },
+    "2026-09-30": {
+      "czlonkowie_tabela": 213916,
+      "czlonkowie_pandas": 213916,
+      "czlonkowie_wspolni": 213916,
+      "kolumny": {
+        "r_dni": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 0.0
+        },
+        "f_transakcje": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 0.0
+        },
+        "m_netto_pln": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 0.0
+        },
+        "log_r_dni": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 0.0
+        },
+        "log_f_transakcje": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 0.0
+        },
+        "log_m_netto_pln": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 1.7763568394002505e-15
+        },
+        "udzial_esklepu": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 3.3306690738754696e-16
+        },
+        "udzial_plytki_standard": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 5.551115123125783e-16
+        },
+        "udzial_plytki_premium": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 4.440892098500626e-16
+        },
+        "udzial_ceramika_sanitarna": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 3.3306690738754696e-16
+        },
+        "udzial_armatura": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 4.440892098500626e-16
+        },
+        "udzial_chemia_kleje": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 4.440892098500626e-16
+        },
+        "udzial_akcesoria": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 3.3306690738754696e-16
+        },
+        "stopa_zwrotow": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 3.3306690738754696e-16
+        },
+        "udzial_transakcji_z_promocja": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 0.0
+        },
+        "sprzedaz_netto_pln": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 0.0
+        },
+        "zwroty_netto_pln": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 0.0
+        },
+        "pozyskany_online": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 0.0
+        },
+        "karta_wykonawcy": {
+          "ponad_tolerancje": 0,
+          "najwieksza": 0.0
+        }
+      },
+      "roznice_razem": 0,
+      "suma_sprzedazy_tabela": 536175933.89,
+      "suma_sprzedazy_pandas": 536175933.89,
+      "obalil": false
+    }
+  },
+  "sprawdzian_2": {
+    "2026-08-31": {
+      "czlonkowie_rfm_bez_technicznych": 217641,
+      "czlonkowie_tabela": 217641,
+      "czlonkowie_wspolni": 217641,
+      "techniczne_w_rfm": 85,
+      "rozne_r": 0,
+      "rozne_f": 0,
+      "rozne_m": 0,
+      "log_najwieksza_roznica": 1.7763568394002505e-15,
+      "obalil": false
+    },
+    "2026-09-30": {
+      "czlonkowie_rfm_bez_technicznych": 213916,
+      "czlonkowie_tabela": 213916,
+      "czlonkowie_wspolni": 213916,
+      "techniczne_w_rfm": 84,
+      "rozne_r": 0,
+      "rozne_f": 0,
+      "rozne_m": 0,
+      "log_najwieksza_roznica": 1.7763568394002505e-15,
+      "obalil": false
+    }
+  },
+  "sprawdzian_3": {
+    "2026-08-31": {
+      "wiersze": 217641,
+      "czlonkowie_z_zakupem_osobno": 217641,
+      "poza_zakresem": {
+        "udzial_esklepu": 0,
+        "udzial_plytki_standard": 0,
+        "udzial_plytki_premium": 0,
+        "udzial_ceramika_sanitarna": 0,
+        "udzial_armatura": 0,
+        "udzial_chemia_kleje": 0,
+        "udzial_akcesoria": 0,
+        "stopa_zwrotow": 0,
+        "udzial_transakcji_z_promocja": 0
+      },
+      "suma_kategorii_max": 1.0000000000000004,
+      "suma_kategorii_ponad_1": 0,
+      "udzial_mebli_min": -4.440892098500626e-16,
+      "techniczne_w_tabeli": 0,
+      "braki": 0,
+      "obalil": false
+    },
+    "2026-09-30": {
+      "wiersze": 213916,
+      "czlonkowie_z_zakupem_osobno": 213916,
+      "poza_zakresem": {
+        "udzial_esklepu": 0,
+        "udzial_plytki_standard": 0,
+        "udzial_plytki_premium": 0,
+        "udzial_ceramika_sanitarna": 0,
+        "udzial_armatura": 0,
+        "udzial_chemia_kleje": 0,
+        "udzial_akcesoria": 0,
+        "stopa_zwrotow": 0,
+        "udzial_transakcji_z_promocja": 0
+      },
+      "suma_kategorii_max": 1.0000000000000007,
+      "suma_kategorii_ponad_1": 0,
+      "udzial_mebli_min": -6.661338147750939e-16,
+      "techniczne_w_tabeli": 0,
+      "braki": 0,
+      "obalil": false
+    }
+  },
+  "rozklady": {
+    "2026-08-31": {
+      "log_r_dni": {
+        "min": 0.0,
+        "p25": 4.127134385045092,
+        "mediana": 5.1298987149230735,
+        "srednia": 4.894258008561698,
+        "p75": 5.986452005284438,
+        "p99": 6.582025138892826,
+        "max": 6.593044534142437,
+        "proc_zer": 0.6051249534784346,
+        "proc_jedynek": 0.0
+      },
+      "log_f_transakcje": {
+        "min": 0.6931471805599453,
+        "p25": 1.0986122886681098,
+        "mediana": 1.3862943611198906,
+        "srednia": 1.413372293596096,
+        "p75": 1.791759469228055,
+        "p99": 3.1780538303479458,
+        "max": 4.919980925828125,
+        "proc_zer": 0.0,
+        "proc_jedynek": 0.0
+      },
+      "log_m_netto_pln": {
+        "min": 0.0,
+        "p25": 6.555726666963144,
+        "mediana": 7.296630194396398,
+        "srednia": 7.109874330903531,
+        "p75": 7.977604515382361,
+        "p99": 9.487957105067569,
+        "max": 12.57029667826041,
+        "proc_zer": 1.990893260001562,
+        "proc_jedynek": 0.0
+      },
+      "udzial_esklepu": {
+        "min": 0.0,
+        "p25": 0.0,
+        "mediana": 0.10383356087424034,
+        "srednia": 0.31229477990935195,
+        "p75": 0.6038165806612857,
+        "p99": 1.0,
+        "max": 1.0,
+        "proc_zer": 40.22863339168631,
+        "proc_jedynek": 18.87144425912397
+      },
+      "udzial_plytki_standard": {
+        "min": 0.0,
+        "p25": 0.0,
+        "mediana": 0.23927376660495633,
+        "srednia": 0.2982500471275902,
+        "p75": 0.5069588408499914,
+        "p99": 1.0,
+        "max": 1.0,
+        "proc_zer": 27.43692594685744,
+        "proc_jedynek": 1.5479620108343557
+      },
+      "udzial_plytki_premium": {
+        "min": 0.0,
+        "p25": 0.0,
+        "mediana": 0.0,
+        "srednia": 0.0808053095481219,
+        "p75": 0.04354479028278611,
+        "p99": 0.8632037904028003,
+        "max": 1.0,
+        "proc_zer": 67.41284960094835,
+        "proc_jedynek": 0.2867106841082333
+      },
+      "udzial_ceramika_sanitarna": {
+        "min": 0.0,
+        "p25": 0.0,
+        "mediana": 0.045944797490534595,
+        "srednia": 0.13215036154114415,
+        "p75": 0.20146641438032167,
+        "p99": 0.8364633445781512,
+        "max": 1.0,
+        "proc_zer": 38.76843058063508,
+        "proc_jedynek": 0.5123115589433975
+      },
+      "udzial_armatura": {
+        "min": 0.0,
+        "p25": 0.0,
+        "mediana": 0.06869319562818015,
+        "srednia": 0.16622638205265994,
+        "p75": 0.2504135181470365,
+        "p99": 1.0,
+        "max": 1.0,
+        "proc_zer": 33.99359495683258,
+        "proc_jedynek": 1.321901663749018
+      },
+      "udzial_chemia_kleje": {
+        "min": 0.0,
+        "p25": 0.0,
+        "mediana": 0.0,
+        "srednia": 0.11286570541126624,
+        "p75": 0.15389495052017257,
+        "p99": 0.805718910676855,
+        "max": 1.0,
+        "proc_zer": 58.69941784865903,
+        "proc_jedynek": 0.4833648071824702
+      },
+      "udzial_akcesoria": {
+        "min": 0.0,
+        "p25": 0.0,
+        "mediana": 0.0,
+        "srednia": 0.1440193443013609,
+        "p75": 0.19676567989644797,
+        "p99": 1.0,
+        "max": 1.0,
+        "proc_zer": 51.39794432115272,
+        "proc_jedynek": 2.0184615950119693
+      },
+      "stopa_zwrotow": {
+        "min": 0.0,
+        "p25": 0.0,
+        "mediana": 0.0,
+        "srednia": 0.07352904513199926,
+        "p75": 0.0,
+        "p99": 1.0,
+        "max": 1.0,
+        "proc_zer": 76.00314279019119,
+        "proc_jedynek": 1.990893260001562
+      },
+      "udzial_transakcji_z_promocja": {
+        "min": 0.0,
+        "p25": 0.0,
+        "mediana": 0.045454545454545456,
+        "srednia": 0.2977252693619674,
+        "p75": 0.5,
+        "p99": 1.0,
+        "max": 1.0,
+        "proc_zer": 49.374428531388844,
+        "proc_jedynek": 12.074930734558286
+      },
+      "r_dni": {
+        "min": 0.0,
+        "p25": 61.0,
+        "mediana": 168.0,
+        "srednia": 244.83545379776788,
+        "p75": 397.0,
+        "p99": 721.0,
+        "max": 729.0,
+        "proc_zer": 0.6051249534784346,
+        "proc_jedynek": 0.20446515132718557
+      },
+      "f_transakcje": {
+        "min": 1.0,
+        "p25": 2.0,
+        "mediana": 3.0,
+        "srednia": 4.3427846775194014,
+        "p75": 5.0,
+        "p99": 23.0,
+        "max": 136.0,
+        "proc_zer": 0.0,
+        "proc_jedynek": 24.958532629421846
+      },
+      "m_netto_pln": {
+        "min": 0.0,
+        "p25": 702.26,
+        "mediana": 1474.32,
+        "srednia": 2338.917956313378,
+        "p75": 2913.94,
+        "p99": 13198.802000000012,
+        "max": 287878.33,
+        "proc_zer": 1.990893260001562,
+        "proc_jedynek": 0.0
+      },
+      "pozyskany_online": {
+        "proc_tak": 40.75472911813491,
+        "tak": 88699
+      },
+      "karta_wykonawcy": {
+        "proc_tak": 9.143957250701844,
+        "tak": 19901
+      },
+      "udzial_mebli": {
+        "srednia": 0.06568285001785677,
+        "mediana": 0.0
+      }
+    },
+    "2026-09-30": {
+      "log_r_dni": {
+        "min": 0.0,
+        "p25": 4.02535169073515,
+        "mediana": 5.087596335232384,
+        "srednia": 4.806202201528152,
+        "p75": 5.929589143389895,
+        "p99": 6.573680166960646,
+        "max": 6.593044534142437,
+        "proc_zer": 1.223377400474953,
+        "proc_jedynek": 0.0
+      },
+      "log_f_transakcje": {
+        "min": 0.6931471805599453,
+        "p25": 1.0986122886681098,
+        "mediana": 1.3862943611198906,
+        "srednia": 1.433061088132529,
+        "p75": 1.791759469228055,
+        "p99": 3.1780538303479458,
+        "max": 4.9344739331306915,
+        "proc_zer": 0.0,
+        "proc_jedynek": 0.0
+      },
+      "log_m_netto_pln": {
+        "min": 0.0,
+        "p25": 6.602825313051795,
+        "mediana": 7.327622838734075,
+        "srednia": 7.146209568640744,
+        "p75": 7.996574774179179,
+        "p99": 9.493992660478066,
+        "max": 12.601406034001887,
+        "proc_zer": 1.8942014622562127,
+        "proc_jedynek": 0.0
+      },
+      "udzial_esklepu": {
+        "min": 0.0,
+        "p25": 0.0,
+        "mediana": 0.11303664491413387,
+        "srednia": 0.3176061499302891,
+        "p75": 0.6163511046194797,
+        "p99": 1.0,
+        "max": 1.0,
+        "proc_zer": 38.98165635109108,
+        "proc_jedynek": 19.01868022962284
+      },
+      "udzial_plytki_standard": {
+        "min": 0.0,
+        "p25": 0.0,
+        "mediana": 0.24305603191845826,
+        "srednia": 0.2993165394189927,
+        "p75": 0.5076920667370053,
+        "p99": 1.0,
+        "max": 1.0,
+        "proc_zer": 26.84885656051908,
+        "proc_jedynek": 1.4000822752856261
+      },
+      "udzial_plytki_premium": {
+        "min": 0.0,
+        "p25": 0.0,
+        "mediana": 0.0,
+        "srednia": 0.08130100204538056,
+        "p75": 0.04597466795945506,
+        "p99": 0.8619030298886022,
+        "max": 1.0,
+        "proc_zer": 66.8538117765852,
+        "proc_jedynek": 0.28235382112604945
+      },
+      "udzial_ceramika_sanitarna": {
+        "min": 0.0,
+        "p25": 0.0,
+        "mediana": 0.04842829718866162,
+        "srednia": 0.1325088746369306,
+        "p75": 0.20238337751842772,
+        "p99": 0.8247596746305593,
+        "max": 1.0,
+        "proc_zer": 37.99949512892911,
+        "proc_jedynek": 0.4698105798537744
+      },
+      "udzial_armatura": {
+        "min": 0.0,
+        "p25": 0.0,
+        "mediana": 0.0707899014307749,
+        "srednia": 0.16580784861853895,
+        "p75": 0.2502039456400309,
+        "p99": 1.0,
+        "max": 1.0,
+        "proc_zer": 33.249499803661244,
+        "proc_jedynek": 1.1728902933861889
+      },
+      "udzial_chemia_kleje": {
+        "min": 0.0,
+        "p25": 0.0,
+        "mediana": 0.0,
+        "srednia": 0.11226723002800174,
+        "p75": 0.15502053433856444,
+        "p99": 0.7802746045177024,
+        "max": 1.0,
+        "proc_zer": 58.2233213036893,
+        "proc_jedynek": 0.37351109781409525
+      },
+      "udzial_akcesoria": {
+        "min": 0.0,
+        "p25": 0.0,
+        "mediana": 0.0,
+        "srednia": 0.14335187018655235,
+        "p75": 0.19697198320666012,
+        "p99": 1.0,
+        "max": 1.0,
+        "proc_zer": 50.95785261504516,
+        "proc_jedynek": 1.8600759176499189
+      },
+      "stopa_zwrotow": {
+        "min": 0.0,
+        "p25": 0.0,
+        "mediana": 0.0,
+        "srednia": 0.07398772215408608,
+        "p75": 0.0,
+        "p99": 1.0,
+        "max": 1.0,
+        "proc_zer": 75.56377269582453,
+        "proc_jedynek": 1.8942014622562127
+      },
+      "udzial_transakcji_z_promocja": {
+        "min": 0.0,
+        "p25": 0.0,
+        "mediana": 0.058823529411764705,
+        "srednia": 0.3024023706785888,
+        "p75": 0.5,
+        "p99": 1.0,
+        "max": 1.0,
+        "proc_zer": 48.133846930570876,
+        "proc_jedynek": 11.792011817722845
+      },
+      "r_dni": {
+        "min": 0.0,
+        "p25": 55.0,
+        "mediana": 161.0,
+        "srednia": 231.27263037827933,
+        "p75": 375.0,
+        "p99": 715.0,
+        "max": 729.0,
+        "proc_zer": 1.223377400474953,
+        "proc_jedynek": 0.6820434189120963
+      },
+      "f_transakcje": {
+        "min": 1.0,
+        "p25": 2.0,
+        "mediana": 3.0,
+        "srednia": 4.425297780437181,
+        "p75": 5.0,
+        "p99": 23.0,
+        "max": 138.0,
+        "proc_zer": 0.0,
+        "proc_jedynek": 22.39103199386675
+      },
+      "m_netto_pln": {
+        "min": 0.0,
+        "p25": 736.175,
+        "mediana": 1520.76,
+        "srednia": 2383.9269869481477,
+        "p75": 2969.765,
+        "p99": 13278.711000000005,
+        "max": 296974.83,
+        "proc_zer": 1.8942014622562127,
+        "proc_jedynek": 0.0
+      },
+      "pozyskany_online": {
+        "proc_tak": 41.21711325941024,
+        "tak": 88170
+      },
+      "karta_wykonawcy": {
+        "proc_tak": 9.40228874885469,
+        "tak": 20113
+      },
+      "udzial_mebli": {
+        "srednia": 0.06544663506560311,
+        "mediana": 0.0
+      }
+    }
+  },
+  "srednie_wg_opisowych": {
+    "pozyskany_online": {
+      "czlonkowie": {
+        "False": 125746,
+        "True": 88170
+      },
+      "srednie": {
+        "False": {
+          "log_r_dni": 4.825024965362859,
+          "log_f_transakcje": 1.4401903703326184,
+          "log_m_netto_pln": 7.389720850903344,
+          "udzial_esklepu": 0.19641777940980756,
+          "udzial_plytki_standard": 0.3588599231912605,
+          "udzial_plytki_premium": 0.09335147632640806,
+          "udzial_ceramika_sanitarna": 0.1406589636875252,
+          "udzial_armatura": 0.1404491201347144,
+          "udzial_chemia_kleje": 0.1322536773738695,
+          "udzial_akcesoria": 0.07499792402430716,
+          "stopa_zwrotow": 0.05012585710292951,
+          "udzial_transakcji_z_promocja": 0.1902008832598847
+        },
+        "True": {
+          "log_r_dni": 4.779357614240423,
+          "log_f_transakcje": 1.4228934719418471,
+          "log_m_netto_pln": 6.798919450693678,
+          "udzial_esklepu": 0.49044218077375595,
+          "udzial_plytki_standard": 0.2143971526000342,
+          "udzial_plytki_premium": 0.06411489635249089,
+          "udzial_ceramika_sanitarna": 0.12088540749667802,
+          "udzial_armatura": 0.20197387642762374,
+          "udzial_chemia_kleje": 0.08376302442571651,
+          "udzial_akcesoria": 0.24083667583606674,
+          "stopa_zwrotow": 0.10801895820628903,
+          "udzial_transakcji_z_promocja": 0.46242151819988137
+        }
+      },
+      "mediany_rfm": {
+        "False": {
+          "r_dni": 175.0,
+          "f_transakcje": 2.0,
+          "m_netto_pln": 1997.225
+        },
+        "True": {
+          "r_dni": 147.0,
+          "f_transakcje": 3.0,
+          "m_netto_pln": 1056.82
+        }
+      },
+      "proc_glownie_esklep": {
+        "False": 14.919758879010066,
+        "True": 47.88590223432006
+      }
+    },
+    "karta_wykonawcy": {
+      "czlonkowie": {
+        "False": 193803,
+        "True": 20113
+      },
+      "srednie": {
+        "False": {
+          "log_r_dni": 4.904304059529246,
+          "log_f_transakcje": 1.3176254141421369,
+          "log_m_netto_pln": 7.063951413424008,
+          "udzial_esklepu": 0.33782003004650496,
+          "udzial_plytki_standard": 0.2940322935471456,
+          "udzial_plytki_premium": 0.08715818918927126,
+          "udzial_ceramika_sanitarna": 0.14038105130084205,
+          "udzial_armatura": 0.17418783726581508,
+          "udzial_chemia_kleje": 0.0800692005166948,
+          "udzial_akcesoria": 0.15272518469420251,
+          "stopa_zwrotow": 0.0794565906064958,
+          "udzial_transakcji_z_promocja": 0.3279671355892079
+        },
+        "True": {
+          "log_r_dni": 3.8609213192039813,
+          "log_f_transakcje": 2.5453655641609676,
+          "log_m_netto_pln": 7.938825153360544,
+          "udzial_esklepu": 0.12283109856236853,
+          "udzial_plytki_standard": 0.35023399095290536,
+          "udzial_plytki_premium": 0.024862855570590595,
+          "udzial_ceramika_sanitarna": 0.05665487702364409,
+          "udzial_armatura": 0.08506072288851144,
+          "udzial_chemia_kleje": 0.42251804857221775,
+          "udzial_akcesoria": 0.053033346270372435,
+          "stopa_zwrotow": 0.021291301297805924,
+          "udzial_transakcji_z_promocja": 0.05606775456101757
+        }
+      },
+      "mediany_rfm": {
+        "False": {
+          "r_dni": 175.0,
+          "f_transakcje": 2.0,
+          "m_netto_pln": 1400.83
+        },
+        "True": {
+          "r_dni": 44.0,
+          "f_transakcje": 15.0,
+          "m_netto_pln": 3298.09
+        }
+      },
+      "proc_glownie_esklep": {
+        "False": 31.202303369916873,
+        "True": 2.540645353751305
+      }
+    }
+  },
+  "ograniczenia": {
+    "2026-08-31": {
+      "czlonkowie": 217641,
+      "jedna_transakcja": 54320,
+      "jedna_transakcja_proc": 24.958532629421846,
+      "esklep_0_albo_1_proc": 59.10007765081028,
+      "promo_0_albo_1_proc": 61.44935926594714,
+      "ostatni_zakup_ponizej_20_dni": 21789,
+      "ostatni_zakup_ponizej_20_dni_proc": 10.01144085902932,
+      "promocje": {
+        "transakcje": 945168,
+        "z_kodem": 246551,
+        "z_kodem_mailo": 31032,
+        "rabat_bez_kodu": 356547,
+        "rozne_kody": 179
+      }
+    },
+    "2026-09-30": {
+      "czlonkowie": 213916,
+      "jedna_transakcja": 47898,
+      "jedna_transakcja_proc": 22.39103199386675,
+      "esklep_0_albo_1_proc": 58.00033658071393,
+      "promo_0_albo_1_proc": 59.92585874829373,
+      "ostatni_zakup_ponizej_20_dni": 24925,
+      "ostatni_zakup_ponizej_20_dni_proc": 11.651769853587389,
+      "promocje": {
+        "transakcje": 946642,
+        "z_kodem": 248544,
+        "z_kodem_mailo": 33150,
+        "rabat_bez_kodu": 357283,
+        "rozne_kody": 191
+      }
+    }
+  },
+  "czlonkowie_rok": 213887,
+  "r_surowe_a_log": {
+    "2026-08-31": {
+      "r_dni~log_f_transakcje": -0.4701092946594908,
+      "r_dni~log_m_netto_pln": -0.21290030707406626,
+      "log_r_dni~log_f_transakcje": -0.4696940319662369,
+      "log_r_dni~log_m_netto_pln": -0.18138755777940632,
+      "proc_r_ponizej_30": 13.993227379032444
+    },
+    "2026-09-30": {
+      "r_dni~log_f_transakcje": -0.4375110323212988,
+      "r_dni~log_m_netto_pln": -0.18182732115958486,
+      "log_r_dni~log_f_transakcje": -0.42508428189370634,
+      "log_r_dni~log_m_netto_pln": -0.15229038379420498,
+      "proc_r_ponizej_30": 16.15493932197685
+    },
+    "2025-09-30": {
+      "r_dni~log_f_transakcje": -0.5267240608499083,
+      "r_dni~log_m_netto_pln": -0.23536185414756516,
+      "log_r_dni~log_f_transakcje": -0.5236303338931511,
+      "log_r_dni~log_m_netto_pln": -0.21560581693055145,
+      "proc_r_ponizej_30": 15.253848995030086
+    }
+  },
+  "sprawdzian_9": {
+    "2026-08-31": {
+      "czlonkowie": 162830,
+      "proc_czlonkow": 74.815866495743,
+      "roznica_max": 0.2615663869863929,
+      "para": [
+        "log_f_transakcje",
+        "udzial_akcesoria"
+      ],
+      "pearson": 0.014153736784760904,
+      "spearman": 0.2757201237711538,
+      "ponad_prog": [
+        [
+          "log_f_transakcje",
+          "udzial_esklepu",
+          -0.02374053540572926,
+          0.20766344783143253
+        ],
+        [
+          "log_f_transakcje",
+          "udzial_akcesoria",
+          0.014153736784760904,
+          0.2757201237711538
+        ],
+        [
+          "log_f_transakcje",
+          "stopa_zwrotow",
+          -0.01863580993762118,
+          0.23598707743506897
+        ],
+        [
+          "udzial_plytki_standard",
+          "udzial_plytki_premium",
+          -0.18025689417200932,
+          0.03785120680559356
+        ]
+      ],
+      "pary_ponad_0_1": 15,
+      "obalil": true
+    },
+    "2026-09-30": {
+      "czlonkowie": 165534,
+      "proc_czlonkow": 77.38271097066138,
+      "roznica_max": 0.2636906089221702,
+      "para": [
+        "log_f_transakcje",
+        "udzial_akcesoria"
+      ],
+      "pearson": 0.018890876554782072,
+      "spearman": 0.2825814854769523,
+      "ponad_prog": [
+        [
+          "log_f_transakcje",
+          "udzial_esklepu",
+          -0.020482367928795896,
+          0.210881813710712
+        ],
+        [
+          "log_f_transakcje",
+          "udzial_akcesoria",
+          0.018890876554782072,
+          0.2825814854769523
+        ],
+        [
+          "log_f_transakcje",
+          "stopa_zwrotow",
+          -0.015797363024309428,
+          0.24074883084808643
+        ],
+        [
+          "udzial_plytki_standard",
+          "udzial_plytki_premium",
+          -0.1820563675994967,
+          0.0366676013705578
+        ]
+      ],
+      "pary_ponad_0_1": 15,
+      "obalil": true
+    }
+  },
+  "stabilnosc": {
+    "miesiac": {
+      "max": 0.04460975007251322,
+      "para": [
+        "log_r_dni",
+        "log_f_transakcje"
+      ],
+      "a": -0.42508428189372943,
+      "b": -0.46969403196624265,
+      "obalil": false
+    },
+    "rok": {
+      "max": 0.0985460519994133,
+      "para": [
+        "log_r_dni",
+        "log_f_transakcje"
+      ],
+      "a": -0.42508428189372943,
+      "b": -0.5236303338931427,
+      "obalil": false
+    }
+  },
+  "korelacje": {
+    "2026-08-31": {
+      "pary_abs_max": 0.6263385531145849,
+      "para_max": [
+        "log_m_netto_pln",
+        "stopa_zwrotow"
+      ],
+      "pary_ponad_prog": [],
+      "spearman_roznica_max": 0.3948564048465878,
+      "spearman_abs_max": 0.49042763071131723,
+      "spearman_para_abs_max": [
+        "log_r_dni",
+        "log_f_transakcje"
+      ],
+      "spearman_para_max": [
+        "log_m_netto_pln",
+        "stopa_zwrotow"
+      ],
+      "spearman_ponad_prog": [
+        [
+          "log_f_transakcje",
+          "udzial_esklepu",
+          0.03986960060728003,
+          0.3111215667523913
+        ],
+        [
+          "log_f_transakcje",
+          "udzial_armatura",
+          -0.018055301100763175,
+          0.187492608922114
+        ],
+        [
+          "log_f_transakcje",
+          "udzial_akcesoria",
+          0.09519035238647136,
+          0.38368895229071787
+        ],
+        [
+          "log_f_transakcje",
+          "stopa_zwrotow",
+          -0.021110114732980412,
+          0.2874350786270743
+        ],
+        [
+          "log_f_transakcje",
+          "udzial_transakcji_z_promocja",
+          0.029498524191768637,
+          0.2349602585219325
+        ],
+        [
+          "log_m_netto_pln",
+          "stopa_zwrotow",
+          -0.6263385531145849,
+          -0.2314821482679971
+        ]
+      ],
+      "r2": {
+        "udzial_esklepu": 0.24788773866117908,
+        "udzial_plytki_standard": 0.05175343115605824,
+        "udzial_plytki_premium": 0.06656585092159717,
+        "udzial_ceramika_sanitarna": 0.03859839630107187,
+        "udzial_armatura": 0.0114686709870645,
+        "udzial_chemia_kleje": 0.21913532953126025,
+        "udzial_akcesoria": 0.08010503933425017,
+        "stopa_zwrotow": 0.4493146899371694,
+        "udzial_transakcji_z_promocja": 0.04887493468484194
+      },
+      "permutacje": {
+        "najwyzsze_abs_r": 0.006784437405326797,
+        "najnizsze_z_najwyzszych": 0.004301811839582388
+      },
+      "opisowe": {
+        "pozyskany_online": {
+          "log_r_dni": -0.03104735251820166,
+          "log_f_transakcje": -0.0012130187764371396,
+          "log_m_netto_pln": -0.18185136169402263,
+          "udzial_esklepu": 0.36192929541858326,
+          "udzial_plytki_standard": -0.23597645376561474,
+          "udzial_plytki_premium": -0.07450678966797139,
+          "udzial_ceramika_sanitarna": -0.048898275165765746,
+          "udzial_armatura": 0.12852869480902387,
+          "udzial_chemia_kleje": -0.11856054859051675,
+          "udzial_akcesoria": 0.3246288407686603,
+          "stopa_zwrotow": 0.14521381011421658,
+          "udzial_transakcji_z_promocja": 0.3576963401909308
+        },
+        "karta_wykonawcy": {
+          "log_r_dni": -0.22996622572776304,
+          "log_f_transakcje": 0.5518848757295673,
+          "log_m_netto_pln": 0.18279106595552203,
+          "udzial_esklepu": -0.15598591753790422,
+          "udzial_plytki_standard": 0.05667722518860673,
+          "udzial_plytki_premium": -0.09517657090397315,
+          "udzial_ceramika_sanitarna": -0.1267567111648261,
+          "udzial_armatura": -0.11343103778132403,
+          "udzial_chemia_kleje": 0.4963700768518555,
+          "udzial_akcesoria": -0.11877258990756302,
+          "stopa_zwrotow": -0.08660410191575067,
+          "udzial_transakcji_z_promocja": -0.2102476543405383
+        }
+      },
+      "opisowe_abs_max": 0.5518848757295673,
+      "pearson": {
+        "log_r_dni": {
+          "log_r_dni": 1.0,
+          "log_f_transakcje": -0.469694,
+          "log_m_netto_pln": -0.181388,
+          "udzial_esklepu": -0.062797,
+          "udzial_plytki_standard": 0.097114,
+          "udzial_plytki_premium": 0.037741,
+          "udzial_ceramika_sanitarna": 0.077454,
+          "udzial_armatura": -0.011485,
+          "udzial_chemia_kleje": -0.184324,
+          "udzial_akcesoria": -0.062424,
+          "stopa_zwrotow": 0.012731,
+          "udzial_transakcji_z_promocja": -0.06654
+        },
+        "log_f_transakcje": {
+          "log_r_dni": -0.469694,
+          "log_f_transakcje": 1.0,
+          "log_m_netto_pln": 0.385448,
+          "udzial_esklepu": 0.03987,
+          "udzial_plytki_standard": -0.152521,
+          "udzial_plytki_premium": -0.101594,
+          "udzial_ceramika_sanitarna": -0.173184,
+          "udzial_armatura": -0.018055,
+          "udzial_chemia_kleje": 0.454994,
+          "udzial_akcesoria": 0.09519,
+          "stopa_zwrotow": -0.02111,
+          "udzial_transakcji_z_promocja": 0.029499
+        },
+        "log_m_netto_pln": {
+          "log_r_dni": -0.181388,
+          "log_f_transakcje": 0.385448,
+          "log_m_netto_pln": 1.0,
+          "udzial_esklepu": -0.440227,
+          "udzial_plytki_standard": 0.094656,
+          "udzial_plytki_premium": 0.17943,
+          "udzial_ceramika_sanitarna": 0.018751,
+          "udzial_armatura": -0.102091,
+          "udzial_chemia_kleje": 0.07855,
+          "udzial_akcesoria": -0.208548,
+          "stopa_zwrotow": -0.626339,
+          "udzial_transakcji_z_promocja": -0.183133
+        },
+        "udzial_esklepu": {
+          "log_r_dni": -0.062797,
+          "log_f_transakcje": 0.03987,
+          "log_m_netto_pln": -0.440227,
+          "udzial_esklepu": 1.0,
+          "udzial_plytki_standard": -0.280726,
+          "udzial_plytki_premium": -0.09746,
+          "udzial_ceramika_sanitarna": -0.083987,
+          "udzial_armatura": 0.132365,
+          "udzial_chemia_kleje": -0.064977,
+          "udzial_akcesoria": 0.386254,
+          "stopa_zwrotow": 0.256937,
+          "udzial_transakcji_z_promocja": 0.354804
+        },
+        "udzial_plytki_standard": {
+          "log_r_dni": 0.097114,
+          "log_f_transakcje": -0.152521,
+          "log_m_netto_pln": 0.094656,
+          "udzial_esklepu": -0.280726,
+          "udzial_plytki_standard": 1.0,
+          "udzial_plytki_premium": -0.197461,
+          "udzial_ceramika_sanitarna": -0.136741,
+          "udzial_armatura": -0.362946,
+          "udzial_chemia_kleje": -0.100063,
+          "udzial_akcesoria": -0.38875,
+          "stopa_zwrotow": -0.093948,
+          "udzial_transakcji_z_promocja": -0.158978
+        },
+        "udzial_plytki_premium": {
+          "log_r_dni": 0.037741,
+          "log_f_transakcje": -0.101594,
+          "log_m_netto_pln": 0.17943,
+          "udzial_esklepu": -0.09746,
+          "udzial_plytki_standard": -0.197461,
+          "udzial_plytki_premium": 1.0,
+          "udzial_ceramika_sanitarna": -0.047248,
+          "udzial_armatura": -0.152307,
+          "udzial_chemia_kleje": -0.165639,
+          "udzial_akcesoria": -0.187346,
+          "stopa_zwrotow": -0.038923,
+          "udzial_transakcji_z_promocja": -0.118685
+        },
+        "udzial_ceramika_sanitarna": {
+          "log_r_dni": 0.077454,
+          "log_f_transakcje": -0.173184,
+          "log_m_netto_pln": 0.018751,
+          "udzial_esklepu": -0.083987,
+          "udzial_plytki_standard": -0.136741,
+          "udzial_plytki_premium": -0.047248,
+          "udzial_ceramika_sanitarna": 1.0,
+          "udzial_armatura": -0.170447,
+          "udzial_chemia_kleje": -0.201826,
+          "udzial_akcesoria": -0.207398,
+          "stopa_zwrotow": -0.031629,
+          "udzial_transakcji_z_promocja": -0.067537
+        },
+        "udzial_armatura": {
+          "log_r_dni": -0.011485,
+          "log_f_transakcje": -0.018055,
+          "log_m_netto_pln": -0.102091,
+          "udzial_esklepu": 0.132365,
+          "udzial_plytki_standard": -0.362946,
+          "udzial_plytki_premium": -0.152307,
+          "udzial_ceramika_sanitarna": -0.170447,
+          "udzial_armatura": 1.0,
+          "udzial_chemia_kleje": -0.184832,
+          "udzial_akcesoria": -0.075337,
+          "stopa_zwrotow": 0.033869,
+          "udzial_transakcji_z_promocja": 0.069514
+        },
+        "udzial_chemia_kleje": {
+          "log_r_dni": -0.184324,
+          "log_f_transakcje": 0.454994,
+          "log_m_netto_pln": 0.07855,
+          "udzial_esklepu": -0.064977,
+          "udzial_plytki_standard": -0.100063,
+          "udzial_plytki_premium": -0.165639,
+          "udzial_ceramika_sanitarna": -0.201826,
+          "udzial_armatura": -0.184832,
+          "udzial_chemia_kleje": 1.0,
+          "udzial_akcesoria": -0.140282,
+          "stopa_zwrotow": -0.030169,
+          "udzial_transakcji_z_promocja": -0.100546
+        },
+        "udzial_akcesoria": {
+          "log_r_dni": -0.062424,
+          "log_f_transakcje": 0.09519,
+          "log_m_netto_pln": -0.208548,
+          "udzial_esklepu": 0.386254,
+          "udzial_plytki_standard": -0.38875,
+          "udzial_plytki_premium": -0.187346,
+          "udzial_ceramika_sanitarna": -0.207398,
+          "udzial_armatura": -0.075337,
+          "udzial_chemia_kleje": -0.140282,
+          "udzial_akcesoria": 1.0,
+          "stopa_zwrotow": 0.158475,
+          "udzial_transakcji_z_promocja": 0.355904
+        },
+        "stopa_zwrotow": {
+          "log_r_dni": 0.012731,
+          "log_f_transakcje": -0.02111,
+          "log_m_netto_pln": -0.626339,
+          "udzial_esklepu": 0.256937,
+          "udzial_plytki_standard": -0.093948,
+          "udzial_plytki_premium": -0.038923,
+          "udzial_ceramika_sanitarna": -0.031629,
+          "udzial_armatura": 0.033869,
+          "udzial_chemia_kleje": -0.030169,
+          "udzial_akcesoria": 0.158475,
+          "stopa_zwrotow": 1.0,
+          "udzial_transakcji_z_promocja": 0.166167
+        },
+        "udzial_transakcji_z_promocja": {
+          "log_r_dni": -0.06654,
+          "log_f_transakcje": 0.029499,
+          "log_m_netto_pln": -0.183133,
+          "udzial_esklepu": 0.354804,
+          "udzial_plytki_standard": -0.158978,
+          "udzial_plytki_premium": -0.118685,
+          "udzial_ceramika_sanitarna": -0.067537,
+          "udzial_armatura": 0.069514,
+          "udzial_chemia_kleje": -0.100546,
+          "udzial_akcesoria": 0.355904,
+          "stopa_zwrotow": 0.166167,
+          "udzial_transakcji_z_promocja": 1.0
+        }
+      },
+      "spearman": {
+        "log_r_dni": {
+          "log_r_dni": 1.0,
+          "log_f_transakcje": -0.490428,
+          "log_m_netto_pln": -0.20379,
+          "udzial_esklepu": -0.175959,
+          "udzial_plytki_standard": 0.0738,
+          "udzial_plytki_premium": -0.009974,
+          "udzial_ceramika_sanitarna": 0.025289,
+          "udzial_armatura": -0.100249,
+          "udzial_chemia_kleje": -0.187586,
+          "udzial_akcesoria": -0.186338,
+          "stopa_zwrotow": -0.141576,
+          "udzial_transakcji_z_promocja": -0.157723
+        },
+        "log_f_transakcje": {
+          "log_r_dni": -0.490428,
+          "log_f_transakcje": 1.0,
+          "log_m_netto_pln": 0.3788,
+          "udzial_esklepu": 0.311122,
+          "udzial_plytki_standard": -0.153549,
+          "udzial_plytki_premium": -9.7e-05,
+          "udzial_ceramika_sanitarna": -0.063293,
+          "udzial_armatura": 0.187493,
+          "udzial_chemia_kleje": 0.400206,
+          "udzial_akcesoria": 0.383689,
+          "stopa_zwrotow": 0.287435,
+          "udzial_transakcji_z_promocja": 0.23496
+        },
+        "log_m_netto_pln": {
+          "log_r_dni": -0.20379,
+          "log_f_transakcje": 0.3788,
+          "log_m_netto_pln": 1.0,
+          "udzial_esklepu": -0.422734,
+          "udzial_plytki_standard": 0.221139,
+          "udzial_plytki_premium": 0.335104,
+          "udzial_ceramika_sanitarna": 0.203467,
+          "udzial_armatura": 0.008736,
+          "udzial_chemia_kleje": 0.193956,
+          "udzial_akcesoria": -0.163059,
+          "stopa_zwrotow": -0.231482,
+          "udzial_transakcji_z_promocja": -0.19278
+        },
+        "udzial_esklepu": {
+          "log_r_dni": -0.175959,
+          "log_f_transakcje": 0.311122,
+          "log_m_netto_pln": -0.422734,
+          "udzial_esklepu": 1.0,
+          "udzial_plytki_standard": -0.374016,
+          "udzial_plytki_premium": -0.181489,
+          "udzial_ceramika_sanitarna": -0.212877,
+          "udzial_armatura": 0.09638,
+          "udzial_chemia_kleje": -0.03814,
+          "udzial_akcesoria": 0.382225,
+          "stopa_zwrotow": 0.340136,
+          "udzial_transakcji_z_promocja": 0.307863
+        },
+        "udzial_plytki_standard": {
+          "log_r_dni": 0.0738,
+          "log_f_transakcje": -0.153549,
+          "log_m_netto_pln": 0.221139,
+          "udzial_esklepu": -0.374016,
+          "udzial_plytki_standard": 1.0,
+          "udzial_plytki_premium": -0.009366,
+          "udzial_ceramika_sanitarna": 0.014837,
+          "udzial_armatura": -0.306387,
+          "udzial_chemia_kleje": 0.035239,
+          "udzial_akcesoria": -0.401181,
+          "stopa_zwrotow": -0.166837,
+          "udzial_transakcji_z_promocja": -0.181648
+        },
+        "udzial_plytki_premium": {
+          "log_r_dni": -0.009974,
+          "log_f_transakcje": -9.7e-05,
+          "log_m_netto_pln": 0.335104,
+          "udzial_esklepu": -0.181489,
+          "udzial_plytki_standard": -0.009366,
+          "udzial_plytki_premium": 1.0,
+          "udzial_ceramika_sanitarna": 0.083958,
+          "udzial_armatura": -0.11359,
+          "udzial_chemia_kleje": -0.070161,
+          "udzial_akcesoria": -0.237903,
+          "stopa_zwrotow": -0.09762,
+          "udzial_transakcji_z_promocja": -0.148412
+        },
+        "udzial_ceramika_sanitarna": {
+          "log_r_dni": 0.025289,
+          "log_f_transakcje": -0.063293,
+          "log_m_netto_pln": 0.203467,
+          "udzial_esklepu": -0.212877,
+          "udzial_plytki_standard": 0.014837,
+          "udzial_plytki_premium": 0.083958,
+          "udzial_ceramika_sanitarna": 1.0,
+          "udzial_armatura": -0.109638,
+          "udzial_chemia_kleje": -0.112993,
+          "udzial_akcesoria": -0.234638,
+          "stopa_zwrotow": -0.107084,
+          "udzial_transakcji_z_promocja": -0.127113
+        },
+        "udzial_armatura": {
+          "log_r_dni": -0.100249,
+          "log_f_transakcje": 0.187493,
+          "log_m_netto_pln": 0.008736,
+          "udzial_esklepu": 0.09638,
+          "udzial_plytki_standard": -0.306387,
+          "udzial_plytki_premium": -0.11359,
+          "udzial_ceramika_sanitarna": -0.109638,
+          "udzial_armatura": 1.0,
+          "udzial_chemia_kleje": -0.087275,
+          "udzial_akcesoria": 0.043915,
+          "stopa_zwrotow": 0.058836,
+          "udzial_transakcji_z_promocja": 0.058494
+        },
+        "udzial_chemia_kleje": {
+          "log_r_dni": -0.187586,
+          "log_f_transakcje": 0.400206,
+          "log_m_netto_pln": 0.193956,
+          "udzial_esklepu": -0.03814,
+          "udzial_plytki_standard": 0.035239,
+          "udzial_plytki_premium": -0.070161,
+          "udzial_ceramika_sanitarna": -0.112993,
+          "udzial_armatura": -0.087275,
+          "udzial_chemia_kleje": 1.0,
+          "udzial_akcesoria": -0.009621,
+          "stopa_zwrotow": 0.037211,
+          "udzial_transakcji_z_promocja": -0.039598
+        },
+        "udzial_akcesoria": {
+          "log_r_dni": -0.186338,
+          "log_f_transakcje": 0.383689,
+          "log_m_netto_pln": -0.163059,
+          "udzial_esklepu": 0.382225,
+          "udzial_plytki_standard": -0.401181,
+          "udzial_plytki_premium": -0.237903,
+          "udzial_ceramika_sanitarna": -0.234638,
+          "udzial_armatura": 0.043915,
+          "udzial_chemia_kleje": -0.009621,
+          "udzial_akcesoria": 1.0,
+          "stopa_zwrotow": 0.266606,
+          "udzial_transakcji_z_promocja": 0.327648
+        },
+        "stopa_zwrotow": {
+          "log_r_dni": -0.141576,
+          "log_f_transakcje": 0.287435,
+          "log_m_netto_pln": -0.231482,
+          "udzial_esklepu": 0.340136,
+          "udzial_plytki_standard": -0.166837,
+          "udzial_plytki_premium": -0.09762,
+          "udzial_ceramika_sanitarna": -0.107084,
+          "udzial_armatura": 0.058836,
+          "udzial_chemia_kleje": 0.037211,
+          "udzial_akcesoria": 0.266606,
+          "stopa_zwrotow": 1.0,
+          "udzial_transakcji_z_promocja": 0.260339
+        },
+        "udzial_transakcji_z_promocja": {
+          "log_r_dni": -0.157723,
+          "log_f_transakcje": 0.23496,
+          "log_m_netto_pln": -0.19278,
+          "udzial_esklepu": 0.307863,
+          "udzial_plytki_standard": -0.181648,
+          "udzial_plytki_premium": -0.148412,
+          "udzial_ceramika_sanitarna": -0.127113,
+          "udzial_armatura": 0.058494,
+          "udzial_chemia_kleje": -0.039598,
+          "udzial_akcesoria": 0.327648,
+          "stopa_zwrotow": 0.260339,
+          "udzial_transakcji_z_promocja": 1.0
+        }
+      }
+    },
+    "2026-09-30": {
+      "pary_abs_max": 0.6266559405320306,
+      "para_max": [
+        "log_m_netto_pln",
+        "stopa_zwrotow"
+      ],
+      "pary_ponad_prog": [],
+      "spearman_roznica_max": 0.38327386245475303,
+      "spearman_abs_max": 0.45538768520799505,
+      "spearman_para_abs_max": [
+        "log_m_netto_pln",
+        "udzial_esklepu"
+      ],
+      "spearman_para_max": [
+        "log_m_netto_pln",
+        "stopa_zwrotow"
+      ],
+      "spearman_ponad_prog": [
+        [
+          "log_f_transakcje",
+          "udzial_esklepu",
+          0.025140562269474916,
+          0.2879219219423466
+        ],
+        [
+          "log_f_transakcje",
+          "udzial_akcesoria",
+          0.09770553654751711,
+          0.38429488175791493
+        ],
+        [
+          "log_f_transakcje",
+          "stopa_zwrotow",
+          -0.025718939066248746,
+          0.28103571060219523
+        ],
+        [
+          "log_f_transakcje",
+          "udzial_transakcji_z_promocja",
+          0.019706525861024844,
+          0.22097423711922157
+        ],
+        [
+          "log_m_netto_pln",
+          "stopa_zwrotow",
+          -0.6266559405320306,
+          -0.24338207807727752
+        ]
+      ],
+      "r2": {
+        "udzial_esklepu": 0.25884874743921327,
+        "udzial_plytki_standard": 0.054321967944330196,
+        "udzial_plytki_premium": 0.06670063466329379,
+        "udzial_ceramika_sanitarna": 0.04027298759140796,
+        "udzial_armatura": 0.012321821067133532,
+        "udzial_chemia_kleje": 0.23608971242013033,
+        "udzial_akcesoria": 0.08258303314799254,
+        "stopa_zwrotow": 0.4453391509646617,
+        "udzial_transakcji_z_promocja": 0.05296375055198055
+      },
+      "permutacje": {
+        "najwyzsze_abs_r": 0.007636206242795822,
+        "najnizsze_z_najwyzszych": 0.005069626806396683
+      },
+      "opisowe": {
+        "pozyskany_online": {
+          "log_r_dni": -0.015954670915677975,
+          "log_f_transakcje": -0.013030865989340456,
+          "log_m_netto_pln": -0.20164247890029705,
+          "udzial_esklepu": 0.3723421490931586,
+          "udzial_plytki_standard": -0.24721696292025247,
+          "udzial_plytki_premium": -0.07735926372225115,
+          "udzial_ceramika_sanitarna": -0.05199017458747103,
+          "udzial_armatura": 0.1353796986334329,
+          "udzial_chemia_kleje": -0.12261647278641702,
+          "udzial_akcesoria": 0.33995993286902654,
+          "stopa_zwrotow": 0.15031913710705164,
+          "udzial_transakcji_z_promocja": 0.3680979963940668
+        },
+        "karta_wykonawcy": {
+          "log_r_dni": -0.21614084357434604,
+          "log_f_transakcje": 0.5484318488969739,
+          "log_m_netto_pln": 0.17705045923379875,
+          "udzial_esklepu": -0.1614306860942655,
+          "udzial_plytki_standard": 0.05702731496363356,
+          "udzial_plytki_premium": -0.09773552266264446,
+          "udzial_ceramika_sanitarna": -0.13052956943525085,
+          "udzial_armatura": -0.11628525548703054,
+          "udzial_chemia_kleje": 0.5134494123603418,
+          "udzial_akcesoria": -0.1211748481123927,
+          "stopa_zwrotow": -0.08954936646485025,
+          "udzial_transakcji_z_promocja": -0.21800266087439588
+        }
+      },
+      "opisowe_abs_max": 0.5484318488969739,
+      "pearson": {
+        "log_r_dni": {
+          "log_r_dni": 1.0,
+          "log_f_transakcje": -0.425084,
+          "log_m_netto_pln": -0.15229,
+          "udzial_esklepu": -0.041994,
+          "udzial_plytki_standard": 0.098492,
+          "udzial_plytki_premium": 0.035251,
+          "udzial_ceramika_sanitarna": 0.081564,
+          "udzial_armatura": -0.009455,
+          "udzial_chemia_kleje": -0.192179,
+          "udzial_akcesoria": -0.062936,
+          "stopa_zwrotow": 0.022504,
+          "udzial_transakcji_z_promocja": -0.052621
+        },
+        "log_f_transakcje": {
+          "log_r_dni": -0.425084,
+          "log_f_transakcje": 1.0,
+          "log_m_netto_pln": 0.378659,
+          "udzial_esklepu": 0.025141,
+          "udzial_plytki_standard": -0.155347,
+          "udzial_plytki_premium": -0.108348,
+          "udzial_ceramika_sanitarna": -0.179508,
+          "udzial_armatura": -0.019,
+          "udzial_chemia_kleje": 0.475871,
+          "udzial_akcesoria": 0.097706,
+          "stopa_zwrotow": -0.025719,
+          "udzial_transakcji_z_promocja": 0.019707
+        },
+        "log_m_netto_pln": {
+          "log_r_dni": -0.15229,
+          "log_f_transakcje": 0.378659,
+          "log_m_netto_pln": 1.0,
+          "udzial_esklepu": -0.460007,
+          "udzial_plytki_standard": 0.098862,
+          "udzial_plytki_premium": 0.175547,
+          "udzial_ceramika_sanitarna": 0.014946,
+          "udzial_armatura": -0.106996,
+          "udzial_chemia_kleje": 0.090038,
+          "udzial_akcesoria": -0.212386,
+          "stopa_zwrotow": -0.626656,
+          "udzial_transakcji_z_promocja": -0.200336
+        },
+        "udzial_esklepu": {
+          "log_r_dni": -0.041994,
+          "log_f_transakcje": 0.025141,
+          "log_m_netto_pln": -0.460007,
+          "udzial_esklepu": 1.0,
+          "udzial_plytki_standard": -0.289946,
+          "udzial_plytki_premium": -0.099109,
+          "udzial_ceramika_sanitarna": -0.084734,
+          "udzial_armatura": 0.137037,
+          "udzial_chemia_kleje": -0.064552,
+          "udzial_akcesoria": 0.397064,
+          "stopa_zwrotow": 0.258874,
+          "udzial_transakcji_z_promocja": 0.36375
+        },
+        "udzial_plytki_standard": {
+          "log_r_dni": 0.098492,
+          "log_f_transakcje": -0.155347,
+          "log_m_netto_pln": 0.098862,
+          "udzial_esklepu": -0.289946,
+          "udzial_plytki_standard": 1.0,
+          "udzial_plytki_premium": -0.199838,
+          "udzial_ceramika_sanitarna": -0.136149,
+          "udzial_armatura": -0.364843,
+          "udzial_chemia_kleje": -0.096082,
+          "udzial_akcesoria": -0.391971,
+          "stopa_zwrotow": -0.097237,
+          "udzial_transakcji_z_promocja": -0.166218
+        },
+        "udzial_plytki_premium": {
+          "log_r_dni": 0.035251,
+          "log_f_transakcje": -0.108348,
+          "log_m_netto_pln": 0.175547,
+          "udzial_esklepu": -0.099109,
+          "udzial_plytki_standard": -0.199838,
+          "udzial_plytki_premium": 1.0,
+          "udzial_ceramika_sanitarna": -0.048675,
+          "udzial_armatura": -0.153413,
+          "udzial_chemia_kleje": -0.167169,
+          "udzial_akcesoria": -0.188841,
+          "stopa_zwrotow": -0.03931,
+          "udzial_transakcji_z_promocja": -0.125624
+        },
+        "udzial_ceramika_sanitarna": {
+          "log_r_dni": 0.081564,
+          "log_f_transakcje": -0.179508,
+          "log_m_netto_pln": 0.014946,
+          "udzial_esklepu": -0.084734,
+          "udzial_plytki_standard": -0.136149,
+          "udzial_plytki_premium": -0.048675,
+          "udzial_ceramika_sanitarna": 1.0,
+          "udzial_armatura": -0.171389,
+          "udzial_chemia_kleje": -0.202286,
+          "udzial_akcesoria": -0.207741,
+          "stopa_zwrotow": -0.03245,
+          "udzial_transakcji_z_promocja": -0.070764
+        },
+        "udzial_armatura": {
+          "log_r_dni": -0.009455,
+          "log_f_transakcje": -0.019,
+          "log_m_netto_pln": -0.106996,
+          "udzial_esklepu": 0.137037,
+          "udzial_plytki_standard": -0.364843,
+          "udzial_plytki_premium": -0.153413,
+          "udzial_ceramika_sanitarna": -0.171389,
+          "udzial_armatura": 1.0,
+          "udzial_chemia_kleje": -0.184446,
+          "udzial_akcesoria": -0.069263,
+          "stopa_zwrotow": 0.036258,
+          "udzial_transakcji_z_promocja": 0.072891
+        },
+        "udzial_chemia_kleje": {
+          "log_r_dni": -0.192179,
+          "log_f_transakcje": 0.475871,
+          "log_m_netto_pln": 0.090038,
+          "udzial_esklepu": -0.064552,
+          "udzial_plytki_standard": -0.096082,
+          "udzial_plytki_premium": -0.167169,
+          "udzial_ceramika_sanitarna": -0.202286,
+          "udzial_armatura": -0.184446,
+          "udzial_chemia_kleje": 1.0,
+          "udzial_akcesoria": -0.13866,
+          "stopa_zwrotow": -0.030776,
+          "udzial_transakcji_z_promocja": -0.103341
+        },
+        "udzial_akcesoria": {
+          "log_r_dni": -0.062936,
+          "log_f_transakcje": 0.097706,
+          "log_m_netto_pln": -0.212386,
+          "udzial_esklepu": 0.397064,
+          "udzial_plytki_standard": -0.391971,
+          "udzial_plytki_premium": -0.188841,
+          "udzial_ceramika_sanitarna": -0.207741,
+          "udzial_armatura": -0.069263,
+          "udzial_chemia_kleje": -0.13866,
+          "udzial_akcesoria": 1.0,
+          "stopa_zwrotow": 0.161651,
+          "udzial_transakcji_z_promocja": 0.373463
+        },
+        "stopa_zwrotow": {
+          "log_r_dni": 0.022504,
+          "log_f_transakcje": -0.025719,
+          "log_m_netto_pln": -0.626656,
+          "udzial_esklepu": 0.258874,
+          "udzial_plytki_standard": -0.097237,
+          "udzial_plytki_premium": -0.03931,
+          "udzial_ceramika_sanitarna": -0.03245,
+          "udzial_armatura": 0.036258,
+          "udzial_chemia_kleje": -0.030776,
+          "udzial_akcesoria": 0.161651,
+          "stopa_zwrotow": 1.0,
+          "udzial_transakcji_z_promocja": 0.170989
+        },
+        "udzial_transakcji_z_promocja": {
+          "log_r_dni": -0.052621,
+          "log_f_transakcje": 0.019707,
+          "log_m_netto_pln": -0.200336,
+          "udzial_esklepu": 0.36375,
+          "udzial_plytki_standard": -0.166218,
+          "udzial_plytki_premium": -0.125624,
+          "udzial_ceramika_sanitarna": -0.070764,
+          "udzial_armatura": 0.072891,
+          "udzial_chemia_kleje": -0.103341,
+          "udzial_akcesoria": 0.373463,
+          "stopa_zwrotow": 0.170989,
+          "udzial_transakcji_z_promocja": 1.0
+        }
+      },
+      "spearman": {
+        "log_r_dni": {
+          "log_r_dni": 1.0,
+          "log_f_transakcje": -0.449389,
+          "log_m_netto_pln": -0.168042,
+          "udzial_esklepu": -0.145592,
+          "udzial_plytki_standard": 0.09426,
+          "udzial_plytki_premium": 0.002199,
+          "udzial_ceramika_sanitarna": 0.049594,
+          "udzial_armatura": -0.086069,
+          "udzial_chemia_kleje": -0.184451,
+          "udzial_akcesoria": -0.183278,
+          "stopa_zwrotow": -0.124008,
+          "udzial_transakcji_z_promocja": -0.13863
+        },
+        "log_f_transakcje": {
+          "log_r_dni": -0.449389,
+          "log_f_transakcje": 1.0,
+          "log_m_netto_pln": 0.361187,
+          "udzial_esklepu": 0.287922,
+          "udzial_plytki_standard": -0.16237,
+          "udzial_plytki_premium": -0.012477,
+          "udzial_ceramika_sanitarna": -0.078139,
+          "udzial_armatura": 0.180363,
+          "udzial_chemia_kleje": 0.40853,
+          "udzial_akcesoria": 0.384295,
+          "stopa_zwrotow": 0.281036,
+          "udzial_transakcji_z_promocja": 0.220974
+        },
+        "log_m_netto_pln": {
+          "log_r_dni": -0.168042,
+          "log_f_transakcje": 0.361187,
+          "log_m_netto_pln": 1.0,
+          "udzial_esklepu": -0.455388,
+          "udzial_plytki_standard": 0.222514,
+          "udzial_plytki_premium": 0.330077,
+          "udzial_ceramika_sanitarna": 0.195434,
+          "udzial_armatura": -0.003445,
+          "udzial_chemia_kleje": 0.197869,
+          "udzial_akcesoria": -0.174449,
+          "stopa_zwrotow": -0.243382,
+          "udzial_transakcji_z_promocja": -0.213008
+        },
+        "udzial_esklepu": {
+          "log_r_dni": -0.145592,
+          "log_f_transakcje": 0.287922,
+          "log_m_netto_pln": -0.455388,
+          "udzial_esklepu": 1.0,
+          "udzial_plytki_standard": -0.388147,
+          "udzial_plytki_premium": -0.191819,
+          "udzial_ceramika_sanitarna": -0.223357,
+          "udzial_armatura": 0.093243,
+          "udzial_chemia_kleje": -0.045182,
+          "udzial_akcesoria": 0.386403,
+          "stopa_zwrotow": 0.337059,
+          "udzial_transakcji_z_promocja": 0.311363
+        },
+        "udzial_plytki_standard": {
+          "log_r_dni": 0.09426,
+          "log_f_transakcje": -0.16237,
+          "log_m_netto_pln": 0.222514,
+          "udzial_esklepu": -0.388147,
+          "udzial_plytki_standard": 1.0,
+          "udzial_plytki_premium": -0.010262,
+          "udzial_ceramika_sanitarna": 0.014016,
+          "udzial_armatura": -0.310458,
+          "udzial_chemia_kleje": 0.037637,
+          "udzial_akcesoria": -0.406401,
+          "stopa_zwrotow": -0.171664,
+          "udzial_transakcji_z_promocja": -0.190862
+        },
+        "udzial_plytki_premium": {
+          "log_r_dni": 0.002199,
+          "log_f_transakcje": -0.012477,
+          "log_m_netto_pln": 0.330077,
+          "udzial_esklepu": -0.191819,
+          "udzial_plytki_standard": -0.010262,
+          "udzial_plytki_premium": 1.0,
+          "udzial_ceramika_sanitarna": 0.0804,
+          "udzial_armatura": -0.118511,
+          "udzial_chemia_kleje": -0.071998,
+          "udzial_akcesoria": -0.243559,
+          "stopa_zwrotow": -0.101635,
+          "udzial_transakcji_z_promocja": -0.158167
+        },
+        "udzial_ceramika_sanitarna": {
+          "log_r_dni": 0.049594,
+          "log_f_transakcje": -0.078139,
+          "log_m_netto_pln": 0.195434,
+          "udzial_esklepu": -0.223357,
+          "udzial_plytki_standard": 0.014016,
+          "udzial_plytki_premium": 0.0804,
+          "udzial_ceramika_sanitarna": 1.0,
+          "udzial_armatura": -0.115164,
+          "udzial_chemia_kleje": -0.113806,
+          "udzial_akcesoria": -0.239103,
+          "stopa_zwrotow": -0.111072,
+          "udzial_transakcji_z_promocja": -0.136713
+        },
+        "udzial_armatura": {
+          "log_r_dni": -0.086069,
+          "log_f_transakcje": 0.180363,
+          "log_m_netto_pln": -0.003445,
+          "udzial_esklepu": 0.093243,
+          "udzial_plytki_standard": -0.310458,
+          "udzial_plytki_premium": -0.118511,
+          "udzial_ceramika_sanitarna": -0.115164,
+          "udzial_armatura": 1.0,
+          "udzial_chemia_kleje": -0.088202,
+          "udzial_akcesoria": 0.047914,
+          "stopa_zwrotow": 0.057621,
+          "udzial_transakcji_z_promocja": 0.054004
+        },
+        "udzial_chemia_kleje": {
+          "log_r_dni": -0.184451,
+          "log_f_transakcje": 0.40853,
+          "log_m_netto_pln": 0.197869,
+          "udzial_esklepu": -0.045182,
+          "udzial_plytki_standard": 0.037637,
+          "udzial_plytki_premium": -0.071998,
+          "udzial_ceramika_sanitarna": -0.113806,
+          "udzial_armatura": -0.088202,
+          "udzial_chemia_kleje": 1.0,
+          "udzial_akcesoria": -0.009031,
+          "stopa_zwrotow": 0.035945,
+          "udzial_transakcji_z_promocja": -0.046845
+        },
+        "udzial_akcesoria": {
+          "log_r_dni": -0.183278,
+          "log_f_transakcje": 0.384295,
+          "log_m_netto_pln": -0.174449,
+          "udzial_esklepu": 0.386403,
+          "udzial_plytki_standard": -0.406401,
+          "udzial_plytki_premium": -0.243559,
+          "udzial_ceramika_sanitarna": -0.239103,
+          "udzial_armatura": 0.047914,
+          "udzial_chemia_kleje": -0.009031,
+          "udzial_akcesoria": 1.0,
+          "stopa_zwrotow": 0.267142,
+          "udzial_transakcji_z_promocja": 0.335928
+        },
+        "stopa_zwrotow": {
+          "log_r_dni": -0.124008,
+          "log_f_transakcje": 0.281036,
+          "log_m_netto_pln": -0.243382,
+          "udzial_esklepu": 0.337059,
+          "udzial_plytki_standard": -0.171664,
+          "udzial_plytki_premium": -0.101635,
+          "udzial_ceramika_sanitarna": -0.111072,
+          "udzial_armatura": 0.057621,
+          "udzial_chemia_kleje": 0.035945,
+          "udzial_akcesoria": 0.267142,
+          "stopa_zwrotow": 1.0,
+          "udzial_transakcji_z_promocja": 0.25942
+        },
+        "udzial_transakcji_z_promocja": {
+          "log_r_dni": -0.13863,
+          "log_f_transakcje": 0.220974,
+          "log_m_netto_pln": -0.213008,
+          "udzial_esklepu": 0.311363,
+          "udzial_plytki_standard": -0.190862,
+          "udzial_plytki_premium": -0.158167,
+          "udzial_ceramika_sanitarna": -0.136713,
+          "udzial_armatura": 0.054004,
+          "udzial_chemia_kleje": -0.046845,
+          "udzial_akcesoria": 0.335928,
+          "stopa_zwrotow": 0.25942,
+          "udzial_transakcji_z_promocja": 1.0
+        }
+      }
+    },
+    "2025-09-30": {
+      "pary_abs_max": 0.610608563457521,
+      "para_max": [
+        "log_m_netto_pln",
+        "stopa_zwrotow"
+      ],
+      "pary_ponad_prog": [],
+      "spearman_roznica_max": 0.42329090183763907,
+      "spearman_abs_max": 0.5432570509482134,
+      "spearman_para_abs_max": [
+        "log_r_dni",
+        "log_f_transakcje"
+      ],
+      "spearman_para_max": [
+        "log_m_netto_pln",
+        "stopa_zwrotow"
+      ],
+      "spearman_ponad_prog": [
+        [
+          "log_f_transakcje",
+          "udzial_esklepu",
+          0.057309900428243105,
+          0.3539913982736088
+        ],
+        [
+          "log_f_transakcje",
+          "udzial_armatura",
+          -0.030778495248073873,
+          0.1982639664076183
+        ],
+        [
+          "log_f_transakcje",
+          "udzial_akcesoria",
+          0.060789353319192,
+          0.35768423631059554
+        ],
+        [
+          "log_f_transakcje",
+          "stopa_zwrotow",
+          -0.006219845888524019,
+          0.3120604959273649
+        ],
+        [
+          "log_f_transakcje",
+          "udzial_transakcji_z_promocja",
+          0.05631566691630377,
+          0.2674582374689794
+        ],
+        [
+          "log_m_netto_pln",
+          "udzial_ceramika_sanitarna",
+          0.031550478927499695,
+          0.25428775484597355
+        ],
+        [
+          "log_m_netto_pln",
+          "stopa_zwrotow",
+          -0.610608563457521,
+          -0.18731766161988195
+        ]
+      ],
+      "r2": {
+        "udzial_esklepu": 0.23917419740735324,
+        "udzial_plytki_standard": 0.03632829485126832,
+        "udzial_plytki_premium": 0.08337123670142865,
+        "udzial_ceramika_sanitarna": 0.032502267201218515,
+        "udzial_armatura": 0.009579087694562838,
+        "udzial_chemia_kleje": 0.1667981364770651,
+        "udzial_akcesoria": 0.07502186202766836,
+        "stopa_zwrotow": 0.44382376258352974,
+        "udzial_transakcji_z_promocja": 0.05078135487422997
+      },
+      "permutacje": {
+        "najwyzsze_abs_r": 0.007513492774380657,
+        "najnizsze_z_najwyzszych": 0.004357837896146835
+      },
+      "opisowe": {
+        "pozyskany_online": {
+          "log_r_dni": -0.0340579521061739,
+          "log_f_transakcje": 0.015144613957593707,
+          "log_m_netto_pln": -0.13252373236711928,
+          "udzial_esklepu": 0.3308521488532672,
+          "udzial_plytki_standard": -0.17844277323814475,
+          "udzial_plytki_premium": -0.07131190530724793,
+          "udzial_ceramika_sanitarna": -0.034064974898503415,
+          "udzial_armatura": 0.09736298902152674,
+          "udzial_chemia_kleje": -0.11228701024015121,
+          "udzial_akcesoria": 0.25542399650455744,
+          "stopa_zwrotow": 0.1268108089653101,
+          "udzial_transakcji_z_promocja": 0.34994110421367614
+        },
+        "karta_wykonawcy": {
+          "log_r_dni": -0.31269685592633123,
+          "log_f_transakcje": 0.561289854102355,
+          "log_m_netto_pln": 0.2053670283826461,
+          "udzial_esklepu": -0.14970504270934032,
+          "udzial_plytki_standard": 0.07965018678148919,
+          "udzial_plytki_premium": -0.08854711390955315,
+          "udzial_ceramika_sanitarna": -0.10942840230207583,
+          "udzial_armatura": -0.11195171037055389,
+          "udzial_chemia_kleje": 0.4332582268863504,
+          "udzial_akcesoria": -0.12224647528149898,
+          "stopa_zwrotow": -0.08036950989100736,
+          "udzial_transakcji_z_promocja": -0.183982971069633
+        }
+      },
+      "opisowe_abs_max": 0.561289854102355,
+      "pearson": {
+        "log_r_dni": {
+          "log_r_dni": 1.0,
+          "log_f_transakcje": -0.52363,
+          "log_m_netto_pln": -0.215606,
+          "udzial_esklepu": -0.089582,
+          "udzial_plytki_standard": 0.019322,
+          "udzial_plytki_premium": 0.046333,
+          "udzial_ceramika_sanitarna": 0.062565,
+          "udzial_armatura": 0.030673,
+          "udzial_chemia_kleje": -0.181107,
+          "udzial_akcesoria": -0.012408,
+          "stopa_zwrotow": 0.006915,
+          "udzial_transakcji_z_promocja": -0.082163
+        },
+        "log_f_transakcje": {
+          "log_r_dni": -0.52363,
+          "log_f_transakcje": 1.0,
+          "log_m_netto_pln": 0.408434,
+          "udzial_esklepu": 0.05731,
+          "udzial_plytki_standard": -0.105713,
+          "udzial_plytki_premium": -0.094468,
+          "udzial_ceramika_sanitarna": -0.148344,
+          "udzial_armatura": -0.030778,
+          "udzial_chemia_kleje": 0.389196,
+          "udzial_akcesoria": 0.060789,
+          "stopa_zwrotow": -0.00622,
+          "udzial_transakcji_z_promocja": 0.056316
+        },
+        "log_m_netto_pln": {
+          "log_r_dni": -0.215606,
+          "log_f_transakcje": 0.408434,
+          "log_m_netto_pln": 1.0,
+          "udzial_esklepu": -0.415157,
+          "udzial_plytki_standard": 0.096432,
+          "udzial_plytki_premium": 0.210454,
+          "udzial_ceramika_sanitarna": 0.03155,
+          "udzial_armatura": -0.095964,
+          "udzial_chemia_kleje": 0.048558,
+          "udzial_akcesoria": -0.218106,
+          "stopa_zwrotow": -0.610609,
+          "udzial_transakcji_z_promocja": -0.167876
+        },
+        "udzial_esklepu": {
+          "log_r_dni": -0.089582,
+          "log_f_transakcje": 0.05731,
+          "log_m_netto_pln": -0.415157,
+          "udzial_esklepu": 1.0,
+          "udzial_plytki_standard": -0.237147,
+          "udzial_plytki_premium": -0.103857,
+          "udzial_ceramika_sanitarna": -0.075081,
+          "udzial_armatura": 0.106041,
+          "udzial_chemia_kleje": -0.079794,
+          "udzial_akcesoria": 0.351472,
+          "stopa_zwrotow": 0.261353,
+          "udzial_transakcji_z_promocja": 0.409172
+        },
+        "udzial_plytki_standard": {
+          "log_r_dni": 0.019322,
+          "log_f_transakcje": -0.105713,
+          "log_m_netto_pln": 0.096432,
+          "udzial_esklepu": -0.237147,
+          "udzial_plytki_standard": 1.0,
+          "udzial_plytki_premium": -0.183377,
+          "udzial_ceramika_sanitarna": -0.132214,
+          "udzial_armatura": -0.34465,
+          "udzial_chemia_kleje": -0.085156,
+          "udzial_akcesoria": -0.37042,
+          "stopa_zwrotow": -0.084924,
+          "udzial_transakcji_z_promocja": -0.151241
+        },
+        "udzial_plytki_premium": {
+          "log_r_dni": 0.046333,
+          "log_f_transakcje": -0.094468,
+          "log_m_netto_pln": 0.210454,
+          "udzial_esklepu": -0.103857,
+          "udzial_plytki_standard": -0.183377,
+          "udzial_plytki_premium": 1.0,
+          "udzial_ceramika_sanitarna": -0.039117,
+          "udzial_armatura": -0.156018,
+          "udzial_chemia_kleje": -0.168652,
+          "udzial_akcesoria": -0.195718,
+          "stopa_zwrotow": -0.039204,
+          "udzial_transakcji_z_promocja": -0.113846
+        },
+        "udzial_ceramika_sanitarna": {
+          "log_r_dni": 0.062565,
+          "log_f_transakcje": -0.148344,
+          "log_m_netto_pln": 0.03155,
+          "udzial_esklepu": -0.075081,
+          "udzial_plytki_standard": -0.132214,
+          "udzial_plytki_premium": -0.039117,
+          "udzial_ceramika_sanitarna": 1.0,
+          "udzial_armatura": -0.16762,
+          "udzial_chemia_kleje": -0.199239,
+          "udzial_akcesoria": -0.206394,
+          "stopa_zwrotow": -0.028117,
+          "udzial_transakcji_z_promocja": -0.060516
+        },
+        "udzial_armatura": {
+          "log_r_dni": 0.030673,
+          "log_f_transakcje": -0.030778,
+          "log_m_netto_pln": -0.095964,
+          "udzial_esklepu": 0.106041,
+          "udzial_plytki_standard": -0.34465,
+          "udzial_plytki_premium": -0.156018,
+          "udzial_ceramika_sanitarna": -0.16762,
+          "udzial_armatura": 1.0,
+          "udzial_chemia_kleje": -0.198648,
+          "udzial_akcesoria": -0.109104,
+          "stopa_zwrotow": 0.028594,
+          "udzial_transakcji_z_promocja": 0.057864
+        },
+        "udzial_chemia_kleje": {
+          "log_r_dni": -0.181107,
+          "log_f_transakcje": 0.389196,
+          "log_m_netto_pln": 0.048558,
+          "udzial_esklepu": -0.079794,
+          "udzial_plytki_standard": -0.085156,
+          "udzial_plytki_premium": -0.168652,
+          "udzial_ceramika_sanitarna": -0.199239,
+          "udzial_armatura": -0.198648,
+          "udzial_chemia_kleje": 1.0,
+          "udzial_akcesoria": -0.16502,
+          "stopa_zwrotow": -0.040272,
+          "udzial_transakcji_z_promocja": -0.080966
+        },
+        "udzial_akcesoria": {
+          "log_r_dni": -0.012408,
+          "log_f_transakcje": 0.060789,
+          "log_m_netto_pln": -0.218106,
+          "udzial_esklepu": 0.351472,
+          "udzial_plytki_standard": -0.37042,
+          "udzial_plytki_premium": -0.195718,
+          "udzial_ceramika_sanitarna": -0.206394,
+          "udzial_armatura": -0.109104,
+          "udzial_chemia_kleje": -0.16502,
+          "udzial_akcesoria": 1.0,
+          "stopa_zwrotow": 0.151068,
+          "udzial_transakcji_z_promocja": 0.317001
+        },
+        "stopa_zwrotow": {
+          "log_r_dni": 0.006915,
+          "log_f_transakcje": -0.00622,
+          "log_m_netto_pln": -0.610609,
+          "udzial_esklepu": 0.261353,
+          "udzial_plytki_standard": -0.084924,
+          "udzial_plytki_premium": -0.039204,
+          "udzial_ceramika_sanitarna": -0.028117,
+          "udzial_armatura": 0.028594,
+          "udzial_chemia_kleje": -0.040272,
+          "udzial_akcesoria": 0.151068,
+          "stopa_zwrotow": 1.0,
+          "udzial_transakcji_z_promocja": 0.164531
+        },
+        "udzial_transakcji_z_promocja": {
+          "log_r_dni": -0.082163,
+          "log_f_transakcje": 0.056316,
+          "log_m_netto_pln": -0.167876,
+          "udzial_esklepu": 0.409172,
+          "udzial_plytki_standard": -0.151241,
+          "udzial_plytki_premium": -0.113846,
+          "udzial_ceramika_sanitarna": -0.060516,
+          "udzial_armatura": 0.057864,
+          "udzial_chemia_kleje": -0.080966,
+          "udzial_akcesoria": 0.317001,
+          "stopa_zwrotow": 0.164531,
+          "udzial_transakcji_z_promocja": 1.0
+        }
+      },
+      "spearman": {
+        "log_r_dni": {
+          "log_r_dni": 1.0,
+          "log_f_transakcje": -0.543257,
+          "log_m_netto_pln": -0.25701,
+          "udzial_esklepu": -0.248479,
+          "udzial_plytki_standard": -0.032481,
+          "udzial_plytki_premium": -0.032421,
+          "udzial_ceramika_sanitarna": -0.032088,
+          "udzial_armatura": -0.090318,
+          "udzial_chemia_kleje": -0.210517,
+          "udzial_akcesoria": -0.156912,
+          "stopa_zwrotow": -0.172504,
+          "udzial_transakcji_z_promocja": -0.181992
+        },
+        "log_f_transakcje": {
+          "log_r_dni": -0.543257,
+          "log_f_transakcje": 1.0,
+          "log_m_netto_pln": 0.428739,
+          "udzial_esklepu": 0.353991,
+          "udzial_plytki_standard": -0.073868,
+          "udzial_plytki_premium": 0.031685,
+          "udzial_ceramika_sanitarna": 0.001139,
+          "udzial_armatura": 0.198264,
+          "udzial_chemia_kleje": 0.378664,
+          "udzial_akcesoria": 0.357684,
+          "stopa_zwrotow": 0.31206,
+          "udzial_transakcji_z_promocja": 0.267458
+        },
+        "log_m_netto_pln": {
+          "log_r_dni": -0.25701,
+          "log_f_transakcje": 0.428739,
+          "log_m_netto_pln": 1.0,
+          "udzial_esklepu": -0.34568,
+          "udzial_plytki_standard": 0.239094,
+          "udzial_plytki_premium": 0.375193,
+          "udzial_ceramika_sanitarna": 0.254288,
+          "udzial_armatura": 0.042998,
+          "udzial_chemia_kleje": 0.167629,
+          "udzial_akcesoria": -0.148778,
+          "stopa_zwrotow": -0.187318,
+          "udzial_transakcji_z_promocja": -0.162731
+        },
+        "udzial_esklepu": {
+          "log_r_dni": -0.248479,
+          "log_f_transakcje": 0.353991,
+          "log_m_netto_pln": -0.34568,
+          "udzial_esklepu": 1.0,
+          "udzial_plytki_standard": -0.311104,
+          "udzial_plytki_premium": -0.159144,
+          "udzial_ceramika_sanitarna": -0.174004,
+          "udzial_armatura": 0.09623,
+          "udzial_chemia_kleje": -0.034447,
+          "udzial_akcesoria": 0.363059,
+          "stopa_zwrotow": 0.353758,
+          "udzial_transakcji_z_promocja": 0.372159
+        },
+        "udzial_plytki_standard": {
+          "log_r_dni": -0.032481,
+          "log_f_transakcje": -0.073868,
+          "log_m_netto_pln": 0.239094,
+          "udzial_esklepu": -0.311104,
+          "udzial_plytki_standard": 1.0,
+          "udzial_plytki_premium": 0.003003,
+          "udzial_ceramika_sanitarna": 0.024462,
+          "udzial_armatura": -0.280524,
+          "udzial_chemia_kleje": 0.061815,
+          "udzial_akcesoria": -0.371299,
+          "stopa_zwrotow": -0.131622,
+          "udzial_transakcji_z_promocja": -0.166177
+        },
+        "udzial_plytki_premium": {
+          "log_r_dni": -0.032421,
+          "log_f_transakcje": 0.031685,
+          "log_m_netto_pln": 0.375193,
+          "udzial_esklepu": -0.159144,
+          "udzial_plytki_standard": 0.003003,
+          "udzial_plytki_premium": 1.0,
+          "udzial_ceramika_sanitarna": 0.104143,
+          "udzial_armatura": -0.104402,
+          "udzial_chemia_kleje": -0.070745,
+          "udzial_akcesoria": -0.23496,
+          "stopa_zwrotow": -0.085171,
+          "udzial_transakcji_z_promocja": -0.143934
+        },
+        "udzial_ceramika_sanitarna": {
+          "log_r_dni": -0.032088,
+          "log_f_transakcje": 0.001139,
+          "log_m_netto_pln": 0.254288,
+          "udzial_esklepu": -0.174004,
+          "udzial_plytki_standard": 0.024462,
+          "udzial_plytki_premium": 0.104143,
+          "udzial_ceramika_sanitarna": 1.0,
+          "udzial_armatura": -0.088485,
+          "udzial_chemia_kleje": -0.106226,
+          "udzial_akcesoria": -0.219252,
+          "stopa_zwrotow": -0.083236,
+          "udzial_transakcji_z_promocja": -0.113005
+        },
+        "udzial_armatura": {
+          "log_r_dni": -0.090318,
+          "log_f_transakcje": 0.198264,
+          "log_m_netto_pln": 0.042998,
+          "udzial_esklepu": 0.09623,
+          "udzial_plytki_standard": -0.280524,
+          "udzial_plytki_premium": -0.104402,
+          "udzial_ceramika_sanitarna": -0.088485,
+          "udzial_armatura": 1.0,
+          "udzial_chemia_kleje": -0.096361,
+          "udzial_akcesoria": 0.018233,
+          "stopa_zwrotow": 0.062879,
+          "udzial_transakcji_z_promocja": 0.065719
+        },
+        "udzial_chemia_kleje": {
+          "log_r_dni": -0.210517,
+          "log_f_transakcje": 0.378664,
+          "log_m_netto_pln": 0.167629,
+          "udzial_esklepu": -0.034447,
+          "udzial_plytki_standard": 0.061815,
+          "udzial_plytki_premium": -0.070745,
+          "udzial_ceramika_sanitarna": -0.106226,
+          "udzial_armatura": -0.096361,
+          "udzial_chemia_kleje": 1.0,
+          "udzial_akcesoria": -0.036815,
+          "stopa_zwrotow": 0.039136,
+          "udzial_transakcji_z_promocja": -0.018814
+        },
+        "udzial_akcesoria": {
+          "log_r_dni": -0.156912,
+          "log_f_transakcje": 0.357684,
+          "log_m_netto_pln": -0.148778,
+          "udzial_esklepu": 0.363059,
+          "udzial_plytki_standard": -0.371299,
+          "udzial_plytki_premium": -0.23496,
+          "udzial_ceramika_sanitarna": -0.219252,
+          "udzial_armatura": 0.018233,
+          "udzial_chemia_kleje": -0.036815,
+          "udzial_akcesoria": 1.0,
+          "stopa_zwrotow": 0.25931,
+          "udzial_transakcji_z_promocja": 0.317658
+        },
+        "stopa_zwrotow": {
+          "log_r_dni": -0.172504,
+          "log_f_transakcje": 0.31206,
+          "log_m_netto_pln": -0.187318,
+          "udzial_esklepu": 0.353758,
+          "udzial_plytki_standard": -0.131622,
+          "udzial_plytki_premium": -0.085171,
+          "udzial_ceramika_sanitarna": -0.083236,
+          "udzial_armatura": 0.062879,
+          "udzial_chemia_kleje": 0.039136,
+          "udzial_akcesoria": 0.25931,
+          "stopa_zwrotow": 1.0,
+          "udzial_transakcji_z_promocja": 0.276647
+        },
+        "udzial_transakcji_z_promocja": {
+          "log_r_dni": -0.181992,
+          "log_f_transakcje": 0.267458,
+          "log_m_netto_pln": -0.162731,
+          "udzial_esklepu": 0.372159,
+          "udzial_plytki_standard": -0.166177,
+          "udzial_plytki_premium": -0.143934,
+          "udzial_ceramika_sanitarna": -0.113005,
+          "udzial_armatura": 0.065719,
+          "udzial_chemia_kleje": -0.018814,
+          "udzial_akcesoria": 0.317658,
+          "stopa_zwrotow": 0.276647,
+          "udzial_transakcji_z_promocja": 1.0
+        }
+      }
+    }
+  },
+  "werdykty": {
+    "1": "nie obalił",
+    "2": "nie obalił",
+    "3": "nie obalił",
+    "4": "nie obalił",
+    "5": "nie obalił",
+    "6": "obalił",
+    "7": "nie obalił",
+    "8": "nie obalił",
+    "9": "obalił"
+  }
+}

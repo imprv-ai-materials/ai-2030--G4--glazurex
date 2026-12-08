@@ -1,0 +1,82 @@
+# Kolumny tabeli `cechy_segmentacji` w glazurex.duckdb (zapytanie: cechy_segmentacji.sql, zapis: cechy.py).
+#
+# Wiersz to członek Glazurex Club na dzień migawki t0. Okno to 24 miesiące kończące się w dniu t0, a „zakupy” to
+# paragony z kartą Club i zamówienia e-sklepu z tego okna. Konta techniczne (tabela `konta_techniczne`) są wyłączone.
+#
+# rola:
+#   grupowanie  wchodzi do grupowania (12 cech: jak dawno, jak często, za ile, gdzie, co, czy zwraca, czy z kodem)
+#   opis        cecha z kartoteki Club, tylko do opisu grup; nie wchodzi do grupowania, bo mówi, kim klient jest
+#               w kartotece, a nie jak kupuje (2 cechy)
+#   pomocnicza  klucz albo wartość, z której liczymy cechy; do sprawdzeń i raportów
+#
+# Opis każdej kolumny to jedno zdanie. cechy.py czyta ten plik: listy cech i komentarze kolumn w bazie biorą się stąd.
+
+tabela: cechy_segmentacji
+
+kolumny:
+  t0:
+    rola: pomocnicza
+    opis: Dzień migawki, której dotyczy wiersz; okno 24 miesięcy kończy się o północy po tym dniu.
+  id_czlonka:
+    rola: pomocnicza
+    opis: Numer członka Glazurex Club z `club_czlonkowie`.
+
+  log_r_dni:
+    rola: grupowanie
+    opis: Jak dawno członek kupił, czyli ln(1 + R), gdzie R to liczba dni od dnia ostatniego zakupu do t0 (0 = zakup w dniu t0).
+  log_f_transakcje:
+    rola: grupowanie
+    opis: Jak często członek kupuje, czyli ln(1 + F), gdzie F to liczba jego zakupów w oknie, także tych później zwróconych.
+  log_m_netto_pln:
+    rola: grupowanie
+    opis: Ile członek u nas zostawił, czyli ln(1 + M), gdzie M to wartość netto zakupów z okna minus ich zwroty zgłoszone do t0, w złotych.
+  udzial_esklepu:
+    rola: grupowanie
+    opis: Jaka część wartości netto zakupów członka (przed zwrotami) przypada na zamówienia e-sklepu, od 0 (tylko salon) do 1 (tylko e-sklep).
+  udzial_plytki_standard:
+    rola: grupowanie
+    opis: Jaka część wartości netto zakupów członka (przed zwrotami) przypada na płytki standard z własnej produkcji.
+  udzial_plytki_premium:
+    rola: grupowanie
+    opis: Jaka część wartości netto zakupów członka (przed zwrotami) przypada na płytki premium z własnej produkcji.
+  udzial_ceramika_sanitarna:
+    rola: grupowanie
+    opis: Jaka część wartości netto zakupów członka (przed zwrotami) przypada na ceramikę sanitarną.
+  udzial_armatura:
+    rola: grupowanie
+    opis: Jaka część wartości netto zakupów członka (przed zwrotami) przypada na armaturę.
+  udzial_chemia_kleje:
+    rola: grupowanie
+    opis: Jaka część wartości netto zakupów członka (przed zwrotami) przypada na chemię budowlaną i kleje.
+  udzial_akcesoria:
+    rola: grupowanie
+    opis: Jaka część wartości netto zakupów członka (przed zwrotami) przypada na akcesoria; udziału mebli nie liczymy, bo to 1 minus suma sześciu udziałów kategorii.
+  stopa_zwrotow:
+    rola: grupowanie
+    opis: Jaka część wartości netto zakupów z okna wróciła w zwrotach zgłoszonych do t0, od 0 (nic nie oddał) do 1 (oddał wszystko).
+  udzial_transakcji_z_promocja:
+    rola: grupowanie
+    opis: Jaka część zakupów członka w oknie miała kod promocji (sezonowy, np. WIOSNA20, albo z maila Mailo), bez względu na inne rabaty.
+
+  pozyskany_online:
+    rola: opis
+    opis: Czy członek trafił do Club przez e-sklep, kampanię w mediach społecznościowych albo aplikację, a nie przez salon, polecenie czy targi.
+  karta_wykonawcy:
+    rola: opis
+    opis: Czy członek ma kartę wykonawcy według kartoteki Club z dnia eksportu 2026-09-30, bo kartoteka nie zapisuje zmian typu karty.
+
+  r_dni:
+    rola: pomocnicza
+    opis: Recency, czyli dni od dnia ostatniego zakupu w oknie do t0, liczone jak w tabeli `rfm`.
+  f_transakcje:
+    rola: pomocnicza
+    opis: Frequency, czyli liczba zakupów w oknie (paragony z kartą Club i zamówienia e-sklepu), liczona jak w tabeli `rfm`.
+  m_netto_pln:
+    rola: pomocnicza
+    opis: Monetary, czyli wartość netto zakupów z okna minus ich zwroty zgłoszone do t0, w złotych, liczona jak w tabeli `rfm`.
+  sprzedaz_netto_pln:
+    rola: pomocnicza
+    opis: Wartość netto zakupów z okna przed odjęciem zwrotów, w złotych; to mianownik udziałów i stopy zwrotów.
+  zwroty_netto_pln:
+    rola: pomocnicza
+    opis: Wartość netto zwrotów zakupów z okna zgłoszonych do t0, w złotych.

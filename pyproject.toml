@@ -9,7 +9,7 @@ readme = "README.md"
 requires-python = ">=3.12,<3.14"
 # Biblioteki do danych i modeli (DuckDB, pandas, pyarrow, scikit-learn, potem hdbscan, LightGBM, PyTorch, Ultralytics…)
 # dodaje agent w lekcjach praktycznych, każdą wtedy, gdy jest potrzebna.
-dependencies = ["duckdb (>=2.0.1,<3.0.0)", "pandas (>=3.1.2,<4.0.0)", "pyarrow (>=26.0.1,<27.0.0)", "scikit-learn (>=1.9.1,<2.0.0)", "mlflow (>=3.18.0,<4.0.0)"]
+dependencies = ["duckdb (>=2.0.1,<3.0.0)", "pandas (>=3.1.2,<4.0.0)", "pyarrow (>=26.0.1,<27.0.0)", "scikit-learn (>=1.9.1,<2.0.0)", "mlflow (>=3.18.0,<4.0.0)", "pyyaml (>=6.0.4,<7.0.0)"]
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
