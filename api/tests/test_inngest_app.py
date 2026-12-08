@@ -32,7 +32,9 @@ def test_harmonogram_1_dnia_miesiaca_o_2_czasu_warszawy_i_zdarzenie_reczne(innge
     assert [t.cron for t in f._triggers if isinstance(t, inngest.TriggerCron)] == ["TZ=Europe/Warsaw 0 2 1 * *"]
     assert [t.event for t in f._triggers if isinstance(t, inngest.TriggerEvent)] == [pm.ZDARZENIE_PRZELICZ]
     assert [c.limit for c in f._opts.concurrency] == [1]
-    assert "/api/inngest" in {r.path for r in inngest_app.app.routes}
+    import api.main as main
+
+    assert "/api/inngest" in {r.path for r in importlib.reload(main).app.routes}
 
 
 def _stuby(alert: bool) -> dict:

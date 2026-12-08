@@ -23,6 +23,10 @@ w MLflow), a opis z sumami SHA-256 do `artefakty.json` obok (w gicie). Uczenie o
 UMAP różni się tylko w bajtach (docs/c1_hdbscan.md, tabela 11). Odtworzenie z katalogu głównego repozytorium:
 
     PYTHONPATH=api poetry run python -m api.ai.segmentacja.versions.v2_hdbscan.model --t0 2026-09-30
+
+`opisy_segmentow()` (dopisane 2026-12-08, nie zmienia segmentów) czyta nazwy i krótkie opisy z kart zatwierdzonych
+przez Agnieszkę Wróbel, `docs/c1_karty_zatwierdzone.json`. Karty opisują segmenty tej wersji, więc plik musi mieć
+`wersja_modelu = v2_hdbscan`.
 """
 
 import argparse
@@ -38,7 +42,8 @@ import pandas as pd
 import umap
 from sklearn.preprocessing import StandardScaler
 
-from api.ai.segmentacja.base import KOLUMNA_TECHNICZNA, SEGMENT_POZA, ModelSegmentacji
+from api.adapters.db.polaczenie import KATALOG_GLOWNY
+from api.ai.segmentacja.base import KOLUMNA_TECHNICZNA, SEGMENT_POZA, ModelSegmentacji, OpisSegmentu, krotki_opis
 from api.ai.segmentacja.cechy import CECHY_GRUPOWANIA
 
 # Wybrane w siatce 1 000-6 000 (evals/wyniki_v2_hdbscan.json, klucz "wybor"): najwyższe silhouette bez szumu wśród
@@ -57,6 +62,7 @@ KATALOG = Path(__file__).resolve().parent
 KATALOG_ARTEFAKTOW = KATALOG / "artefakty"
 OPIS_ARTEFAKTOW = KATALOG / "artefakty.json"
 PLIKI = {"skaler": "skaler.joblib", "umap": "umap_10d.joblib", "hdbscan": "hdbscan.joblib"}
+KARTY_ZATWIERDZONE = KATALOG_GLOWNY / "docs" / "c1_karty_zatwierdzone.json"
 
 
 def nowy_umap(ziarno: int, wymiary: int = WYMIARY) -> umap.UMAP:
@@ -165,6 +171,21 @@ class Model(ModelSegmentacji):
         czesci = {nazwa: joblib.load(katalog / plik) for nazwa, plik in PLIKI.items()}
         indeks = joblib.load(katalog / "indeks_uczacy.joblib")
         return cls.z_czesci(czesci["skaler"], czesci["umap"], czesci["hdbscan"], indeks)
+
+    @classmethod
+    def opisy_segmentow(cls, sciezka: Path = KARTY_ZATWIERDZONE) -> dict[int, OpisSegmentu]:
+        """Nazwy i pierwsze zdania opisów z zatwierdzonych kart; brak pliku to brak zatwierdzonych kart."""
+        if not sciezka.exists():
+            return {}
+        zatwierdzone = json.loads(sciezka.read_text(encoding="utf-8"))
+        if zatwierdzone.get("wersja_modelu") != KATALOG.name:
+            raise ValueError(
+                f"{sciezka}: karty opisują wersję {zatwierdzone.get('wersja_modelu')}, a nie {KATALOG.name}."
+            )
+        return {
+            int(k["segment"]): OpisSegmentu(int(k["segment"]), k["nazwa"], krotki_opis(k["karta"]["opis"]))
+            for k in zatwierdzone["karty"]
+        }
 
     def _sprawdz_dopasowanie(self) -> None:
         if self.skaler is None or self.umap is None or self.hdbscan is None:

@@ -1,8 +1,8 @@
-# API (FastAPI) z funkcjami Inngest pod http://0.0.0.0:{api_port}/api/inngest. Uruchomienie z katalogu głównego
-# repozytorium:
+# API (FastAPI, api/api/main.py): endpointy (opis: http://0.0.0.0:{api_port}/docs) i funkcje Inngest pod
+# http://0.0.0.0:{api_port}/api/inngest (api/api/inngest_app.py). Uruchomienie z katalogu głównego repozytorium:
 #   poetry run pypyr start_api
 # W devcontainerze serwer Inngest (panel: http://localhost:8688) sam znajduje funkcje pod app:{api_port}/api/inngest,
-# bo compose.yaml ustawia INNGEST_DEV. Funkcje opisuje api/api/inngest_app.py. Serwer działa do Ctrl+C.
+# bo compose.yaml ustawia INNGEST_DEV. Serwer działa do Ctrl+C.
 context_parser: pypyr.parser.keyvaluepairs
 steps:
   - pypyr.steps.debug
@@ -11,4 +11,4 @@ steps:
   - name: pypyr.steps.cmd
     description: API i funkcje Inngest na porcie {api_port}
     in:
-      cmd: poetry run uvicorn api.inngest_app:app --app-dir api --host 0.0.0.0 --port {api_port}
+      cmd: poetry run uvicorn api.main:app --app-dir api --host 0.0.0.0 --port {api_port}

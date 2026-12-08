@@ -27,6 +27,7 @@ flake8 = "*"
 pytest = "*"
 pytest-cov = "*"
 jupyter = "^1.1.1"
+httpx = "^0.29.0"
 
 [tool.pytest.ini_options]
 # Pakiet `api` leży w api/api, więc na ścieżce importu musi być katalog api/ (import: `from api.adapters...`).

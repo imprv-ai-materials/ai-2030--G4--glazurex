@@ -1,7 +1,8 @@
 """Funkcje Inngest: zadania w tle uruchamiane przez serwer Inngest.
 
 Serwer Inngest z devcontainera szuka funkcji pod `http://app:8101/api/inngest`. Udostępnia je aplikacja FastAPI
-`app` z tego pliku, którą uruchamia `poetry run pypyr start_api` (uvicorn na porcie 8101). W devcontainerze zmienna
+`app` z `main.py` (`inngest.fast_api.serve` z klientem i listą `FUNKCJE` stąd), którą uruchamia
+`poetry run pypyr start_api` (uvicorn na porcie 8101). W devcontainerze zmienna
 `INNGEST_DEV` wskazuje serwer Inngest, więc SDK działa w trybie deweloperskim bez klucza podpisu. Bez niej SDK
 zakłada chmurę Inngest i potrzebuje `INNGEST_SIGNING_KEY` oraz `INNGEST_EVENT_KEY` (tylko w `.env`).
 
@@ -18,9 +19,7 @@ Funkcje:
 import logging
 from typing import Any, Callable
 
-import fastapi
 import inngest
-import inngest.fast_api
 
 from api.contexts_boundaries.marketing_bc import przeliczenie_miesieczne as przeliczenie
 
@@ -64,6 +63,3 @@ def przeliczenie_segmentow(ctx: inngest.ContextSync) -> dict:
 
 
 FUNKCJE = [przeliczenie_segmentow]
-
-app = fastapi.FastAPI(title="Glazurex API")
-inngest.fast_api.serve(app, klient, FUNKCJE)
