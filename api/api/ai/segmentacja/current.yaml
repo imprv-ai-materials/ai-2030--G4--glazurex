@@ -1,2 +1,6 @@
 # Aktywna wersja z versions/ (np. v1). null: żadna wersja nie jest jeszcze aktywna.
-version: null
+# 2026-12-08: v2_hdbscan (Segmentacja v4) z decyzji prowadzącego projekt. Przesądziły stabilność (docs/c1_hdbscan.md,
+# sprawdziany 6-9; docs/c1_stabilnosc.md) i czytelne profile (docs/c1_profile.md). Niski silhouette (0,113 wobec 0,226
+# dla k-means, sprawdzian 4 w docs/c1_hdbscan.md) uznano za znaną słabość tej miary przy grupach o nieregularnych
+# kształtach. Wiersz w evals/porownanie.md: „Segmentacja v4 (`v2_hdbscan`), kampanie Q3 2026 wstecz”.
+version: v2_hdbscan

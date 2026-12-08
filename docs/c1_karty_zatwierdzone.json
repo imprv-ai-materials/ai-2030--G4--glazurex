@@ -1,0 +1,557 @@
+{
+  "opis": "Karty segmentów Segmentacji v4 zatwierdzone do użycia w marketingu: karty, które w weryfikacji dostały decyzję „przekazać marketingowi” (przechodzą na próbce 1, próbce 2 i całym segmencie), z nazwami i treścią z kart. Segmenty bez zatwierdzonej karty dostają tylko kampanie ogólne.",
+  "zatwierdzila": "Agnieszka Wróbel",
+  "data_zatwierdzenia": "2026-12-08",
+  "podstawa": "docs/c1_weryfikacja.md, tabela 2 (kolumna „Decyzja”)",
+  "segmentacja": "Segmentacja v4 (versions/v2_hdbscan, min_cluster_size = 4 000)",
+  "wersja_modelu": "v2_hdbscan",
+  "t0_kart": "2026-09-30",
+  "stan_danych": "eksport z 2026-09-30",
+  "karty_zrodlowe": "docs/c1_karty_v2.json",
+  "weryfikacja": "api/api/ai/segmentacja/evals/wyniki_weryfikacja_karty_v2.json",
+  "kod": "api/api/ai/segmentacja/evals/kampanie_wstecz.py (zatwierdzone_karty)",
+  "polityka_wysylki": "Segmenty bez zatwierdzonej karty i szum (segment −1) dostają tylko kampanie ogólne.",
+  "segmenty_zatwierdzone": [
+    9,
+    1,
+    6,
+    2,
+    4,
+    3,
+    0
+  ],
+  "karty": [
+    {
+      "segment": 9,
+      "nazwa": "Promocyjne e-koszyki",
+      "wersja_karty": "karty_v2 (poprawka)",
+      "czlonkowie_t0": 50586,
+      "weryfikacja": {
+        "probka_1": {
+          "prawdziwe": 5,
+          "pct": 100.0,
+          "przechodzi": true
+        },
+        "probka_2": {
+          "prawdziwe": 5,
+          "pct": 100.0,
+          "przechodzi": true
+        },
+        "caly_segment": {
+          "prawdziwe": 5,
+          "pct": 100.0,
+          "przechodzi": true
+        }
+      },
+      "karta_sha256": "1ef101e245aa84765d6f3b83943da46f7e17d3ea70d9b95bd512b92529802327",
+      "karta": {
+        "nazwa": "Promocyjne e-koszyki",
+        "opis": "Ta grupa kupuje głównie w e-sklepie, a w wartości zakupów największy udział mają akcesoria i armatura. Wyróżnia się niską średnią wartością pojedynczego zakupu, bardzo częstym użyciem kodów promocji i małym udziałem płytek premium w koszyku. Dla Glazurexu to duży segment do kampanii online, ale z ofertami pilnującymi marży i ograniczającymi ryzyko zwrotów na poziomie całej grupy.",
+        "jak_kupuje": "Kupuje średnio 4,33 razy w oknie, z medianą 4 zakupów, czyli zwykle kilka mniejszych transakcji. Średnia wartość zakupu netto wynosi 249,29 zł, a mediana średniej wartości zakupu członka to 218,95 zł, wyraźnie mniej niż w całej bazie z segmentacją. 71,56% wartości zakupów przypada na e-sklep, a 74,7% zakupów ma kod promocji. Na poziomie segmentu stopa zwrotów wynosi 15,75%, więc komunikacja powinna pomagać dobrze dobrać produkt przed zakupem.",
+        "co_wysylac": [
+          "Mailo z kodem sezonowym do e-sklepu na akcesoria i armaturę, bo e-sklep odpowiada za 71,56% wartości zakupów, a kody promocji pojawiają się w 74,7% zakupów.",
+          "Kampanię około 100-120 dni po ostatnim zakupie z krótką ofertą online, bo mediana dni od ostatniego zakupu wynosi 118, a zakupy są głównie w e-sklepie.",
+          "E-mail po zakupie z propozycją dodatków z akcesoriów, armatury lub chemii i klejów, bo medoidy często kupują te kategorie w osobnych transakcjach o niewysokiej wartości.",
+          "Komunikację produktową z jasnymi informacjami o parametrach i zasadach zwrotu, bo stopa zwrotów segmentu wynosi 15,75% wobec 4,12% w całej bazie z segmentacją."
+        ],
+        "czego_nie_wysylac": [
+          "Kampanii nastawionych głównie na płytki premium, bo ich udział w wartości zakupów segmentu to tylko 3,22% wobec 14,84% u wszystkich członków z segmentem.",
+          "Komunikacji salonowej jako głównego kanału, bo tylko 28,44% wartości zakupów przypada na salony.",
+          "Ofert kierowanych do wykonawców, bo kartę wykonawcy ma tylko 0,23% członków segmentu."
+        ],
+        "twierdzenia": [
+          {
+            "tresc": "Typowy członek segmentu kupuje głównie przez e-sklep.",
+            "kolumna": "udzial_esklepu",
+            "warunek": "udzial_esklepu >= 0.5"
+          },
+          {
+            "tresc": "Typowy członek segmentu często używa kodów promocji przy zakupach.",
+            "kolumna": "udzial_transakcji_z_promocja",
+            "warunek": "udzial_transakcji_z_promocja >= 0.5"
+          },
+          {
+            "tresc": "Typowy członek segmentu nie ma karty wykonawcy.",
+            "kolumna": "karta_wykonawcy",
+            "warunek": "karta_wykonawcy == false"
+          },
+          {
+            "tresc": "Typowy członek segmentu ma niską średnią wartość pojedynczego zakupu.",
+            "kolumna": "aov_netto_pln",
+            "warunek": "aov_netto_pln <= 350.0"
+          },
+          {
+            "tresc": "Typowy członek segmentu ma bardzo mały udział płytek premium w zakupach.",
+            "kolumna": "udzial_plytki_premium",
+            "warunek": "udzial_plytki_premium <= 0.05"
+          }
+        ]
+      }
+    },
+    {
+      "segment": 1,
+      "nazwa": "Salonowe zakupy wykonawcze",
+      "wersja_karty": "karty_v2 (poprawka)",
+      "czlonkowie_t0": 27750,
+      "weryfikacja": {
+        "probka_1": {
+          "prawdziwe": 5,
+          "pct": 83.33333333333333,
+          "przechodzi": true
+        },
+        "probka_2": {
+          "prawdziwe": 5,
+          "pct": 83.33333333333333,
+          "przechodzi": true
+        },
+        "caly_segment": {
+          "prawdziwe": 5,
+          "pct": 83.33333333333333,
+          "przechodzi": true
+        }
+      },
+      "karta_sha256": "a3ef4c3e378ecc65f753a3b9f014be0bbb0062e66b8960e53acd9a4cdc5a4448",
+      "karta": {
+        "nazwa": "Salonowe zakupy wykonawcze",
+        "opis": "To grupa kupująca głównie w salonach, z największym udziałem chemii budowlanej i klejów oraz płytek standard w wartości zakupów segmentu. Na tle wszystkich członków ma niższy koszyk, niższy udział e-sklepu, rzadziej używa kodów promocji i znacznie częściej ma kartę wykonawcy. Dla Glazurexu to segment do regularnej komunikacji salonowej o produktach powtarzalnych, bo sprzedaż netto i marża na członka są wyższe niż w całej bazie członków z segmentem.",
+        "jak_kupuje": "Segment kupuje dużo częściej niż cała baza członków z segmentem: średnio 14,68 zakupów na członka w oknie wobec 4,49, a mediana liczby zakupów wynosi 15 wobec 3. Pojedynczy koszyk jest niższy: średnia wartość zakupu netto to 292,85 zł, a mediana średniej wartości zakupu członka to 244,36 zł. Zakupy są głównie salonowe, bo 89,15% wartości przypada na salony, a e-sklep ma 10,85% wartości. Kody promocji pojawiają się rzadko, w 4,8% zakupów, a stopa zwrotów wynosi 2,29% i jest niższa niż dla wszystkich członków z segmentem.",
+        "co_wysylac": [
+          "E-mail Mailo po zakupie płytek standard: temat „Dobierz kleje i chemię do kolejnego zakupu”, z kierowaniem do salonu; uzasadnienie: chemia i kleje to 41,71% wartości segmentu, płytki standard 34,9%, a salony 89,15% wartości zakupów.",
+          "Cykliczny mailing salonowy dla posiadaczy karty wykonawcy: temat „Produkty do regularnych zakupów w Glazurex Club”, z ofertą chemii, klejów i płytek standard bez kodu jako głównego elementu; uzasadnienie: 65,5% segmentu ma kartę wykonawcy, a tylko 4,8% zakupów ma kod promocji.",
+          "Przypomnienie po dłuższej przerwie od zakupu: temat „Uzupełnij chemię i płytki standard w salonie”, wysyłane przez Mailo z CTA do salonu; uzasadnienie: mediana dni od ostatniego zakupu wynosi 42 dni wobec 159 dla wszystkich członków z segmentem.",
+          "Komunikacja o punktach Club za powtarzalne zakupy: temat „Zbieraj punkty za chemię, kleje i płytki standard”, kanał Mailo; uzasadnienie: segment ma wysoką liczbę zakupów oraz wyższą sprzedaż netto na członka niż cała baza członków z segmentem."
+        ],
+        "czego_nie_wysylac": [
+          "Nie wysyłać kampanii opartych głównie na dużych kodach sezonowych, bo w segmencie tylko 4,8% zakupów ma kod promocji wobec 26,31% dla wszystkich członków z segmentem.",
+          "Nie kierować głównego przekazu na e-sklep, bo e-sklep odpowiada za 10,85% wartości zakupów, a 89,15% wartości pochodzi z salonów.",
+          "Nie robić z płytek premium i mebli głównego tematu kampanii, bo ich udziały w wartości są niskie: 2,74% dla płytek premium i 1,05% dla mebli."
+        ],
+        "twierdzenia": [
+          {
+            "tresc": "Typowy członek segmentu ma niższą średnią wartość pojedynczego zakupu niż przeciętnie w bazie członków z segmentem.",
+            "kolumna": "aov_netto_pln",
+            "warunek": "aov_netto_pln <= 400.0"
+          },
+          {
+            "tresc": "Ostatni zakup typowego członka jest relatywnie niedawny na tle całej bazy członków z segmentem.",
+            "kolumna": "r_dni",
+            "warunek": "r_dni <= 120"
+          },
+          {
+            "tresc": "Zakupy typowego członka są skoncentrowane w salonach, a nie w e-sklepie.",
+            "kolumna": "udzial_esklepu",
+            "warunek": "udzial_esklepu <= 0.25"
+          },
+          {
+            "tresc": "Płytki premium mają niski udział w koszyku typowego członka tego segmentu.",
+            "kolumna": "udzial_plytki_premium",
+            "warunek": "udzial_plytki_premium <= 0.1"
+          },
+          {
+            "tresc": "Typowy członek rzadko korzysta z kodów promocji.",
+            "kolumna": "udzial_transakcji_z_promocja",
+            "warunek": "udzial_transakcji_z_promocja <= 0.1"
+          },
+          {
+            "tresc": "Karta wykonawcy jest w tym segmencie dużo częstsza niż w całej bazie członków z segmentem.",
+            "kolumna": "karta_wykonawcy",
+            "warunek": "karta_wykonawcy == true"
+          }
+        ]
+      }
+    },
+    {
+      "segment": 6,
+      "nazwa": "Jednorazowy salonowy koszyk",
+      "wersja_karty": "karty_v2 (poprawka)",
+      "czlonkowie_t0": 25398,
+      "weryfikacja": {
+        "probka_1": {
+          "prawdziwe": 6,
+          "pct": 100.0,
+          "przechodzi": true
+        },
+        "probka_2": {
+          "prawdziwe": 6,
+          "pct": 100.0,
+          "przechodzi": true
+        },
+        "caly_segment": {
+          "prawdziwe": 6,
+          "pct": 100.0,
+          "przechodzi": true
+        }
+      },
+      "karta_sha256": "99f1e09bb9482b5256bbf5ed6984fb3545a6428cc58b5c9ffd6f34eca4360bc8",
+      "karta": {
+        "nazwa": "Jednorazowy salonowy koszyk",
+        "opis": "Ta grupa kupuje prawie wyłącznie w salonach, zwykle jednokrotnie w oknie, a w wartości zakupów największy udział mają płytki standard, ceramika sanitarna i armatura. Na tle pozostałych członków ma wyższą średnią wartość jednego zakupu, mniej transakcji, mniejszy udział e-sklepu, kodów promocyjnych i zwrotów oraz dłuższy czas od ostatniego zakupu. Dla Glazurexu to segment do reaktywacji i ofert uzupełniających po zakupie salonowym, bez opierania komunikacji głównie na e-sklepie lub kodach rabatowych.",
+        "jak_kupuje": "Najczęściej kupuje raz w oknie: średnia liczba zakupów na członka to 1.04, a mediana to 1. Średnia wartość jednego zakupu wynosi 1616.1 zł netto, a mediana średniej wartości zakupu członka to 1334.91 zł. 99.81% wartości zakupów przypada na salony, a e-sklep ma tylko 0.19%; 67.02% członków trafiło do Club przez salon. Kody promocji i zwroty prawie nie występują: zakupy z kodem to 0.02% zakupów, a stopa zwrotów wynosi 0.02%.",
+        "co_wysylac": [
+          "Mailo po dłuższej przerwie od zakupu: temat „Wróć do salonu Glazurex po uzupełnienia” z zaproszeniem do salonu, bo mediana dni od ostatniego zakupu to 351, a 99.81% wartości zakupów przypada na salony.",
+          "E-mail po zakupie salonowym: temat „Dobierz ceramikę i armaturę do zakupionych płytek” z propozycją wizyty w salonie, bo w wartości zakupów dominują płytki standard, a kolejne duże kategorie to ceramika sanitarna i armatura.",
+          "Kampania uzupełniająca na chemię, kleje i akcesoria: temat „Sprawdź materiały do kompletu” wysłana do osób po jednej transakcji, bo segment kupuje średnio 1.04 razy w oknie, a udziały chemii, klejów i akcesoriów są niższe niż u wszystkich członków.",
+          "Komunikacja Club bez głównego nacisku na kod rabatowy: temat „Oferta w salonie dla członków Club” z punktami i przypomnieniem kategorii, bo tylko 0.02% zakupów w segmencie było z kodem promocji."
+        ],
+        "czego_nie_wysylac": [
+          "Kampanii kierujących wyłącznie do e-sklepu, bo e-sklep odpowiada tylko za 0.19% wartości zakupów w segmencie.",
+          "Komunikacji opartej głównie na kodach WIOSNA20, LATO20 albo BLACK30, bo zakupy z kodem to tylko 0.02% transakcji.",
+          "Ofert dla wykonawców i częstych zakupów hurtowych, bo kartę wykonawcy ma 1.39% członków, a średnia liczba zakupów na członka to 1.04."
+        ],
+        "twierdzenia": [
+          {
+            "tresc": "Typowy członek segmentu robi jeden zakup w oknie.",
+            "kolumna": "f_transakcje",
+            "warunek": "f_transakcje == 1"
+          },
+          {
+            "tresc": "Zakupy tego segmentu są salonowe, a e-sklep prawie nie bierze udziału w wartości koszyka.",
+            "kolumna": "udzial_esklepu",
+            "warunek": "udzial_esklepu == 0.0"
+          },
+          {
+            "tresc": "Większość członków tego segmentu nie została pozyskana online.",
+            "kolumna": "pozyskany_online",
+            "warunek": "pozyskany_online == false"
+          },
+          {
+            "tresc": "Typowy zakup odbywa się bez kodu promocji.",
+            "kolumna": "udzial_transakcji_z_promocja",
+            "warunek": "udzial_transakcji_z_promocja == 0.0"
+          },
+          {
+            "tresc": "Zwroty w tym segmencie zwykle nie występują.",
+            "kolumna": "stopa_zwrotow",
+            "warunek": "stopa_zwrotow == 0.0"
+          },
+          {
+            "tresc": "Ostatni zakup jest zwykle dalszy w czasie niż u ogółu członków z segmentacją.",
+            "kolumna": "r_dni",
+            "warunek": "r_dni >= 180.0"
+          }
+        ]
+      }
+    },
+    {
+      "segment": 2,
+      "nazwa": "Salonowe koszyki premium",
+      "wersja_karty": "karty_v2 (poprawka)",
+      "czlonkowie_t0": 16181,
+      "weryfikacja": {
+        "probka_1": {
+          "prawdziwe": 6,
+          "pct": 100.0,
+          "przechodzi": true
+        },
+        "probka_2": {
+          "prawdziwe": 5,
+          "pct": 83.33333333333333,
+          "przechodzi": true
+        },
+        "caly_segment": {
+          "prawdziwe": 5,
+          "pct": 83.33333333333333,
+          "przechodzi": true
+        }
+      },
+      "karta_sha256": "3f7085957f1c8e62666b1f13bbf895a7a0607befb65a38126a85ae9cf6ee1f19",
+      "karta": {
+        "nazwa": "Salonowe koszyki premium",
+        "opis": "Grupa kupuje głównie płytki premium, zwykle w salonach, a uzupełnia koszyk ceramiką sanitarną, armaturą i czasem meblami. Na tle wszystkich członków ma wyższą średnią wartość zakupu i wyższy udział marży, niższy udział e-sklepu, mniej zakupów z kodem promocji oraz bardzo mały udział kart wykonawcy. Dla Glazurexu to segment wysokiej wartości w pojedynczym koszyku, który warto prowadzić przez salony i komunikację wokół kompletnych zestawów do płytek premium.",
+        "jak_kupuje": "Kupuje rzadziej niż średnia baza, bo średnio 2.99 razy w oknie, ale pojedynczy zakup jest dużo większy: średnio 2270.00 zł netto. 93.6% wartości zakupów przypada na salony, a tylko 6.4% na e-sklep. Kody promocji pojawiają się rzadziej niż w całej bazie: w 12.27% zakupów wobec 26.31% u wszystkich członków. Stopa zwrotów jest niska i wynosi 3.07%.",
+        "co_wysylac": [
+          "E-mail Mailo po zakupie płytek premium w salonie: propozycja dobrania ceramiki sanitarnej, armatury i mebli do tej samej kompletacji, bo płytki premium mają 55.49% wartości segmentu, a ceramika sanitarna, armatura i meble razem odpowiadają za istotną część koszyka.",
+          "Zaproszenie z Mailo do najbliższego salonu, gdy od ostatniego zakupu mija około 160 dni: przegląd kolekcji płytek premium i produktów uzupełniających, bo mediana recency to 162 dni, a 93.6% wartości zakupów odbywa się w salonach.",
+          "E-mail z linkiem do e-sklepu jako kanału domówienia uzupełnień po zakupie salonowym, bez opierania przekazu głównie na kodzie rabatowym, bo e-sklep ma tylko 6.4% wartości zakupów, a zakupy z kodem to 12.27% zakupów segmentu.",
+          "Komunikacja polecająca Glazurex Club po udanym zakupie w salonie: prośba o polecenie programu, bo 16.77% członków segmentu trafiło do Club z polecenia wobec 6.84% w całej bazie."
+        ],
+        "czego_nie_wysylac": [
+          "Nie wysyłać masowych kampanii, w których głównym argumentem jest kod sezonowy typu WIOSNA20 lub BLACK30, bo tylko 12.27% zakupów segmentu ma kod promocji wobec 26.31% w całej bazie.",
+          "Nie kierować głównej komunikacji na kartę wykonawcy ani ofertę wykonawczą, bo kartę wykonawcy ma tylko 0.26% członków segmentu.",
+          "Nie robić z chemii, klejów i akcesoriów głównego tematu kampanii, bo ich udziały w wartości zakupów segmentu są niskie: 1.3% dla chemii i klejów oraz 2.29% dla akcesoriów."
+        ],
+        "twierdzenia": [
+          {
+            "tresc": "Typowy członek segmentu ma ponad połowę wartości zakupów w płytkach premium.",
+            "kolumna": "udzial_plytki_premium",
+            "warunek": "udzial_plytki_premium > 0.5"
+          },
+          {
+            "tresc": "Typowy członek segmentu kupuje głównie poza e-sklepem.",
+            "kolumna": "udzial_esklepu",
+            "warunek": "udzial_esklepu < 0.2"
+          },
+          {
+            "tresc": "Typowy członek segmentu ma wysoką średnią wartość jednego zakupu.",
+            "kolumna": "aov_netto_pln",
+            "warunek": "aov_netto_pln >= 1000.0"
+          },
+          {
+            "tresc": "Typowy członek segmentu ma wysoki udział marży w wartości zakupów.",
+            "kolumna": "udzial_marzy",
+            "warunek": "udzial_marzy >= 0.35"
+          },
+          {
+            "tresc": "U typowego członka segmentu kody promocyjne obejmują najwyżej około jedną trzecią zakupów.",
+            "kolumna": "udzial_transakcji_z_promocja",
+            "warunek": "udzial_transakcji_z_promocja <= 0.34"
+          },
+          {
+            "tresc": "Typowy członek segmentu nie ma karty wykonawcy.",
+            "kolumna": "karta_wykonawcy",
+            "warunek": "karta_wykonawcy == false"
+          }
+        ]
+      }
+    },
+    {
+      "segment": 4,
+      "nazwa": "Rzadcy kupujący online",
+      "wersja_karty": "karty_v1 (bez zmian)",
+      "czlonkowie_t0": 10940,
+      "weryfikacja": {
+        "probka_1": {
+          "prawdziwe": 6,
+          "pct": 100.0,
+          "przechodzi": true
+        },
+        "probka_2": {
+          "prawdziwe": 6,
+          "pct": 100.0,
+          "przechodzi": true
+        },
+        "caly_segment": {
+          "prawdziwe": 5,
+          "pct": 83.33333333333333,
+          "przechodzi": true
+        }
+      },
+      "karta_sha256": "70be51e7123c0f7ecc90f27c5e9177b7662fd6daf41c021d9062d795b1ec6cdd",
+      "karta": {
+        "nazwa": "Rzadcy kupujący online",
+        "opis": "To grupa, która prawie całą wartość zakupów robi w e-sklepie, głównie na płytkach standard, armaturze i ceramice sanitarnej, przy małym udziale płytek premium. Na tle wszystkich członków ma niższą wartość zakupów i mniej transakcji, dużo rzadziej używa kodów promocji, rzadziej zwraca zakupy i prawie nie ma kart wykonawcy. Dla Glazurexu oznacza to segment do lekkiej reaktywacji i dosprzedaży online, raczej przez trafne zestawy produktów niż przez komunikację opartą na kodach.",
+        "jak_kupuje": "Kupuje prawie wyłącznie w e-sklepie: 99.11% wartości zakupów segmentu pochodzi z tego kanału. W oknie ma średnio 1.56 zakupu, mediana to 1 zakup, a sprzedaż netto na członka wynosi średnio 503.33 zł. Największe udziały w wartości mają płytki standard, armatura i ceramika sanitarna, a płytki premium oraz chemia i kleje mają niższy udział niż u wszystkich członków. Kody promocji pojawiają się tylko w 0.41% zakupów, a stopa zwrotów wynosi 0.66%.",
+        "co_wysylac": [
+          "Mailo po około 250 dniach od ostatniego zakupu: temat reaktywacyjny z linkiem do e-sklepu i zestawami z płytek standard, armatury i ceramiki sanitarnej, bo mediana dni od ostatniego zakupu to 252, a 99.11% wartości zakupów jest online.",
+          "E-mail po zakupie online: propozycje produktów uzupełniających z armatury, ceramiki sanitarnej, akcesoriów i mebli, bo medoidy często łączą te kategorie z płytkami standard, a segment ma w nich wyższy udział niż wszyscy członkowie.",
+          "Newsletter e-sklepu bez kodu jako głównego elementu: gotowe koszyki produktowe w średniej wartości zbliżonej do 321.62 zł netto, bo średnia wartość zakupu segmentu jest niska względem wszystkich członków i zakupy z kodem są bardzo rzadkie."
+        ],
+        "czego_nie_wysylac": [
+          "Nie wysyłać kampanii, w której głównym argumentem jest kod rabatowy, bo tylko 0.41% zakupów segmentu miało kod promocji.",
+          "Nie wysyłać domyślnie kampanii na płytki premium, bo ich udział w wartości zakupów segmentu to 2.87% wobec 14.84% u wszystkich członków.",
+          "Nie wysyłać komunikacji typowo wykonawczej do całej grupy, bo kartę wykonawcy ma tylko 0.92% członków segmentu."
+        ],
+        "twierdzenia": [
+          {
+            "tresc": "Typowy członek tego segmentu kupuje prawie wyłącznie w e-sklepie.",
+            "kolumna": "udzial_esklepu",
+            "warunek": "udzial_esklepu >= 0.9"
+          },
+          {
+            "tresc": "Typowy członek robi mało zakupów w badanym oknie.",
+            "kolumna": "f_transakcje",
+            "warunek": "f_transakcje <= 2"
+          },
+          {
+            "tresc": "Typowy członek ma niską średnią wartość jednego zakupu na tle bazy.",
+            "kolumna": "aov_netto_pln",
+            "warunek": "aov_netto_pln <= 350.0"
+          },
+          {
+            "tresc": "Typowy członek nie korzysta z kodów promocji w swoich zakupach.",
+            "kolumna": "udzial_transakcji_z_promocja",
+            "warunek": "udzial_transakcji_z_promocja == 0.0"
+          },
+          {
+            "tresc": "Typowy członek nie zwraca zakupów w badanym oknie.",
+            "kolumna": "stopa_zwrotow",
+            "warunek": "stopa_zwrotow == 0.0"
+          },
+          {
+            "tresc": "Typowy członek nie ma karty wykonawcy.",
+            "kolumna": "karta_wykonawcy",
+            "warunek": "karta_wykonawcy == false"
+          }
+        ]
+      }
+    },
+    {
+      "segment": 3,
+      "nazwa": "Promocyjne koszyki salonowe",
+      "wersja_karty": "karty_v1 (bez zmian)",
+      "czlonkowie_t0": 5934,
+      "weryfikacja": {
+        "probka_1": {
+          "prawdziwe": 5,
+          "pct": 83.33333333333333,
+          "przechodzi": true
+        },
+        "probka_2": {
+          "prawdziwe": 5,
+          "pct": 83.33333333333333,
+          "przechodzi": true
+        },
+        "caly_segment": {
+          "prawdziwe": 5,
+          "pct": 83.33333333333333,
+          "przechodzi": true
+        }
+      },
+      "karta_sha256": "85a5a1bd4f9bed2e4aa5447033514460918bae189f42bd54e95ed60cd7b8313e",
+      "karta": {
+        "nazwa": "Promocyjne koszyki salonowe",
+        "opis": "Ta grupa kupuje głównie w salonach, przede wszystkim płytki standard, ceramikę sanitarną oraz w mniejszym stopniu płytki premium i armaturę. Wyróżnia się bardzo wysokim użyciem kodów promocji, niską liczbą zakupów w oknie i prawie brakiem e-sklepu w wartości zakupów. Dla Glazurexu to segment dużych koszyków jednorazowych, ale z rzadszymi zakupami i niższą marżą procentową niż średnio.",
+        "jak_kupuje": "Typowy członek robi 1-2 zakupy w oknie, przy średniej wartości zakupu netto 1279,45 zł wobec 560,73 zł dla wszystkich członków z segmentem. Kupuje prawie wyłącznie w salonie: 98,76% wartości zakupów segmentu pochodzi z salonów. Prawie każdy zakup jest z kodem promocji, bo udział zakupów z kodem wynosi 99,92%. Zwroty są marginalne: stopa zwrotów to 0,19% wobec 4,12% u wszystkich członków z segmentem.",
+        "co_wysylac": [
+          "Mailo przed akcjami sezonowymi z kodem do realizacji w salonie na zestaw: płytki standard + ceramika sanitarna + armatura, bo 99,92% zakupów ma kod, 98,76% wartości jest w salonie, a te kategorie mają wysokie udziały w segmencie.",
+          "E-mail po zakupie płytek standard z propozycją uzupełnienia koszyka o ceramikę sanitarną, armaturę albo meble z kodem Mailo, bo medoidy często łączą płytki standard z tymi kategoriami, a część z nich robi drugi, mniejszy zakup z kodem.",
+          "Reaktywacja Mailo po dłuższej przerwie od ostatniego zakupu z prostym komunikatem o kodzie sezonowym do salonu, bo mediana dni od ostatniego zakupu wynosi 255 dni, więcej niż 159 dni dla wszystkich członków z segmentem."
+        ],
+        "czego_nie_wysylac": [
+          "Nie wysyłać kampanii „tylko e-sklep”, bo e-sklep odpowiada za 1,24% wartości zakupów tego segmentu.",
+          "Nie robić głównego tematu z akcesoriów ani chemii i klejów, bo ich udziały w wartości zakupów segmentu są niskie: 1,83% i 4,20%.",
+          "Nie kierować szeroko komunikacji dla wykonawców, bo kartę wykonawcy ma tylko 0,69% członków segmentu."
+        ],
+        "twierdzenia": [
+          {
+            "tresc": "Typowy członek kupuje prawie wyłącznie poza e-sklepem.",
+            "kolumna": "udzial_esklepu",
+            "warunek": "udzial_esklepu == 0.0"
+          },
+          {
+            "tresc": "Typowy członek używa kodu promocji przy wszystkich zakupach w oknie.",
+            "kolumna": "udzial_transakcji_z_promocja",
+            "warunek": "udzial_transakcji_z_promocja == 1.0"
+          },
+          {
+            "tresc": "Typowy członek robi mało zakupów w oknie.",
+            "kolumna": "f_transakcje",
+            "warunek": "f_transakcje <= 2"
+          },
+          {
+            "tresc": "W koszyku typowego członka dominują płytki standard.",
+            "kolumna": "udzial_plytki_standard",
+            "warunek": "udzial_plytki_standard >= 0.5"
+          },
+          {
+            "tresc": "Typowy członek nie ma zwrotów w oknie.",
+            "kolumna": "stopa_zwrotow",
+            "warunek": "stopa_zwrotow == 0.0"
+          },
+          {
+            "tresc": "Typowy członek nie ma karty wykonawcy.",
+            "kolumna": "karta_wykonawcy",
+            "warunek": "karta_wykonawcy == false"
+          }
+        ]
+      }
+    },
+    {
+      "segment": 0,
+      "nazwa": "Zwroty po zakupie",
+      "wersja_karty": "karty_v2 (poprawka)",
+      "czlonkowie_t0": 4054,
+      "weryfikacja": {
+        "probka_1": {
+          "prawdziwe": 6,
+          "pct": 100.0,
+          "przechodzi": true
+        },
+        "probka_2": {
+          "prawdziwe": 6,
+          "pct": 100.0,
+          "przechodzi": true
+        },
+        "caly_segment": {
+          "prawdziwe": 5,
+          "pct": 83.33333333333333,
+          "przechodzi": true
+        }
+      },
+      "karta_sha256": "946a46275ffc7e4cd91b86d0216f4bf32a7c3b9540d5292fd275b81fef645b62",
+      "karta": {
+        "nazwa": "Zwroty po zakupie",
+        "opis": "Ta grupa kupuje głównie płytki standard oraz elementy łazienki, najczęściej w salonach, a część wartości zakupów przechodzi też przez e-sklep. Od pozostałych członków różni się pełną stopą zwrotów, bardzo niską liczbą zakupów i dłuższym czasem od ostatniego zakupu. Dla Glazurexu to segment do odzyskania po zwrocie, bo sprzedaż netto po zwrotach spada tu do zera mimo wcześniejszego koszyka z płytkami i wyposażeniem łazienki.",
+        "jak_kupuje": "Typowy członek robi jeden zakup w oknie, a mediana liczby zakupów wynosi 1 wobec 3 u wszystkich członków z segmentem. Wartość sprzedaży przed zwrotem na członka to 914,18 zł netto, ale mediana wartości po zwrotach wynosi 0 zł, bo stopa zwrotów w segmencie to 100%. Zakupy są głównie salonowe: 83,36% wartości przypada na salony, a 16,64% na e-sklep. Kody promocji pojawiają się w 32,37% zakupów, czyli częściej niż u wszystkich członków z segmentem.",
+        "co_wysylac": [
+          "Mailo po zwrocie: „Dobierzemy inny zestaw płytek i wyposażenia” z zaproszeniem do najbliższego salonu, bo segment ma 100% stopy zwrotów i 83,36% wartości zakupów w salonach.",
+          "Reaktywacja po dłuższej przerwie: e-mail z przypomnieniem o ofercie płytek standard i ceramiki sanitarnej, bo mediana dni od ostatniego zakupu to 363 dni, a płytki standard mają najwyższy udział w wartości zakupów segmentu.",
+          "Kod sezonowy na ponowny zakup po zwrocie, np. na płytki standard lub zestaw łazienkowy, bo zakupy z kodem promocji stanowią 32,37% zakupów w segmencie i są częstsze niż w całej bazie z segmentem.",
+          "Komunikacja cross-channel: e-mail prowadzący do rezerwacji lub konsultacji w salonie, także dla osób pozyskanych online, bo 45,02% członków pozyskano online, ale zakupy w segmencie są głównie salonowe."
+        ],
+        "czego_nie_wysylac": [
+          "Komunikacji dla wykonawców, bo kartę wykonawcy ma tylko 0,27% członków segmentu wobec 9,61% u wszystkich członków z segmentem.",
+          "Ofert opartych głównie na chemii budowlanej i klejach, bo ich udział w wartości zakupów segmentu to 6,31%, wyraźnie mniej niż 13,13% u wszystkich członków z segmentem.",
+          "Kampanii zakładających regularne zakupy uzupełniające, bo średnia liczba zakupów na członka wynosi 1,14, a mediana liczby zakupów to 1."
+        ],
+        "twierdzenia": [
+          {
+            "tresc": "Typowy członek segmentu zwrócił całą wartość zakupów z okna.",
+            "kolumna": "stopa_zwrotow",
+            "warunek": "stopa_zwrotow == 1.0"
+          },
+          {
+            "tresc": "Po odjęciu zwrotów typowy członek nie zostawia wartości netto zakupów w oknie.",
+            "kolumna": "m_netto_pln",
+            "warunek": "m_netto_pln == 0.0"
+          },
+          {
+            "tresc": "Typowy członek zrobił tylko jeden zakup w badanym oknie.",
+            "kolumna": "f_transakcje",
+            "warunek": "f_transakcje <= 1"
+          },
+          {
+            "tresc": "Typowy członek ma zakup sprzed dłuższego czasu niż większość bazy z segmentem.",
+            "kolumna": "r_dni",
+            "warunek": "r_dni >= 250"
+          },
+          {
+            "tresc": "U typowego członka chemia budowlana i kleje mają niski udział w wartości zakupów.",
+            "kolumna": "udzial_chemia_kleje",
+            "warunek": "udzial_chemia_kleje <= 0.1"
+          },
+          {
+            "tresc": "Typowy członek nie ma karty wykonawcy.",
+            "kolumna": "karta_wykonawcy",
+            "warunek": "karta_wykonawcy == false"
+          }
+        ]
+      }
+    }
+  ],
+  "segmenty_bez_karty": [
+    {
+      "segment": 7,
+      "nazwa_karty_odrzuconej": "Armatura wielokanałowo",
+      "powody": [
+        "poniżej 80% prawdziwych twierdzeń: cały segment"
+      ],
+      "wysylka": "tylko ogólne"
+    },
+    {
+      "segment": 8,
+      "nazwa_karty_odrzuconej": "Salonowe koszyki płytek",
+      "powody": [
+        "poniżej 80% prawdziwych twierdzeń: próbka 2",
+        "poniżej 80% prawdziwych twierdzeń: cały segment"
+      ],
+      "wysylka": "tylko ogólne"
+    },
+    {
+      "segment": 5,
+      "nazwa_karty_odrzuconej": "Salonowe duże koszyki",
+      "powody": [
+        "poniżej 80% prawdziwych twierdzeń: cały segment"
+      ],
+      "wysylka": "tylko ogólne"
+    },
+    {
+      "segment": -1,
+      "nazwa_karty_odrzuconej": null,
+      "powody": [
+        "szum HDBSCAN, bez karty"
+      ],
+      "wysylka": "tylko ogólne"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+# Wartości od właścicieli kontekstu marketing_bc (CLAUDE.md, zasada 2). Każda ma podane, kto ją dał i kiedy.
+# Kod czyta je z tego pliku; nie wpisuj ich na stałe w kodzie ani w raportach bez odwołania do tego pliku.
+
+wartosc_maila:
+  opis: >-
+    Wartość jednego wysłanego maila kampanii Mailo: zakupy × marza_na_zakup_pln − wypisy × koszt_wypisu_pln
+    − koszt_wysylki_pln. Zakup to transakcja z `sprzedaz_transakcje.utm_kampania` równym kampanii, zrobiona przez
+    odbiorcę w oknie okno_atrybucji_dni od wysyłki.
+  marza_na_zakup_pln:
+    wartosc: 180
+    opis: marża z jednego zakupu przypisanego do maila
+    kto: prowadzący projekt (polecenie z 2026-12-08); właściciel w marketingu do potwierdzenia
+    kiedy: 2026-12-08
+  koszt_wypisu_pln:
+    wartosc: 67
+    opis: utracona wartość członka, który wypisał się z maili
+    kto: prowadzący projekt (polecenie z 2026-12-08); właściciel w marketingu do potwierdzenia
+    kiedy: 2026-12-08
+  koszt_wysylki_pln:
+    wartosc: 0.004
+    opis: koszt wysłania jednego maila
+    kto: prowadzący projekt (polecenie z 2026-12-08); właściciel w marketingu do potwierdzenia
+    kiedy: 2026-12-08
+  okno_atrybucji_dni:
+    wartosc: 7
+    opis: ile dni po wysyłce zakup z UTM kampanii liczymy jako zakup z maila
+    kto: prowadzący projekt (polecenie z 2026-12-08)
+    kiedy: 2026-12-08
+
+polityka_wysylki:
+  opis: >-
+    Segmenty z zatwierdzoną kartą (docs/c1_karty_zatwierdzone.json) dostają kampanie według karty. Segmenty bez
+    zatwierdzonej karty dostają tylko kampanie ogólne (`mail_kampanie.temat_kampanii = 'ogolny'`).
+  karty_zatwierdzila: Agnieszka Wróbel
+  kto: prowadzący projekt (polecenie z 2026-12-08), decyzja Agnieszki Wróbel o kartach
+  kiedy: 2026-12-08
