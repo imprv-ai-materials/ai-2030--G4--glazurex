@@ -26,6 +26,13 @@ poleceniem i sumami SHA-256 polecenia, schematu i danych wejściowych każdego s
     PYTHONPATH=api poetry run python -m api.ai.segmentacja.karty
 
 Nowa wersja polecenia to nowa wartość `WERSJA_POLECENIA` i nowy plik wyniku (`--wyjscie`); starego nie nadpisujesz.
+
+Poprawka (`popraw_karty`, wersja `karty_v2`): karty, które w `evals/karty_weryfikacja.py` mają mniej niż 80%
+prawdziwych twierdzeń na próbce 1, model pisze od nowa. Dostaje to samo polecenie, a w rozmowie dane segmentu, swoją
+poprzednią kartę i informację zwrotną (`informacja_zwrotna`) tylko z wynikami próbki 1. Wynik: docs/c1_karty_v2.json.
+
+    PYTHONPATH=api poetry run python -m api.ai.segmentacja.karty --popraw \\
+        api/api/ai/segmentacja/evals/wyniki_weryfikacja_karty_v1.json
 """
 
 import argparse
@@ -42,7 +49,7 @@ from typing import Callable
 import pandas as pd
 
 from api.adapters.db.polaczenie import KATALOG_GLOWNY, polacz
-from api.adapters.llm.openai_json import Odpowiedz, klient, zapytaj_json
+from api.adapters.llm.openai_json import Odpowiedz, klient, rozmowa, zapytaj_json
 from api.ai.segmentacja.base import SEGMENT_POZA
 from api.ai.segmentacja.cechy import CECHY_GRUPOWANIA, opis_kolumn
 from api.ai.segmentacja.evals import profile_v2_hdbscan as profil
@@ -613,15 +620,194 @@ def generuj_karty(
     return wynik
 
 
+# --------------------------------------------------------------------------------------------------------------------
+# Poprawka kart z informacją zwrotną z weryfikacji na próbce (evals/karty_weryfikacja.py)
+# --------------------------------------------------------------------------------------------------------------------
+
+WERSJA_POPRAWKI = "karty_v2"
+WYJSCIE_POPRAWKI = KATALOG_GLOWNY / "docs" / "c1_karty_v2.json"
+
+INFORMACJA_ZWROTNA = """Sprawdziliśmy twierdzenia tej karty na losowej próbce {n} członków segmentu. Twierdzenie \
+uznajemy za prawdziwe, gdy jego warunek spełnia co najmniej {prog_tw}% członków próbki. Karta przechodzi, gdy \
+prawdziwych jest co najmniej {prog_karty}% jej twierdzeń. Ta karta ma {prawdziwe} prawdziwych twierdzeń z {wszystkie} \
+({pct}%), więc wymaga poprawki.
+
+Wyniki na próbce:
+{lista}
+
+Popraw kartę:
+- Każde nieprawdziwe twierdzenie zmień (próg albo kolumnę) albo zastąp innym tak, żeby jego warunek spełniało \
+co najmniej {prog_tw}% członków segmentu. Prawdziwe twierdzenia możesz zostawić bez zmian.
+- Twierdzenia nadal muszą wyróżniać segment (zasada 5 polecenia): nie dodawaj twierdzeń, które są prawdziwe dla \
+prawie wszystkich członków Club.
+- Popraw zdania w polach opis, jak_kupuje, co_wysylac i czego_nie_wysylac, które opierały się na nieprawdziwych \
+twierdzeniach. Wszystkie zasady polecenia nadal obowiązują.
+Zwróć całą poprawioną kartę w tym samym formacie."""
+
+
+def _proc(x: float) -> str:
+    return f"{x:.1f}".replace(".", ",")
+
+
+def informacja_zwrotna(weryfikacja_karty: dict, reguly: dict) -> str:
+    """Informacja zwrotna z wyników próbki 1; bez próbki 2 i całego segmentu, żeby nie podpowiadać sprawdzianu."""
+    linie = []
+    for tw in weryfikacja_karty["twierdzenia"]:
+        if "blad" in tw:
+            linie.append(f"- „{tw['tresc']}” (warunek: {tw['warunek']}): błąd warunku ({tw['blad']}) - NIEPRAWDZIWE")
+            continue
+        p = tw["probka_1"]
+        werdykt = "prawdziwe" if p["prawdziwe"] else "NIEPRAWDZIWE"
+        linie.append(
+            f"- „{tw['tresc']}” (warunek: {tw['warunek']}): spełnia {p['spelnia']} z {p['n']} członków próbki "
+            f"({_proc(p['pct'])}%) - {werdykt}"
+        )
+    pod = weryfikacja_karty["podsumowanie"]["probka_1"]
+    return INFORMACJA_ZWROTNA.format(
+        n=reguly["wielkosc_probki"],
+        prog_tw=_proc(reguly["prog_twierdzenia_pct"]).removesuffix(",0"),
+        prog_karty=_proc(reguly["prog_karty_pct"]).removesuffix(",0"),
+        prawdziwe=pod["prawdziwe"],
+        wszystkie=len(weryfikacja_karty["twierdzenia"]),
+        pct=_proc(pod["pct"]),
+        lista="\n".join(linie),
+    )
+
+
+def popraw_karte(
+    wejscie: dict, karta: dict, informacja: str, model: str = MODEL, wysilek: str | None = WYSILEK, zapytaj=None
+) -> Odpowiedz:
+    """Nowe wywołanie: to samo polecenie, a w rozmowie dane segmentu, poprzednia karta i informacja zwrotna."""
+    zapytaj = zapytaj or zapytaj_json
+    tresc = rozmowa(
+        ("user", tresc_wejscia(wejscie)),
+        ("assistant", json.dumps(karta, ensure_ascii=False)),
+        ("user", informacja),
+    )
+    return zapytaj(POLECENIE, tresc, SCHEMAT, model=model, nazwa_schematu="karta_segmentu", wysilek=wysilek)
+
+
+def popraw_karty(
+    sciezka_weryfikacji: Path, wyjscie: Path = WYJSCIE_POPRAWKI, wysilek: str | None = WYSILEK, zapytaj=None
+) -> dict:
+    """Poprawia karty, które nie przeszły weryfikacji na próbce 1; pozostałe przepisuje bez zmian."""
+    weryfikacja = json.loads(sciezka_weryfikacji.read_text(encoding="utf-8"))
+    sciezka_kart = KATALOG_GLOWNY / weryfikacja["plik_kart"]
+    plik = json.loads(sciezka_kart.read_text(encoding="utf-8"))
+    model = plik["model"]
+    do_poprawki = {w["segment"]: w for w in weryfikacja["karty"] if w["do_poprawki"]}
+
+    wejscia = {}
+    if do_poprawki:
+        con = polacz()
+        try:
+            t, profil_json, medoidy, historia = dane_segmentow(con, ile_medoidow=plik["medoidy_na_segment"])
+        finally:
+            con.close()
+        for k in plik["karty"]:
+            if k["segment"] in do_poprawki:
+                wejscia[k["segment"]] = wejscie_segmentu(k["segment"], profil_json, t, medoidy[k["segment"]], historia)
+                if sha256(tresc_wejscia(wejscia[k["segment"]])) != k["wejscie_sha256"]:
+                    raise ValueError(f"Dane wejściowe segmentu {k['segment']} różnią się od tych z {sciezka_kart}.")
+
+    if zapytaj is None:
+        c = klient()
+
+        def zapytaj(*a, **kw):
+            return zapytaj_json(*a, klient_openai=c, **kw)
+
+    informacje = {s: informacja_zwrotna(w, weryfikacja["reguly"]) for s, w in do_poprawki.items()}
+    with ThreadPoolExecutor(max_workers=ROWNOLEGLE) as pula:
+        odpowiedzi = dict(
+            zip(
+                informacje,
+                pula.map(
+                    lambda s: popraw_karte(
+                        wejscia[s], next(k["karta"] for k in plik["karty"] if k["segment"] == s), informacje[s],
+                        model, wysilek, zapytaj,
+                    ),
+                    informacje,
+                ),
+            )
+        )  # fmt: skip
+
+    karty_v2 = []
+    for k in plik["karty"]:
+        s = k["segment"]
+        if s not in odpowiedzi:
+            karty_v2.append(k | {"zmiana": "bez zmian"})
+            continue
+        odp = odpowiedzi[s]
+        karty_v2.append(
+            {
+                "segment": s,
+                "czlonkowie": k["czlonkowie"],
+                "medoidy": k["medoidy"],
+                "wejscie_sha256": k["wejscie_sha256"],
+                "zmiana": "poprawka",
+                "informacja_zwrotna": informacje[s],
+                "odpowiedz": odp.metadane(),
+                "kontrola_formatu": kontrola_formatu(odp.dane),
+                "karta": odp.dane,
+                "karta_przed_poprawka": k["karta"],
+            }
+        )
+    nazwy = [k["karta"]["nazwa"].strip().lower() for k in karty_v2]
+    wynik = {
+        "opis": (
+            f"Karty segmentów po weryfikacji na próbce: karty z {weryfikacja['plik_kart']}, a te, które nie przeszły "
+            "(mniej niż 80% prawdziwych twierdzeń na próbce 1), poprawione nowym wywołaniem modelu z informacją "
+            f"zwrotną. Weryfikacja: {sciezka_weryfikacji.resolve().relative_to(KATALOG_GLOWNY)}."
+        ),
+        "data": date.today().isoformat(),
+        "t0": plik["t0"],
+        "stan_danych": plik["stan_danych"],
+        "segmentacja": plik["segmentacja"],
+        "zrodlo_profilu": plik["zrodlo_profilu"],
+        "kod": "api/api/ai/segmentacja/karty.py (popraw_karty)",
+        "wersja_polecenia": WERSJA_POPRAWKI,
+        "poprawka": {
+            "karty_zrodlowe": weryfikacja["plik_kart"],
+            "wersja_kart_zrodlowych": plik["wersja_polecenia"],
+            "weryfikacja": str(sciezka_weryfikacji.resolve().relative_to(KATALOG_GLOWNY)),
+            "poprawione_segmenty": sorted(odpowiedzi),
+            "szablon_informacji_sha256": sha256(INFORMACJA_ZWROTNA),
+            "szablon_informacji": INFORMACJA_ZWROTNA,
+        },
+        "model": model,
+        "modele_w_odpowiedziach": sorted({k["odpowiedz"]["model"] for k in karty_v2}),
+        "wysilek_rozumowania": wysilek,
+        "medoidy_na_segment": plik["medoidy_na_segment"],
+        "polecenie_sha256": sha256(POLECENIE),
+        "schemat_sha256": sha256(json.dumps(SCHEMAT, ensure_ascii=False, sort_keys=True)),
+        "powtorzone_nazwy": sorted({n for n in nazwy if nazwy.count(n) > 1}),
+        "karty": karty_v2,
+        "polecenie": POLECENIE,
+    }
+    if wynik["polecenie_sha256"] != plik["polecenie_sha256"]:
+        raise ValueError("Polecenie różni się od polecenia kart źródłowych; poprawka musi używać tego samego.")
+    wyjscie.write_text(json.dumps(wynik, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return wynik
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--model", default=MODEL)
     parser.add_argument("--wysilek", default=WYSILEK)
-    parser.add_argument("--wyjscie", type=Path, default=WYJSCIE)
+    parser.add_argument("--wyjscie", type=Path)
+    parser.add_argument("--popraw", type=Path, help="wyniki weryfikacji (evals/wyniki_weryfikacja_<wersja>.json)")
     a = parser.parse_args()
-    if a.wyjscie.exists():
-        raise SystemExit(f"{a.wyjscie} już istnieje; nowa wersja polecenia albo modelu to nowy plik (--wyjscie).")
-    wynik = generuj_karty(model=a.model, wysilek=a.wysilek, wyjscie=a.wyjscie)
+    wyjscie = a.wyjscie or (WYJSCIE_POPRAWKI if a.popraw else WYJSCIE)
+    if wyjscie.exists():
+        raise SystemExit(f"{wyjscie} już istnieje; nowa wersja polecenia albo modelu to nowy plik (--wyjscie).")
+    if a.popraw:
+        wynik = popraw_karty(a.popraw, wyjscie=wyjscie, wysilek=a.wysilek)
+        for k in wynik["karty"]:
+            print(
+                f"S{k['segment']}: {k['zmiana']}: {k['karta']['nazwa']} | problemy: {k['kontrola_formatu'] or 'brak'}"
+            )
+        return
+    wynik = generuj_karty(model=a.model, wysilek=a.wysilek, wyjscie=wyjscie)
     for k in wynik["karty"]:
         print(f"S{k['segment']}: {k['karta']['nazwa']} | problemy: {k['kontrola_formatu'] or 'brak'}")
 

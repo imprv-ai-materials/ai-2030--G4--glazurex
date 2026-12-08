@@ -1,0 +1,3593 @@
+{
+  "plik_kart": "docs/c1_karty_v1.json",
+  "wersja_kart": "karty_v1",
+  "model": "gpt-5.5-2026-04-23",
+  "reguly": {
+    "wielkosc_probki": 30,
+    "prog_twierdzenia_pct": 70.0,
+    "prog_karty_pct": 80.0,
+    "prog_wypelnienia_pct": 50.0,
+    "ziarna": {
+      "probka_1": 20261208,
+      "probka_2": 20261209
+    },
+    "losowanie": "numpy.random.default_rng([ziarno, segment]).choice(członkowie segmentu po id_czlonka, 30, replace=False)"
+  },
+  "probki": {
+    "probka_1": {
+      "9": [
+        "C0033854",
+        "C0055768",
+        "C0063203",
+        "C0067826",
+        "C0089307",
+        "C0113937",
+        "C0123591",
+        "C0127286",
+        "C0130184",
+        "C0132987",
+        "C0139305",
+        "C0142179",
+        "C0147209",
+        "C0152310",
+        "C0155549",
+        "C0157247",
+        "C0163643",
+        "C0172570",
+        "C0173734",
+        "C0183126",
+        "C0191382",
+        "C0204648",
+        "C0215556",
+        "C0242282",
+        "C0261887",
+        "C0303243",
+        "C0303326",
+        "C0331089",
+        "C0348732",
+        "C0375538"
+      ],
+      "7": [
+        "C0008687",
+        "C0031352",
+        "C0031857",
+        "C0081227",
+        "C0097725",
+        "C0121030",
+        "C0188032",
+        "C0209537",
+        "C0214175",
+        "C0226361",
+        "C0235217",
+        "C0235748",
+        "C0242941",
+        "C0243361",
+        "C0243641",
+        "C0261036",
+        "C0287187",
+        "C0288025",
+        "C0292097",
+        "C0296214",
+        "C0298108",
+        "C0315728",
+        "C0325819",
+        "C0329129",
+        "C0335636",
+        "C0338621",
+        "C0343265",
+        "C0347912",
+        "C0358281",
+        "C0378255"
+      ],
+      "1": [
+        "C0006176",
+        "C0008390",
+        "C0018280",
+        "C0024945",
+        "C0035111",
+        "C0050665",
+        "C0080610",
+        "C0085549",
+        "C0102843",
+        "C0118787",
+        "C0132688",
+        "C0135482",
+        "C0143952",
+        "C0153887",
+        "C0154122",
+        "C0177339",
+        "C0183412",
+        "C0235501",
+        "C0257510",
+        "C0262710",
+        "C0279589",
+        "C0295485",
+        "C0300709",
+        "C0306130",
+        "C0341685",
+        "C0344094",
+        "C0354653",
+        "C0367427",
+        "C0371578",
+        "C0378475"
+      ],
+      "6": [
+        "C0002258",
+        "C0012861",
+        "C0023302",
+        "C0061329",
+        "C0064400",
+        "C0073732",
+        "C0099236",
+        "C0111275",
+        "C0135490",
+        "C0136445",
+        "C0146960",
+        "C0149841",
+        "C0155028",
+        "C0170071",
+        "C0183006",
+        "C0187597",
+        "C0217722",
+        "C0239483",
+        "C0245975",
+        "C0270042",
+        "C0275744",
+        "C0288809",
+        "C0292692",
+        "C0303690",
+        "C0311185",
+        "C0315349",
+        "C0333322",
+        "C0337196",
+        "C0369094",
+        "C0370965"
+      ],
+      "8": [
+        "C0008134",
+        "C0011301",
+        "C0015253",
+        "C0031903",
+        "C0038044",
+        "C0043763",
+        "C0052486",
+        "C0053124",
+        "C0053685",
+        "C0068926",
+        "C0069862",
+        "C0076099",
+        "C0077789",
+        "C0078520",
+        "C0092936",
+        "C0095687",
+        "C0105686",
+        "C0129195",
+        "C0172094",
+        "C0223384",
+        "C0281955",
+        "C0282133",
+        "C0290978",
+        "C0293587",
+        "C0327117",
+        "C0329408",
+        "C0339881",
+        "C0352348",
+        "C0363900",
+        "C0376019"
+      ],
+      "5": [
+        "C0028553",
+        "C0034314",
+        "C0039121",
+        "C0041340",
+        "C0042802",
+        "C0051628",
+        "C0112955",
+        "C0119484",
+        "C0128332",
+        "C0143995",
+        "C0154915",
+        "C0156714",
+        "C0160971",
+        "C0170478",
+        "C0173470",
+        "C0176273",
+        "C0176653",
+        "C0183899",
+        "C0226455",
+        "C0228868",
+        "C0243878",
+        "C0250625",
+        "C0265825",
+        "C0291313",
+        "C0304189",
+        "C0328572",
+        "C0339800",
+        "C0351648",
+        "C0371590",
+        "C0376186"
+      ],
+      "2": [
+        "C0003825",
+        "C0009019",
+        "C0010361",
+        "C0022526",
+        "C0039057",
+        "C0047019",
+        "C0047490",
+        "C0054665",
+        "C0067713",
+        "C0078387",
+        "C0109534",
+        "C0110692",
+        "C0115365",
+        "C0119343",
+        "C0162683",
+        "C0171159",
+        "C0172698",
+        "C0182718",
+        "C0182829",
+        "C0187803",
+        "C0195839",
+        "C0201050",
+        "C0211059",
+        "C0219386",
+        "C0254755",
+        "C0279409",
+        "C0291855",
+        "C0302952",
+        "C0321607",
+        "C0359934"
+      ],
+      "4": [
+        "C0010696",
+        "C0026153",
+        "C0029194",
+        "C0035825",
+        "C0050164",
+        "C0058741",
+        "C0101920",
+        "C0111041",
+        "C0141046",
+        "C0156861",
+        "C0157059",
+        "C0165257",
+        "C0190770",
+        "C0212628",
+        "C0213805",
+        "C0222244",
+        "C0238339",
+        "C0249580",
+        "C0257423",
+        "C0282698",
+        "C0286041",
+        "C0296223",
+        "C0303194",
+        "C0309319",
+        "C0315509",
+        "C0320227",
+        "C0353777",
+        "C0364805",
+        "C0366225",
+        "C0377107"
+      ],
+      "3": [
+        "C0008105",
+        "C0010919",
+        "C0016790",
+        "C0027409",
+        "C0047190",
+        "C0072506",
+        "C0079354",
+        "C0088171",
+        "C0093875",
+        "C0102748",
+        "C0105133",
+        "C0111891",
+        "C0141005",
+        "C0185699",
+        "C0188105",
+        "C0220817",
+        "C0232690",
+        "C0241098",
+        "C0241507",
+        "C0246361",
+        "C0254164",
+        "C0264521",
+        "C0269560",
+        "C0275496",
+        "C0277762",
+        "C0308618",
+        "C0313722",
+        "C0316894",
+        "C0335141",
+        "C0376628"
+      ],
+      "0": [
+        "C0026147",
+        "C0043226",
+        "C0048902",
+        "C0053164",
+        "C0054769",
+        "C0060806",
+        "C0099488",
+        "C0110658",
+        "C0117050",
+        "C0132611",
+        "C0139648",
+        "C0145002",
+        "C0145358",
+        "C0151383",
+        "C0167626",
+        "C0186971",
+        "C0210107",
+        "C0219271",
+        "C0239789",
+        "C0253182",
+        "C0261631",
+        "C0263651",
+        "C0280320",
+        "C0287861",
+        "C0298002",
+        "C0326031",
+        "C0334350",
+        "C0343792",
+        "C0345724",
+        "C0348988"
+      ]
+    },
+    "probka_2": {
+      "9": [
+        "C0000202",
+        "C0033559",
+        "C0038964",
+        "C0061158",
+        "C0063097",
+        "C0077021",
+        "C0087529",
+        "C0092547",
+        "C0098372",
+        "C0105670",
+        "C0112204",
+        "C0114648",
+        "C0140718",
+        "C0149911",
+        "C0171141",
+        "C0200000",
+        "C0200836",
+        "C0200901",
+        "C0243869",
+        "C0290601",
+        "C0291824",
+        "C0313994",
+        "C0316319",
+        "C0316834",
+        "C0346808",
+        "C0348829",
+        "C0349636",
+        "C0350219",
+        "C0358908",
+        "C0364828"
+      ],
+      "7": [
+        "C0004079",
+        "C0041931",
+        "C0077908",
+        "C0078760",
+        "C0089737",
+        "C0091653",
+        "C0109463",
+        "C0120089",
+        "C0125932",
+        "C0134864",
+        "C0152409",
+        "C0155158",
+        "C0177295",
+        "C0181937",
+        "C0203966",
+        "C0217356",
+        "C0224571",
+        "C0226291",
+        "C0227656",
+        "C0244940",
+        "C0247274",
+        "C0247378",
+        "C0254310",
+        "C0301562",
+        "C0307127",
+        "C0320533",
+        "C0326982",
+        "C0344055",
+        "C0352987",
+        "C0371047"
+      ],
+      "1": [
+        "C0000935",
+        "C0015615",
+        "C0016311",
+        "C0018831",
+        "C0024195",
+        "C0025194",
+        "C0039269",
+        "C0077652",
+        "C0112164",
+        "C0131607",
+        "C0133628",
+        "C0140594",
+        "C0142501",
+        "C0179153",
+        "C0183412",
+        "C0211049",
+        "C0220814",
+        "C0249979",
+        "C0252543",
+        "C0255734",
+        "C0278902",
+        "C0280172",
+        "C0305691",
+        "C0306821",
+        "C0308501",
+        "C0338149",
+        "C0348458",
+        "C0356738",
+        "C0358923",
+        "C0365933"
+      ],
+      "6": [
+        "C0007182",
+        "C0021661",
+        "C0022927",
+        "C0029583",
+        "C0031552",
+        "C0032527",
+        "C0051006",
+        "C0068232",
+        "C0089416",
+        "C0095196",
+        "C0098059",
+        "C0108704",
+        "C0124139",
+        "C0139653",
+        "C0166364",
+        "C0197499",
+        "C0198933",
+        "C0221003",
+        "C0227828",
+        "C0237828",
+        "C0240944",
+        "C0292909",
+        "C0303192",
+        "C0307824",
+        "C0318711",
+        "C0343202",
+        "C0360412",
+        "C0360628",
+        "C0375466",
+        "C0379641"
+      ],
+      "8": [
+        "C0012822",
+        "C0027592",
+        "C0038501",
+        "C0071604",
+        "C0099011",
+        "C0099750",
+        "C0100321",
+        "C0115544",
+        "C0115948",
+        "C0124868",
+        "C0153614",
+        "C0162679",
+        "C0169477",
+        "C0176639",
+        "C0202496",
+        "C0227516",
+        "C0253524",
+        "C0272113",
+        "C0280097",
+        "C0280988",
+        "C0282610",
+        "C0288933",
+        "C0319720",
+        "C0324608",
+        "C0344041",
+        "C0348923",
+        "C0350614",
+        "C0354522",
+        "C0362725",
+        "C0371365"
+      ],
+      "5": [
+        "C0005973",
+        "C0025154",
+        "C0036006",
+        "C0038439",
+        "C0054872",
+        "C0069819",
+        "C0082200",
+        "C0090805",
+        "C0094789",
+        "C0096082",
+        "C0115858",
+        "C0131900",
+        "C0147503",
+        "C0169183",
+        "C0200946",
+        "C0221049",
+        "C0226982",
+        "C0233075",
+        "C0235856",
+        "C0249389",
+        "C0250032",
+        "C0250542",
+        "C0265204",
+        "C0297896",
+        "C0313184",
+        "C0320451",
+        "C0325674",
+        "C0327953",
+        "C0370477",
+        "C0371511"
+      ],
+      "2": [
+        "C0001417",
+        "C0004566",
+        "C0024856",
+        "C0025439",
+        "C0031040",
+        "C0034014",
+        "C0054555",
+        "C0062451",
+        "C0074591",
+        "C0091099",
+        "C0103157",
+        "C0109801",
+        "C0118578",
+        "C0124771",
+        "C0146695",
+        "C0167712",
+        "C0209737",
+        "C0225277",
+        "C0256383",
+        "C0263603",
+        "C0268366",
+        "C0273474",
+        "C0283208",
+        "C0285493",
+        "C0301082",
+        "C0314179",
+        "C0348037",
+        "C0353275",
+        "C0357478",
+        "C0369444"
+      ],
+      "4": [
+        "C0007825",
+        "C0041840",
+        "C0050916",
+        "C0068252",
+        "C0077339",
+        "C0094299",
+        "C0096129",
+        "C0104408",
+        "C0136424",
+        "C0164952",
+        "C0170199",
+        "C0182636",
+        "C0209287",
+        "C0212033",
+        "C0228262",
+        "C0245053",
+        "C0245372",
+        "C0250593",
+        "C0252872",
+        "C0256813",
+        "C0262297",
+        "C0270026",
+        "C0276522",
+        "C0278933",
+        "C0284221",
+        "C0288417",
+        "C0333131",
+        "C0344540",
+        "C0350935",
+        "C0371288"
+      ],
+      "3": [
+        "C0007808",
+        "C0045370",
+        "C0061023",
+        "C0069758",
+        "C0103154",
+        "C0132167",
+        "C0136166",
+        "C0166747",
+        "C0169167",
+        "C0169556",
+        "C0182723",
+        "C0183203",
+        "C0189951",
+        "C0194658",
+        "C0202345",
+        "C0213462",
+        "C0222896",
+        "C0229058",
+        "C0260256",
+        "C0280783",
+        "C0281410",
+        "C0301377",
+        "C0301578",
+        "C0305121",
+        "C0312175",
+        "C0321558",
+        "C0342078",
+        "C0363038",
+        "C0374710",
+        "C0376322"
+      ],
+      "0": [
+        "C0006565",
+        "C0007595",
+        "C0008328",
+        "C0009368",
+        "C0009713",
+        "C0025829",
+        "C0026038",
+        "C0044491",
+        "C0070771",
+        "C0089616",
+        "C0095758",
+        "C0100583",
+        "C0109373",
+        "C0128761",
+        "C0128989",
+        "C0133177",
+        "C0134010",
+        "C0235945",
+        "C0238243",
+        "C0258337",
+        "C0268415",
+        "C0279045",
+        "C0281085",
+        "C0290225",
+        "C0304079",
+        "C0306116",
+        "C0314727",
+        "C0319785",
+        "C0320744",
+        "C0322007"
+      ]
+    }
+  },
+  "wypelnienie": {
+    "club_czlonkowie": {
+      "id_czlonka": {
+        "wypelnione_pct": 100.0,
+        "wypelnione_pct_zbior": 100.0
+      },
+      "data_rejestracji": {
+        "wypelnione_pct": 100.0,
+        "wypelnione_pct_zbior": 100.0
+      },
+      "kanal_pozyskania": {
+        "wypelnione_pct": 100.0,
+        "wypelnione_pct_zbior": 100.0
+      },
+      "id_salonu_macierzystego": {
+        "wypelnione_pct": 51.96263157894737,
+        "wypelnione_pct_zbior": 49.48203967912639
+      },
+      "kod_pocztowy": {
+        "wypelnione_pct": 100.0,
+        "wypelnione_pct_zbior": 100.0
+      },
+      "miasto": {
+        "wypelnione_pct": 100.0,
+        "wypelnione_pct_zbior": 100.0
+      },
+      "wojewodztwo": {
+        "wypelnione_pct": 100.0,
+        "wypelnione_pct_zbior": 100.0
+      },
+      "rok_urodzenia": {
+        "wypelnione_pct": 29.036578947368422,
+        "wypelnione_pct_zbior": 29.011855120701583
+      },
+      "plec": {
+        "wypelnione_pct": 40.86157894736842,
+        "wypelnione_pct_zbior": 41.00114063464164
+      },
+      "typ_karty": {
+        "wypelnione_pct": 100.0,
+        "wypelnione_pct_zbior": 100.0
+      },
+      "zgoda_email": {
+        "wypelnione_pct": 100.0,
+        "wypelnione_pct_zbior": 100.0
+      },
+      "data_zgody_email": {
+        "wypelnione_pct": 41.578947368421055,
+        "wypelnione_pct_zbior": 56.54322257334655
+      },
+      "zgoda_sms": {
+        "wypelnione_pct": 100.0,
+        "wypelnione_pct_zbior": 100.0
+      },
+      "status": {
+        "wypelnione_pct": 100.0,
+        "wypelnione_pct_zbior": 100.0
+      },
+      "data_blokady": {
+        "wypelnione_pct": 0.16842105263157894,
+        "wypelnione_pct_zbior": 0.29918285682230406
+      },
+      "id_konta_esklep": {
+        "wypelnione_pct": 45.0,
+        "wypelnione_pct_zbior": 67.59335440079283
+      },
+      "punkty_saldo": {
+        "wypelnione_pct": 100.0,
+        "wypelnione_pct_zbior": 100.0
+      }
+    },
+    "zrodla_spoza_kartoteki": {
+      "cechy_segmentacji.f_transakcje": 100.0,
+      "cechy_segmentacji.m_netto_pln": 100.0,
+      "cechy_segmentacji.r_dni": 100.0,
+      "cechy_segmentacji.sprzedaz_netto_pln": 100.0,
+      "cechy_segmentacji.stopa_zwrotow": 100.0,
+      "cechy_segmentacji.udzial_akcesoria": 100.0,
+      "cechy_segmentacji.udzial_armatura": 100.0,
+      "cechy_segmentacji.udzial_ceramika_sanitarna": 100.0,
+      "cechy_segmentacji.udzial_chemia_kleje": 100.0,
+      "cechy_segmentacji.udzial_esklepu": 100.0,
+      "cechy_segmentacji.udzial_plytki_premium": 100.0,
+      "cechy_segmentacji.udzial_plytki_standard": 100.0,
+      "cechy_segmentacji.udzial_transakcji_z_promocja": 100.0,
+      "sprzedaz_transakcje.marza_pln": 100.0,
+      "sprzedaz_transakcje.wartosc_netto": 100.0
+    },
+    "kolumny_warunkow": {
+      "r_dni": {
+        "zrodla": [
+          "cechy_segmentacji.r_dni"
+        ],
+        "wypelnione_pct": 100.0
+      },
+      "f_transakcje": {
+        "zrodla": [
+          "cechy_segmentacji.f_transakcje"
+        ],
+        "wypelnione_pct": 100.0
+      },
+      "m_netto_pln": {
+        "zrodla": [
+          "cechy_segmentacji.m_netto_pln"
+        ],
+        "wypelnione_pct": 100.0
+      },
+      "sprzedaz_netto_pln": {
+        "zrodla": [
+          "cechy_segmentacji.sprzedaz_netto_pln"
+        ],
+        "wypelnione_pct": 100.0
+      },
+      "udzial_esklepu": {
+        "zrodla": [
+          "cechy_segmentacji.udzial_esklepu"
+        ],
+        "wypelnione_pct": 100.0
+      },
+      "udzial_plytki_standard": {
+        "zrodla": [
+          "cechy_segmentacji.udzial_plytki_standard"
+        ],
+        "wypelnione_pct": 100.0
+      },
+      "udzial_plytki_premium": {
+        "zrodla": [
+          "cechy_segmentacji.udzial_plytki_premium"
+        ],
+        "wypelnione_pct": 100.0
+      },
+      "udzial_ceramika_sanitarna": {
+        "zrodla": [
+          "cechy_segmentacji.udzial_ceramika_sanitarna"
+        ],
+        "wypelnione_pct": 100.0
+      },
+      "udzial_armatura": {
+        "zrodla": [
+          "cechy_segmentacji.udzial_armatura"
+        ],
+        "wypelnione_pct": 100.0
+      },
+      "udzial_chemia_kleje": {
+        "zrodla": [
+          "cechy_segmentacji.udzial_chemia_kleje"
+        ],
+        "wypelnione_pct": 100.0
+      },
+      "udzial_akcesoria": {
+        "zrodla": [
+          "cechy_segmentacji.udzial_akcesoria"
+        ],
+        "wypelnione_pct": 100.0
+      },
+      "stopa_zwrotow": {
+        "zrodla": [
+          "cechy_segmentacji.stopa_zwrotow"
+        ],
+        "wypelnione_pct": 100.0
+      },
+      "udzial_transakcji_z_promocja": {
+        "zrodla": [
+          "cechy_segmentacji.udzial_transakcji_z_promocja"
+        ],
+        "wypelnione_pct": 100.0
+      },
+      "pozyskany_online": {
+        "zrodla": [
+          "club_czlonkowie.kanal_pozyskania"
+        ],
+        "wypelnione_pct": 100.0
+      },
+      "karta_wykonawcy": {
+        "zrodla": [
+          "club_czlonkowie.typ_karty"
+        ],
+        "wypelnione_pct": 100.0
+      },
+      "kanal_pozyskania": {
+        "zrodla": [
+          "club_czlonkowie.kanal_pozyskania"
+        ],
+        "wypelnione_pct": 100.0
+      },
+      "udzial_meble": {
+        "zrodla": [
+          "cechy_segmentacji.udzial_plytki_standard",
+          "cechy_segmentacji.udzial_plytki_premium",
+          "cechy_segmentacji.udzial_ceramika_sanitarna",
+          "cechy_segmentacji.udzial_armatura",
+          "cechy_segmentacji.udzial_chemia_kleje",
+          "cechy_segmentacji.udzial_akcesoria"
+        ],
+        "wypelnione_pct": 100.0
+      },
+      "aov_netto_pln": {
+        "zrodla": [
+          "cechy_segmentacji.sprzedaz_netto_pln",
+          "cechy_segmentacji.f_transakcje"
+        ],
+        "wypelnione_pct": 100.0
+      },
+      "udzial_marzy": {
+        "zrodla": [
+          "sprzedaz_transakcje.marza_pln",
+          "sprzedaz_transakcje.wartosc_netto"
+        ],
+        "wypelnione_pct": 100.0
+      }
+    }
+  },
+  "zgodnosc_probka_1_z_calym_segmentem": {
+    "twierdzenia": 60,
+    "zgodne": 49,
+    "rozne_pct": 18.333333333333332
+  },
+  "karty": [
+    {
+      "segment": 9,
+      "nazwa": "Promocyjni e-kupujący",
+      "zmiana": "pierwsza wersja",
+      "twierdzenia": [
+        {
+          "tresc": "Typowy członek segmentu kupuje głównie przez e-sklep.",
+          "kolumna": "udzial_esklepu",
+          "warunek": "udzial_esklepu >= 0.5",
+          "kolumny_warunku": [
+            "udzial_esklepu"
+          ],
+          "wypelnienie_pct": {
+            "udzial_esklepu": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 27,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 90.0,
+            "ci95": [
+              74.37855868473339,
+              96.54007400402838
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 26,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 86.66666666666667,
+            "ci95": [
+              70.31831605558307,
+              94.69043057578189
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 80.88996955679437,
+            "poza_segmentem_pct": 12.283720075919916,
+            "iloraz": 6.585136184873262,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "Typowy członek segmentu często używa kodów promocji przy zakupach.",
+          "kolumna": "udzial_transakcji_z_promocja",
+          "warunek": "udzial_transakcji_z_promocja >= 0.5",
+          "kolumny_warunku": [
+            "udzial_transakcji_z_promocja"
+          ],
+          "wypelnienie_pct": {
+            "udzial_transakcji_z_promocja": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 28,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 93.33333333333333,
+            "ci95": [
+              78.67618227892791,
+              98.15233646723065
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 27,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 90.0,
+            "ci95": [
+              74.37855868473339,
+              96.54007400402838
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 89.1294033922429,
+            "poza_segmentem_pct": 19.258556297067287,
+            "iloraz": 4.628041791783511,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "Typowy członek segmentu ma istotny udział akcesoriów w wartości zakupów.",
+          "kolumna": "udzial_akcesoria",
+          "warunek": "udzial_akcesoria >= 0.25",
+          "kolumny_warunku": [
+            "udzial_akcesoria"
+          ],
+          "wypelnienie_pct": {
+            "udzial_akcesoria": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 16,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 53.333333333333336,
+            "ci95": [
+              36.142013281525045,
+              69.76787277587178
+            ],
+            "prawdziwe": false
+          },
+          "probka_2": {
+            "spelnia": 17,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 56.666666666666664,
+            "ci95": [
+              39.197009545408726,
+              72.62276256938489
+            ],
+            "prawdziwe": false
+          },
+          "caly_segment": {
+            "pct": 60.374411892618504,
+            "poza_segmentem_pct": 9.553052103104145,
+            "iloraz": 6.319908155112081,
+            "prawdziwe": false
+          }
+        },
+        {
+          "tresc": "Typowy członek segmentu ma wyższą niż bazowa skłonność do zwrotów.",
+          "kolumna": "stopa_zwrotow",
+          "warunek": "stopa_zwrotow > 0.05",
+          "kolumny_warunku": [
+            "stopa_zwrotow"
+          ],
+          "wypelnienie_pct": {
+            "stopa_zwrotow": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 15,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 50.0,
+            "ci95": [
+              33.15385122717377,
+              66.84614877282624
+            ],
+            "prawdziwe": false
+          },
+          "probka_2": {
+            "spelnia": 21,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 70.0,
+            "ci95": [
+              52.12387898833981,
+              83.33543735604106
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 51.8305460008698,
+            "poza_segmentem_pct": 12.38719157533827,
+            "iloraz": 4.184204763899795,
+            "prawdziwe": false
+          }
+        },
+        {
+          "tresc": "Typowy członek segmentu został pozyskany online.",
+          "kolumna": "pozyskany_online",
+          "warunek": "pozyskany_online == true",
+          "kolumny_warunku": [
+            "pozyskany_online"
+          ],
+          "wypelnienie_pct": {
+            "pozyskany_online": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 19,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 63.333333333333336,
+            "ci95": [
+              45.513246433604934,
+              78.12629779598231
+            ],
+            "prawdziwe": false
+          },
+          "probka_2": {
+            "spelnia": 26,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 86.66666666666667,
+            "ci95": [
+              70.31831605558307,
+              94.69043057578189
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 81.6075594037876,
+            "poza_segmentem_pct": 28.707524643360067,
+            "iloraz": 2.8427236558225197,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "Typowy członek segmentu nie ma karty wykonawcy.",
+          "kolumna": "karta_wykonawcy",
+          "warunek": "karta_wykonawcy == false",
+          "kolumny_warunku": [
+            "karta_wykonawcy"
+          ],
+          "wypelnienie_pct": {
+            "karta_wykonawcy": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 99.77068754200768,
+            "poza_segmentem_pct": 87.7566889120186,
+            "iloraz": 1.1369012297402632,
+            "prawdziwe": true
+          }
+        }
+      ],
+      "podsumowanie": {
+        "probka_1": {
+          "prawdziwe": 3,
+          "pct": 50.0,
+          "przechodzi": false
+        },
+        "probka_2": {
+          "prawdziwe": 5,
+          "pct": 83.33333333333333,
+          "przechodzi": true
+        },
+        "caly_segment": {
+          "prawdziwe": 4,
+          "pct": 66.66666666666667,
+          "przechodzi": false
+        }
+      },
+      "do_poprawki": true,
+      "decyzja": "nie przekazywać",
+      "powody": [
+        "poniżej 80% prawdziwych twierdzeń: próbka 1",
+        "poniżej 80% prawdziwych twierdzeń: cały segment"
+      ],
+      "kontrola_formatu": []
+    },
+    {
+      "segment": 7,
+      "nazwa": "Armatura wielokanałowo",
+      "zmiana": "pierwsza wersja",
+      "twierdzenia": [
+        {
+          "tresc": "Typowy członek segmentu robi co najmniej cztery zakupy w analizowanym oknie.",
+          "kolumna": "f_transakcje",
+          "warunek": "f_transakcje >= 4",
+          "kolumny_warunku": [
+            "f_transakcje"
+          ],
+          "wypelnienie_pct": {
+            "f_transakcje": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 17,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 56.666666666666664,
+            "ci95": [
+              39.197009545408726,
+              72.62276256938489
+            ],
+            "prawdziwe": false
+          },
+          "probka_2": {
+            "spelnia": 11,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 36.666666666666664,
+            "ci95": [
+              21.87370220401768,
+              54.486753566395066
+            ],
+            "prawdziwe": false
+          },
+          "caly_segment": {
+            "pct": 50.42241471500374,
+            "poza_segmentem_pct": 35.14470335677354,
+            "iloraz": 1.434708786787517,
+            "prawdziwe": false
+          }
+        },
+        {
+          "tresc": "Segment ma relatywnie świeży ostatni zakup względem ogółu członków.",
+          "kolumna": "r_dni",
+          "warunek": "r_dni <= 125",
+          "kolumny_warunku": [
+            "r_dni"
+          ],
+          "wypelnienie_pct": {
+            "r_dni": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 13,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 43.333333333333336,
+            "ci95": [
+              27.37723743061511,
+              60.80299045459127
+            ],
+            "prawdziwe": false
+          },
+          "probka_2": {
+            "spelnia": 16,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 53.333333333333336,
+            "ci95": [
+              36.142013281525045,
+              69.76787277587178
+            ],
+            "prawdziwe": false
+          },
+          "caly_segment": {
+            "pct": 50.09802873132998,
+            "poza_segmentem_pct": 41.76355702856405,
+            "iloraz": 1.1995632627045056,
+            "prawdziwe": false
+          }
+        },
+        {
+          "tresc": "Armatura jest główną kategorią w koszyku typowego członka tego segmentu.",
+          "kolumna": "udzial_armatura",
+          "warunek": "udzial_armatura >= 0.3",
+          "kolumny_warunku": [
+            "udzial_armatura"
+          ],
+          "wypelnienie_pct": {
+            "udzial_armatura": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 21,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 70.0,
+            "ci95": [
+              52.12387898833981,
+              83.33543735604106
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 22,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 73.33333333333333,
+            "ci95": [
+              55.551697955688304,
+              85.81750444608937
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 57.184614836202904,
+            "poza_segmentem_pct": 15.25370837659997,
+            "iloraz": 3.7488991807347816,
+            "prawdziwe": false
+          }
+        },
+        {
+          "tresc": "Płytki premium mają marginalny udział w zakupach typowego członka segmentu.",
+          "kolumna": "udzial_plytki_premium",
+          "warunek": "udzial_plytki_premium <= 0.05",
+          "kolumny_warunku": [
+            "udzial_plytki_premium"
+          ],
+          "wypelnienie_pct": {
+            "udzial_plytki_premium": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 29,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 96.66666666666667,
+            "ci95": [
+              83.32924860304112,
+              99.40915620051425
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 28,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 93.33333333333333,
+            "ci95": [
+              78.67618227892791,
+              98.15233646723065
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 89.9226464192778,
+            "poza_segmentem_pct": 73.30937303282525,
+            "iloraz": 1.2266186805200712,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "Typowy członek segmentu nie ma karty wykonawcy.",
+          "kolumna": "karta_wykonawcy",
+          "warunek": "karta_wykonawcy == false",
+          "kolumny_warunku": [
+            "karta_wykonawcy"
+          ],
+          "wypelnienie_pct": {
+            "karta_wykonawcy": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 29,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 96.66666666666667,
+            "ci95": [
+              83.32924860304112,
+              99.40915620051425
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 98.25687092289594,
+            "poza_segmentem_pct": 89.44168554257705,
+            "iloraz": 1.0985579076114638,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "E-sklep jest zauważalną częścią ścieżki zakupowej tego segmentu.",
+          "kolumna": "udzial_esklepu",
+          "warunek": "udzial_esklepu > 0.05",
+          "kolumny_warunku": [
+            "udzial_esklepu"
+          ],
+          "wypelnienie_pct": {
+            "udzial_esklepu": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 28,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 93.33333333333333,
+            "ci95": [
+              78.67618227892791,
+              98.15233646723065
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 25,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 83.33333333333333,
+            "ci95": [
+              66.43529481431982,
+              92.66356575964832
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 77.6850960681567,
+            "poza_segmentem_pct": 54.54770449201831,
+            "iloraz": 1.4241680157140977,
+            "prawdziwe": true
+          }
+        }
+      ],
+      "podsumowanie": {
+        "probka_1": {
+          "prawdziwe": 4,
+          "pct": 66.66666666666667,
+          "przechodzi": false
+        },
+        "probka_2": {
+          "prawdziwe": 4,
+          "pct": 66.66666666666667,
+          "przechodzi": false
+        },
+        "caly_segment": {
+          "prawdziwe": 3,
+          "pct": 50.0,
+          "przechodzi": false
+        }
+      },
+      "do_poprawki": true,
+      "decyzja": "nie przekazywać",
+      "powody": [
+        "poniżej 80% prawdziwych twierdzeń: próbka 1",
+        "poniżej 80% prawdziwych twierdzeń: próbka 2",
+        "poniżej 80% prawdziwych twierdzeń: cały segment"
+      ],
+      "kontrola_formatu": []
+    },
+    {
+      "segment": 1,
+      "nazwa": "Częste zakupy wykonawcze",
+      "zmiana": "pierwsza wersja",
+      "twierdzenia": [
+        {
+          "tresc": "Typowy członek segmentu kupuje w oknie wiele razy.",
+          "kolumna": "f_transakcje",
+          "warunek": "f_transakcje >= 10",
+          "kolumny_warunku": [
+            "f_transakcje"
+          ],
+          "wypelnienie_pct": {
+            "f_transakcje": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 19,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 63.333333333333336,
+            "ci95": [
+              45.513246433604934,
+              78.12629779598231
+            ],
+            "prawdziwe": false
+          },
+          "probka_2": {
+            "spelnia": 24,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 80.0,
+            "ci95": [
+              62.69395261897256,
+              90.49502189759876
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 76.2018018018018,
+            "poza_segmentem_pct": 0.6870212605953826,
+            "iloraz": 110.91622075241779,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "Ostatni zakup typowego członka jest relatywnie niedawny.",
+          "kolumna": "r_dni",
+          "warunek": "r_dni <= 60",
+          "kolumny_warunku": [
+            "r_dni"
+          ],
+          "wypelnienie_pct": {
+            "r_dni": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 19,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 63.333333333333336,
+            "ci95": [
+              45.513246433604934,
+              78.12629779598231
+            ],
+            "prawdziwe": false
+          },
+          "probka_2": {
+            "spelnia": 15,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 50.0,
+            "ci95": [
+              33.15385122717377,
+              66.84614877282624
+            ],
+            "prawdziwe": false
+          },
+          "caly_segment": {
+            "pct": 58.414414414414416,
+            "poza_segmentem_pct": 21.76068669896759,
+            "iloraz": 2.6844012425943258,
+            "prawdziwe": false
+          }
+        },
+        {
+          "tresc": "Zakupy typowego członka są skoncentrowane w salonach, a nie w e-sklepie.",
+          "kolumna": "udzial_esklepu",
+          "warunek": "udzial_esklepu <= 0.25",
+          "kolumny_warunku": [
+            "udzial_esklepu"
+          ],
+          "wypelnienie_pct": {
+            "udzial_esklepu": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 28,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 93.33333333333333,
+            "ci95": [
+              78.67618227892791,
+              98.15233646723065
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 28,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 93.33333333333333,
+            "ci95": [
+              78.67618227892791,
+              98.15233646723065
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 87.41981981981982,
+            "poza_segmentem_pct": 57.38480710763512,
+            "iloraz": 1.523396596173075,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "Koszyk typowego członka opiera się na chemii i klejach oraz płytkach standard.",
+          "kolumna": "udzial_chemia_kleje",
+          "warunek": "udzial_chemia_kleje >= 0.3 and udzial_plytki_standard >= 0.25",
+          "kolumny_warunku": [
+            "udzial_chemia_kleje",
+            "udzial_plytki_standard"
+          ],
+          "wypelnienie_pct": {
+            "udzial_chemia_kleje": 100.0,
+            "udzial_plytki_standard": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 14,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 46.666666666666664,
+            "ci95": [
+              30.232127224128234,
+              63.857986718474955
+            ],
+            "prawdziwe": false
+          },
+          "probka_2": {
+            "spelnia": 12,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 40.0,
+            "ci95": [
+              24.590394326083402,
+              57.67994750172616
+            ],
+            "prawdziwe": false
+          },
+          "caly_segment": {
+            "pct": 51.03783783783784,
+            "poza_segmentem_pct": 1.9069002932866366,
+            "iloraz": 26.764817236391323,
+            "prawdziwe": false
+          }
+        },
+        {
+          "tresc": "Typowy członek rzadko korzysta z kodów promocji.",
+          "kolumna": "udzial_transakcji_z_promocja",
+          "warunek": "udzial_transakcji_z_promocja <= 0.1",
+          "kolumny_warunku": [
+            "udzial_transakcji_z_promocja"
+          ],
+          "wypelnienie_pct": {
+            "udzial_transakcji_z_promocja": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 24,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 80.0,
+            "ci95": [
+              62.69395261897256,
+              90.49502189759876
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 29,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 96.66666666666667,
+            "ci95": [
+              83.32924860304112,
+              99.40915620051425
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 83.36576576576576,
+            "poza_segmentem_pct": 47.08485974882632,
+            "iloraz": 1.770542934830422,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "Karta wykonawcy jest w tym segmencie dużo częstsza niż w całej bazie członków z segmentem.",
+          "kolumna": "karta_wykonawcy",
+          "warunek": "karta_wykonawcy == true",
+          "kolumny_warunku": [
+            "karta_wykonawcy"
+          ],
+          "wypelnienie_pct": {
+            "karta_wykonawcy": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 22,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 73.33333333333333,
+            "ci95": [
+              55.551697955688304,
+              85.81750444608937
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 20,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 66.66666666666667,
+            "ci95": [
+              48.77972581383027,
+              80.76970447315381
+            ],
+            "prawdziwe": false
+          },
+          "caly_segment": {
+            "pct": 65.4990990990991,
+            "poza_segmentem_pct": 1.0404692586186521,
+            "iloraz": 62.95149862097513,
+            "prawdziwe": false
+          }
+        }
+      ],
+      "podsumowanie": {
+        "probka_1": {
+          "prawdziwe": 3,
+          "pct": 50.0,
+          "przechodzi": false
+        },
+        "probka_2": {
+          "prawdziwe": 3,
+          "pct": 50.0,
+          "przechodzi": false
+        },
+        "caly_segment": {
+          "prawdziwe": 3,
+          "pct": 50.0,
+          "przechodzi": false
+        }
+      },
+      "do_poprawki": true,
+      "decyzja": "nie przekazywać",
+      "powody": [
+        "poniżej 80% prawdziwych twierdzeń: próbka 1",
+        "poniżej 80% prawdziwych twierdzeń: próbka 2",
+        "poniżej 80% prawdziwych twierdzeń: cały segment"
+      ],
+      "kontrola_formatu": []
+    },
+    {
+      "segment": 6,
+      "nazwa": "Jednorazowy salonowy koszyk",
+      "zmiana": "pierwsza wersja",
+      "twierdzenia": [
+        {
+          "tresc": "Typowy członek segmentu robi jeden zakup o relatywnie wysokiej wartości.",
+          "kolumna": "aov_netto_pln",
+          "warunek": "aov_netto_pln >= 1000.0 and f_transakcje == 1",
+          "kolumny_warunku": [
+            "aov_netto_pln",
+            "f_transakcje"
+          ],
+          "wypelnienie_pct": {
+            "aov_netto_pln": 100.0,
+            "f_transakcje": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 18,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 60.0,
+            "ci95": [
+              42.32005249827384,
+              75.40960567391659
+            ],
+            "prawdziwe": false
+          },
+          "probka_2": {
+            "spelnia": 22,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 73.33333333333333,
+            "ci95": [
+              55.551697955688304,
+              85.81750444608937
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 65.04449169225923,
+            "poza_segmentem_pct": 3.3455691233728344,
+            "iloraz": 19.44198110804079,
+            "prawdziwe": false
+          }
+        },
+        {
+          "tresc": "Zakupy tego segmentu są salonowe, a e-sklep prawie nie bierze udziału w wartości koszyka.",
+          "kolumna": "udzial_esklepu",
+          "warunek": "udzial_esklepu == 0.0",
+          "kolumny_warunku": [
+            "udzial_esklepu"
+          ],
+          "wypelnienie_pct": {
+            "udzial_esklepu": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 98.97236002834869,
+            "poza_segmentem_pct": 30.899436658568412,
+            "iloraz": 3.203047392804285,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "W koszyku zwykle przeważają płytki standard.",
+          "kolumna": "udzial_plytki_standard",
+          "warunek": "udzial_plytki_standard >= 0.5",
+          "kolumny_warunku": [
+            "udzial_plytki_standard"
+          ],
+          "wypelnienie_pct": {
+            "udzial_plytki_standard": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 18,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 60.0,
+            "ci95": [
+              42.32005249827384,
+              75.40960567391659
+            ],
+            "prawdziwe": false
+          },
+          "probka_2": {
+            "spelnia": 20,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 66.66666666666667,
+            "ci95": [
+              48.77972581383027,
+              80.76970447315381
+            ],
+            "prawdziwe": false
+          },
+          "caly_segment": {
+            "pct": 52.86636743050634,
+            "poza_segmentem_pct": 21.956524045449243,
+            "iloraz": 2.4077748973869815,
+            "prawdziwe": false
+          }
+        },
+        {
+          "tresc": "Typowy zakup odbywa się bez kodu promocji.",
+          "kolumna": "udzial_transakcji_z_promocja",
+          "warunek": "udzial_transakcji_z_promocja == 0.0",
+          "kolumny_warunku": [
+            "udzial_transakcji_z_promocja"
+          ],
+          "wypelnienie_pct": {
+            "udzial_transakcji_z_promocja": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 99.98425072840381,
+            "poza_segmentem_pct": 41.14832535885167,
+            "iloraz": 2.4298498142135347,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "Zwroty w tym segmencie zwykle nie występują.",
+          "kolumna": "stopa_zwrotow",
+          "warunek": "stopa_zwrotow == 0.0",
+          "kolumny_warunku": [
+            "stopa_zwrotow"
+          ],
+          "wypelnienie_pct": {
+            "stopa_zwrotow": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 99.91731632412001,
+            "poza_segmentem_pct": 72.28275284057756,
+            "iloraz": 1.3823119955667926,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "Ostatni zakup jest zwykle dalszy w czasie niż u ogółu członków z segmentacją.",
+          "kolumna": "r_dni",
+          "warunek": "r_dni >= 180.0",
+          "kolumny_warunku": [
+            "r_dni"
+          ],
+          "wypelnienie_pct": {
+            "r_dni": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 23,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 76.66666666666667,
+            "ci95": [
+              59.071327669675746,
+              88.20776078949878
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 22,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 73.33333333333333,
+            "ci95": [
+              55.551697955688304,
+              85.81750444608937
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 70.12363178203009,
+            "poza_segmentem_pct": 43.7623993464815,
+            "iloraz": 1.6023717353072422,
+            "prawdziwe": true
+          }
+        }
+      ],
+      "podsumowanie": {
+        "probka_1": {
+          "prawdziwe": 4,
+          "pct": 66.66666666666667,
+          "przechodzi": false
+        },
+        "probka_2": {
+          "prawdziwe": 5,
+          "pct": 83.33333333333333,
+          "przechodzi": true
+        },
+        "caly_segment": {
+          "prawdziwe": 4,
+          "pct": 66.66666666666667,
+          "przechodzi": false
+        }
+      },
+      "do_poprawki": true,
+      "decyzja": "nie przekazywać",
+      "powody": [
+        "poniżej 80% prawdziwych twierdzeń: próbka 1",
+        "poniżej 80% prawdziwych twierdzeń: cały segment"
+      ],
+      "kontrola_formatu": []
+    },
+    {
+      "segment": 8,
+      "nazwa": "Salonowe koszyki płytek",
+      "zmiana": "pierwsza wersja",
+      "twierdzenia": [
+        {
+          "tresc": "Segment kupuje przede wszystkim poza e-sklepem.",
+          "kolumna": "udzial_esklepu",
+          "warunek": "udzial_esklepu == 0.0",
+          "kolumny_warunku": [
+            "udzial_esklepu"
+          ],
+          "wypelnienie_pct": {
+            "udzial_esklepu": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 26,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 86.66666666666667,
+            "ci95": [
+              70.31831605558307,
+              94.69043057578189
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 24,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 80.0,
+            "ci95": [
+              62.69395261897256,
+              90.49502189759876
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 77.89893361514075,
+            "poza_segmentem_pct": 34.785963603973116,
+            "iloraz": 2.2393783453002705,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "Typowy członek ma niewiele transakcji w oknie zakupowym.",
+          "kolumna": "f_transakcje",
+          "warunek": "f_transakcje <= 2",
+          "kolumny_warunku": [
+            "f_transakcje"
+          ],
+          "wypelnienie_pct": {
+            "f_transakcje": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 19,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 63.333333333333336,
+            "ci95": [
+              45.513246433604934,
+              78.12629779598231
+            ],
+            "prawdziwe": false
+          },
+          "probka_2": {
+            "spelnia": 20,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 66.66666666666667,
+            "ci95": [
+              48.77972581383027,
+              80.76970447315381
+            ],
+            "prawdziwe": false
+          },
+          "caly_segment": {
+            "pct": 60.64943798635796,
+            "poza_segmentem_pct": 45.91192037203907,
+            "iloraz": 1.3209954516146578,
+            "prawdziwe": false
+          }
+        },
+        {
+          "tresc": "Płytki standard stanowią dużą część wartości zakupów typowego członka.",
+          "kolumna": "udzial_plytki_standard",
+          "warunek": "udzial_plytki_standard >= 0.45",
+          "kolumny_warunku": [
+            "udzial_plytki_standard"
+          ],
+          "wypelnienie_pct": {
+            "udzial_plytki_standard": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 22,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 73.33333333333333,
+            "ci95": [
+              55.551697955688304,
+              85.81750444608937
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 15,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 50.0,
+            "ci95": [
+              33.15385122717377,
+              66.84614877282624
+            ],
+            "prawdziwe": false
+          },
+          "caly_segment": {
+            "pct": 61.6581804207897,
+            "poza_segmentem_pct": 26.542998891754443,
+            "iloraz": 2.3229545641108302,
+            "prawdziwe": false
+          }
+        },
+        {
+          "tresc": "Zakupy z kodem promocji są dla tej grupy częste.",
+          "kolumna": "udzial_transakcji_z_promocja",
+          "warunek": "udzial_transakcji_z_promocja >= 0.5",
+          "kolumny_warunku": [
+            "udzial_transakcji_z_promocja"
+          ],
+          "wypelnienie_pct": {
+            "udzial_transakcji_z_promocja": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 24,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 80.0,
+            "ci95": [
+              62.69395261897256,
+              90.49502189759876
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 25,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 83.33333333333333,
+            "ci95": [
+              66.43529481431982,
+              92.66356575964832
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 80.09895282928235,
+            "poza_segmentem_pct": 31.00342831101306,
+            "iloraz": 2.5835514713329153,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "Typowy członek nie zgłasza zwrotów w analizowanym oknie.",
+          "kolumna": "stopa_zwrotow",
+          "warunek": "stopa_zwrotow == 0.0",
+          "kolumny_warunku": [
+            "stopa_zwrotow"
+          ],
+          "wypelnienie_pct": {
+            "stopa_zwrotow": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 29,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 96.66666666666667,
+            "ci95": [
+              83.32924860304112,
+              99.40915620051425
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 29,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 96.66666666666667,
+            "ci95": [
+              83.32924860304112,
+              99.40915620051425
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 96.65673936016908,
+            "poza_segmentem_pct": 73.28972853162642,
+            "iloraz": 1.3188306369351497,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "Większość segmentu została pozyskana do Club w salonie.",
+          "kolumna": "kanal_pozyskania",
+          "warunek": "kanal_pozyskania == 'salon'",
+          "kolumny_warunku": [
+            "kanal_pozyskania"
+          ],
+          "wypelnienie_pct": {
+            "kanal_pozyskania": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 21,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 70.0,
+            "ci95": [
+              52.12387898833981,
+              83.33543735604106
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 25,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 83.33333333333333,
+            "ci95": [
+              66.43529481431982,
+              92.66356575964832
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 65.40974156979537,
+            "poza_segmentem_pct": 47.76486550870543,
+            "iloraz": 1.3694111953036707,
+            "prawdziwe": false
+          }
+        }
+      ],
+      "podsumowanie": {
+        "probka_1": {
+          "prawdziwe": 5,
+          "pct": 83.33333333333333,
+          "przechodzi": true
+        },
+        "probka_2": {
+          "prawdziwe": 4,
+          "pct": 66.66666666666667,
+          "przechodzi": false
+        },
+        "caly_segment": {
+          "prawdziwe": 3,
+          "pct": 50.0,
+          "przechodzi": false
+        }
+      },
+      "do_poprawki": false,
+      "decyzja": "nie przekazywać",
+      "powody": [
+        "poniżej 80% prawdziwych twierdzeń: próbka 2",
+        "poniżej 80% prawdziwych twierdzeń: cały segment"
+      ],
+      "kontrola_formatu": []
+    },
+    {
+      "segment": 5,
+      "nazwa": "Duże koszyki salonowe",
+      "zmiana": "pierwsza wersja",
+      "twierdzenia": [
+        {
+          "tresc": "Typowy członek segmentu kupuje przede wszystkim w salonie, a nie w e-sklepie.",
+          "kolumna": "udzial_esklepu",
+          "warunek": "udzial_esklepu <= 0.1",
+          "kolumny_warunku": [
+            "udzial_esklepu"
+          ],
+          "wypelnienie_pct": {
+            "udzial_esklepu": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 20,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 66.66666666666667,
+            "ci95": [
+              48.77972581383027,
+              80.76970447315381
+            ],
+            "prawdziwe": false
+          },
+          "probka_2": {
+            "spelnia": 23,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 76.66666666666667,
+            "ci95": [
+              59.071327669675746,
+              88.20776078949878
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 75.53145336225596,
+            "poza_segmentem_pct": 45.939654996009736,
+            "iloraz": 1.6441449847374023,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "Typowy członek segmentu ma duży udział płytek standard w wartości zakupów.",
+          "kolumna": "udzial_plytki_standard",
+          "warunek": "udzial_plytki_standard >= 0.5",
+          "kolumny_warunku": [
+            "udzial_plytki_standard"
+          ],
+          "wypelnienie_pct": {
+            "udzial_plytki_standard": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 15,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 50.0,
+            "ci95": [
+              33.15385122717377,
+              66.84614877282624
+            ],
+            "prawdziwe": false
+          },
+          "probka_2": {
+            "spelnia": 23,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 76.66666666666667,
+            "ci95": [
+              59.071327669675746,
+              88.20776078949878
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 58.47071583514099,
+            "poza_segmentem_pct": 22.528085289242668,
+            "iloraz": 2.5954587389218204,
+            "prawdziwe": false
+          }
+        },
+        {
+          "tresc": "Typowy członek segmentu robi niewiele zakupów w oknie, najczęściej około dwóch.",
+          "kolumna": "f_transakcje",
+          "warunek": "f_transakcje <= 2",
+          "kolumny_warunku": [
+            "f_transakcje"
+          ],
+          "wypelnienie_pct": {
+            "f_transakcje": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 21,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 70.0,
+            "ci95": [
+              52.12387898833981,
+              83.33543735604106
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 22,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 73.33333333333333,
+            "ci95": [
+              55.551697955688304,
+              85.81750444608937
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 71.42082429501085,
+            "poza_segmentem_pct": 45.07509873334834,
+            "iloraz": 1.5844851437268377,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "Typowy członek segmentu ma wysoką średnią wartość pojedynczego zakupu.",
+          "kolumna": "aov_netto_pln",
+          "warunek": "aov_netto_pln >= 1000.0",
+          "kolumny_warunku": [
+            "aov_netto_pln"
+          ],
+          "wypelnienie_pct": {
+            "aov_netto_pln": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 21,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 70.0,
+            "ci95": [
+              52.12387898833981,
+              83.33543735604106
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 17,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 56.666666666666664,
+            "ci95": [
+              39.197009545408726,
+              72.62276256938489
+            ],
+            "prawdziwe": false
+          },
+          "caly_segment": {
+            "pct": 63.56290672451193,
+            "poza_segmentem_pct": 25.697272299412717,
+            "iloraz": 2.4735273839147744,
+            "prawdziwe": false
+          }
+        },
+        {
+          "tresc": "Typowy członek segmentu nie korzysta z kodów promocji przy zakupach.",
+          "kolumna": "udzial_transakcji_z_promocja",
+          "warunek": "udzial_transakcji_z_promocja == 0.0",
+          "kolumny_warunku": [
+            "udzial_transakcji_z_promocja"
+          ],
+          "wypelnienie_pct": {
+            "udzial_transakcji_z_promocja": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 99.71800433839479,
+            "poza_segmentem_pct": 43.267715729808266,
+            "iloraz": 2.304674574481787,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "Typowy członek segmentu trafił do Club przez salon.",
+          "kolumna": "kanal_pozyskania",
+          "warunek": "kanal_pozyskania == 'salon'",
+          "kolumny_warunku": [
+            "kanal_pozyskania"
+          ],
+          "wypelnienie_pct": {
+            "kanal_pozyskania": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 24,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 80.0,
+            "ci95": [
+              62.69395261897256,
+              90.49502189759876
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 23,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 76.66666666666667,
+            "ci95": [
+              59.071327669675746,
+              88.20776078949878
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 67.90130151843817,
+            "poza_segmentem_pct": 47.744480140784546,
+            "iloraz": 1.4221811886571398,
+            "prawdziwe": false
+          }
+        }
+      ],
+      "podsumowanie": {
+        "probka_1": {
+          "prawdziwe": 4,
+          "pct": 66.66666666666667,
+          "przechodzi": false
+        },
+        "probka_2": {
+          "prawdziwe": 5,
+          "pct": 83.33333333333333,
+          "przechodzi": true
+        },
+        "caly_segment": {
+          "prawdziwe": 3,
+          "pct": 50.0,
+          "przechodzi": false
+        }
+      },
+      "do_poprawki": true,
+      "decyzja": "nie przekazywać",
+      "powody": [
+        "poniżej 80% prawdziwych twierdzeń: próbka 1",
+        "poniżej 80% prawdziwych twierdzeń: cały segment"
+      ],
+      "kontrola_formatu": []
+    },
+    {
+      "segment": 2,
+      "nazwa": "Salonowe koszyki premium",
+      "zmiana": "pierwsza wersja",
+      "twierdzenia": [
+        {
+          "tresc": "Typowy członek segmentu ma ponad połowę wartości zakupów w płytkach premium.",
+          "kolumna": "udzial_plytki_premium",
+          "warunek": "udzial_plytki_premium > 0.5",
+          "kolumny_warunku": [
+            "udzial_plytki_premium"
+          ],
+          "wypelnienie_pct": {
+            "udzial_plytki_premium": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 24,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 80.0,
+            "ci95": [
+              62.69395261897256,
+              90.49502189759876
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 13,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 43.333333333333336,
+            "ci95": [
+              27.37723743061511,
+              60.80299045459127
+            ],
+            "prawdziwe": false
+          },
+          "caly_segment": {
+            "pct": 59.0383783449725,
+            "poza_segmentem_pct": 1.565731913925203,
+            "iloraz": 37.706568934247855,
+            "prawdziwe": false
+          }
+        },
+        {
+          "tresc": "Typowy członek segmentu kupuje głównie poza e-sklepem.",
+          "kolumna": "udzial_esklepu",
+          "warunek": "udzial_esklepu < 0.2",
+          "kolumny_warunku": [
+            "udzial_esklepu"
+          ],
+          "wypelnienie_pct": {
+            "udzial_esklepu": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 28,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 93.33333333333333,
+            "ci95": [
+              78.67618227892791,
+              98.15233646723065
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 28,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 93.33333333333333,
+            "ci95": [
+              78.67618227892791,
+              98.15233646723065
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 86.47796798714542,
+            "poza_segmentem_pct": 55.66085923078868,
+            "iloraz": 1.5536585166351569,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "Typowy członek segmentu ma wysoką średnią wartość jednego zakupu.",
+          "kolumna": "aov_netto_pln",
+          "warunek": "aov_netto_pln >= 1000.0",
+          "kolumny_warunku": [
+            "aov_netto_pln"
+          ],
+          "wypelnienie_pct": {
+            "aov_netto_pln": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 28,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 93.33333333333333,
+            "ci95": [
+              78.67618227892791,
+              98.15233646723065
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 27,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 90.0,
+            "ci95": [
+              74.37855868473339,
+              96.54007400402838
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 84.94530622334837,
+            "poza_segmentem_pct": 24.380104685564014,
+            "iloraz": 3.4842059670747156,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "Typowy członek segmentu ma wysoką wartość netto zakupów w oknie po zwrotach.",
+          "kolumna": "m_netto_pln",
+          "warunek": "m_netto_pln >= 4000.0",
+          "kolumny_warunku": [
+            "m_netto_pln"
+          ],
+          "wypelnienie_pct": {
+            "m_netto_pln": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 16,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 53.333333333333336,
+            "ci95": [
+              36.142013281525045,
+              69.76787277587178
+            ],
+            "prawdziwe": false
+          },
+          "probka_2": {
+            "spelnia": 18,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 60.0,
+            "ci95": [
+              42.32005249827384,
+              75.40960567391659
+            ],
+            "prawdziwe": false
+          },
+          "caly_segment": {
+            "pct": 62.913293368765835,
+            "poza_segmentem_pct": 12.106607327989481,
+            "iloraz": 5.19660807229747,
+            "prawdziwe": false
+          }
+        },
+        {
+          "tresc": "Typowy członek segmentu nie korzysta z kodów promocyjnych w zakupach z okna.",
+          "kolumna": "udzial_transakcji_z_promocja",
+          "warunek": "udzial_transakcji_z_promocja == 0.0",
+          "kolumny_warunku": [
+            "udzial_transakcji_z_promocja"
+          ],
+          "wypelnienie_pct": {
+            "udzial_transakcji_z_promocja": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 19,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 63.333333333333336,
+            "ci95": [
+              45.513246433604934,
+              78.12629779598231
+            ],
+            "prawdziwe": false
+          },
+          "probka_2": {
+            "spelnia": 20,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 66.66666666666667,
+            "ci95": [
+              48.77972581383027,
+              80.76970447315381
+            ],
+            "prawdziwe": false
+          },
+          "caly_segment": {
+            "pct": 69.86589209566776,
+            "poza_segmentem_pct": 46.35547576301616,
+            "iloraz": 1.5071766807624687,
+            "prawdziwe": false
+          }
+        },
+        {
+          "tresc": "Typowy członek segmentu nie ma karty wykonawcy.",
+          "kolumna": "karta_wykonawcy",
+          "warunek": "karta_wykonawcy == false",
+          "kolumny_warunku": [
+            "karta_wykonawcy"
+          ],
+          "wypelnienie_pct": {
+            "karta_wykonawcy": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 99.74043631419566,
+            "poza_segmentem_pct": 89.84954610969227,
+            "iloraz": 1.1100828065667483,
+            "prawdziwe": true
+          }
+        }
+      ],
+      "podsumowanie": {
+        "probka_1": {
+          "prawdziwe": 4,
+          "pct": 66.66666666666667,
+          "przechodzi": false
+        },
+        "probka_2": {
+          "prawdziwe": 3,
+          "pct": 50.0,
+          "przechodzi": false
+        },
+        "caly_segment": {
+          "prawdziwe": 3,
+          "pct": 50.0,
+          "przechodzi": false
+        }
+      },
+      "do_poprawki": true,
+      "decyzja": "nie przekazywać",
+      "powody": [
+        "poniżej 80% prawdziwych twierdzeń: próbka 1",
+        "poniżej 80% prawdziwych twierdzeń: próbka 2",
+        "poniżej 80% prawdziwych twierdzeń: cały segment"
+      ],
+      "kontrola_formatu": []
+    },
+    {
+      "segment": 4,
+      "nazwa": "Rzadcy kupujący online",
+      "zmiana": "pierwsza wersja",
+      "twierdzenia": [
+        {
+          "tresc": "Typowy członek tego segmentu kupuje prawie wyłącznie w e-sklepie.",
+          "kolumna": "udzial_esklepu",
+          "warunek": "udzial_esklepu >= 0.9",
+          "kolumny_warunku": [
+            "udzial_esklepu"
+          ],
+          "wypelnienie_pct": {
+            "udzial_esklepu": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 28,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 93.33333333333333,
+            "ci95": [
+              78.67618227892791,
+              98.15233646723065
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 98.6563071297989,
+            "poza_segmentem_pct": 14.846582847233169,
+            "iloraz": 6.645051467057596,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "Typowy członek robi mało zakupów w badanym oknie.",
+          "kolumna": "f_transakcje",
+          "warunek": "f_transakcje <= 2",
+          "kolumny_warunku": [
+            "f_transakcje"
+          ],
+          "wypelnienie_pct": {
+            "f_transakcje": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 25,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 83.33333333333333,
+            "ci95": [
+              66.43529481431982,
+              92.66356575964832
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 28,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 93.33333333333333,
+            "ci95": [
+              78.67618227892791,
+              98.15233646723065
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 87.35831809872029,
+            "poza_segmentem_pct": 45.18957906353461,
+            "iloraz": 1.9331518440545383,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "Typowy członek ma niską średnią wartość jednego zakupu na tle bazy.",
+          "kolumna": "aov_netto_pln",
+          "warunek": "aov_netto_pln <= 350.0",
+          "kolumny_warunku": [
+            "aov_netto_pln"
+          ],
+          "wypelnienie_pct": {
+            "aov_netto_pln": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 21,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 70.0,
+            "ci95": [
+              52.12387898833981,
+              83.33543735604106
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 21,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 70.0,
+            "ci95": [
+              52.12387898833981,
+              83.33543735604106
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 68.54661791590495,
+            "poza_segmentem_pct": 39.727356928898,
+            "iloraz": 1.7254260845639995,
+            "prawdziwe": false
+          }
+        },
+        {
+          "tresc": "Typowy członek nie korzysta z kodów promocji w swoich zakupach.",
+          "kolumna": "udzial_transakcji_z_promocja",
+          "warunek": "udzial_transakcji_z_promocja == 0.0",
+          "kolumny_warunku": [
+            "udzial_transakcji_z_promocja"
+          ],
+          "wypelnienie_pct": {
+            "udzial_transakcji_z_promocja": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 99.38756855575869,
+            "poza_segmentem_pct": 45.37137395554154,
+            "iloraz": 2.1905346894089317,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "Typowy członek nie zwraca zakupów w badanym oknie.",
+          "kolumna": "stopa_zwrotow",
+          "warunek": "stopa_zwrotow == 0.0",
+          "kolumny_warunku": [
+            "stopa_zwrotow"
+          ],
+          "wypelnienie_pct": {
+            "stopa_zwrotow": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 97.91590493601463,
+            "poza_segmentem_pct": 74.35903752167744,
+            "iloraz": 1.3167989823358028,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "Typowy członek nie ma karty wykonawcy.",
+          "kolumna": "karta_wykonawcy",
+          "warunek": "karta_wykonawcy == false",
+          "kolumny_warunku": [
+            "karta_wykonawcy"
+          ],
+          "wypelnienie_pct": {
+            "karta_wykonawcy": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 99.07678244972577,
+            "poza_segmentem_pct": 90.14070629039887,
+            "iloraz": 1.0991347475194868,
+            "prawdziwe": true
+          }
+        }
+      ],
+      "podsumowanie": {
+        "probka_1": {
+          "prawdziwe": 6,
+          "pct": 100.0,
+          "przechodzi": true
+        },
+        "probka_2": {
+          "prawdziwe": 6,
+          "pct": 100.0,
+          "przechodzi": true
+        },
+        "caly_segment": {
+          "prawdziwe": 5,
+          "pct": 83.33333333333333,
+          "przechodzi": true
+        }
+      },
+      "do_poprawki": false,
+      "decyzja": "przekazać marketingowi",
+      "powody": [],
+      "kontrola_formatu": []
+    },
+    {
+      "segment": 3,
+      "nazwa": "Promocyjne koszyki salonowe",
+      "zmiana": "pierwsza wersja",
+      "twierdzenia": [
+        {
+          "tresc": "Typowy członek kupuje prawie wyłącznie poza e-sklepem.",
+          "kolumna": "udzial_esklepu",
+          "warunek": "udzial_esklepu == 0.0",
+          "kolumny_warunku": [
+            "udzial_esklepu"
+          ],
+          "wypelnienie_pct": {
+            "udzial_esklepu": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 27,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 90.0,
+            "ci95": [
+              74.37855868473339,
+              96.54007400402838
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 26,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 86.66666666666667,
+            "ci95": [
+              70.31831605558307,
+              94.69043057578189
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 90.73137849679811,
+            "poza_segmentem_pct": 37.50516871652355,
+            "iloraz": 2.419169986477753,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "Typowy członek używa kodu promocji przy wszystkich zakupach w oknie.",
+          "kolumna": "udzial_transakcji_z_promocja",
+          "warunek": "udzial_transakcji_z_promocja == 1.0",
+          "kolumny_warunku": [
+            "udzial_transakcji_z_promocja"
+          ],
+          "wypelnienie_pct": {
+            "udzial_transakcji_z_promocja": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 99.88203572632288,
+            "poza_segmentem_pct": 9.278687578732775,
+            "iloraz": 10.764672792223072,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "Typowy członek robi mało zakupów w oknie.",
+          "kolumna": "f_transakcje",
+          "warunek": "f_transakcje <= 2",
+          "kolumny_warunku": [
+            "f_transakcje"
+          ],
+          "wypelnienie_pct": {
+            "f_transakcje": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 26,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 86.66666666666667,
+            "ci95": [
+              70.31831605558307,
+              94.69043057578189
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 23,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 76.66666666666667,
+            "ci95": [
+              59.071327669675746,
+              88.20776078949878
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 90.09100101112234,
+            "poza_segmentem_pct": 46.126587877797114,
+            "iloraz": 1.9531251964658622,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "W koszyku typowego członka dominują płytki standard.",
+          "kolumna": "udzial_plytki_standard",
+          "warunek": "udzial_plytki_standard >= 0.5",
+          "kolumny_warunku": [
+            "udzial_plytki_standard"
+          ],
+          "wypelnienie_pct": {
+            "udzial_plytki_standard": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 10,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 33.333333333333336,
+            "ci95": [
+              19.230295526846195,
+              51.22027418616973
+            ],
+            "prawdziwe": false
+          },
+          "probka_2": {
+            "spelnia": 14,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 46.666666666666664,
+            "ci95": [
+              30.232127224128234,
+              63.857986718474955
+            ],
+            "prawdziwe": false
+          },
+          "caly_segment": {
+            "pct": 51.230198854061335,
+            "poza_segmentem_pct": 24.895904453269996,
+            "iloraz": 2.057776167570904,
+            "prawdziwe": false
+          }
+        },
+        {
+          "tresc": "Typowy członek nie ma zwrotów w oknie.",
+          "kolumna": "stopa_zwrotow",
+          "warunek": "stopa_zwrotow == 0.0",
+          "kolumny_warunku": [
+            "stopa_zwrotow"
+          ],
+          "wypelnienie_pct": {
+            "stopa_zwrotow": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 28,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 93.33333333333333,
+            "ci95": [
+              78.67618227892791,
+              98.15233646723065
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 29,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 96.66666666666667,
+            "ci95": [
+              83.32924860304112,
+              99.40915620051425
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 98.09571958206944,
+            "poza_segmentem_pct": 74.92090661691877,
+            "iloraz": 1.3093237123203376,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "Typowy członek nie ma karty wykonawcy.",
+          "kolumna": "karta_wykonawcy",
+          "warunek": "karta_wykonawcy == false",
+          "kolumny_warunku": [
+            "karta_wykonawcy"
+          ],
+          "wypelnienie_pct": {
+            "karta_wykonawcy": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 99.30906639703404,
+            "poza_segmentem_pct": 90.34916483157195,
+            "iloraz": 1.0991697220684336,
+            "prawdziwe": true
+          }
+        }
+      ],
+      "podsumowanie": {
+        "probka_1": {
+          "prawdziwe": 5,
+          "pct": 83.33333333333333,
+          "przechodzi": true
+        },
+        "probka_2": {
+          "prawdziwe": 5,
+          "pct": 83.33333333333333,
+          "przechodzi": true
+        },
+        "caly_segment": {
+          "prawdziwe": 5,
+          "pct": 83.33333333333333,
+          "przechodzi": true
+        }
+      },
+      "do_poprawki": false,
+      "decyzja": "przekazać marketingowi",
+      "powody": [],
+      "kontrola_formatu": []
+    },
+    {
+      "segment": 0,
+      "nazwa": "Zwroty po zakupie",
+      "zmiana": "pierwsza wersja",
+      "twierdzenia": [
+        {
+          "tresc": "Typowy członek segmentu zwrócił całą wartość zakupów z okna.",
+          "kolumna": "stopa_zwrotow",
+          "warunek": "stopa_zwrotow == 1.0",
+          "kolumny_warunku": [
+            "stopa_zwrotow"
+          ],
+          "wypelnienie_pct": {
+            "stopa_zwrotow": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 99.95066600888012,
+            "poza_segmentem_pct": 0.0,
+            "iloraz": Infinity,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "Po odjęciu zwrotów typowy członek nie zostawia wartości netto zakupów w oknie.",
+          "kolumna": "m_netto_pln",
+          "warunek": "m_netto_pln == 0.0",
+          "kolumny_warunku": [
+            "m_netto_pln"
+          ],
+          "wypelnienie_pct": {
+            "m_netto_pln": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 99.95066600888012,
+            "poza_segmentem_pct": 0.0,
+            "iloraz": Infinity,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "Typowy członek zrobił tylko jeden zakup w badanym oknie.",
+          "kolumna": "f_transakcje",
+          "warunek": "f_transakcje <= 1",
+          "kolumny_warunku": [
+            "f_transakcje"
+          ],
+          "wypelnienie_pct": {
+            "f_transakcje": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 26,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 86.66666666666667,
+            "ci95": [
+              70.31831605558307,
+              94.69043057578189
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 26,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 86.66666666666667,
+            "ci95": [
+              70.31831605558307,
+              94.69043057578189
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 88.01184015786878,
+            "poza_segmentem_pct": 21.123404904175125,
+            "iloraz": 4.166555560390403,
+            "prawdziwe": true
+          }
+        },
+        {
+          "tresc": "Zakup typowego członka jest dawny na tle całej bazy z segmentem.",
+          "kolumna": "r_dni",
+          "warunek": "r_dni >= 300",
+          "kolumny_warunku": [
+            "r_dni"
+          ],
+          "wypelnienie_pct": {
+            "r_dni": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 20,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 66.66666666666667,
+            "ci95": [
+              48.77972581383027,
+              80.76970447315381
+            ],
+            "prawdziwe": false
+          },
+          "probka_2": {
+            "spelnia": 20,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 66.66666666666667,
+            "ci95": [
+              48.77972581383027,
+              80.76970447315381
+            ],
+            "prawdziwe": false
+          },
+          "caly_segment": {
+            "pct": 56.53675382338431,
+            "poza_segmentem_pct": 32.052015133754566,
+            "iloraz": 1.7639063749175763,
+            "prawdziwe": false
+          }
+        },
+        {
+          "tresc": "W koszyku typowego członka ważną część stanowią płytki standard.",
+          "kolumna": "udzial_plytki_standard",
+          "warunek": "udzial_plytki_standard >= 0.3",
+          "kolumny_warunku": [
+            "udzial_plytki_standard"
+          ],
+          "wypelnienie_pct": {
+            "udzial_plytki_standard": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 15,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 50.0,
+            "ci95": [
+              33.15385122717377,
+              66.84614877282624
+            ],
+            "prawdziwe": false
+          },
+          "probka_2": {
+            "spelnia": 11,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 36.666666666666664,
+            "ci95": [
+              21.87370220401768,
+              54.486753566395066
+            ],
+            "prawdziwe": false
+          },
+          "caly_segment": {
+            "pct": 41.489886531820424,
+            "poza_segmentem_pct": 44.33532511841115,
+            "iloraz": 0.9358200581817974,
+            "prawdziwe": false
+          }
+        },
+        {
+          "tresc": "Typowy członek nie ma karty wykonawcy.",
+          "kolumna": "karta_wykonawcy",
+          "warunek": "karta_wykonawcy == false",
+          "kolumny_warunku": [
+            "karta_wykonawcy"
+          ],
+          "wypelnienie_pct": {
+            "karta_wykonawcy": 100.0
+          },
+          "oznaczone_rzadka_kolumna": false,
+          "probka_1": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "probka_2": {
+            "spelnia": 30,
+            "n": 30,
+            "brak_danych": 0,
+            "pct": 100.0,
+            "ci95": [
+              88.6482908609522,
+              100.0
+            ],
+            "prawdziwe": true
+          },
+          "caly_segment": {
+            "pct": 99.72866304884064,
+            "poza_segmentem_pct": 90.42132448942638,
+            "iloraz": 1.1029330040448881,
+            "prawdziwe": true
+          }
+        }
+      ],
+      "podsumowanie": {
+        "probka_1": {
+          "prawdziwe": 4,
+          "pct": 66.66666666666667,
+          "przechodzi": false
+        },
+        "probka_2": {
+          "prawdziwe": 4,
+          "pct": 66.66666666666667,
+          "przechodzi": false
+        },
+        "caly_segment": {
+          "prawdziwe": 4,
+          "pct": 66.66666666666667,
+          "przechodzi": false
+        }
+      },
+      "do_poprawki": true,
+      "decyzja": "nie przekazywać",
+      "powody": [
+        "poniżej 80% prawdziwych twierdzeń: próbka 1",
+        "poniżej 80% prawdziwych twierdzeń: próbka 2",
+        "poniżej 80% prawdziwych twierdzeń: cały segment"
+      ],
+      "kontrola_formatu": []
+    }
+  ]
+}

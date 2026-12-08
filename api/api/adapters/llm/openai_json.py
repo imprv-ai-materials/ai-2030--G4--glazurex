@@ -44,16 +44,25 @@ def klient() -> OpenAI:
     return OpenAI()
 
 
+def rozmowa(*wiadomosci: tuple[str, str]) -> list[dict]:
+    """Rozmowa jako wejście modelu: pary (rola, treść), rola to `user` albo `assistant`."""
+    return [{"role": rola, "content": tresc} for rola, tresc in wiadomosci]
+
+
 def zapytaj_json(
     instrukcja: str,
-    tresc: str,
+    tresc: str | list[dict],
     schemat: dict,
     model: str,
     nazwa_schematu: str = "odpowiedz",
     wysilek: str | None = "medium",
     klient_openai: OpenAI | None = None,
 ) -> Odpowiedz:
-    """Wysyła `instrukcja` (polecenie systemowe) i `tresc` (dane); zwraca JSON zgodny ze `schemat` (tryb ścisły)."""
+    """Wysyła `instrukcja` (polecenie systemowe) i `tresc` (dane); zwraca JSON zgodny ze `schemat` (tryb ścisły).
+
+    `tresc` to jedna wiadomość użytkownika albo cała rozmowa z `rozmowa()`, np. dane, poprzednia odpowiedź modelu
+    i informacja zwrotna.
+    """
     c = klient_openai or klient()
     argumenty = {
         "model": model,
