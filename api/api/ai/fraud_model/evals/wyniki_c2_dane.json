@@ -1,0 +1,1668 @@
+{
+ "sprawdziany": {
+  "D1": {
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "D2": {
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "D3": {
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "D4": {
+   "niezgodne_czasy_poza_godzina_ktorej_nie_ma": 0,
+   "niezgodne_dni_zwrotow": 0,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "D5": {
+   "mediana_zima_s": -48.0,
+   "mediana_lato_s": -48.0,
+   "po_zamowieniu": 0,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "D6": {
+   "rozne": 0,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "D7": {
+   "pozniej": 0,
+   "rowne_pierwszemu_zamowieniu": 457954,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "D8": {
+   "konta_zalozone_po_pierwszym_zamowieniu": 22,
+   "obalil": true,
+   "werdykt": "obalił"
+  },
+  "D9": {
+   "najkrotsze_opoznienie_dni": 1,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "D10": {
+   "miesiace_z_wstrzymanymi_poza_2026_09": 0,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "D11": {
+   "przepuszczone": 16523,
+   "zamowienia_zrealizowane": 9458,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "D12": {
+   "najszybciej_w_odniesieniu_dni": 2,
+   "najszybciej_w_ostatnich_8_dniach_dni": 0,
+   "obalil": true,
+   "werdykt": "obalił"
+  },
+  "D13": {
+   "opinia_pct": 1.52,
+   "polecenie_pct": 98.26,
+   "obalil_opinia": true,
+   "obalil_polecenie": true,
+   "werdykt_opinia": "obalił",
+   "werdykt_polecenie": "obalił"
+  },
+  "M1": {
+   "suma_zdarzen": 1304030,
+   "wiersze_zdarzen": 1304030,
+   "suma_etykiet": 2238,
+   "wiersze_etykiet": 2238,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "M2": {
+   "miesiace": 33,
+   "miesiace_z_roznica": 0,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  }
+ },
+ "2_tabele": [
+  {
+   "tabela": "ryzyko_zdarzenia",
+   "wiersze": 1304030,
+   "rozne_klucze": 1304030,
+   "od": "2024-01-01 00:10:04",
+   "do": "2026-09-30 23:59:48"
+  },
+  {
+   "tabela": "ryzyko_etykiety",
+   "wiersze": 2238,
+   "rozne_klucze": 2238,
+   "od": "2024-01-11",
+   "do": "2026-09-29"
+  },
+  {
+   "tabela": "ryzyko_reguly",
+   "wiersze": 14,
+   "rozne_klucze": 14,
+   "od": "2022-03-14",
+   "do": "2022-03-14"
+  },
+  {
+   "tabela": "ryzyko_analitycy",
+   "wiersze": 4,
+   "rozne_klucze": 4,
+   "od": null,
+   "do": null
+  },
+  {
+   "tabela": "esklep_konta",
+   "wiersze": 519625,
+   "rozne_klucze": 519625,
+   "od": "2016-03-01",
+   "do": "2026-09-30"
+  },
+  {
+   "tabela": "esklep_zamowienia",
+   "wiersze": 1014396,
+   "rozne_klucze": 1014396,
+   "od": "2023-01-01 00:02:34",
+   "do": "2026-09-30 23:59:30"
+  },
+  {
+   "tabela": "esklep_adresy",
+   "wiersze": 584826,
+   "rozne_klucze": 584826,
+   "od": null,
+   "do": null
+  },
+  {
+   "tabela": "platnosci",
+   "wiersze": 767293,
+   "rozne_klucze": 767293,
+   "od": "2024-01-01 00:14:14",
+   "do": "2026-09-30 23:58:55"
+  },
+  {
+   "tabela": "urzadzenia",
+   "wiersze": 653459,
+   "rozne_klucze": 653459,
+   "od": "2016-03-01 12:00:00",
+   "do": "2026-09-30 23:59:30"
+  },
+  {
+   "tabela": "karty_platnicze",
+   "wiersze": 244364,
+   "rozne_klucze": 244364,
+   "od": "2023-01-01 00:00:00",
+   "do": "2026-09-30 23:58:55"
+  },
+  {
+   "tabela": "zwroty",
+   "wiersze": 162100,
+   "rozne_klucze": 162100,
+   "od": "2023-01-02",
+   "do": "2026-09-30"
+  },
+  {
+   "tabela": "club_punkty_operacje",
+   "wiersze": 454127,
+   "rozne_klucze": 454127,
+   "od": "2024-01-01 00:10:04",
+   "do": "2026-09-30 23:59:48"
+  }
+ ],
+ "2b_platnosci_na_zamowienie": [
+  {
+   "proby": 767293,
+   "zamowienia_z_proba": 743923,
+   "zamowienia_z_kilkoma_probami": 22166,
+   "najwiecej_prob_na_zamowienie": 5
+  }
+ ],
+ "3a_zrodla": [
+  {
+   "typ_zdarzenia": "punkty",
+   "zdarzenia": 408918,
+   "zrodla_z_kilkoma_zdarzeniami": 0,
+   "zdarzenia_bez_zrodla": 0,
+   "zrodla_w_zakresie": 408918,
+   "zrodla_w_zakresie_bez_zdarzenia": 0,
+   "zdarzenia_spoza_zakresu": 0
+  },
+  {
+   "typ_zdarzenia": "zamowienie",
+   "zdarzenia": 795222,
+   "zrodla_z_kilkoma_zdarzeniami": 0,
+   "zdarzenia_bez_zrodla": 0,
+   "zrodla_w_zakresie": 795222,
+   "zrodla_w_zakresie_bez_zdarzenia": 0,
+   "zdarzenia_spoza_zakresu": 0
+  },
+  {
+   "typ_zdarzenia": "zwrot",
+   "zdarzenia": 99890,
+   "zrodla_z_kilkoma_zdarzeniami": 0,
+   "zdarzenia_bez_zrodla": 0,
+   "zrodla_w_zakresie": 99890,
+   "zrodla_w_zakresie_bez_zdarzenia": 0,
+   "zdarzenia_spoza_zakresu": 0
+  }
+ ],
+ "3b_kolumny_zdarzen": [
+  {
+   "typ_zdarzenia": "punkty",
+   "zdarzenia": 408918,
+   "id_konta": 316574,
+   "id_czlonka": 408918,
+   "metoda_platnosci": 0,
+   "id_urzadzenia": 233532,
+   "id_adresu_dostawy": 0,
+   "id_karty": 0,
+   "ip_kraj": 233532,
+   "reguly_trafione": 15347,
+   "kwota_zgodna_ze_zrodlem": 408918
+  },
+  {
+   "typ_zdarzenia": "zamowienie",
+   "zdarzenia": 795222,
+   "id_konta": 795222,
+   "id_czlonka": 440310,
+   "metoda_platnosci": 795222,
+   "id_urzadzenia": 795222,
+   "id_adresu_dostawy": 744321,
+   "id_karty": 243740,
+   "ip_kraj": 795222,
+   "reguly_trafione": 65605,
+   "kwota_zgodna_ze_zrodlem": 795222
+  },
+  {
+   "typ_zdarzenia": "zwrot",
+   "zdarzenia": 99890,
+   "id_konta": 99890,
+   "id_czlonka": 69038,
+   "metoda_platnosci": 0,
+   "id_urzadzenia": 99890,
+   "id_adresu_dostawy": 0,
+   "id_karty": 0,
+   "ip_kraj": 99890,
+   "reguly_trafione": 32684,
+   "kwota_zgodna_ze_zrodlem": 99890
+  }
+ ],
+ "4_etykiety": [
+  {
+   "typ_naduzycia": "blik",
+   "etykiety": 502,
+   "rozne_zdarzenia": 502,
+   "ze_zdarzeniem": 502,
+   "zrodlo_etykiety": "zgloszenie_klienta",
+   "typ_zdarzenia": "zamowienie",
+   "metoda_platnosci": "blik",
+   "dni_min": 1,
+   "dni_mediana": 7,
+   "dni_p90": 19,
+   "dni_max": 30,
+   "strata_pln": 895361.72
+  },
+  {
+   "typ_naduzycia": "karta",
+   "etykiety": 326,
+   "rozne_zdarzenia": 326,
+   "ze_zdarzeniem": 326,
+   "zrodlo_etykiety": "chargeback",
+   "typ_zdarzenia": "zamowienie",
+   "metoda_platnosci": "karta",
+   "dni_min": 17,
+   "dni_mediana": 56,
+   "dni_p90": 91,
+   "dni_max": 115,
+   "strata_pln": 407389.7
+  },
+  {
+   "typ_naduzycia": "punkty",
+   "etykiety": 386,
+   "rozne_zdarzenia": 386,
+   "ze_zdarzeniem": 386,
+   "zrodlo_etykiety": "audyt_club",
+   "typ_zdarzenia": "punkty",
+   "metoda_platnosci": null,
+   "dni_min": 13,
+   "dni_mediana": 33,
+   "dni_p90": 54,
+   "dni_max": 75,
+   "strata_pln": 79594.0
+  },
+  {
+   "typ_naduzycia": "raty",
+   "etykiety": 267,
+   "rozne_zdarzenia": 267,
+   "ze_zdarzeniem": 267,
+   "zrodlo_etykiety": "raport_partnera_ratalnego",
+   "typ_zdarzenia": "zamowienie",
+   "metoda_platnosci": "raty",
+   "dni_min": 32,
+   "dni_mediana": 76,
+   "dni_p90": 120,
+   "dni_max": 164,
+   "strata_pln": 1939100.04
+  },
+  {
+   "typ_naduzycia": "zwrot",
+   "etykiety": 757,
+   "rozne_zdarzenia": 757,
+   "ze_zdarzeniem": 757,
+   "zrodlo_etykiety": "magazyn_zwrotow",
+   "typ_zdarzenia": "zwrot",
+   "metoda_platnosci": null,
+   "dni_min": 5,
+   "dni_mediana": 13,
+   "dni_p90": 19,
+   "dni_max": 21,
+   "strata_pln": 705290.65
+  },
+  {
+   "typ_naduzycia": "razem",
+   "etykiety": 2238,
+   "rozne_zdarzenia": 2238,
+   "ze_zdarzeniem": 2238,
+   "zrodlo_etykiety": "audyt_club, chargeback, magazyn_zwrotow, raport_partnera_ratalnego, zgloszenie_klienta",
+   "typ_zdarzenia": "punkty, zamowienie, zwrot",
+   "metoda_platnosci": "blik, karta, raty",
+   "dni_min": 1,
+   "dni_mediana": 18,
+   "dni_p90": 75,
+   "dni_max": 164,
+   "strata_pln": 4026736.11
+  }
+ ],
+ "5a_decyzje": [
+  {
+   "decyzja_regul": "blokada",
+   "przegladniete": false,
+   "decyzja_analityka": "brak",
+   "zdarzenia": 5955,
+   "z_etykieta": 173,
+   "z_etykieta_pct": 2.905
+  },
+  {
+   "decyzja_regul": "kolejka",
+   "przegladniete": false,
+   "decyzja_analityka": "brak",
+   "zdarzenia": 12689,
+   "z_etykieta": 54,
+   "z_etykieta_pct": 0.426
+  },
+  {
+   "decyzja_regul": "kolejka",
+   "przegladniete": true,
+   "decyzja_analityka": "odrzuc",
+   "zdarzenia": 2779,
+   "z_etykieta": 436,
+   "z_etykieta_pct": 15.689
+  },
+  {
+   "decyzja_regul": "kolejka",
+   "przegladniete": true,
+   "decyzja_analityka": "zatwierdz",
+   "zdarzenia": 92213,
+   "z_etykieta": 30,
+   "z_etykieta_pct": 0.033
+  },
+  {
+   "decyzja_regul": "przepusc",
+   "przegladniete": false,
+   "decyzja_analityka": "brak",
+   "zdarzenia": 1190394,
+   "z_etykieta": 1545,
+   "z_etykieta_pct": 0.13
+  }
+ ],
+ "5b_kolejka": [
+  {
+   "dni": 1004,
+   "kolejka_srednio": 107.3,
+   "przejrzane_srednio": 94.6,
+   "przejrzane_max": 125,
+   "dni_kolejka_ponad_100": 618,
+   "dni_z_nieprzejrzanymi": 644,
+   "kolejka_2026_09_30": 141,
+   "przejrzane_2026_09_30": 100
+  }
+ ],
+ "7_strefy": [
+  {
+   "kolumna": "esklep_zamowienia.data_czas",
+   "pary": 795222,
+   "zgodne_z_lokalnym": 795210,
+   "zgodne_z_utc": 0,
+   "niezgodne_w_godzinie_ktorej_nie_ma": 12
+  },
+  {
+   "kolumna": "club_punkty_operacje.data_czas",
+   "pary": 408918,
+   "zgodne_z_lokalnym": 408916,
+   "zgodne_z_utc": 0,
+   "niezgodne_w_godzinie_ktorej_nie_ma": 2
+  },
+  {
+   "kolumna": "zwroty.data_zgloszenia (dzień)",
+   "pary": 99890,
+   "zgodne_z_lokalnym": 99890,
+   "zgodne_z_utc": 99867,
+   "niezgodne_w_godzinie_ktorej_nie_ma": null
+  }
+ ],
+ "8_platnosci": [
+  {
+   "okres": "godzina, której nie ma",
+   "platnosci": 13,
+   "odstep_min_s": -115.0,
+   "odstep_mediana_s": -58.0,
+   "odstep_max_s": -7.0,
+   "po_zamowieniu": 0
+  },
+  {
+   "okres": "lato (UTC+2)",
+   "platnosci": 498488,
+   "odstep_min_s": -3297.0,
+   "odstep_mediana_s": -48.0,
+   "odstep_max_s": -5.0,
+   "po_zamowieniu": 0
+  },
+  {
+   "okres": "zima (UTC+1)",
+   "platnosci": 268792,
+   "odstep_min_s": -3284.0,
+   "odstep_mediana_s": -48.0,
+   "odstep_max_s": -5.0,
+   "po_zamowieniu": 0
+  }
+ ],
+ "9a_pierwsze_uzycie": [
+  {
+   "porownanie": "karty_platnicze.pierwsze_uzycie wobec pierwszej płatności kartą",
+   "wiersze_z_uzyciem": 188303,
+   "rowne": 188303,
+   "wczesniej": 0,
+   "pozniej": 0
+  },
+  {
+   "porownanie": "urzadzenia.pierwsze_widziane wobec pierwszego zamówienia, operacji albo zdarzenia",
+   "wiersze_z_uzyciem": 480143,
+   "rowne": 470736,
+   "wczesniej": 9407,
+   "pozniej": 0
+  },
+  {
+   "porownanie": "urzadzenia.pierwsze_widziane wobec pierwszego zamówienia",
+   "wiersze_z_uzyciem": 478235,
+   "rowne": 457954,
+   "wczesniej": 20281,
+   "pozniej": 0
+  },
+  {
+   "porownanie": "esklep_konta.data_zalozenia wobec dnia pierwszego zamówienia",
+   "wiersze_z_uzyciem": 461208,
+   "rowne": 22728,
+   "wczesniej": 438458,
+   "pozniej": 22
+  }
+ ],
+ "9b_karty_bez_platnosci": [
+  {
+   "karty": 244364,
+   "bez_platnosci": 56061,
+   "bez_platnosci_uzyte_przed_2024": 56061,
+   "pierwsze_uzycie_2023_01_01": 13375,
+   "pierwsze_uzycie_2023_01_01_w_zdarzeniach": 0
+  }
+ ],
+ "9c_konta_po_zamowieniu": [
+  {
+   "konta": 22,
+   "status_dzis": "zablokowane",
+   "domena": "gmail.com",
+   "z_kartą_club": 0,
+   "zdarzenia": 153,
+   "zdarzenia_z_etykieta": 22
+  }
+ ],
+ "11_status_konta": [
+  {
+   "status_konta_dzis": "aktywne",
+   "konta_ze_zdarzeniami": 406926,
+   "zdarzenia": 1192816,
+   "przepuszczone_przez_reguly": 1082935,
+   "zamowienia_zrealizowane": 659974,
+   "ostatnie_zdarzenie": "2026-09-30 23:59"
+  },
+  {
+   "status_konta_dzis": "usuniete",
+   "konta_ze_zdarzeniami": 4977,
+   "zdarzenia": 14502,
+   "przepuszczone_przez_reguly": 13193,
+   "zamowienia_zrealizowane": 7982,
+   "ostatnie_zdarzenie": "2026-09-30 23:59"
+  },
+  {
+   "status_konta_dzis": "zablokowane",
+   "konta_ze_zdarzeniami": 1523,
+   "zdarzenia": 4368,
+   "przepuszczone_przez_reguly": 3330,
+   "zamowienia_zrealizowane": 1476,
+   "ostatnie_zdarzenie": "2026-09-30 18:18"
+  }
+ ],
+ "12_zwroty_przyjecie": [
+  {
+   "zgloszone": "2026-06-01 – 2026-09-22",
+   "zwroty_esklepu": 12928,
+   "dni_min": 2,
+   "dni_srednio": 4.97,
+   "dni_max": 8,
+   "przyjete_2026_09_30": 29,
+   "przyjete_po_eksporcie": 0,
+   "z_wynikiem_inspekcji": 12928
+  },
+  {
+   "zgloszone": "2026-09-23",
+   "zwroty_esklepu": 110,
+   "dni_min": 2,
+   "dni_srednio": 4.99,
+   "dni_max": 7,
+   "przyjete_2026_09_30": 34,
+   "przyjete_po_eksporcie": 0,
+   "z_wynikiem_inspekcji": 110
+  },
+  {
+   "zgloszone": "2026-09-24",
+   "zwroty_esklepu": 119,
+   "dni_min": 2,
+   "dni_srednio": 4.5,
+   "dni_max": 6,
+   "przyjete_2026_09_30": 57,
+   "przyjete_po_eksporcie": 0,
+   "z_wynikiem_inspekcji": 119
+  },
+  {
+   "zgloszone": "2026-09-25",
+   "zwroty_esklepu": 107,
+   "dni_min": 2,
+   "dni_srednio": 4.19,
+   "dni_max": 5,
+   "przyjete_2026_09_30": 61,
+   "przyjete_po_eksporcie": 0,
+   "z_wynikiem_inspekcji": 107
+  },
+  {
+   "zgloszone": "2026-09-26",
+   "zwroty_esklepu": 115,
+   "dni_min": 2,
+   "dni_srednio": 3.56,
+   "dni_max": 4,
+   "przyjete_2026_09_30": 84,
+   "przyjete_po_eksporcie": 0,
+   "z_wynikiem_inspekcji": 115
+  },
+  {
+   "zgloszone": "2026-09-27",
+   "zwroty_esklepu": 105,
+   "dni_min": 2,
+   "dni_srednio": 2.84,
+   "dni_max": 3,
+   "przyjete_2026_09_30": 88,
+   "przyjete_po_eksporcie": 0,
+   "z_wynikiem_inspekcji": 105
+  },
+  {
+   "zgloszone": "2026-09-28",
+   "zwroty_esklepu": 111,
+   "dni_min": 2,
+   "dni_srednio": 2.0,
+   "dni_max": 2,
+   "przyjete_2026_09_30": 111,
+   "przyjete_po_eksporcie": 0,
+   "z_wynikiem_inspekcji": 111
+  },
+  {
+   "zgloszone": "2026-09-29",
+   "zwroty_esklepu": 112,
+   "dni_min": 1,
+   "dni_srednio": 1.02,
+   "dni_max": 3,
+   "przyjete_2026_09_30": 111,
+   "przyjete_po_eksporcie": 1,
+   "z_wynikiem_inspekcji": 112
+  },
+  {
+   "zgloszone": "2026-09-30",
+   "zwroty_esklepu": 116,
+   "dni_min": 0,
+   "dni_srednio": 0.0,
+   "dni_max": 0,
+   "przyjete_2026_09_30": 116,
+   "przyjete_po_eksporcie": 0,
+   "z_wynikiem_inspekcji": 116
+  }
+ ],
+ "13a_weryfikacja": [
+  {
+   "typ": "korekta",
+   "operacje": 45209,
+   "z_transakcja_weryfikujaca": 0,
+   "transakcja_istnieje": 0,
+   "transakcja_po_operacji": 0,
+   "transakcja_po_operacji_pct": null,
+   "odstep_mediana_dni": null,
+   "odstep_max_dni": null
+  },
+  {
+   "typ": "opinia",
+   "operacje": 101077,
+   "z_transakcja_weryfikujaca": 95925,
+   "transakcja_istnieje": 95925,
+   "transakcja_po_operacji": 1460,
+   "transakcja_po_operacji_pct": 1.52,
+   "odstep_mediana_dni": -15.0,
+   "odstep_max_dni": 0.9
+  },
+  {
+   "typ": "polecenie",
+   "operacje": 54661,
+   "z_transakcja_weryfikujaca": 50294,
+   "transakcja_istnieje": 50294,
+   "transakcja_po_operacji": 49421,
+   "transakcja_po_operacji_pct": 98.26,
+   "odstep_mediana_dni": 21.3,
+   "odstep_max_dni": 45.8
+  },
+  {
+   "typ": "wymiana",
+   "operacje": 253180,
+   "z_transakcja_weryfikujaca": 0,
+   "transakcja_istnieje": 0,
+   "transakcja_po_operacji": 0,
+   "transakcja_po_operacji_pct": null,
+   "odstep_mediana_dni": null,
+   "odstep_max_dni": null
+  }
+ ],
+ "13b_weryfikacja_polecen_miesiace": [
+  {
+   "miesiac_polecenia": "2025-10",
+   "polecenia": 3292,
+   "z_transakcja_weryfikujaca": 3009,
+   "z_transakcja_pct": 91.4,
+   "odstep_mediana_dni": 23.0
+  },
+  {
+   "miesiac_polecenia": "2025-11",
+   "polecenia": 2995,
+   "z_transakcja_weryfikujaca": 2776,
+   "z_transakcja_pct": 92.7,
+   "odstep_mediana_dni": 20.2
+  },
+  {
+   "miesiac_polecenia": "2025-12",
+   "polecenia": 2273,
+   "z_transakcja_weryfikujaca": 2076,
+   "z_transakcja_pct": 91.3,
+   "odstep_mediana_dni": 24.2
+  },
+  {
+   "miesiac_polecenia": "2026-01",
+   "polecenia": 2215,
+   "z_transakcja_weryfikujaca": 2007,
+   "z_transakcja_pct": 90.6,
+   "odstep_mediana_dni": 24.0
+  },
+  {
+   "miesiac_polecenia": "2026-02",
+   "polecenia": 2710,
+   "z_transakcja_weryfikujaca": 2490,
+   "z_transakcja_pct": 91.9,
+   "odstep_mediana_dni": 23.1
+  },
+  {
+   "miesiac_polecenia": "2026-03",
+   "polecenia": 3668,
+   "z_transakcja_weryfikujaca": 3425,
+   "z_transakcja_pct": 93.4,
+   "odstep_mediana_dni": 22.7
+  },
+  {
+   "miesiac_polecenia": "2026-04",
+   "polecenia": 3679,
+   "z_transakcja_weryfikujaca": 3376,
+   "z_transakcja_pct": 91.8,
+   "odstep_mediana_dni": 22.3
+  },
+  {
+   "miesiac_polecenia": "2026-05",
+   "polecenia": 3854,
+   "z_transakcja_weryfikujaca": 3543,
+   "z_transakcja_pct": 91.9,
+   "odstep_mediana_dni": 22.4
+  },
+  {
+   "miesiac_polecenia": "2026-06",
+   "polecenia": 3622,
+   "z_transakcja_weryfikujaca": 3319,
+   "z_transakcja_pct": 91.6,
+   "odstep_mediana_dni": 21.6
+  },
+  {
+   "miesiac_polecenia": "2026-07",
+   "polecenia": 3195,
+   "z_transakcja_weryfikujaca": 2954,
+   "z_transakcja_pct": 92.5,
+   "odstep_mediana_dni": 22.9
+  },
+  {
+   "miesiac_polecenia": "2026-08",
+   "polecenia": 3077,
+   "z_transakcja_weryfikujaca": 2823,
+   "z_transakcja_pct": 91.7,
+   "odstep_mediana_dni": 23.9
+  },
+  {
+   "miesiac_polecenia": "2026-09",
+   "polecenia": 3388,
+   "z_transakcja_weryfikujaca": 3146,
+   "z_transakcja_pct": 92.9,
+   "odstep_mediana_dni": 6.5
+  }
+ ],
+ "14a_miesiace": [
+  {
+   "miesiac": "2024-01",
+   "zdarzenia": 23071,
+   "z_etykieta": 41,
+   "stopa_pct": 0.178,
+   "zamowienia": 15718,
+   "zamowienia_z_etykieta": 16,
+   "stopa_zamowien_pct": 0.102,
+   "zwroty": 1959,
+   "zwroty_z_etykieta": 25,
+   "stopa_zwrotow_pct": 1.276,
+   "punkty": 5394,
+   "punkty_z_etykieta": 0,
+   "stopa_punktow_pct": 0.0
+  },
+  {
+   "miesiac": "2024-02",
+   "zdarzenia": 28709,
+   "z_etykieta": 51,
+   "stopa_pct": 0.178,
+   "zamowienia": 19619,
+   "zamowienia_z_etykieta": 20,
+   "stopa_zamowien_pct": 0.102,
+   "zwroty": 2360,
+   "zwroty_z_etykieta": 31,
+   "stopa_zwrotow_pct": 1.314,
+   "punkty": 6730,
+   "punkty_z_etykieta": 0,
+   "stopa_punktow_pct": 0.0
+  },
+  {
+   "miesiac": "2024-03",
+   "zdarzenia": 36773,
+   "z_etykieta": 66,
+   "stopa_pct": 0.179,
+   "zamowienia": 25008,
+   "zamowienia_z_etykieta": 32,
+   "stopa_zamowien_pct": 0.128,
+   "zwroty": 3192,
+   "zwroty_z_etykieta": 34,
+   "stopa_zwrotow_pct": 1.065,
+   "punkty": 8573,
+   "punkty_z_etykieta": 0,
+   "stopa_punktow_pct": 0.0
+  },
+  {
+   "miesiac": "2024-04",
+   "zdarzenia": 35716,
+   "z_etykieta": 64,
+   "stopa_pct": 0.179,
+   "zamowienia": 24314,
+   "zamowienia_z_etykieta": 31,
+   "stopa_zamowien_pct": 0.127,
+   "zwroty": 3116,
+   "zwroty_z_etykieta": 33,
+   "stopa_zwrotow_pct": 1.059,
+   "punkty": 8286,
+   "punkty_z_etykieta": 0,
+   "stopa_punktow_pct": 0.0
+  },
+  {
+   "miesiac": "2024-05",
+   "zdarzenia": 37247,
+   "z_etykieta": 67,
+   "stopa_pct": 0.18,
+   "zamowienia": 25246,
+   "zamowienia_z_etykieta": 32,
+   "stopa_zamowien_pct": 0.127,
+   "zwroty": 3336,
+   "zwroty_z_etykieta": 35,
+   "stopa_zwrotow_pct": 1.049,
+   "punkty": 8665,
+   "punkty_z_etykieta": 0,
+   "stopa_punktow_pct": 0.0
+  },
+  {
+   "miesiac": "2024-06",
+   "zdarzenia": 35582,
+   "z_etykieta": 64,
+   "stopa_pct": 0.18,
+   "zamowienia": 24072,
+   "zamowienia_z_etykieta": 37,
+   "stopa_zamowien_pct": 0.154,
+   "zwroty": 3079,
+   "zwroty_z_etykieta": 27,
+   "stopa_zwrotow_pct": 0.877,
+   "punkty": 8431,
+   "punkty_z_etykieta": 0,
+   "stopa_punktow_pct": 0.0
+  },
+  {
+   "miesiac": "2024-07",
+   "zdarzenia": 30701,
+   "z_etykieta": 55,
+   "stopa_pct": 0.179,
+   "zamowienia": 20767,
+   "zamowienia_z_etykieta": 32,
+   "stopa_zamowien_pct": 0.154,
+   "zwroty": 2797,
+   "zwroty_z_etykieta": 23,
+   "stopa_zwrotow_pct": 0.822,
+   "punkty": 7137,
+   "punkty_z_etykieta": 0,
+   "stopa_punktow_pct": 0.0
+  },
+  {
+   "miesiac": "2024-08",
+   "zdarzenia": 30760,
+   "z_etykieta": 55,
+   "stopa_pct": 0.179,
+   "zamowienia": 20997,
+   "zamowienia_z_etykieta": 32,
+   "stopa_zamowien_pct": 0.152,
+   "zwroty": 2687,
+   "zwroty_z_etykieta": 23,
+   "stopa_zwrotow_pct": 0.856,
+   "punkty": 7076,
+   "punkty_z_etykieta": 0,
+   "stopa_punktow_pct": 0.0
+  },
+  {
+   "miesiac": "2024-09",
+   "zdarzenia": 32517,
+   "z_etykieta": 58,
+   "stopa_pct": 0.178,
+   "zamowienia": 22184,
+   "zamowienia_z_etykieta": 34,
+   "stopa_zamowien_pct": 0.153,
+   "zwroty": 2722,
+   "zwroty_z_etykieta": 24,
+   "stopa_zwrotow_pct": 0.882,
+   "punkty": 7611,
+   "punkty_z_etykieta": 0,
+   "stopa_punktow_pct": 0.0
+  },
+  {
+   "miesiac": "2024-10",
+   "zdarzenia": 33926,
+   "z_etykieta": 61,
+   "stopa_pct": 0.18,
+   "zamowienia": 22885,
+   "zamowienia_z_etykieta": 35,
+   "stopa_zamowien_pct": 0.153,
+   "zwroty": 3093,
+   "zwroty_z_etykieta": 26,
+   "stopa_zwrotow_pct": 0.841,
+   "punkty": 7948,
+   "punkty_z_etykieta": 0,
+   "stopa_punktow_pct": 0.0
+  },
+  {
+   "miesiac": "2024-11",
+   "zdarzenia": 29925,
+   "z_etykieta": 54,
+   "stopa_pct": 0.18,
+   "zamowienia": 20207,
+   "zamowienia_z_etykieta": 31,
+   "stopa_zamowien_pct": 0.153,
+   "zwroty": 2850,
+   "zwroty_z_etykieta": 23,
+   "stopa_zwrotow_pct": 0.807,
+   "punkty": 6868,
+   "punkty_z_etykieta": 0,
+   "stopa_punktow_pct": 0.0
+  },
+  {
+   "miesiac": "2024-12",
+   "zdarzenia": 23227,
+   "z_etykieta": 42,
+   "stopa_pct": 0.181,
+   "zamowienia": 15637,
+   "zamowienia_z_etykieta": 24,
+   "stopa_zamowien_pct": 0.153,
+   "zwroty": 2379,
+   "zwroty_z_etykieta": 18,
+   "stopa_zwrotow_pct": 0.757,
+   "punkty": 5211,
+   "punkty_z_etykieta": 0,
+   "stopa_punktow_pct": 0.0
+  },
+  {
+   "miesiac": "2025-01",
+   "zdarzenia": 26173,
+   "z_etykieta": 47,
+   "stopa_pct": 0.18,
+   "zamowienia": 18103,
+   "zamowienia_z_etykieta": 27,
+   "stopa_zamowien_pct": 0.149,
+   "zwroty": 2273,
+   "zwroty_z_etykieta": 20,
+   "stopa_zwrotow_pct": 0.88,
+   "punkty": 5797,
+   "punkty_z_etykieta": 0,
+   "stopa_punktow_pct": 0.0
+  },
+  {
+   "miesiac": "2025-02",
+   "zdarzenia": 31008,
+   "z_etykieta": 56,
+   "stopa_pct": 0.181,
+   "zamowienia": 21596,
+   "zamowienia_z_etykieta": 32,
+   "stopa_zamowien_pct": 0.148,
+   "zwroty": 2472,
+   "zwroty_z_etykieta": 24,
+   "stopa_zwrotow_pct": 0.971,
+   "punkty": 6940,
+   "punkty_z_etykieta": 0,
+   "stopa_punktow_pct": 0.0
+  },
+  {
+   "miesiac": "2025-03",
+   "zdarzenia": 41138,
+   "z_etykieta": 74,
+   "stopa_pct": 0.18,
+   "zamowienia": 28529,
+   "zamowienia_z_etykieta": 42,
+   "stopa_zamowien_pct": 0.147,
+   "zwroty": 3494,
+   "zwroty_z_etykieta": 32,
+   "stopa_zwrotow_pct": 0.916,
+   "punkty": 9115,
+   "punkty_z_etykieta": 0,
+   "stopa_punktow_pct": 0.0
+  },
+  {
+   "miesiac": "2025-04",
+   "zdarzenia": 40087,
+   "z_etykieta": 72,
+   "stopa_pct": 0.18,
+   "zamowienia": 27787,
+   "zamowienia_z_etykieta": 41,
+   "stopa_zamowien_pct": 0.148,
+   "zwroty": 3476,
+   "zwroty_z_etykieta": 31,
+   "stopa_zwrotow_pct": 0.892,
+   "punkty": 8824,
+   "punkty_z_etykieta": 0,
+   "stopa_punktow_pct": 0.0
+  },
+  {
+   "miesiac": "2025-05",
+   "zdarzenia": 51793,
+   "z_etykieta": 93,
+   "stopa_pct": 0.18,
+   "zamowienia": 28753,
+   "zamowienia_z_etykieta": 52,
+   "stopa_zamowien_pct": 0.181,
+   "zwroty": 3646,
+   "zwroty_z_etykieta": 37,
+   "stopa_zwrotow_pct": 1.015,
+   "punkty": 19394,
+   "punkty_z_etykieta": 4,
+   "stopa_punktow_pct": 0.021
+  },
+  {
+   "miesiac": "2025-06",
+   "zdarzenia": 50016,
+   "z_etykieta": 90,
+   "stopa_pct": 0.18,
+   "zamowienia": 27730,
+   "zamowienia_z_etykieta": 49,
+   "stopa_zamowien_pct": 0.177,
+   "zwroty": 3359,
+   "zwroty_z_etykieta": 33,
+   "stopa_zwrotow_pct": 0.982,
+   "punkty": 18927,
+   "punkty_z_etykieta": 8,
+   "stopa_punktow_pct": 0.042
+  },
+  {
+   "miesiac": "2025-07",
+   "zdarzenia": 43240,
+   "z_etykieta": 78,
+   "stopa_pct": 0.18,
+   "zamowienia": 23814,
+   "zamowienia_z_etykieta": 41,
+   "stopa_zamowien_pct": 0.172,
+   "zwroty": 3090,
+   "zwroty_z_etykieta": 27,
+   "stopa_zwrotow_pct": 0.874,
+   "punkty": 16336,
+   "punkty_z_etykieta": 10,
+   "stopa_punktow_pct": 0.061
+  },
+  {
+   "miesiac": "2025-08",
+   "zdarzenia": 43611,
+   "z_etykieta": 78,
+   "stopa_pct": 0.179,
+   "zamowienia": 23835,
+   "zamowienia_z_etykieta": 39,
+   "stopa_zamowien_pct": 0.164,
+   "zwroty": 2966,
+   "zwroty_z_etykieta": 25,
+   "stopa_zwrotow_pct": 0.843,
+   "punkty": 16810,
+   "punkty_z_etykieta": 14,
+   "stopa_punktow_pct": 0.083
+  },
+  {
+   "miesiac": "2025-09",
+   "zdarzenia": 45845,
+   "z_etykieta": 82,
+   "stopa_pct": 0.179,
+   "zamowienia": 25299,
+   "zamowienia_z_etykieta": 40,
+   "stopa_zamowien_pct": 0.158,
+   "zwroty": 3131,
+   "zwroty_z_etykieta": 24,
+   "stopa_zwrotow_pct": 0.767,
+   "punkty": 17415,
+   "punkty_z_etykieta": 18,
+   "stopa_punktow_pct": 0.103
+  },
+  {
+   "miesiac": "2025-10",
+   "zdarzenia": 47396,
+   "z_etykieta": 85,
+   "stopa_pct": 0.179,
+   "zamowienia": 26367,
+   "zamowienia_z_etykieta": 40,
+   "stopa_zamowien_pct": 0.152,
+   "zwroty": 3271,
+   "zwroty_z_etykieta": 22,
+   "stopa_zwrotow_pct": 0.673,
+   "punkty": 17758,
+   "punkty_z_etykieta": 23,
+   "stopa_punktow_pct": 0.13
+  },
+  {
+   "miesiac": "2025-11",
+   "zdarzenia": 41805,
+   "z_etykieta": 75,
+   "stopa_pct": 0.179,
+   "zamowienia": 23017,
+   "zamowienia_z_etykieta": 34,
+   "stopa_zamowien_pct": 0.148,
+   "zwroty": 3007,
+   "zwroty_z_etykieta": 18,
+   "stopa_zwrotow_pct": 0.599,
+   "punkty": 15781,
+   "punkty_z_etykieta": 23,
+   "stopa_punktow_pct": 0.146
+  },
+  {
+   "miesiac": "2025-12",
+   "zdarzenia": 32670,
+   "z_etykieta": 59,
+   "stopa_pct": 0.181,
+   "zamowienia": 17887,
+   "zamowienia_z_etykieta": 26,
+   "stopa_zamowien_pct": 0.145,
+   "zwroty": 2545,
+   "zwroty_z_etykieta": 12,
+   "stopa_zwrotow_pct": 0.472,
+   "punkty": 12238,
+   "punkty_z_etykieta": 21,
+   "stopa_punktow_pct": 0.172
+  },
+  {
+   "miesiac": "2026-01",
+   "zdarzenia": 33519,
+   "z_etykieta": 59,
+   "stopa_pct": 0.176,
+   "zamowienia": 18869,
+   "zamowienia_z_etykieta": 25,
+   "stopa_zamowien_pct": 0.132,
+   "zwroty": 2403,
+   "zwroty_z_etykieta": 10,
+   "stopa_zwrotow_pct": 0.416,
+   "punkty": 12247,
+   "punkty_z_etykieta": 24,
+   "stopa_punktow_pct": 0.196
+  },
+  {
+   "miesiac": "2026-02",
+   "zdarzenia": 40314,
+   "z_etykieta": 71,
+   "stopa_pct": 0.176,
+   "zamowienia": 22908,
+   "zamowienia_z_etykieta": 30,
+   "stopa_zamowien_pct": 0.131,
+   "zwroty": 2510,
+   "zwroty_z_etykieta": 13,
+   "stopa_zwrotow_pct": 0.518,
+   "punkty": 14896,
+   "punkty_z_etykieta": 28,
+   "stopa_punktow_pct": 0.188
+  },
+  {
+   "miesiac": "2026-03",
+   "zdarzenia": 53348,
+   "z_etykieta": 95,
+   "stopa_pct": 0.178,
+   "zamowienia": 30120,
+   "zamowienia_z_etykieta": 40,
+   "stopa_zamowien_pct": 0.133,
+   "zwroty": 3512,
+   "zwroty_z_etykieta": 17,
+   "stopa_zwrotow_pct": 0.484,
+   "punkty": 19716,
+   "punkty_z_etykieta": 38,
+   "stopa_punktow_pct": 0.193
+  },
+  {
+   "miesiac": "2026-04",
+   "zdarzenia": 53354,
+   "z_etykieta": 96,
+   "stopa_pct": 0.18,
+   "zamowienia": 30596,
+   "zamowienia_z_etykieta": 41,
+   "stopa_zamowien_pct": 0.134,
+   "zwroty": 3603,
+   "zwroty_z_etykieta": 17,
+   "stopa_zwrotow_pct": 0.472,
+   "punkty": 19155,
+   "punkty_z_etykieta": 38,
+   "stopa_punktow_pct": 0.198
+  },
+  {
+   "miesiac": "2026-05",
+   "zdarzenia": 55495,
+   "z_etykieta": 100,
+   "stopa_pct": 0.18,
+   "zamowienia": 31867,
+   "zamowienia_z_etykieta": 42,
+   "stopa_zamowien_pct": 0.132,
+   "zwroty": 3739,
+   "zwroty_z_etykieta": 18,
+   "stopa_zwrotow_pct": 0.481,
+   "punkty": 19889,
+   "punkty_z_etykieta": 40,
+   "stopa_punktow_pct": 0.201
+  },
+  {
+   "miesiac": "2026-06",
+   "zdarzenia": 53504,
+   "z_etykieta": 95,
+   "stopa_pct": 0.178,
+   "zamowienia": 30640,
+   "zamowienia_z_etykieta": 40,
+   "stopa_zamowien_pct": 0.131,
+   "zwroty": 3698,
+   "zwroty_z_etykieta": 17,
+   "stopa_zwrotow_pct": 0.46,
+   "punkty": 19166,
+   "punkty_z_etykieta": 38,
+   "stopa_punktow_pct": 0.198
+  },
+  {
+   "miesiac": "2026-07",
+   "zdarzenia": 46421,
+   "z_etykieta": 71,
+   "stopa_pct": 0.153,
+   "zamowienia": 26364,
+   "zamowienia_z_etykieta": 23,
+   "stopa_zamowien_pct": 0.087,
+   "zwroty": 3375,
+   "zwroty_z_etykieta": 15,
+   "stopa_zwrotow_pct": 0.444,
+   "punkty": 16682,
+   "punkty_z_etykieta": 33,
+   "stopa_punktow_pct": 0.198
+  },
+  {
+   "miesiac": "2026-08",
+   "zdarzenia": 46048,
+   "z_etykieta": 60,
+   "stopa_pct": 0.13,
+   "zamowienia": 26408,
+   "zamowienia_z_etykieta": 21,
+   "stopa_zamowien_pct": 0.08,
+   "zwroty": 3381,
+   "zwroty_z_etykieta": 15,
+   "stopa_zwrotow_pct": 0.444,
+   "punkty": 16259,
+   "punkty_z_etykieta": 24,
+   "stopa_punktow_pct": 0.148
+  },
+  {
+   "miesiac": "2026-09",
+   "zdarzenia": 49091,
+   "z_etykieta": 24,
+   "stopa_pct": 0.049,
+   "zamowienia": 28079,
+   "zamowienia_z_etykieta": 14,
+   "stopa_zamowien_pct": 0.05,
+   "zwroty": 3369,
+   "zwroty_z_etykieta": 8,
+   "stopa_zwrotow_pct": 0.237,
+   "punkty": 17643,
+   "punkty_z_etykieta": 2,
+   "stopa_punktow_pct": 0.011
+  },
+  {
+   "miesiac": "razem",
+   "zdarzenia": 1304030,
+   "z_etykieta": 2238,
+   "stopa_pct": 0.172,
+   "zamowienia": 795222,
+   "zamowienia_z_etykieta": 1095,
+   "stopa_zamowien_pct": 0.138,
+   "zwroty": 99890,
+   "zwroty_z_etykieta": 757,
+   "stopa_zwrotow_pct": 0.758,
+   "punkty": 408918,
+   "punkty_z_etykieta": 386,
+   "stopa_punktow_pct": 0.094
+  }
+ ],
+ "14b_miesiac_utc": [
+  {
+   "zdarzenia_w_innym_miesiacu_wg_utc": 511,
+   "zdarzenia_2023_wg_utc": 9
+  }
+ ],
+ "15_miesiace_typy": [
+  {
+   "miesiac": "2024-01",
+   "blik": 0,
+   "karta": 16,
+   "raty": 0,
+   "zwrot": 25,
+   "punkty": 0,
+   "status_chargeback": 16,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2024-02",
+   "blik": 0,
+   "karta": 20,
+   "raty": 0,
+   "zwrot": 31,
+   "punkty": 0,
+   "status_chargeback": 20,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2024-03",
+   "blik": 0,
+   "karta": 22,
+   "raty": 10,
+   "zwrot": 34,
+   "punkty": 0,
+   "status_chargeback": 22,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2024-04",
+   "blik": 0,
+   "karta": 21,
+   "raty": 10,
+   "zwrot": 33,
+   "punkty": 0,
+   "status_chargeback": 21,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2024-05",
+   "blik": 0,
+   "karta": 22,
+   "raty": 10,
+   "zwrot": 35,
+   "punkty": 0,
+   "status_chargeback": 22,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2024-06",
+   "blik": 21,
+   "karta": 8,
+   "raty": 8,
+   "zwrot": 27,
+   "punkty": 0,
+   "status_chargeback": 8,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2024-07",
+   "blik": 18,
+   "karta": 7,
+   "raty": 7,
+   "zwrot": 23,
+   "punkty": 0,
+   "status_chargeback": 7,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2024-08",
+   "blik": 18,
+   "karta": 7,
+   "raty": 7,
+   "zwrot": 23,
+   "punkty": 0,
+   "status_chargeback": 7,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2024-09",
+   "blik": 19,
+   "karta": 7,
+   "raty": 8,
+   "zwrot": 24,
+   "punkty": 0,
+   "status_chargeback": 7,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2024-10",
+   "blik": 20,
+   "karta": 7,
+   "raty": 8,
+   "zwrot": 26,
+   "punkty": 0,
+   "status_chargeback": 7,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2024-11",
+   "blik": 17,
+   "karta": 6,
+   "raty": 8,
+   "zwrot": 23,
+   "punkty": 0,
+   "status_chargeback": 6,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2024-12",
+   "blik": 13,
+   "karta": 5,
+   "raty": 6,
+   "zwrot": 18,
+   "punkty": 0,
+   "status_chargeback": 5,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2025-01",
+   "blik": 15,
+   "karta": 5,
+   "raty": 7,
+   "zwrot": 20,
+   "punkty": 0,
+   "status_chargeback": 5,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2025-02",
+   "blik": 18,
+   "karta": 6,
+   "raty": 8,
+   "zwrot": 24,
+   "punkty": 0,
+   "status_chargeback": 6,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2025-03",
+   "blik": 24,
+   "karta": 7,
+   "raty": 11,
+   "zwrot": 32,
+   "punkty": 0,
+   "status_chargeback": 7,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2025-04",
+   "blik": 23,
+   "karta": 7,
+   "raty": 11,
+   "zwrot": 31,
+   "punkty": 0,
+   "status_chargeback": 7,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2025-05",
+   "blik": 28,
+   "karta": 10,
+   "raty": 14,
+   "zwrot": 37,
+   "punkty": 4,
+   "status_chargeback": 10,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2025-06",
+   "blik": 26,
+   "karta": 10,
+   "raty": 13,
+   "zwrot": 33,
+   "punkty": 8,
+   "status_chargeback": 10,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2025-07",
+   "blik": 21,
+   "karta": 9,
+   "raty": 11,
+   "zwrot": 27,
+   "punkty": 10,
+   "status_chargeback": 9,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2025-08",
+   "blik": 20,
+   "karta": 9,
+   "raty": 10,
+   "zwrot": 25,
+   "punkty": 14,
+   "status_chargeback": 9,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2025-09",
+   "blik": 20,
+   "karta": 10,
+   "raty": 10,
+   "zwrot": 24,
+   "punkty": 18,
+   "status_chargeback": 10,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2025-10",
+   "blik": 19,
+   "karta": 10,
+   "raty": 11,
+   "zwrot": 22,
+   "punkty": 23,
+   "status_chargeback": 10,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2025-11",
+   "blik": 16,
+   "karta": 9,
+   "raty": 9,
+   "zwrot": 18,
+   "punkty": 23,
+   "status_chargeback": 9,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2025-12",
+   "blik": 11,
+   "karta": 8,
+   "raty": 7,
+   "zwrot": 12,
+   "punkty": 21,
+   "status_chargeback": 8,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2026-01",
+   "blik": 10,
+   "karta": 8,
+   "raty": 7,
+   "zwrot": 10,
+   "punkty": 24,
+   "status_chargeback": 8,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2026-02",
+   "blik": 13,
+   "karta": 9,
+   "raty": 8,
+   "zwrot": 13,
+   "punkty": 28,
+   "status_chargeback": 9,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2026-03",
+   "blik": 17,
+   "karta": 13,
+   "raty": 10,
+   "zwrot": 17,
+   "punkty": 38,
+   "status_chargeback": 13,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2026-04",
+   "blik": 17,
+   "karta": 13,
+   "raty": 11,
+   "zwrot": 17,
+   "punkty": 38,
+   "status_chargeback": 13,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2026-05",
+   "blik": 18,
+   "karta": 13,
+   "raty": 11,
+   "zwrot": 18,
+   "punkty": 40,
+   "status_chargeback": 13,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2026-06",
+   "blik": 17,
+   "karta": 13,
+   "raty": 10,
+   "zwrot": 17,
+   "punkty": 38,
+   "status_chargeback": 13,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2026-07",
+   "blik": 15,
+   "karta": 4,
+   "raty": 4,
+   "zwrot": 15,
+   "punkty": 33,
+   "status_chargeback": 4,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2026-08",
+   "blik": 15,
+   "karta": 4,
+   "raty": 2,
+   "zwrot": 15,
+   "punkty": 24,
+   "status_chargeback": 4,
+   "status_wstrzymane": 0
+  },
+  {
+   "miesiac": "2026-09",
+   "blik": 13,
+   "karta": 1,
+   "raty": 0,
+   "zwrot": 8,
+   "punkty": 2,
+   "status_chargeback": 1,
+   "status_wstrzymane": 1111
+  },
+  {
+   "miesiac": "razem",
+   "blik": 502,
+   "karta": 326,
+   "raty": 267,
+   "zwrot": 757,
+   "punkty": 386,
+   "status_chargeback": 326,
+   "status_wstrzymane": 1111
+  }
+ ],
+ "16a_metody_platnosci": [
+  {
+   "metoda_platnosci": "karta",
+   "pierwsze_zamowienie": "2023-01-01",
+   "zamowienia": 327110
+  },
+  {
+   "metoda_platnosci": "pobranie",
+   "pierwsze_zamowienie": "2023-01-01",
+   "zamowienia": 81912
+  },
+  {
+   "metoda_platnosci": "przelew",
+   "pierwsze_zamowienie": "2023-01-01",
+   "zamowienia": 305123
+  },
+  {
+   "metoda_platnosci": "raty",
+   "pierwsze_zamowienie": "2024-03-01",
+   "zamowienia": 10700
+  },
+  {
+   "metoda_platnosci": "blik",
+   "pierwsze_zamowienie": "2024-06-01",
+   "zamowienia": 289551
+  }
+ ],
+ "16b_punkty_kanaly": [
+  {
+   "miesiac": "2025-02",
+   "aplikacja": 1197,
+   "esklep": 1973,
+   "salon": 3770,
+   "razem": 6940
+  },
+  {
+   "miesiac": "2025-03",
+   "aplikacja": 1627,
+   "esklep": 2611,
+   "salon": 4877,
+   "razem": 9115
+  },
+  {
+   "miesiac": "2025-04",
+   "aplikacja": 1523,
+   "esklep": 2533,
+   "salon": 4768,
+   "razem": 8824
+  },
+  {
+   "miesiac": "2025-05",
+   "aplikacja": 8135,
+   "esklep": 4227,
+   "salon": 7032,
+   "razem": 19394
+  },
+  {
+   "miesiac": "2025-06",
+   "aplikacja": 7783,
+   "esklep": 4107,
+   "salon": 7037,
+   "razem": 18927
+  },
+  {
+   "miesiac": "2025-07",
+   "aplikacja": 6720,
+   "esklep": 3559,
+   "salon": 6057,
+   "razem": 16336
+  }
+ ]
+}
