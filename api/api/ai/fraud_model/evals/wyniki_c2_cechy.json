@@ -1,0 +1,2163 @@
+{
+  "s1_kompletnosc": {
+    "zdarzenia_od_2024": 1304030,
+    "wiersze": 1304030,
+    "klucze": 1304030,
+    "naruszenia": {
+      "metoda_platnosci pusta <=> nie zamówienie": 0,
+      "zamowienia_urzadzenia_1h pusta <=> brak urządzenia": 0,
+      "zamowienia_urzadzenia_24h pusta <=> brak urządzenia": 0,
+      "konta_urzadzenia_7d pusta <=> brak urządzenia": 0,
+      "odmowy_urzadzenia_60min pusta <=> brak urządzenia": 0,
+      "karty_konta_24h pusta <=> operacja punktowa": 0,
+      "zwroty_konta_90d pusta <=> operacja punktowa": 0,
+      "polecenia_czlonka_bez_weryfikacji pusta <=> brak członka": 0,
+      "wymiany_punktow_czlonka_24h pusta <=> brak członka": 0,
+      "nowe_urzadzenie_konta pusta <=> brak urządzenia albo historii": 0,
+      "zmiana_adresu_na_paczkomat niepusta poza zamówieniem": 0,
+      "kwota_do_mediany_konta niepusta bez historii": 0,
+      "wiek_konta_dni pusty albo ujemny": 0,
+      "wczesniejsze_zdarzenia_konta pusta": 0,
+      "licznik ujemny": 0,
+      "zamówienia w 1 h ponad zamówienia w 24 h": 0,
+      "godzina poza 0-23": 0,
+      "iloraz kwoty niedodatni": 0,
+      "konto zamówienia albo zwrotu bez konta (konta_urzadzenia_7d = 0)": 0
+    }
+  },
+  "s3b_nazwy_w_zapytaniach": {
+    "pliki": [
+      "cechy_zdarzen.sql",
+      "dziennik.sql",
+      "historia_konta.sql",
+      "predkosc.sql",
+      "proby_platnosci.sql",
+      "typ.sql",
+      "zdarzenia.sql"
+    ],
+    "uzycia": {}
+  },
+  "s4_przeliczenie": {
+    "zdarzenia": 4000,
+    "losowe_na_typ": 1000,
+    "z_rzadkimi_wartosciami": 1000,
+    "pula_rzadkich": 41960,
+    "roznice": {},
+    "przyklady": {}
+  },
+  "s5_reguly": {
+    "R01": {
+      "warunek": "c.kwota_pln > 2000 AND c.wiek_konta_dni < 7",
+      "trafienia_reguly": 2733,
+      "spelnia_warunek": 2737,
+      "oba": 2733,
+      "czulosc": 1.0,
+      "precyzja": 0.9985,
+      "wedlug_typu": [
+        {
+          "typ_zdarzenia": "punkty",
+          "regula": 0,
+          "warunek": 0,
+          "oba": 0
+        },
+        {
+          "typ_zdarzenia": "zamowienie",
+          "regula": 2733,
+          "warunek": 2733,
+          "oba": 2733
+        },
+        {
+          "typ_zdarzenia": "zwrot",
+          "regula": 0,
+          "warunek": 4,
+          "oba": 0
+        }
+      ],
+      "warunek_bez_reguly": [
+        {
+          "typ_zdarzenia": "zwrot",
+          "metoda_platnosci": "-",
+          "zdarzenia": 4
+        }
+      ]
+    },
+    "R05": {
+      "warunek": "c.odmowy_urzadzenia_60min >= 3",
+      "trafienia_reguly": 562,
+      "spelnia_warunek": 562,
+      "oba": 562,
+      "czulosc": 1.0,
+      "precyzja": 1.0,
+      "wedlug_typu": [
+        {
+          "typ_zdarzenia": "punkty",
+          "regula": 0,
+          "warunek": 0,
+          "oba": 0
+        },
+        {
+          "typ_zdarzenia": "zamowienie",
+          "regula": 562,
+          "warunek": 562,
+          "oba": 562
+        },
+        {
+          "typ_zdarzenia": "zwrot",
+          "regula": 0,
+          "warunek": 0,
+          "oba": 0
+        }
+      ],
+      "warunek_bez_reguly": []
+    },
+    "R06": {
+      "warunek": "c.karty_konta_24h >= 2",
+      "trafienia_reguly": 6572,
+      "spelnia_warunek": 6587,
+      "oba": 6572,
+      "czulosc": 1.0,
+      "precyzja": 0.9977,
+      "wedlug_typu": [
+        {
+          "typ_zdarzenia": "punkty",
+          "regula": 0,
+          "warunek": 0,
+          "oba": 0
+        },
+        {
+          "typ_zdarzenia": "zamowienie",
+          "regula": 6572,
+          "warunek": 6586,
+          "oba": 6572
+        },
+        {
+          "typ_zdarzenia": "zwrot",
+          "regula": 0,
+          "warunek": 1,
+          "oba": 0
+        }
+      ],
+      "warunek_bez_reguly": [
+        {
+          "typ_zdarzenia": "zamowienie",
+          "metoda_platnosci": "blik",
+          "zdarzenia": 5
+        },
+        {
+          "typ_zdarzenia": "zamowienie",
+          "metoda_platnosci": "pobranie",
+          "zdarzenia": 1
+        },
+        {
+          "typ_zdarzenia": "zamowienie",
+          "metoda_platnosci": "przelew",
+          "zdarzenia": 7
+        },
+        {
+          "typ_zdarzenia": "zamowienie",
+          "metoda_platnosci": "raty",
+          "zdarzenia": 1
+        },
+        {
+          "typ_zdarzenia": "zwrot",
+          "metoda_platnosci": "-",
+          "zdarzenia": 1
+        }
+      ]
+    },
+    "R12": {
+      "warunek": "c.metoda_platnosci = 'raty' AND c.wiek_konta_dni < 30 AND c.kwota_pln > 3000",
+      "trafienia_reguly": 142,
+      "spelnia_warunek": 142,
+      "oba": 142,
+      "czulosc": 1.0,
+      "precyzja": 1.0,
+      "wedlug_typu": [
+        {
+          "typ_zdarzenia": "punkty",
+          "regula": 0,
+          "warunek": 0,
+          "oba": 0
+        },
+        {
+          "typ_zdarzenia": "zamowienie",
+          "regula": 142,
+          "warunek": 142,
+          "oba": 142
+        },
+        {
+          "typ_zdarzenia": "zwrot",
+          "regula": 0,
+          "warunek": 0,
+          "oba": 0
+        }
+      ],
+      "warunek_bez_reguly": []
+    }
+  },
+  "s6_czas_lokalny": {
+    "2024-10-27": {
+      "zdarzenia_w_godzinie": 6,
+      "z_innym_wierszem": 5,
+      "pary": 5,
+      "pary_inne_niz_wlasna_proba": 0,
+      "wlasne_proby_nie_wczesniej": 0,
+      "zmiana_na": "zimowy"
+    },
+    "2025-10-26": {
+      "zdarzenia_w_godzinie": 5,
+      "z_innym_wierszem": 3,
+      "pary": 3,
+      "pary_inne_niz_wlasna_proba": 0,
+      "wlasne_proby_nie_wczesniej": 0,
+      "zmiana_na": "zimowy"
+    },
+    "2024-03-31": {
+      "zdarzenia_w_godzinie": 6,
+      "z_innym_wierszem": 6,
+      "pary": 7,
+      "pary_inne_niz_wlasna_proba": 0,
+      "wlasne_proby_nie_wczesniej": 0,
+      "zmiana_na": "letni"
+    },
+    "2025-03-30": {
+      "zdarzenia_w_godzinie": 0,
+      "z_innym_wierszem": 0,
+      "pary": 0,
+      "pary_inne_niz_wlasna_proba": 0,
+      "wlasne_proby_nie_wczesniej": 0,
+      "zmiana_na": "letni"
+    },
+    "2026-03-29": {
+      "zdarzenia_w_godzinie": 8,
+      "z_innym_wierszem": 6,
+      "pary": 6,
+      "pary_inne_niz_wlasna_proba": 0,
+      "wlasne_proby_nie_wczesniej": 0,
+      "zmiana_na": "letni"
+    }
+  },
+  "s7_poczatek_danych": {
+    "wiersze": [
+      {
+        "miesiac": "2024-01",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 5394,
+        "bez_historii": 5247,
+        "bez_historii_pct": 97.27
+      },
+      {
+        "miesiac": "2024-01",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 15718,
+        "bez_historii": 8832,
+        "bez_historii_pct": 56.19
+      },
+      {
+        "miesiac": "2024-01",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 1959,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2025-01",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 5797,
+        "bez_historii": 3235,
+        "bez_historii_pct": 55.8
+      },
+      {
+        "miesiac": "2025-01",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 18103,
+        "bez_historii": 7394,
+        "bez_historii_pct": 40.84
+      },
+      {
+        "miesiac": "2025-01",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 2273,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2026-01",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 12247,
+        "bez_historii": 3939,
+        "bez_historii_pct": 32.16
+      },
+      {
+        "miesiac": "2026-01",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 18869,
+        "bez_historii": 6125,
+        "bez_historii_pct": 32.46
+      },
+      {
+        "miesiac": "2026-01",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 2403,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      }
+    ],
+    "miesiecznie": [
+      {
+        "miesiac": "2024-01",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 5394,
+        "bez_historii": 5247,
+        "bez_historii_pct": 97.27
+      },
+      {
+        "miesiac": "2024-01",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 15718,
+        "bez_historii": 8832,
+        "bez_historii_pct": 56.19
+      },
+      {
+        "miesiac": "2024-01",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 1959,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2024-02",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 6730,
+        "bez_historii": 6242,
+        "bez_historii_pct": 92.75
+      },
+      {
+        "miesiac": "2024-02",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 19619,
+        "bez_historii": 10525,
+        "bez_historii_pct": 53.65
+      },
+      {
+        "miesiac": "2024-02",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 2360,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2024-03",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 8573,
+        "bez_historii": 7386,
+        "bez_historii_pct": 86.15
+      },
+      {
+        "miesiac": "2024-03",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 25008,
+        "bez_historii": 13155,
+        "bez_historii_pct": 52.6
+      },
+      {
+        "miesiac": "2024-03",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 3192,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2024-04",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 8286,
+        "bez_historii": 6708,
+        "bez_historii_pct": 80.96
+      },
+      {
+        "miesiac": "2024-04",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 24314,
+        "bez_historii": 12198,
+        "bez_historii_pct": 50.17
+      },
+      {
+        "miesiac": "2024-04",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 3116,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2024-05",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 8665,
+        "bez_historii": 6684,
+        "bez_historii_pct": 77.14
+      },
+      {
+        "miesiac": "2024-05",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 25246,
+        "bez_historii": 12339,
+        "bez_historii_pct": 48.88
+      },
+      {
+        "miesiac": "2024-05",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 3336,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2024-06",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 8431,
+        "bez_historii": 6061,
+        "bez_historii_pct": 71.89
+      },
+      {
+        "miesiac": "2024-06",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 24072,
+        "bez_historii": 11363,
+        "bez_historii_pct": 47.2
+      },
+      {
+        "miesiac": "2024-06",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 3079,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2024-07",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 7137,
+        "bez_historii": 4846,
+        "bez_historii_pct": 67.9
+      },
+      {
+        "miesiac": "2024-07",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 20767,
+        "bez_historii": 9438,
+        "bez_historii_pct": 45.45
+      },
+      {
+        "miesiac": "2024-07",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 2797,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2024-08",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 7076,
+        "bez_historii": 4692,
+        "bez_historii_pct": 66.31
+      },
+      {
+        "miesiac": "2024-08",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 20997,
+        "bez_historii": 9361,
+        "bez_historii_pct": 44.58
+      },
+      {
+        "miesiac": "2024-08",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 2687,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2024-09",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 7611,
+        "bez_historii": 4862,
+        "bez_historii_pct": 63.88
+      },
+      {
+        "miesiac": "2024-09",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 22184,
+        "bez_historii": 9625,
+        "bez_historii_pct": 43.39
+      },
+      {
+        "miesiac": "2024-09",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 2722,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2024-10",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 7948,
+        "bez_historii": 4846,
+        "bez_historii_pct": 60.97
+      },
+      {
+        "miesiac": "2024-10",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 22885,
+        "bez_historii": 7978,
+        "bez_historii_pct": 34.86
+      },
+      {
+        "miesiac": "2024-10",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 3093,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2024-11",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 6868,
+        "bez_historii": 4042,
+        "bez_historii_pct": 58.85
+      },
+      {
+        "miesiac": "2024-11",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 20207,
+        "bez_historii": 7046,
+        "bez_historii_pct": 34.87
+      },
+      {
+        "miesiac": "2024-11",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 2850,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2024-12",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 5211,
+        "bez_historii": 3003,
+        "bez_historii_pct": 57.63
+      },
+      {
+        "miesiac": "2024-12",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 15637,
+        "bez_historii": 5459,
+        "bez_historii_pct": 34.91
+      },
+      {
+        "miesiac": "2024-12",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 2379,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2025-01",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 5797,
+        "bez_historii": 3235,
+        "bez_historii_pct": 55.8
+      },
+      {
+        "miesiac": "2025-01",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 18103,
+        "bez_historii": 7394,
+        "bez_historii_pct": 40.84
+      },
+      {
+        "miesiac": "2025-01",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 2273,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2025-02",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 6940,
+        "bez_historii": 3738,
+        "bez_historii_pct": 53.86
+      },
+      {
+        "miesiac": "2025-02",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 21596,
+        "bez_historii": 8616,
+        "bez_historii_pct": 39.9
+      },
+      {
+        "miesiac": "2025-02",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 2472,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2025-03",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 9115,
+        "bez_historii": 4868,
+        "bez_historii_pct": 53.41
+      },
+      {
+        "miesiac": "2025-03",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 28529,
+        "bez_historii": 11213,
+        "bez_historii_pct": 39.3
+      },
+      {
+        "miesiac": "2025-03",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 3494,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2025-04",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 8824,
+        "bez_historii": 4596,
+        "bez_historii_pct": 52.09
+      },
+      {
+        "miesiac": "2025-04",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 27787,
+        "bez_historii": 11045,
+        "bez_historii_pct": 39.75
+      },
+      {
+        "miesiac": "2025-04",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 3476,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2025-05",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 19394,
+        "bez_historii": 8842,
+        "bez_historii_pct": 45.59
+      },
+      {
+        "miesiac": "2025-05",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 28753,
+        "bez_historii": 11247,
+        "bez_historii_pct": 39.12
+      },
+      {
+        "miesiac": "2025-05",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 3646,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2025-06",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 18927,
+        "bez_historii": 7784,
+        "bez_historii_pct": 41.13
+      },
+      {
+        "miesiac": "2025-06",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 27730,
+        "bez_historii": 10719,
+        "bez_historii_pct": 38.65
+      },
+      {
+        "miesiac": "2025-06",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 3359,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2025-07",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 16336,
+        "bez_historii": 6330,
+        "bez_historii_pct": 38.75
+      },
+      {
+        "miesiac": "2025-07",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 23814,
+        "bez_historii": 8768,
+        "bez_historii_pct": 36.82
+      },
+      {
+        "miesiac": "2025-07",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 3090,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2025-08",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 16810,
+        "bez_historii": 6244,
+        "bez_historii_pct": 37.14
+      },
+      {
+        "miesiac": "2025-08",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 23835,
+        "bez_historii": 8461,
+        "bez_historii_pct": 35.5
+      },
+      {
+        "miesiac": "2025-08",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 2966,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2025-09",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 17415,
+        "bez_historii": 6191,
+        "bez_historii_pct": 35.55
+      },
+      {
+        "miesiac": "2025-09",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 25299,
+        "bez_historii": 8983,
+        "bez_historii_pct": 35.51
+      },
+      {
+        "miesiac": "2025-09",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 3131,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2025-10",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 17758,
+        "bez_historii": 5931,
+        "bez_historii_pct": 33.4
+      },
+      {
+        "miesiac": "2025-10",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 26367,
+        "bez_historii": 9175,
+        "bez_historii_pct": 34.8
+      },
+      {
+        "miesiac": "2025-10",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 3271,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2025-11",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 15781,
+        "bez_historii": 5192,
+        "bez_historii_pct": 32.9
+      },
+      {
+        "miesiac": "2025-11",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 23017,
+        "bez_historii": 7403,
+        "bez_historii_pct": 32.16
+      },
+      {
+        "miesiac": "2025-11",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 3007,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2025-12",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 12238,
+        "bez_historii": 4074,
+        "bez_historii_pct": 33.29
+      },
+      {
+        "miesiac": "2025-12",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 17887,
+        "bez_historii": 5618,
+        "bez_historii_pct": 31.41
+      },
+      {
+        "miesiac": "2025-12",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 2545,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2026-01",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 12247,
+        "bez_historii": 3939,
+        "bez_historii_pct": 32.16
+      },
+      {
+        "miesiac": "2026-01",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 18869,
+        "bez_historii": 6125,
+        "bez_historii_pct": 32.46
+      },
+      {
+        "miesiac": "2026-01",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 2403,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2026-02",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 14896,
+        "bez_historii": 4671,
+        "bez_historii_pct": 31.36
+      },
+      {
+        "miesiac": "2026-02",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 22908,
+        "bez_historii": 7791,
+        "bez_historii_pct": 34.01
+      },
+      {
+        "miesiac": "2026-02",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 2510,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2026-03",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 19716,
+        "bez_historii": 5951,
+        "bez_historii_pct": 30.18
+      },
+      {
+        "miesiac": "2026-03",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 30120,
+        "bez_historii": 10215,
+        "bez_historii_pct": 33.91
+      },
+      {
+        "miesiac": "2026-03",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 3512,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2026-04",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 19155,
+        "bez_historii": 5474,
+        "bez_historii_pct": 28.58
+      },
+      {
+        "miesiac": "2026-04",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 30596,
+        "bez_historii": 10369,
+        "bez_historii_pct": 33.89
+      },
+      {
+        "miesiac": "2026-04",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 3603,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2026-05",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 19889,
+        "bez_historii": 5648,
+        "bez_historii_pct": 28.4
+      },
+      {
+        "miesiac": "2026-05",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 31867,
+        "bez_historii": 10537,
+        "bez_historii_pct": 33.07
+      },
+      {
+        "miesiac": "2026-05",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 3739,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2026-06",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 19166,
+        "bez_historii": 5201,
+        "bez_historii_pct": 27.14
+      },
+      {
+        "miesiac": "2026-06",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 30640,
+        "bez_historii": 9846,
+        "bez_historii_pct": 32.13
+      },
+      {
+        "miesiac": "2026-06",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 3698,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2026-07",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 16682,
+        "bez_historii": 4405,
+        "bez_historii_pct": 26.41
+      },
+      {
+        "miesiac": "2026-07",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 26364,
+        "bez_historii": 8181,
+        "bez_historii_pct": 31.03
+      },
+      {
+        "miesiac": "2026-07",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 3375,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2026-08",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 16259,
+        "bez_historii": 4244,
+        "bez_historii_pct": 26.1
+      },
+      {
+        "miesiac": "2026-08",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 26408,
+        "bez_historii": 7996,
+        "bez_historii_pct": 30.28
+      },
+      {
+        "miesiac": "2026-08",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 3381,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      },
+      {
+        "miesiac": "2026-09",
+        "typ_zdarzenia": "punkty",
+        "zdarzenia": 17643,
+        "bez_historii": 4563,
+        "bez_historii_pct": 25.86
+      },
+      {
+        "miesiac": "2026-09",
+        "typ_zdarzenia": "zamowienie",
+        "zdarzenia": 28079,
+        "bez_historii": 8836,
+        "bez_historii_pct": 31.47
+      },
+      {
+        "miesiac": "2026-09",
+        "typ_zdarzenia": "zwrot",
+        "zdarzenia": 3369,
+        "bez_historii": 0,
+        "bez_historii_pct": 0.0
+      }
+    ]
+  },
+  "uzasadnienia": {
+    "punkty_konto_zalozone_pozniej": {
+      "operacje_punktowe_z_id_konta": 316574,
+      "konto_zalozone_po_dniu_operacji": 16800,
+      "w_tym_bez_zamowienia_konta_wczesniej": 16800
+    },
+    "kod_59": [
+      {
+        "decyzja_regul": "blokada",
+        "zamowienia_z_probami": 5634,
+        "z_proba_59": 5634,
+        "z_proba_ok": 0
+      },
+      {
+        "decyzja_regul": "kolejka",
+        "zamowienia_z_probami": 56676,
+        "z_proba_59": 0,
+        "z_proba_ok": 56676
+      },
+      {
+        "decyzja_regul": "przepusc",
+        "zamowienia_z_probami": 681613,
+        "z_proba_59": 0,
+        "z_proba_ok": 681613
+      }
+    ],
+    "weryfikacja_polecen": [
+      {
+        "rok": 2025,
+        "polecenia": 25253,
+        "zweryfikowane": 23211,
+        "weryfikacja_po_poleceniu": 22893,
+        "najdluzej_dni": 45.63,
+        "weryfikacja_przed_poleceniem": 318
+      },
+      {
+        "rok": 2026,
+        "polecenia": 29408,
+        "zweryfikowane": 27083,
+        "weryfikacja_po_poleceniu": 26528,
+        "najdluzej_dni": 45.76,
+        "weryfikacja_przed_poleceniem": 555
+      }
+    ],
+    "proby_za_pozniejsze_zamowienia": {
+      "zdarzenia_z_wieksza_liczba_odmow": 0,
+      "zdarzenia_z_pominieta_proba_z_karta": 5
+    },
+    "wiek_od_pierwszej_aktywnosci": [
+      {
+        "typ_zdarzenia": "punkty",
+        "konto_esklepu_zalozone_po_dniu_zdarzenia": 0,
+        "czlonek_zarejestrowany_po_dniu_zdarzenia": 15
+      },
+      {
+        "typ_zdarzenia": "zamowienie",
+        "konto_esklepu_zalozone_po_dniu_zdarzenia": 36,
+        "czlonek_zarejestrowany_po_dniu_zdarzenia": 0
+      },
+      {
+        "typ_zdarzenia": "zwrot",
+        "konto_esklepu_zalozone_po_dniu_zdarzenia": 30,
+        "czlonek_zarejestrowany_po_dniu_zdarzenia": 0
+      }
+    ]
+  },
+  "rozklady": [
+    {
+      "cecha": "kwota_pln",
+      "grupa": "zdarzenie",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "puste_pct": 0.0,
+      "prawda_pct": null,
+      "mediana": 28.0,
+      "p90": 77.5,
+      "p99": 404.5,
+      "najwiecej": 1399.0
+    },
+    {
+      "cecha": "kwota_pln",
+      "grupa": "zdarzenie",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "puste_pct": 0.0,
+      "prawda_pct": null,
+      "mediana": 174.27,
+      "p90": 625.85,
+      "p99": 2349.05,
+      "najwiecej": 33039.6
+    },
+    {
+      "cecha": "kwota_pln",
+      "grupa": "zdarzenie",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "puste_pct": 0.0,
+      "prawda_pct": null,
+      "mediana": 161.47,
+      "p90": 534.51,
+      "p99": 1861.41,
+      "najwiecej": 20923.44
+    },
+    {
+      "cecha": "godzina_lokalna",
+      "grupa": "zdarzenie",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "puste_pct": 0.0,
+      "prawda_pct": null,
+      "mediana": 15,
+      "p90": 20,
+      "p99": 23,
+      "najwiecej": 23
+    },
+    {
+      "cecha": "godzina_lokalna",
+      "grupa": "zdarzenie",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "puste_pct": 0.0,
+      "prawda_pct": null,
+      "mediana": 16,
+      "p90": 21,
+      "p99": 23,
+      "najwiecej": 23
+    },
+    {
+      "cecha": "godzina_lokalna",
+      "grupa": "zdarzenie",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "puste_pct": 0.0,
+      "prawda_pct": null,
+      "mediana": 14,
+      "p90": 19,
+      "p99": 21,
+      "najwiecej": 23
+    },
+    {
+      "cecha": "zamowienia_urzadzenia_1h",
+      "grupa": "predkosc",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "puste_pct": 42.89,
+      "prawda_pct": null,
+      "mediana": 0,
+      "p90": 0,
+      "p99": 0,
+      "najwiecej": 1
+    },
+    {
+      "cecha": "zamowienia_urzadzenia_1h",
+      "grupa": "predkosc",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "puste_pct": 0.0,
+      "prawda_pct": null,
+      "mediana": 0,
+      "p90": 0,
+      "p99": 0,
+      "najwiecej": 1
+    },
+    {
+      "cecha": "zamowienia_urzadzenia_1h",
+      "grupa": "predkosc",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "puste_pct": 0.0,
+      "prawda_pct": null,
+      "mediana": 0,
+      "p90": 0,
+      "p99": 0,
+      "najwiecej": 1
+    },
+    {
+      "cecha": "zamowienia_urzadzenia_24h",
+      "grupa": "predkosc",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "puste_pct": 42.89,
+      "prawda_pct": null,
+      "mediana": 0,
+      "p90": 0,
+      "p99": 0,
+      "najwiecej": 2
+    },
+    {
+      "cecha": "zamowienia_urzadzenia_24h",
+      "grupa": "predkosc",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "puste_pct": 0.0,
+      "prawda_pct": null,
+      "mediana": 0,
+      "p90": 0,
+      "p99": 0,
+      "najwiecej": 2
+    },
+    {
+      "cecha": "zamowienia_urzadzenia_24h",
+      "grupa": "predkosc",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "puste_pct": 0.0,
+      "prawda_pct": null,
+      "mediana": 0,
+      "p90": 0,
+      "p99": 0,
+      "najwiecej": 2
+    },
+    {
+      "cecha": "konta_urzadzenia_7d",
+      "grupa": "predkosc",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "puste_pct": 42.89,
+      "prawda_pct": null,
+      "mediana": 0,
+      "p90": 0,
+      "p99": 1,
+      "najwiecej": 2
+    },
+    {
+      "cecha": "konta_urzadzenia_7d",
+      "grupa": "predkosc",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "puste_pct": 0.0,
+      "prawda_pct": null,
+      "mediana": 1,
+      "p90": 1,
+      "p99": 1,
+      "najwiecej": 4
+    },
+    {
+      "cecha": "konta_urzadzenia_7d",
+      "grupa": "predkosc",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "puste_pct": 0.0,
+      "prawda_pct": null,
+      "mediana": 1,
+      "p90": 1,
+      "p99": 1,
+      "najwiecej": 3
+    },
+    {
+      "cecha": "karty_konta_24h",
+      "grupa": "predkosc",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "puste_pct": 100.0,
+      "prawda_pct": null,
+      "mediana": null,
+      "p90": null,
+      "p99": null,
+      "najwiecej": null
+    },
+    {
+      "cecha": "karty_konta_24h",
+      "grupa": "predkosc",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "puste_pct": 0.0,
+      "prawda_pct": null,
+      "mediana": 0,
+      "p90": 1,
+      "p99": 1,
+      "najwiecej": 3
+    },
+    {
+      "cecha": "karty_konta_24h",
+      "grupa": "predkosc",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "puste_pct": 0.0,
+      "prawda_pct": null,
+      "mediana": 0,
+      "p90": 0,
+      "p99": 0,
+      "najwiecej": 2
+    },
+    {
+      "cecha": "odmowy_urzadzenia_60min",
+      "grupa": "predkosc",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "puste_pct": 42.89,
+      "prawda_pct": null,
+      "mediana": 0,
+      "p90": 0,
+      "p99": 0,
+      "najwiecej": 1
+    },
+    {
+      "cecha": "odmowy_urzadzenia_60min",
+      "grupa": "predkosc",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "puste_pct": 0.0,
+      "prawda_pct": null,
+      "mediana": 0,
+      "p90": 0,
+      "p99": 1,
+      "najwiecej": 4
+    },
+    {
+      "cecha": "odmowy_urzadzenia_60min",
+      "grupa": "predkosc",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "puste_pct": 0.0,
+      "prawda_pct": null,
+      "mediana": 0,
+      "p90": 0,
+      "p99": 0,
+      "najwiecej": 1
+    },
+    {
+      "cecha": "wiek_konta_dni",
+      "grupa": "historia_konta",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "puste_pct": 0.0,
+      "prawda_pct": null,
+      "mediana": 1896,
+      "p90": 4425,
+      "p99": 5845,
+      "najwiecej": 6798
+    },
+    {
+      "cecha": "wiek_konta_dni",
+      "grupa": "historia_konta",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "puste_pct": 0.0,
+      "prawda_pct": null,
+      "mediana": 507,
+      "p90": 1248,
+      "p99": 2060,
+      "najwiecej": 3858
+    },
+    {
+      "cecha": "wiek_konta_dni",
+      "grupa": "historia_konta",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "puste_pct": 0.0,
+      "prawda_pct": null,
+      "mediana": 577,
+      "p90": 1269,
+      "p99": 2038,
+      "najwiecej": 3814
+    },
+    {
+      "cecha": "wczesniejsze_zdarzenia_konta",
+      "grupa": "historia_konta",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "puste_pct": 0.0,
+      "prawda_pct": null,
+      "mediana": 1,
+      "p90": 4,
+      "p99": 79,
+      "najwiecej": 163
+    },
+    {
+      "cecha": "wczesniejsze_zdarzenia_konta",
+      "grupa": "historia_konta",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "puste_pct": 0.0,
+      "prawda_pct": null,
+      "mediana": 1,
+      "p90": 7,
+      "p99": 13,
+      "najwiecej": 204
+    },
+    {
+      "cecha": "wczesniejsze_zdarzenia_konta",
+      "grupa": "historia_konta",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "puste_pct": 0.0,
+      "prawda_pct": null,
+      "mediana": 3,
+      "p90": 9,
+      "p99": 15,
+      "najwiecej": 203
+    },
+    {
+      "cecha": "kwota_do_mediany_konta",
+      "grupa": "historia_konta",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "puste_pct": 60.81,
+      "prawda_pct": null,
+      "mediana": 1.0,
+      "p90": 3.3333333333333335,
+      "p99": 16.353846153846153,
+      "najwiecej": 132.0
+    },
+    {
+      "cecha": "kwota_do_mediany_konta",
+      "grupa": "historia_konta",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "puste_pct": 38.46,
+      "prawda_pct": null,
+      "mediana": 1.0081791020562667,
+      "p90": 3.4275634838752627,
+      "p99": 20.739699331848552,
+      "najwiecej": 498.3054187192118
+    },
+    {
+      "cecha": "kwota_do_mediany_konta",
+      "grupa": "historia_konta",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "puste_pct": 67.25,
+      "prawda_pct": null,
+      "mediana": 1.0188746757312819,
+      "p90": 3.3224773091297384,
+      "p99": 11.856819040423122,
+      "najwiecej": 569.8181143281365
+    },
+    {
+      "cecha": "nowe_urzadzenie_konta",
+      "grupa": "historia_konta",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "puste_pct": 63.37,
+      "prawda_pct": 15.85,
+      "mediana": null,
+      "p90": null,
+      "p99": null,
+      "najwiecej": null
+    },
+    {
+      "cecha": "nowe_urzadzenie_konta",
+      "grupa": "historia_konta",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "puste_pct": 38.46,
+      "prawda_pct": 5.92,
+      "mediana": null,
+      "p90": null,
+      "p99": null,
+      "najwiecej": null
+    },
+    {
+      "cecha": "nowe_urzadzenie_konta",
+      "grupa": "historia_konta",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "puste_pct": 0.0,
+      "prawda_pct": 0.0,
+      "mediana": null,
+      "p90": null,
+      "p99": null,
+      "najwiecej": null
+    },
+    {
+      "cecha": "zmiana_adresu_na_paczkomat",
+      "grupa": "historia_konta",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "puste_pct": 100.0,
+      "prawda_pct": NaN,
+      "mediana": null,
+      "p90": null,
+      "p99": null,
+      "najwiecej": null
+    },
+    {
+      "cecha": "zmiana_adresu_na_paczkomat",
+      "grupa": "historia_konta",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "puste_pct": 39.81,
+      "prawda_pct": 2.64,
+      "mediana": null,
+      "p90": null,
+      "p99": null,
+      "najwiecej": null
+    },
+    {
+      "cecha": "zmiana_adresu_na_paczkomat",
+      "grupa": "historia_konta",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "puste_pct": 100.0,
+      "prawda_pct": NaN,
+      "mediana": null,
+      "p90": null,
+      "p99": null,
+      "najwiecej": null
+    },
+    {
+      "cecha": "zwroty_konta_90d",
+      "grupa": "typ",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "puste_pct": 100.0,
+      "prawda_pct": null,
+      "mediana": null,
+      "p90": null,
+      "p99": null,
+      "najwiecej": null
+    },
+    {
+      "cecha": "zwroty_konta_90d",
+      "grupa": "typ",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "puste_pct": 0.0,
+      "prawda_pct": null,
+      "mediana": 0,
+      "p90": 0,
+      "p99": 1,
+      "najwiecej": 5
+    },
+    {
+      "cecha": "zwroty_konta_90d",
+      "grupa": "typ",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "puste_pct": 0.0,
+      "prawda_pct": null,
+      "mediana": 0,
+      "p90": 0,
+      "p99": 1,
+      "najwiecej": 5
+    },
+    {
+      "cecha": "polecenia_czlonka_bez_weryfikacji",
+      "grupa": "typ",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "puste_pct": 0.0,
+      "prawda_pct": null,
+      "mediana": 0,
+      "p90": 0,
+      "p99": 0,
+      "najwiecej": 4
+    },
+    {
+      "cecha": "polecenia_czlonka_bez_weryfikacji",
+      "grupa": "typ",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "puste_pct": 44.63,
+      "prawda_pct": null,
+      "mediana": 0,
+      "p90": 0,
+      "p99": 0,
+      "najwiecej": 4
+    },
+    {
+      "cecha": "polecenia_czlonka_bez_weryfikacji",
+      "grupa": "typ",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "puste_pct": 30.89,
+      "prawda_pct": null,
+      "mediana": 0,
+      "p90": 0,
+      "p99": 0,
+      "najwiecej": 3
+    },
+    {
+      "cecha": "wymiany_punktow_czlonka_24h",
+      "grupa": "typ",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "puste_pct": 0.0,
+      "prawda_pct": null,
+      "mediana": 0,
+      "p90": 0,
+      "p99": 0,
+      "najwiecej": 2
+    },
+    {
+      "cecha": "wymiany_punktow_czlonka_24h",
+      "grupa": "typ",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "puste_pct": 44.63,
+      "prawda_pct": null,
+      "mediana": 0,
+      "p90": 0,
+      "p99": 0,
+      "najwiecej": 2
+    },
+    {
+      "cecha": "wymiany_punktow_czlonka_24h",
+      "grupa": "typ",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "puste_pct": 30.89,
+      "prawda_pct": null,
+      "mediana": 0,
+      "p90": 0,
+      "p99": 0,
+      "najwiecej": 1
+    }
+  ],
+  "sygnaly": [
+    {
+      "sygnal": "zamówienie z tego urządzenia w ostatniej godzinie",
+      "warunek": "zamowienia_urzadzenia_1h >= 1",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "z_cecha": 233532,
+      "z_sygnalem": 109,
+      "z_sygnalem_pct": 0.027
+    },
+    {
+      "sygnal": "zamówienie z tego urządzenia w ostatniej godzinie",
+      "warunek": "zamowienia_urzadzenia_1h >= 1",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "z_cecha": 795222,
+      "z_sygnalem": 141,
+      "z_sygnalem_pct": 0.018
+    },
+    {
+      "sygnal": "zamówienie z tego urządzenia w ostatniej godzinie",
+      "warunek": "zamowienia_urzadzenia_1h >= 1",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "z_cecha": 99890,
+      "z_sygnalem": 20,
+      "z_sygnalem_pct": 0.02
+    },
+    {
+      "sygnal": "co najmniej 2 zamówienia z urządzenia w 24 h",
+      "warunek": "zamowienia_urzadzenia_24h >= 2",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "z_cecha": 233532,
+      "z_sygnalem": 7,
+      "z_sygnalem_pct": 0.002
+    },
+    {
+      "sygnal": "co najmniej 2 zamówienia z urządzenia w 24 h",
+      "warunek": "zamowienia_urzadzenia_24h >= 2",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "z_cecha": 795222,
+      "z_sygnalem": 9,
+      "z_sygnalem_pct": 0.001
+    },
+    {
+      "sygnal": "co najmniej 2 zamówienia z urządzenia w 24 h",
+      "warunek": "zamowienia_urzadzenia_24h >= 2",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "z_cecha": 99890,
+      "z_sygnalem": 2,
+      "z_sygnalem_pct": 0.002
+    },
+    {
+      "sygnal": "co najmniej 2 konta e-sklepu na urządzeniu w 7 dniach",
+      "warunek": "konta_urzadzenia_7d >= 2",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "z_cecha": 233532,
+      "z_sygnalem": 23,
+      "z_sygnalem_pct": 0.006
+    },
+    {
+      "sygnal": "co najmniej 2 konta e-sklepu na urządzeniu w 7 dniach",
+      "warunek": "konta_urzadzenia_7d >= 2",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "z_cecha": 795222,
+      "z_sygnalem": 725,
+      "z_sygnalem_pct": 0.091
+    },
+    {
+      "sygnal": "co najmniej 2 konta e-sklepu na urządzeniu w 7 dniach",
+      "warunek": "konta_urzadzenia_7d >= 2",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "z_cecha": 99890,
+      "z_sygnalem": 107,
+      "z_sygnalem_pct": 0.107
+    },
+    {
+      "sygnal": "co najmniej 2 karty na koncie w 24 h",
+      "warunek": "karty_konta_24h >= 2",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "z_cecha": 0,
+      "z_sygnalem": 0,
+      "z_sygnalem_pct": 0.0
+    },
+    {
+      "sygnal": "co najmniej 2 karty na koncie w 24 h",
+      "warunek": "karty_konta_24h >= 2",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "z_cecha": 795222,
+      "z_sygnalem": 6586,
+      "z_sygnalem_pct": 0.828
+    },
+    {
+      "sygnal": "co najmniej 2 karty na koncie w 24 h",
+      "warunek": "karty_konta_24h >= 2",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "z_cecha": 99890,
+      "z_sygnalem": 1,
+      "z_sygnalem_pct": 0.001
+    },
+    {
+      "sygnal": "odmowa banku z urządzenia w 60 min",
+      "warunek": "odmowy_urzadzenia_60min >= 1",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "z_cecha": 233532,
+      "z_sygnalem": 3,
+      "z_sygnalem_pct": 0.001
+    },
+    {
+      "sygnal": "odmowa banku z urządzenia w 60 min",
+      "warunek": "odmowy_urzadzenia_60min >= 1",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "z_cecha": 795222,
+      "z_sygnalem": 22171,
+      "z_sygnalem_pct": 2.788
+    },
+    {
+      "sygnal": "odmowa banku z urządzenia w 60 min",
+      "warunek": "odmowy_urzadzenia_60min >= 1",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "z_cecha": 99890,
+      "z_sygnalem": 1,
+      "z_sygnalem_pct": 0.001
+    },
+    {
+      "sygnal": "co najmniej 3 odmowy banku z urządzenia w 60 min",
+      "warunek": "odmowy_urzadzenia_60min >= 3",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "z_cecha": 233532,
+      "z_sygnalem": 0,
+      "z_sygnalem_pct": 0.0
+    },
+    {
+      "sygnal": "co najmniej 3 odmowy banku z urządzenia w 60 min",
+      "warunek": "odmowy_urzadzenia_60min >= 3",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "z_cecha": 795222,
+      "z_sygnalem": 562,
+      "z_sygnalem_pct": 0.071
+    },
+    {
+      "sygnal": "co najmniej 3 odmowy banku z urządzenia w 60 min",
+      "warunek": "odmowy_urzadzenia_60min >= 3",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "z_cecha": 99890,
+      "z_sygnalem": 0,
+      "z_sygnalem_pct": 0.0
+    },
+    {
+      "sygnal": "konto młodsze niż 7 dni",
+      "warunek": "wiek_konta_dni < 7",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "z_cecha": 408918,
+      "z_sygnalem": 90,
+      "z_sygnalem_pct": 0.022
+    },
+    {
+      "sygnal": "konto młodsze niż 7 dni",
+      "warunek": "wiek_konta_dni < 7",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "z_cecha": 795222,
+      "z_sygnalem": 103515,
+      "z_sygnalem_pct": 13.017
+    },
+    {
+      "sygnal": "konto młodsze niż 7 dni",
+      "warunek": "wiek_konta_dni < 7",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "z_cecha": 99890,
+      "z_sygnalem": 989,
+      "z_sygnalem_pct": 0.99
+    },
+    {
+      "sygnal": "konto bez wcześniejszej aktywności",
+      "warunek": "wczesniejsze_zdarzenia_konta = 0",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "z_cecha": 408918,
+      "z_sygnalem": 175740,
+      "z_sygnalem_pct": 42.977
+    },
+    {
+      "sygnal": "konto bez wcześniejszej aktywności",
+      "warunek": "wczesniejsze_zdarzenia_konta = 0",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "z_cecha": 795222,
+      "z_sygnalem": 305857,
+      "z_sygnalem_pct": 38.462
+    },
+    {
+      "sygnal": "konto bez wcześniejszej aktywności",
+      "warunek": "wczesniejsze_zdarzenia_konta = 0",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "z_cecha": 99890,
+      "z_sygnalem": 0,
+      "z_sygnalem_pct": 0.0
+    },
+    {
+      "sygnal": "kwota co najmniej 5 razy wyższa niż mediana konta",
+      "warunek": "kwota_do_mediany_konta >= 5",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "z_cecha": 160238,
+      "z_sygnalem": 10759,
+      "z_sygnalem_pct": 2.631
+    },
+    {
+      "sygnal": "kwota co najmniej 5 razy wyższa niż mediana konta",
+      "warunek": "kwota_do_mediany_konta >= 5",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "z_cecha": 489365,
+      "z_sygnalem": 29322,
+      "z_sygnalem_pct": 3.687
+    },
+    {
+      "sygnal": "kwota co najmniej 5 razy wyższa niż mediana konta",
+      "warunek": "kwota_do_mediany_konta >= 5",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "z_cecha": 32712,
+      "z_sygnalem": 1590,
+      "z_sygnalem_pct": 1.592
+    },
+    {
+      "sygnal": "nowe urządzenie konta",
+      "warunek": "nowe_urzadzenie_konta",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "z_cecha": 149805,
+      "z_sygnalem": 23741,
+      "z_sygnalem_pct": 5.806
+    },
+    {
+      "sygnal": "nowe urządzenie konta",
+      "warunek": "nowe_urzadzenie_konta",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "z_cecha": 489365,
+      "z_sygnalem": 28981,
+      "z_sygnalem_pct": 3.644
+    },
+    {
+      "sygnal": "nowe urządzenie konta",
+      "warunek": "nowe_urzadzenie_konta",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "z_cecha": 99890,
+      "z_sygnalem": 0,
+      "z_sygnalem_pct": 0.0
+    },
+    {
+      "sygnal": "zmiana adresu na paczkomat",
+      "warunek": "zmiana_adresu_na_paczkomat",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "z_cecha": 0,
+      "z_sygnalem": 0,
+      "z_sygnalem_pct": 0.0
+    },
+    {
+      "sygnal": "zmiana adresu na paczkomat",
+      "warunek": "zmiana_adresu_na_paczkomat",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "z_cecha": 478642,
+      "z_sygnalem": 12613,
+      "z_sygnalem_pct": 1.586
+    },
+    {
+      "sygnal": "zmiana adresu na paczkomat",
+      "warunek": "zmiana_adresu_na_paczkomat",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "z_cecha": 0,
+      "z_sygnalem": 0,
+      "z_sygnalem_pct": 0.0
+    },
+    {
+      "sygnal": "zwrot konta w 90 dniach",
+      "warunek": "zwroty_konta_90d >= 1",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "z_cecha": 0,
+      "z_sygnalem": 0,
+      "z_sygnalem_pct": 0.0
+    },
+    {
+      "sygnal": "zwrot konta w 90 dniach",
+      "warunek": "zwroty_konta_90d >= 1",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "z_cecha": 795222,
+      "z_sygnalem": 31619,
+      "z_sygnalem_pct": 3.976
+    },
+    {
+      "sygnal": "zwrot konta w 90 dniach",
+      "warunek": "zwroty_konta_90d >= 1",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "z_cecha": 99890,
+      "z_sygnalem": 6451,
+      "z_sygnalem_pct": 6.458
+    },
+    {
+      "sygnal": "polecenie członka bez weryfikacji",
+      "warunek": "polecenia_czlonka_bez_weryfikacji >= 1",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "z_cecha": 408918,
+      "z_sygnalem": 2755,
+      "z_sygnalem_pct": 0.674
+    },
+    {
+      "sygnal": "polecenie członka bez weryfikacji",
+      "warunek": "polecenia_czlonka_bez_weryfikacji >= 1",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "z_cecha": 440310,
+      "z_sygnalem": 2099,
+      "z_sygnalem_pct": 0.264
+    },
+    {
+      "sygnal": "polecenie członka bez weryfikacji",
+      "warunek": "polecenia_czlonka_bez_weryfikacji >= 1",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "z_cecha": 69038,
+      "z_sygnalem": 282,
+      "z_sygnalem_pct": 0.282
+    },
+    {
+      "sygnal": "wymiana punktów członka w 24 h",
+      "warunek": "wymiany_punktow_czlonka_24h >= 1",
+      "typ_zdarzenia": "punkty",
+      "zdarzenia": 408918,
+      "z_cecha": 408918,
+      "z_sygnalem": 623,
+      "z_sygnalem_pct": 0.152
+    },
+    {
+      "sygnal": "wymiana punktów członka w 24 h",
+      "warunek": "wymiany_punktow_czlonka_24h >= 1",
+      "typ_zdarzenia": "zamowienie",
+      "zdarzenia": 795222,
+      "z_cecha": 440310,
+      "z_sygnalem": 669,
+      "z_sygnalem_pct": 0.084
+    },
+    {
+      "sygnal": "wymiana punktów członka w 24 h",
+      "warunek": "wymiany_punktow_czlonka_24h >= 1",
+      "typ_zdarzenia": "zwrot",
+      "zdarzenia": 99890,
+      "z_cecha": 69038,
+      "z_sygnalem": 120,
+      "z_sygnalem_pct": 0.12
+    }
+  ],
+  "kategorie": {
+    "rodzaj_zdarzenia": [
+      {
+        "typ_zdarzenia": "punkty",
+        "rodzaj_zdarzenia": "opinia",
+        "zdarzenia": 101077,
+        "kwota_min": 10.0,
+        "kwota_mediana": 10.0,
+        "kwota_max": 10.0
+      },
+      {
+        "typ_zdarzenia": "punkty",
+        "rodzaj_zdarzenia": "polecenie",
+        "zdarzenia": 54661,
+        "kwota_min": 50.0,
+        "kwota_mediana": 50.0,
+        "kwota_max": 50.0
+      },
+      {
+        "typ_zdarzenia": "punkty",
+        "rodzaj_zdarzenia": "wymiana",
+        "zdarzenia": 253180,
+        "kwota_min": 1.5,
+        "kwota_mediana": 33.0,
+        "kwota_max": 1399.0
+      },
+      {
+        "typ_zdarzenia": "zamowienie",
+        "rodzaj_zdarzenia": "zamowienie",
+        "zdarzenia": 795222,
+        "kwota_min": 5.97,
+        "kwota_mediana": 174.27,
+        "kwota_max": 33039.6
+      },
+      {
+        "typ_zdarzenia": "zwrot",
+        "rodzaj_zdarzenia": "zwrot",
+        "zdarzenia": 99890,
+        "kwota_min": 3.68,
+        "kwota_mediana": 161.47,
+        "kwota_max": 20923.44
+      }
+    ],
+    "metoda_platnosci": [
+      {
+        "metoda_platnosci": "blik",
+        "zdarzenia": 289551
+      },
+      {
+        "metoda_platnosci": "karta",
+        "zdarzenia": 243740
+      },
+      {
+        "metoda_platnosci": "pobranie",
+        "zdarzenia": 51299
+      },
+      {
+        "metoda_platnosci": "przelew",
+        "zdarzenia": 199932
+      },
+      {
+        "metoda_platnosci": "raty",
+        "zdarzenia": 10700
+      }
+    ],
+    "od_do": [
+      "2024-01-01 00:10:04",
+      "2026-09-30 23:59:48"
+    ]
+  },
+  "s2_obciecie": [
+    {
+      "chwila": "2024-03-15 18:00:00",
+      "w_kopii": 69100,
+      "w_tabeli": 69100,
+      "sparowane": 69100,
+      "roznice": {},
+      "w_ostatnich_24h": 1175
+    },
+    {
+      "chwila": "2025-05-15 12:00:00",
+      "w_kopii": 540375,
+      "w_tabeli": 540375,
+      "sparowane": 540375,
+      "roznice": {},
+      "w_ostatnich_24h": 1649
+    },
+    {
+      "chwila": "2026-01-01 00:00:00",
+      "w_kopii": 872936,
+      "w_tabeli": 872936,
+      "sparowane": 872936,
+      "roznice": {},
+      "w_ostatnich_24h": 1019
+    },
+    {
+      "chwila": "2026-09-30 12:00:00",
+      "w_kopii": 1302736,
+      "w_tabeli": 1302736,
+      "sparowane": 1302736,
+      "roznice": {},
+      "w_ostatnich_24h": 1541
+    }
+  ],
+  "s3a_bez_decyzji": {
+    "proby_59_zamienione_na_ok": 5634,
+    "w_kopii": 1304030,
+    "w_tabeli": 1304030,
+    "sparowane": 1304030,
+    "roznice": {}
+  },
+  "sprawdziany": [
+    {
+      "id": "S1",
+      "werdykt": "nie obalił",
+      "wynik": "1304030 wierszy, 1304030 kluczy, 1304030 zdarzeń; naruszenia: 0"
+    },
+    {
+      "id": "S2",
+      "werdykt": "nie obalił",
+      "wynik": "różne wartości: 2024-03-15 18:00:00: 0, 2025-05-15 12:00:00: 0, 2026-01-01 00:00:00: 0, 2026-09-30 12:00:00: 0"
+    },
+    {
+      "id": "S3",
+      "werdykt": "nie obalił",
+      "wynik": "różne wartości: 0 na 1304030 zdarzeń; użycia nazw: 0"
+    },
+    {
+      "id": "S4",
+      "werdykt": "nie obalił",
+      "wynik": "różne wartości: 0 na 4000 zdarzeń"
+    },
+    {
+      "id": "S5 R01",
+      "werdykt": "nie obalił",
+      "wynik": "czułość 1.0, precyzja 0.9985"
+    },
+    {
+      "id": "S5 R05",
+      "werdykt": "nie obalił",
+      "wynik": "czułość 1.0, precyzja 1.0"
+    },
+    {
+      "id": "S5 R06",
+      "werdykt": "nie obalił",
+      "wynik": "czułość 1.0, precyzja 0.9977"
+    },
+    {
+      "id": "S5 R12",
+      "werdykt": "nie obalił",
+      "wynik": "czułość 1.0, precyzja 1.0"
+    },
+    {
+      "id": "S6",
+      "werdykt": "obalił",
+      "wynik": "zdarzenia z innym wierszem w tej samej godzinie: 20"
+    },
+    {
+      "id": "S6b",
+      "werdykt": "nie obalił",
+      "wynik": "pary: 21; inne niż próba za samo zamówienie: 0; próby za samo zamówienie nie wcześniej niż zamówienie: 0"
+    },
+    {
+      "id": "S7 zamowienie",
+      "werdykt": "obalił",
+      "wynik": "bez historii: 2024-01 56.19%, 2025-01 40.84% (różnica 15.35 pp)"
+    },
+    {
+      "id": "S7 punkty",
+      "werdykt": "obalił",
+      "wynik": "bez historii: 2024-01 97.27%, 2025-01 55.8% (różnica 41.47 pp)"
+    }
+  ]
+}

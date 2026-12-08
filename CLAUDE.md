@@ -59,6 +59,9 @@ api/
         current.yaml           aktywna wersja (`version: vN`; `null`, póki żadnej nie ma)
         aktywny.py             (segmentacja) model aktywnej wersji z artefaktów (bez uczenia) i opisy segmentów
                                z zatwierdzonych kart, przez kontrakt base.py
+        cechy/                 (fraud_model) zapytania SQL cech zdarzeń ryzyka tylko z danych sprzed zdarzenia,
+                               katalog.yaml (jedno zdanie na cechę) i zapis.py, który zapisuje tabelę cechy_zdarzen
+                               (`PYTHONPATH=api poetry run python -m api.ai.fraud_model.cechy.zapis`)
     data_platform/             budowa glazurex.duckdb z data/ (budowa_bazy.py), wspólne zapytania i kontrole danych
     adapters/                  połączenia ze światem: baza DuckDB (db/polaczenie.py), MLflow (mlflow/sledzenie.py),
                                LLM (llm/openai_json.py: OpenAI przez endpoint UE, klucz z .env), Mailo
@@ -82,7 +85,8 @@ evals/porownanie.md            porównanie wszystkich wersji wszystkich modeli (
 data/                          dane kursowe, tylko do odczytu (zasada 1)
 eksport/mailo/                 listy segmentów dla Mailo (segmenty_RRRR-MM.csv); lokalnie, poza gitem
 glazurex.duckdb                tabela na każdy Parquet z data/ (schematy main i zamkniete) i tabele pochodne (np. cechy,
-                               segmenty_historia); budowana lokalnie, poza gitem; budowa od zera usuwa tabele pochodne
+                               cechy_zdarzen, segmenty_historia); budowana lokalnie, poza gitem; budowa od zera usuwa
+                               tabele pochodne
 ```
 
 - Kontekst zależy od kontraktu `ai/<model>/base.py`, a nie od konkretnej wersji. Wersję wybiera `current.yaml`,

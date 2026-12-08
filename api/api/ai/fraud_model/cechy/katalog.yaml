@@ -1,0 +1,125 @@
+# Kolumny tabeli `cechy_zdarzen` w glazurex.duckdb (zapytania: *.sql obok, zapis: zapis.py).
+#
+# Wiersz to jedno zdarzenie z `ryzyko_zdarzenia` od 2024-01-01 (czas lokalny): zamówienie e-sklepu, zwrot e-sklepu albo
+# operacja punktowa Club. Każda cecha korzysta tylko z danych sprzed chwili zdarzenia (`czas_lokalny`, czyli
+# `data_czas_utc` przeliczone na Europe/Warsaw) i z pól samego zdarzenia znanych w chwili decyzji. Żadna nie czyta
+# decyzji o zdarzeniu: trafionych reguł, decyzji reguł i analityka, statusu zamówienia ani konta, etykiet. Próby
+# płatności z kodem 59 (tak bramka zapisuje blokadę reguł) nie liczą się jako odmowy banku.
+#
+# „Konto zdarzenia” to konto e-sklepu (`id_konta`) przy zamówieniu i zwrocie, a członek Club (`id_czlonka`) przy
+# operacji punktowej: punkty należą do członka, a `id_konta` przy operacji punktowej to dzisiejsze konto e-sklepu
+# członka (stan na eksport, części operacji wskazuje konto założone później). Historia konta e-sklepu sięga
+# 2023-01-01 (zamówienia i zwroty), historia członka 2024-01-01 (operacje punktowe bez korekt).
+# Okna („w ciągu 24 h przed zdarzeniem”) to przedziały [chwila − okno, chwila) w czasie lokalnym.
+#
+# grupa:
+#   klucz           identyfikator i chwila zdarzenia
+#   zdarzenie       pole samego zdarzenia znane w chwili decyzji
+#   predkosc        ile czegoś było na urządzeniu albo koncie w krótkim oknie przed zdarzeniem
+#   historia_konta  czym zdarzenie odstaje od wcześniejszej historii konta
+#   typ             cecha ważna dla jednego typu nadużycia (zwroty, polecenia, wymiany punktów)
+# pusta_gdy: kiedy wartość jest pusta (NULL), czyli kiedy cecha nie ma sensu; poza tym wartość jest zawsze.
+# plik: zapytanie, które liczy kolumnę.
+#
+# Opis każdej kolumny to jedno zdanie. zapis.py czyta ten plik: kolejność kolumn tabeli i komentarze w bazie biorą się
+# stąd.
+
+tabela: cechy_zdarzen
+
+kolumny:
+  id_zdarzenia:
+    grupa: klucz
+    plik: zdarzenia.sql
+    opis: Numer zdarzenia z `ryzyko_zdarzenia`.
+  czas_lokalny:
+    grupa: klucz
+    plik: zdarzenia.sql
+    opis: Chwila zdarzenia w czasie lokalnym Europe/Warsaw, przeliczona z `data_czas_utc`; każda cecha liczy tylko dane sprzed tej chwili.
+
+  typ_zdarzenia:
+    grupa: zdarzenie
+    plik: zdarzenia.sql
+    opis: Typ zdarzenia z `ryzyko_zdarzenia`, czyli zamówienie e-sklepu (`zamowienie`), zwrot e-sklepu (`zwrot`) albo operacja punktowa Club (`punkty`).
+  rodzaj_zdarzenia:
+    grupa: zdarzenie
+    plik: zdarzenia.sql
+    opis: Typ zdarzenia z operacją punktową rozbitą według `club_punkty_operacje.typ` na wymianę, polecenie i opinię, bo te trzy operacje mają zupełnie inne kwoty.
+  kwota_pln:
+    grupa: zdarzenie
+    plik: zdarzenia.sql
+    opis: Kwota zdarzenia w złotych, czyli wartość brutto zamówienia albo zwrotu, a przy operacji punktowej wartość punktów po 0,05 zł za punkt.
+  metoda_platnosci:
+    grupa: zdarzenie
+    plik: zdarzenia.sql
+    pusta_gdy: zdarzenie nie jest zamówieniem
+    opis: Metoda płatności zamówienia (karta, blik, przelew, raty, pobranie).
+  godzina_lokalna:
+    grupa: zdarzenie
+    plik: cechy_zdarzen.sql
+    opis: Godzina zdarzenia w czasie lokalnym, od 0 do 23.
+
+  zamowienia_urzadzenia_1h:
+    grupa: predkosc
+    plik: predkosc.sql
+    pusta_gdy: zdarzenie nie ma urządzenia
+    opis: Ile zamówień złożono z tego samego urządzenia w ciągu godziny przed zdarzeniem, bez samego zdarzenia.
+  zamowienia_urzadzenia_24h:
+    grupa: predkosc
+    plik: predkosc.sql
+    pusta_gdy: zdarzenie nie ma urządzenia
+    opis: Ile zamówień złożono z tego samego urządzenia w ciągu 24 h przed zdarzeniem, bez samego zdarzenia.
+  konta_urzadzenia_7d:
+    grupa: predkosc
+    plik: predkosc.sql
+    pusta_gdy: zdarzenie nie ma urządzenia
+    opis: Ile różnych kont e-sklepu złożyło z tego urządzenia zamówienie albo zwrot w ciągu 7 dni przed zdarzeniem, licząc też konto samego zdarzenia, jeśli to zamówienie albo zwrot.
+  karty_konta_24h:
+    grupa: predkosc
+    plik: predkosc.sql
+    pusta_gdy: zdarzenie jest operacją punktową
+    opis: Ile różnych kart płatniczych pojawiło się w próbach płatności za zamówienia konta e-sklepu w ciągu 24 h przed zdarzeniem, z próbami za samo zamówienie i z próbami zablokowanymi, bo kartę podaje klient, a nie reguły.
+  odmowy_urzadzenia_60min:
+    grupa: predkosc
+    plik: predkosc.sql
+    pusta_gdy: zdarzenie nie ma urządzenia
+    opis: Ile prób płatności za zamówienia z tego urządzenia bank odrzucił w ciągu 60 minut przed zdarzeniem, z próbami za samo zamówienie, ale bez kodu 59, którym bramka zapisuje blokadę reguł.
+
+  wiek_konta_dni:
+    grupa: historia_konta
+    plik: historia_konta.sql
+    opis: Ile dni minęło od założenia konta zdarzenia (konta e-sklepu albo rejestracji w Club) do dnia zdarzenia, a gdy kartoteka podaje datę późniejszą niż pierwsza aktywność konta, to od dnia tej aktywności.
+  wczesniejsze_zdarzenia_konta:
+    grupa: historia_konta
+    plik: historia_konta.sql
+    opis: Ile aktywności miało konto zdarzenia przed tym zdarzeniem, czyli zamówień i zwrotów konta e-sklepu albo operacji punktowych członka Club.
+  kwota_do_mediany_konta:
+    grupa: historia_konta
+    plik: historia_konta.sql
+    pusta_gdy: konto nie ma wcześniejszych zdarzeń tego samego rodzaju
+    opis: Kwota zdarzenia podzielona przez medianę kwot wcześniejszych zdarzeń tego samego rodzaju na koncie zdarzenia (1 to kwota typowa dla konta, 5 to pięć razy więcej niż zwykle).
+  nowe_urzadzenie_konta:
+    grupa: historia_konta
+    plik: historia_konta.sql
+    pusta_gdy: zdarzenie nie ma urządzenia albo konto nie ma wcześniejszej aktywności
+    opis: Czy konto zdarzenia ma wcześniejszą aktywność, ale żadnej z tego urządzenia.
+  zmiana_adresu_na_paczkomat:
+    grupa: historia_konta
+    plik: historia_konta.sql
+    pusta_gdy: zdarzenie nie jest zamówieniem albo konto nie ma wcześniejszych zamówień z adresem dostawy
+    opis: Czy zamówienie idzie do paczkomatu, do którego konto wcześniej nie wysyłało, choć miało już wcześniejsze dostawy.
+
+  zwroty_konta_90d:
+    grupa: typ
+    plik: typ.sql
+    pusta_gdy: zdarzenie jest operacją punktową
+    opis: Ile zwrotów zgłosiło konto e-sklepu w ciągu 90 dni przed zdarzeniem.
+  polecenia_czlonka_bez_weryfikacji:
+    grupa: typ
+    plik: typ.sql
+    pusta_gdy: zdarzenie nie ma członka Club
+    opis: Ile poleceń członka Club złożonych co najmniej 46 dni przed zdarzeniem nie miało do chwili zdarzenia zamówienia weryfikującego, choć w 2025 roku weryfikacja przychodziła najpóźniej po 45,63 dnia.
+  wymiany_punktow_czlonka_24h:
+    grupa: typ
+    plik: typ.sql
+    pusta_gdy: zdarzenie nie ma członka Club
+    opis: Ile wymian punktów zrobił członek Club w ciągu 24 h przed zdarzeniem.
