@@ -1,0 +1,169 @@
+{
+  "wersja": "v3_lgbm_przeciek_sasiedzi",
+  "dzien_wdrozenia_T": "2026-01-01",
+  "okres_uczenia": {
+    "od": "2024-01-01",
+    "do_wylacznie": "2025-07-01"
+  },
+  "okres_kalibracji": {
+    "od": "2025-07-01",
+    "do_wylacznie": "2025-10-01"
+  },
+  "embargo": {
+    "od": "2025-10-01",
+    "do_wylacznie": "2026-01-01"
+  },
+  "etykiety": "data_etykiety < 2026-01-01",
+  "ziarno": 0,
+  "parametry_lgbm": {
+    "n_estimators": 400,
+    "learning_rate": 0.03,
+    "num_leaves": 15,
+    "min_child_samples": 50,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "deterministic": true,
+    "force_row_wise": true,
+    "n_jobs": 4,
+    "verbose": -1
+  },
+  "uczciwe_na_naduzycie_w_probkowaniu": 20,
+  "cechy_liczbowe": [
+    "kwota_pln",
+    "godzina_lokalna",
+    "zamowienia_urzadzenia_1h",
+    "zamowienia_urzadzenia_24h",
+    "konta_urzadzenia_7d",
+    "karty_konta_24h",
+    "odmowy_urzadzenia_60min",
+    "wiek_konta_dni",
+    "wczesniejsze_zdarzenia_konta",
+    "kwota_do_mediany_konta",
+    "nowe_urzadzenie_konta",
+    "zmiana_adresu_na_paczkomat",
+    "zwroty_konta_90d",
+    "polecenia_czlonka_bez_weryfikacji",
+    "wymiany_punktow_czlonka_24h",
+    "konta_urzadzenia_30d",
+    "konta_karty_30d",
+    "wezly_komponentu",
+    "konta_komponentu",
+    "polecenia_w_komponencie",
+    "wiek_najmlodszego_konta_dni",
+    "sasiedzi_30d",
+    "sasiedzi_z_etykieta_eksport"
+  ],
+  "cechy_kategorialne": {
+    "typ_zdarzenia": [
+      "zamowienie",
+      "zwrot",
+      "punkty"
+    ],
+    "rodzaj_zdarzenia": [
+      "zamowienie",
+      "zwrot",
+      "wymiana",
+      "polecenie",
+      "opinia"
+    ],
+    "metoda_platnosci": [
+      "karta",
+      "blik",
+      "przelew",
+      "raty",
+      "pobranie"
+    ]
+  },
+  "wybor_wariantu": {
+    "regula": "więcej złapanych w top 100 dziennie na kalibracji; różnica < 2 → recall ważony",
+    "wybrany": "probkowanie",
+    "odrzucony": "wagi_klas",
+    "miary_kalibracji": {
+      "wagi_klas": {
+        "dni": 92,
+        "zdarzenia": 132696,
+        "naduzycia": 233,
+        "wartosc_naduzyc_pln": 404535.02,
+        "wybrane": 9200,
+        "wybrane_na_dzien": 100.0,
+        "blokady": 0,
+        "zlapane": 178.0,
+        "zlapana_wartosc_pln": 379427.14,
+        "recall": 0.7639,
+        "precyzja": 0.01935,
+        "recall_wartosc": 0.9379,
+        "uczciwe_blokady": 0
+      },
+      "probkowanie": {
+        "dni": 92,
+        "zdarzenia": 132696,
+        "naduzycia": 233,
+        "wartosc_naduzyc_pln": 404535.02,
+        "wybrane": 9200,
+        "wybrane_na_dzien": 100.0,
+        "blokady": 0,
+        "zlapane": 184.0,
+        "zlapana_wartosc_pln": 388761.63,
+        "recall": 0.7897,
+        "precyzja": 0.02,
+        "recall_wartosc": 0.961,
+        "uczciwe_blokady": 0
+      }
+    }
+  },
+  "warianty": {
+    "probkowanie": {
+      "plik": "model.joblib",
+      "uczenie": {
+        "zdarzenia": 618369,
+        "naduzycia": 1110,
+        "uczciwe": 617259,
+        "wiersze_uczace": 23310,
+        "uczciwe_w_uczeniu": 22200,
+        "scale_pos_weight": null
+      },
+      "kalibracja": {
+        "zdarzenia": 132696,
+        "naduzycia": 233,
+        "a": 1.0281295393856476,
+        "b": -3.3490648974030717
+      }
+    },
+    "wagi_klas": {
+      "plik": "wariant_odrzucony.joblib",
+      "uczenie": {
+        "zdarzenia": 618369,
+        "naduzycia": 1110,
+        "uczciwe": 617259,
+        "wiersze_uczace": 618369,
+        "uczciwe_w_uczeniu": 617259,
+        "scale_pos_weight": 556.0891891891891
+      },
+      "kalibracja": {
+        "zdarzenia": 132696,
+        "naduzycia": 233,
+        "a": 0.28819429643799266,
+        "b": -5.223353176435733
+      }
+    }
+  },
+  "biblioteki": {
+    "lightgbm": "4.7.0",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "networkx": "3.7"
+  },
+  "pliki": {
+    "model.joblib": {
+      "bajty": 288448,
+      "sha256": "51c6fd5c186db43a383a0139707fa263c593f8931fd51a87f5e5502d29b595bb"
+    },
+    "wariant_odrzucony.joblib": {
+      "bajty": 299591,
+      "sha256": "ad06e044f9ca7551217c40d37d57cfd9c0d039762a9e7f8972996bb4fd04bc52"
+    }
+  }
+}

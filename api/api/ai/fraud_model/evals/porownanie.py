@@ -61,7 +61,20 @@ OKRES = "Q1 2026 (2026-01-01 – 2026-03-31, czas lokalny)"
 
 # Katalog wersji -> moduł. Moduł ładujemy dopiero przy ocenie (`modul_wersji`), bo PyTorch (v2_ae) i LightGBM (v3)
 # nie mogą liczyć w jednym procesie (opis w `ai/fraud_model/__init__.py`).
-WERSJE = {w: f"api.ai.fraud_model.versions.{w}.model" for w in ("v0_reguly", "v2_if", "v2_ae", "v2_hybryda", "v3_lgbm")}
+# Wersje `*_przeciek_*` są celowo błędne (docs/c2_przecieki.md): liczymy je tylko do porównania, nie wdrażamy.
+WERSJE = {
+    w: f"api.ai.fraud_model.versions.{w}.model"
+    for w in (
+        "v0_reguly",
+        "v2_if",
+        "v2_ae",
+        "v2_hybryda",
+        "v3_lgbm",
+        "v3_lgbm_graf",
+        "v3_lgbm_przeciek_sasiedzi",
+        "v3_lgbm_przeciek_status",
+    )
+}
 
 
 def modul_wersji(wersja: str):
@@ -219,7 +232,8 @@ def tabela_porownania(wyniki: dict) -> str:
         "# Porównanie wersji Nadużyć",
         "",
         "Plik generuje `api/api/ai/fraud_model/evals/porownanie.py` (nie edytuj ręcznie). "
-        "Raporty: `docs/c2_reguly.md` (v0, v1), `docs/c2_anomalie.md` (v2), `docs/c2_lgbm.md` (v3).",
+        "Raporty: `docs/c2_reguly.md` (v0, v1), `docs/c2_anomalie.md` (v2), `docs/c2_lgbm.md` (v3), "
+        "`docs/c2_przecieki.md` (v3 z grafem i wersje z przeciekiem: nie wdrażać).",
         "Wiersze w `evals/porownanie.md` w katalogu głównym repozytorium to oficjalna historia wersji (zasada 4), a",
         "każda wersja ma przebieg o nazwie swojego katalogu w eksperymencie MLflow `fraud` (`zapis_mlflow.py`).",
         "",

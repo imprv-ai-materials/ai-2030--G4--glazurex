@@ -300,12 +300,70 @@ def zapis_v3_lgbm() -> Zapis:
     )
 
 
+NAZWY_RODZINY_V3 = {
+    "v3_lgbm_graf": "Nadużycia v3, LightGBM z cechami grafu",
+    "v3_lgbm_przeciek_sasiedzi": "Nadużycia v3, przeciek (a): sąsiedzi z etykietą z eksportu (PRZECIEK - nie wdrażać)",
+    "v3_lgbm_przeciek_status": "Nadużycia v3, przeciek (b): status zamówienia z eksportu (PRZECIEK - nie wdrażać)",
+}
+
+
+def _zapis_v3_rodzina(wersja: str) -> Zapis:
+    """v3 z cechami grafu i dwie wersje z celowym przeciekiem (docs/c2_przecieki.md).
+
+    Wersje z przeciekiem dostają tag `przeciek = nie wdrażać` i metrykę `przeciek/bez_przecieku_zlapane`: tyle łapie ten
+    sam model z wejściem, jakie miałby w chwili decyzji.
+    """
+    parametry, metryki, tagi = _top100(wersja)
+    wyniki = _czytaj(KATALOG / "wyniki_c2_przecieki.json")
+    katalog = KATALOG_MODELU / "versions" / wersja
+    artefakty = _czytaj(katalog / "artefakty.json")
+    wybrany = artefakty["wybor_wariantu"]["wybrany"]
+    parametry.update(
+        {
+            "dzien_wdrozenia_T": artefakty["dzien_wdrozenia_T"],
+            "okres_uczenia": f"{artefakty['okres_uczenia']['od']} - {artefakty['okres_uczenia']['do_wylacznie']}",
+            "okres_kalibracji": f"{artefakty['okres_kalibracji']['od']} - "
+            f"{artefakty['okres_kalibracji']['do_wylacznie']}",
+            "wariant": wybrany,
+            "cechy_liczbowe": ",".join(artefakty["cechy_liczbowe"]),
+            "cechy_kategorialne": ",".join(artefakty["cechy_kategorialne"]),
+            "platt_a": artefakty["warianty"][wybrany]["kalibracja"]["a"],
+            "platt_b": artefakty["warianty"][wybrany]["kalibracja"]["b"],
+            **{f"lgbm_{k}": v for k, v in artefakty["parametry_lgbm"].items()},
+            **{f"biblioteka_{b}": v for b, v in artefakty["biblioteki"].items()},
+        }
+    )
+    for wariant, m in artefakty["wybor_wariantu"]["miary_kalibracji"].items():
+        metryki[f"kalibracja/{wariant}/zlapane"] = m["zlapane"]
+    for rodzaj, r in wyniki["q1_wedlug_rodzaju"][wersja].items():
+        metryki[f"rodzaj/{rodzaj}/zlapane"] = r["zlapane"]
+    if wersja == "v3_lgbm_graf":
+        metryki["q1/wariant_odrzucony_zlapane"] = wyniki["q1"]["v3_lgbm_graf_odrzucony"]["zlapane"]
+        tagi.update({f"sprawdzian/{s['id']}": s["werdykt"] for s in wyniki["sprawdziany"] if s["id"].startswith("P")})
+    else:
+        metryki["przeciek/bez_przecieku_zlapane"] = wyniki["q1"][f"{wersja}_bez_przecieku"]["zlapane"]
+        tagi["przeciek"] = "nie wdrażać"
+        tagi.update({f"sprawdzian/{s['id']}": s["werdykt"] for s in wyniki["sprawdziany"] if s["id"].startswith("Z")})
+    return Zapis(
+        nazwa_w_porownaniu=NAZWY_RODZINY_V3[wersja],
+        opis=f"{NAZWY_RODZINY_V3[wersja]}: symulacja wdrożenia 2026-01-01 jak v3_lgbm; top 100 dziennie w Q1 2026. "
+        "Raport: docs/c2_przecieki.md; porównanie: api/api/ai/fraud_model/evals/porownanie.md.",
+        parametry=parametry,
+        metryki=metryki,
+        tagi=tagi,
+        pliki=[WYNIKI_POROWNANIA, KATALOG / "wyniki_c2_przecieki.json"],
+        raport="docs/c2_przecieki.md",
+        model=[katalog / "artefakty.json", *(katalog / "artefakty" / plik for plik in artefakty["pliki"])],
+    )
+
+
 WERSJE = {
     "v0_reguly": zapis_v0_reguly,
     "v2_if": zapis_v2_if,
     "v2_ae": zapis_v2_ae,
     "v2_hybryda": zapis_v2_hybryda,
     "v3_lgbm": zapis_v3_lgbm,
+    **{w: (lambda w=w: _zapis_v3_rodzina(w)) for w in NAZWY_RODZINY_V3},
 }
 
 

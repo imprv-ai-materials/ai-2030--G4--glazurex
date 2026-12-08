@@ -192,7 +192,8 @@ z uzasadnieniem.
   zdarzenia, więc jako cecha do przewidywania przeszłości przemycają przyszłość. Spory z ostatnich dni mają
   `wynik = w_toku`, bez daty rozstrzygnięcia i bez noty. Zamówienia z ostatniego miesiąca przed eksportem mają status
   `wstrzymane` i mniej zwrotów, bo jeszcze trwały. Konta dziś usunięte albo zablokowane mają zrealizowane zamówienia
-  z czasu, gdy były aktywne.
+  z czasu, gdy były aktywne. Status `chargeback` ma każde nadużycie kartowe i żadne inne zamówienie, więc jako cecha
+  daje fikcyjny zysk (docs/c2_przecieki.md; wersje `versions/*_przeciek_*` są tylko do porównania, nie wdrażać).
 - **Etykiety nadużyć są niepełne i wybiórcze.** `ryzyko_etykiety` ma tylko etykiety, które dotarły do dnia eksportu,
   więc brak etykiety nie znaczy, że zdarzenie było uczciwe, zwłaszcza w ostatnich tygodniach. `decyzja_analityka` to
   także etykieta, ale analitycy przeglądają tylko zdarzenia z `decyzja_regul = 'kolejka'`. Zdarzeń zablokowanych
