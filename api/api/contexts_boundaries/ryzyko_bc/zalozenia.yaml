@@ -1,0 +1,17 @@
+# Wartości od właścicieli kontekstu ryzyko_bc (CLAUDE.md, zasada 2). Każda ma podane, kto ją dał i kiedy.
+# Tych wartości nie wymyślamy: gdy brakuje potrzebnej, pytamy właściciela, a w raporcie piszemy, że jej nie ma.
+
+koszty:
+  # Używa: api/api/ai/fraud_model/evals/c2_blokady.py (raport docs/c2_reguly.md, część „Uczciwe blokady”).
+  koszt_uczciwej_blokady_pln:
+    wartosc: 506
+    opis: >-
+      Koszt K jednej uczciwej blokady: reguła z akcją `blokada` zatrzymała zdarzenie, które nie ma etykiety nadużycia
+      w ryzyko_etykiety. Liczony za każdą taką blokadę, bez względu na wartość zamówienia.
+    podal: Joanna Pietrzak (właścicielka wartości K); przekazane w poleceniu analizy uczciwych blokad
+    data: 2026-12-08
+    uwagi: >-
+      Nie wiemy, z czego się składa (utracona sprzedaż, obsługa klienta, utrata klienta) ani czy dotyczy także blokady,
+      po której zamówienie i tak zrealizowano (pytanie do Joanny Pietrzak w docs/c2_reguly.md).
+  # Brakuje (pytanie W4 w docs/c2_reguly.md): koszt przeoczonego nadużycia ponad jego kwotę, minuty pracy analityka
+  # na jeden przegląd i ich koszt. Bez nich nie liczymy kosztu reguł z akcją `kolejka`.
