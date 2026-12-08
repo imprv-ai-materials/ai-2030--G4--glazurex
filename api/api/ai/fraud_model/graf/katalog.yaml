@@ -1,0 +1,36 @@
+# Kolumny tabeli `cechy_grafu` w glazurex.duckdb (graf: budowa.py, zapytania: *.sql obok, zapis: zapis.py).
+#
+# Wiersz to jedno zdarzenie z `ryzyko_zdarzenia` (czas lokalny Europe/Warsaw). Graf łączy konta z obiektami, których
+# używały: urządzeniami, kartami, telefonami, adresami i paczkomatami (uzycia.sql). Każda cecha widzi tylko krawędzie,
+# których ostatnie użycie było w ciągu 30 dni przed zdarzeniem (paczkomat: 7 dni), oraz użycia samego zdarzenia.
+# „Konto” to konto e-sklepu, a przy operacji punktowej członka bez konta e-sklepu (albo z kontem założonym później)
+# sam członek Club (zdarzenia.sql). Żadna cecha nie czyta decyzji o zdarzeniu; etykiety sąsiadów liczą się tylko
+# z `data_etykiety` wcześniejszą niż dzień zdarzenia.
+#
+# pusta_gdy: kiedy wartość jest pusta (NULL); poza tym wartość jest zawsze.
+
+tabela: cechy_grafu
+
+kolumny:
+  id_zdarzenia:
+    opis: Numer zdarzenia z `ryzyko_zdarzenia`.
+  konto:
+    opis: Konto grafu, do którego należy zdarzenie (konto e-sklepu `K…` albo członek Club `C…`).
+  konta_urzadzenia_30d:
+    pusta_gdy: zdarzenie nie ma urządzenia
+    opis: Ile różnych kont użyło urządzenia zdarzenia w ciągu 30 dni przed zdarzeniem, licząc konto samego zdarzenia.
+  konta_karty_30d:
+    pusta_gdy: zdarzenie nie jest zamówieniem opłaconym kartą
+    opis: Ile różnych kont próbowało płacić kartą zdarzenia w ciągu 30 dni przed zdarzeniem, z próbą za samo zamówienie.
+  wezly_komponentu:
+    opis: Ile węzłów (kont i obiektów) ma składowa spójności grafu z kontem zdarzenia.
+  konta_komponentu:
+    opis: Ile kont ma składowa spójności grafu z kontem zdarzenia, licząc samo konto zdarzenia.
+  polecenia_w_komponencie:
+    opis: Ile poleceń Club z 30 dni przed zdarzeniem (z poleceniem samego zdarzenia) ma polecającego i polecanego w tej samej składowej co konto zdarzenia.
+  wiek_najmlodszego_konta_dni:
+    opis: Ile dni minęło od założenia najmłodszego konta w składowej z kontem zdarzenia do dnia zdarzenia.
+  sasiedzi_30d:
+    opis: Ile innych kont użyło w ciągu 30 dni przed zdarzeniem choć jednego urządzenia, karty, telefonu, adresu albo paczkomatu, którego używało konto zdarzenia.
+  sasiedzi_z_etykieta:
+    opis: Ilu z tych sąsiadów ma etykietę nadużycia z `data_etykiety` wcześniejszą niż dzień zdarzenia.

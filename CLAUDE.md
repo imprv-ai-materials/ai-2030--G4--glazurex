@@ -65,6 +65,10 @@ api/
         anomalie_typow.py      (fraud_model) wspólna część Nadużyć v2 (versions/v2_if, v2_ae): macierz cech każdego
                                typu zdarzenia, osobny detektor na typ, priorytet = percentyl wśród zdarzeń uczących;
                                należy do v2, więc inna macierz to nowa wersja z własnym modułem
+        graf/                  (fraud_model) graf powiązań kont z urządzeniami, kartami, telefonami i adresami
+                               (NetworkX; krawędzie z 30 dni przed zdarzeniem, paczkomat 7 dni), katalog.yaml i zapis.py,
+                               który zapisuje tabelę cechy_grafu (`PYTHONPATH=api poetry run python -m
+                               api.ai.fraud_model.graf.zapis`)
     data_platform/             budowa glazurex.duckdb z data/ (budowa_bazy.py), wspólne zapytania i kontrole danych
     adapters/                  połączenia ze światem: baza DuckDB (db/polaczenie.py), MLflow (mlflow/sledzenie.py),
                                LLM (llm/openai_json.py: OpenAI przez endpoint UE, klucz z .env), Mailo
@@ -88,7 +92,7 @@ evals/porownanie.md            porównanie wszystkich wersji wszystkich modeli (
 data/                          dane kursowe, tylko do odczytu (zasada 1)
 eksport/mailo/                 listy segmentów dla Mailo (segmenty_RRRR-MM.csv); lokalnie, poza gitem
 glazurex.duckdb                tabela na każdy Parquet z data/ (schematy main i zamkniete) i tabele pochodne (np. cechy,
-                               cechy_zdarzen, segmenty_historia); budowana lokalnie, poza gitem; budowa od zera usuwa
+                               cechy_zdarzen, cechy_grafu, segmenty_historia); budowana lokalnie, poza gitem; budowa od zera usuwa
                                tabele pochodne
 ```
 
