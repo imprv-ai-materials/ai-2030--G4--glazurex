@@ -1,0 +1,409 @@
+/* Kolory: neutralne tła i atrament oraz jeden akcent (niebieski) z referencyjnej palety wizualizacji danych.
+   Akcent przeszedł walidator palety w trybie jasnym (#2a78d6 na #fcfcfb) i ciemnym (#3987e5 na #1a1a19).
+   Kolory stanu (dobrze, źle) zawsze idą z ikoną i słowem, nigdy same. */
+:root {
+  color-scheme: light;
+  --tlo-strony: #f9f9f7;
+  --tlo-karty: #fcfcfb;
+  --atrament: #0b0b0b;
+  --atrament-2: #52514e;
+  --atrament-3: #6b6a65;
+  --linia: #e1e0d9;
+  --ramka: rgba(11, 11, 11, 0.1);
+  --akcent: #2a78d6;
+  --akcent-tekst: #1c5cab;
+  --akcent-tlo: #cde2fb;
+  --dobrze: #006300;
+  --dobrze-tlo: #e5f4e5;
+  --zle: #b32d2d;
+  --zle-tlo: #fbe9e9;
+  --neutralnie-tlo: #f0efec;
+  --info-tlo: #eef4fc;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --tlo-strony: #0d0d0d;
+    --tlo-karty: #1a1a19;
+    --atrament: #f0efec;
+    --atrament-2: #c3c2b7;
+    --atrament-3: #a3a29a;
+    --linia: #2c2c2a;
+    --ramka: rgba(255, 255, 255, 0.1);
+    --akcent: #3987e5;
+    --akcent-tekst: #86b6ef;
+    --akcent-tlo: #184f95;
+    --dobrze: #0ca30c;
+    --dobrze-tlo: #122612;
+    --zle: #e66767;
+    --zle-tlo: #2e1515;
+    --neutralnie-tlo: #2a2a28;
+    --info-tlo: #16212f;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--tlo-strony);
+  color: var(--atrament);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--akcent-tekst);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  margin: 0;
+}
+
+.pasek {
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid var(--linia);
+  background: var(--tlo-karty);
+}
+
+.marka {
+  font-weight: 700;
+  margin-right: 0.5rem;
+}
+
+.przypis {
+  color: var(--atrament-2);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.strona {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.naglowek-strony h1 {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.naglowek-strony p {
+  margin: 0.25rem 0;
+  color: var(--atrament-2);
+  max-width: 60rem;
+}
+
+.spis ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+}
+
+.spis a {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--ramka);
+  border-radius: 999px;
+  background: var(--tlo-karty);
+  color: var(--atrament);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.spis a:hover,
+.spis a:focus-visible {
+  border-color: var(--akcent);
+}
+
+.kod {
+  display: inline-block;
+  min-width: 2.25rem;
+  padding: 0 0.4rem;
+  border-radius: 6px;
+  background: var(--neutralnie-tlo);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.jak-czytac {
+  margin: 1rem 0 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--ramka);
+  border-radius: 12px;
+  background: var(--tlo-karty);
+}
+
+.jak-czytac summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.jak-czytac dl {
+  display: grid;
+  grid-template-columns: minmax(10rem, 14rem) 1fr;
+  gap: 0.5rem 1.25rem;
+  margin: 1rem 0 0;
+}
+
+.jak-czytac dt {
+  font-weight: 600;
+}
+
+.jak-czytac dd {
+  margin: 0;
+  color: var(--atrament-2);
+}
+
+.sekcja {
+  font-size: 1.35rem;
+  margin: 2.5rem 0 1rem;
+}
+
+.polityka {
+  margin: -0.5rem 0 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: var(--info-tlo);
+  max-width: 60rem;
+}
+
+.karta {
+  margin: 0 0 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--ramka);
+  border-radius: 14px;
+  background: var(--tlo-karty);
+  scroll-margin-top: 1rem;
+}
+
+.karta-naglowek {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 0.75rem;
+  align-items: center;
+}
+
+.karta-naglowek h2 {
+  font-size: 1.4rem;
+}
+
+.karta-naglowek .opis {
+  grid-column: 1 / -1;
+  margin: 0.25rem 0 0;
+  color: var(--atrament-2);
+}
+
+.kafelki {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.kafelek {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--linia);
+  border-radius: 10px;
+}
+
+.kafelek dt {
+  font-size: 0.875rem;
+  color: var(--atrament-2);
+}
+
+.kafelek dd {
+  margin: 0.15rem 0 0;
+}
+
+.wartosc {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.podpis {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--atrament-2);
+}
+
+.miernik {
+  display: block;
+  height: 8px;
+  margin: 0.4rem 0 0.1rem;
+  border-radius: 999px;
+  background: var(--akcent-tlo);
+  overflow: hidden;
+}
+
+.miernik-wypelnienie {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--akcent);
+}
+
+.karta h3 {
+  font-size: 1.05rem;
+  margin: 1.5rem 0 0.6rem;
+}
+
+.tabela-liczb {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+}
+
+.tabela-liczb th,
+.tabela-liczb td {
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid var(--linia);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabela-liczb thead th {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--atrament-2);
+}
+
+.tabela-liczb tbody th {
+  font-weight: 600;
+}
+
+.tabela-pusta td {
+  color: var(--atrament-3);
+}
+
+.lista p {
+  margin: 0.25rem 0 0.75rem;
+  max-width: 60rem;
+}
+
+.przycisk {
+  display: inline-block;
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  background: var(--akcent);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.przycisk:hover,
+.przycisk:focus-visible {
+  filter: brightness(0.92);
+}
+
+.przycisk:focus-visible,
+.spis a:focus-visible {
+  outline: 2px solid var(--akcent);
+  outline-offset: 2px;
+}
+
+.kampania {
+  margin-top: 1.5rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--linia);
+}
+
+.kampania-nazwa {
+  margin: 0 0 0.75rem;
+  color: var(--atrament-2);
+}
+
+.werdykt,
+.brak-wyniku {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  align-items: baseline;
+  margin: 0 0 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+}
+
+.werdykt-ikona {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: 1.5px solid currentColor;
+}
+
+.werdykt-wzrost {
+  background: var(--dobrze-tlo);
+}
+
+.werdykt-wzrost .werdykt-ikona,
+.werdykt-wzrost strong {
+  color: var(--dobrze);
+}
+
+.werdykt-spadek {
+  background: var(--zle-tlo);
+}
+
+.werdykt-spadek .werdykt-ikona,
+.werdykt-spadek strong {
+  color: var(--zle);
+}
+
+.werdykt-brak,
+.brak-wyniku {
+  background: var(--neutralnie-tlo);
+}
+
+.brak-wyniku {
+  background: var(--info-tlo);
+}
+
+.brak-wyniku .werdykt-ikona {
+  font-style: italic;
+  font-family: Georgia, serif;
+  color: var(--akcent-tekst);
+}
+
+.wypisy {
+  margin: 0.75rem 0 0;
+}
+
+.blad {
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  background: var(--zle-tlo);
+}
+
+.stopka {
+  margin-top: 3rem;
+}
+
+@media (max-width: 40rem) {
+  .jak-czytac dl {
+    grid-template-columns: 1fr;
+  }
+
+  .tabela-liczb {
+    display: block;
+    overflow-x: auto;
+  }
+}

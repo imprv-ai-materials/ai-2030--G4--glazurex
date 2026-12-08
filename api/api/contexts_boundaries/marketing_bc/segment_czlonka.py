@@ -17,7 +17,7 @@ przez zapis (DuckDB nie pozwala czytać, gdy inny proces pisze) dają `SegmentyN
 from dataclasses import dataclass
 from datetime import date, datetime
 from pathlib import Path
-from typing import Callable, Mapping
+from typing import Callable, Mapping, TypeVar
 
 import duckdb
 
@@ -27,6 +27,7 @@ from api.ai.segmentacja.base import SEGMENT_POZA, OpisSegmentu
 
 PRZYPISANY, SZUM, NIEAKTYWNY, KONTO_TECHNICZNE = "przypisany", "szum", "nieaktywny", "konto_techniczne"
 PONOW_PO_S = 60
+T = TypeVar("T")
 
 
 class NieznanyCzlonek(LookupError):
@@ -67,6 +68,24 @@ class ZrodloSegmentow:
         return segment_czlonka(id_czlonka, self.baza, self.opisy)
 
 
+def czytaj(baza: Path, odczyt: Callable[[duckdb.DuckDBPyConnection], T]) -> T:
+    """Odczyt z bazy tylko do odczytu; brak bazy i blokadę zapisu zamienia na `SegmentyNiedostepne`."""
+    try:
+        con = polacz(baza)
+    except FileNotFoundError as blad:
+        raise SegmentyNiedostepne("Brak bazy glazurex.duckdb, więc nie ma też segmentów.") from blad
+    except duckdb.Error as blad:
+        raise SegmentyNiedostepne(
+            "Baza jest zajęta zapisem (np. trwa przeliczenie segmentów). Spróbuj za chwilę.", ponow_po=PONOW_PO_S
+        ) from blad
+    try:
+        return odczyt(con)
+    except duckdb.Error as blad:
+        raise SegmentyNiedostepne("Nie udało się odczytać segmentów z bazy. Spróbuj za chwilę.", PONOW_PO_S) from blad
+    finally:
+        con.close()
+
+
 def _tabela_istnieje(con, tabela: str) -> bool:
     zapytanie = "SELECT count(*) FROM information_schema.tables WHERE table_name = $t"
     return bool(con.execute(zapytanie, {"t": tabela}).fetchone()[0])
@@ -94,20 +113,7 @@ def segment_czlonka(
     baza: Path = SCIEZKA_BAZY,
     opisy: Callable[[str], Mapping[int, OpisSegmentu]] = opisy_segmentow,
 ) -> SegmentCzlonka:
-    try:
-        con = polacz(baza)
-    except FileNotFoundError as blad:
-        raise SegmentyNiedostepne("Brak bazy glazurex.duckdb, więc nie ma też segmentów.") from blad
-    except duckdb.Error as blad:
-        raise SegmentyNiedostepne(
-            "Baza jest zajęta zapisem (np. trwa przeliczenie segmentów). Spróbuj za chwilę.", ponow_po=PONOW_PO_S
-        ) from blad
-    try:
-        dane = _odczytaj(con, id_czlonka)
-    except duckdb.Error as blad:
-        raise SegmentyNiedostepne("Nie udało się odczytać segmentów z bazy. Spróbuj za chwilę.", PONOW_PO_S) from blad
-    finally:
-        con.close()
+    dane = czytaj(baza, lambda con: _odczytaj(con, id_czlonka))
 
     t0, wiersz, status_w_club = dane["t0"], dane["wiersz"], dane["status_w_club"]
     if wiersz is None and status_w_club is None:

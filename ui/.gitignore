@@ -1,0 +1,7 @@
+# Zależności i wyniki budowania panelu (pnpm, Next.js, testy)
+node_modules/
+.next/
+coverage/
+*.tsbuildinfo
+# Next.js generuje ten plik sam; zgodnie z dokumentacją Next.js nie trzymamy go w gicie
+next-env.d.ts

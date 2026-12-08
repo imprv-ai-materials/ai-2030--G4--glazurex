@@ -34,6 +34,10 @@ polityka_wysylki:
   karty_zatwierdzila: Agnieszka Wróbel
   kto: prowadzący projekt (polecenie z 2026-12-08), decyzja Agnieszki Wróbel o kartach
   kiedy: 2026-12-08
+  dla_marketingu: >-
+    Segment, którego karta nie przeszła weryfikacji, nie ma zatwierdzonej nazwy ani opisu i dostaje tylko kampanie
+    ogólne. Członkowie spoza segmentów (szum) też dostają tylko kampanie ogólne.
+  dla_marketingu_kto: zespół danych, ta sama decyzja opisana prostym językiem na ekran kart segmentów (2026-12-08)
 
 przeliczenie_miesieczne:
   opis: >-
@@ -63,5 +67,18 @@ przeliczenie_miesieczne:
   alert_szum_max_pct:
     wartosc: 12
     opis: alert, gdy odsetek członków poza segmentami (szum, segment −1) jest wyższy
+    kto: prowadzący projekt (polecenie z 2026-12-08)
+    kiedy: 2026-12-08
+
+ekran_kart_segmentow:
+  opis: Ekran kart segmentów dla marketingu (ui/, dane z GET /segmenty w api/api/main.py).
+  okno_wyniku_kampanii_dni:
+    wartosc: 14
+    opis: ile dni po pierwszej wysyłce kampanii liczymy zakupy i marżę grupy z mailem i grupy kontrolnej
+    kto: prowadzący projekt (polecenie z 2026-12-08)
+    kiedy: 2026-12-08
+  przykladowi_klienci:
+    wartosc: 3
+    opis: ilu przykładowych (typowych) członków pokazuje karta segmentu
     kto: prowadzący projekt (polecenie z 2026-12-08)
     kiedy: 2026-12-08

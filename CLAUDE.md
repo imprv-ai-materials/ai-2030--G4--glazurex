@@ -44,6 +44,7 @@ api/
         przeliczenie_miesieczne.py  co miesiąc: cechy, segmenty aktywnym modelem, stabilność, grupa kontrolna,
                                lista dla Mailo; tabele segmenty_historia i segmenty_przeliczenia (uruchamia Inngest)
         segment_czlonka.py     segment jednego członka z ostatniego przeliczenia (dla GET /segment/{id_czlonka})
+        karty_segmentow.py     karty segmentów dla ekranu ui/ (GET /segmenty) i lista segmentu do Mailo (CSV)
       ryzyko_bc/               zamówienia, zwroty, operacje punktowe, kolejka → model ai/fraud_model
       jakosc_bc/               wady płytek, partie, MES, reklamacje           → model ai/wady_model
       doki_bc/                 operacje PZ/WZ, spory z przewoźnikami          → model ai/detektor_dok
@@ -70,7 +71,9 @@ api/
 edge/                          kod przy urządzeniach, poza API
   sortownia/                   stacja wizyjna na sortowni                     → model ai/wady_model
   dok/                         kamera nad dokiem                              → model ai/detektor_dok
-ui/                            ekrany (pnpm, `ui/package.json`); panel powstaje w projektach
+ui/                            panel Next.js dla marketingu (pnpm, `ui/package.json`, port 3100); dane tylko z API
+  app/segmenty/                ekran kart segmentów; app/lista/[kod]/ pobiera listę do Mailo przez API
+  components/  lib/  tests/    komponenty, typy odpowiedzi API i formatowanie po polsku, testy vitest
 dev/                           pipeline'y pypyr (install, format, lint, test, precommit, start_mlflow, start_api)
   mlflow/                      baza przebiegów i artefakty MLflow (`pypyr start_mlflow`); lokalnie, poza gitem
 docs/                          raporty (zasada 5)
@@ -228,5 +231,8 @@ z uzasadnieniem.
   http://localhost:8101/docs); panel Inngest z devcontainera: http://localhost:8688. SDK potrzebuje `INNGEST_DEV` (ustawia je `.devcontainer/compose.yaml`),
   bez niej szuka chmury Inngest i klucza podpisu. Przeliczenie segmentów ręcznie, bez Inngest:
   `PYTHONPATH=api poetry run python -m api.contexts_boundaries.marketing_bc.przeliczenie_miesieczne --miesiac RRRR-MM`.
+- Panel (`ui/`, Node ≥ 20.19, pnpm): `pnpm --dir ui install`, potem `pnpm --dir ui dev` (http://localhost:3100,
+  karty segmentów pod /segmenty) albo `build` i `start`; testy `pnpm --dir ui test`, typy `pnpm --dir ui typecheck`.
+  Panel bierze dane z API (`GLAZUREX_API_URL`, domyślnie http://127.0.0.1:8101), więc najpierw `pypyr start_api`.
 - Klucze API trzymasz tylko w `.env`, który jest w `.gitignore`.
 - Dane leżą w Git LFS. Jeśli Parquet to 3 linie tekstu zamiast danych, brakuje `git lfs pull`.
