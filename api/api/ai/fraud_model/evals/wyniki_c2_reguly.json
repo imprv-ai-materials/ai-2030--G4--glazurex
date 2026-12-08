@@ -1,0 +1,940 @@
+{
+ "punkt_odniesienia": {
+  "zbior_oceny": "ryzyko_zdarzenia, czas lokalny [2026-01-01, 2026-04-01), etykiety ryzyko_etykiety na 2026-09-30",
+  "zdarzenia": 127181,
+  "alerty": 10234,
+  "blokady": 564,
+  "kolejka": 9670,
+  "przejrzane": 8474,
+  "precyzja_alertow_pct": 0.449,
+  "naduzycia": 225,
+  "zatrzymane": 38,
+  "zatrzymane_pct": 16.9,
+  "kwota_naduzyc_pln": 323588.49,
+  "kwota_przeszla_pln": 231376.54
+ },
+ "sprawdziany": {
+  "R1": {
+   "niezgodne_decyzje": 0,
+   "nieznane_kody": 0,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "R2": {
+   "przejrzane_poza_kolejka": 0,
+   "niezgodne_przejrzane_decyzja": 0,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "R3": {
+   "etykiety": 855,
+   "po_183_dniach": 0,
+   "najdluzsze_opoznienie_dni": 164,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "R4": {
+   "alerty": 10234,
+   "precyzja_alertow_pct": 0.449,
+   "losowo_srednia_pct": 0.233,
+   "losowo_p975_pct": 0.322,
+   "losowo_max_pct": 0.352,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "R5": {
+   "prog_p": 0.0038461538461538464,
+   "nie_lepsze_niz_losowe": [
+    "R03",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "R13"
+   ],
+   "bez_trafien": [
+    "R11"
+   ],
+   "obalil": true,
+   "werdykt": "obalił"
+  },
+  "R6": {
+   "precyzja_q1_2026_pct": 0.449,
+   "poprzednie_min_pct": 0.547,
+   "poprzednie_max_pct": 0.638,
+   "obalil": true,
+   "werdykt": "obalił"
+  },
+  "R7": {
+   "odrzucone przez analityka": {
+    "zamowienia": 118,
+    "zrealizowane_zwrot_chargeback": 115,
+    "pct": 97.5,
+    "obalil": true,
+    "werdykt": "obalił"
+   },
+   "zablokowane przez reguły": {
+    "zamowienia": 564,
+    "zrealizowane_zwrot_chargeback": 152,
+    "pct": 27.0,
+    "obalil": true,
+    "werdykt": "obalił"
+   }
+  }
+ },
+ "7_test_regul": [
+  {
+   "kod": "R01",
+   "p_losowo": 0.0002266594,
+   "prog": 0.0038461538,
+   "werdykt": "nie obalił"
+  },
+  {
+   "kod": "R02",
+   "p_losowo": 1.808263665e-30,
+   "prog": 0.0038461538,
+   "werdykt": "nie obalił"
+  },
+  {
+   "kod": "R03",
+   "p_losowo": 0.0069357488,
+   "prog": 0.0038461538,
+   "werdykt": "obalił"
+  },
+  {
+   "kod": "R04",
+   "p_losowo": 3.68338e-05,
+   "prog": 0.0038461538,
+   "werdykt": "nie obalił"
+  },
+  {
+   "kod": "R05",
+   "p_losowo": 3.37e-08,
+   "prog": 0.0038461538,
+   "werdykt": "nie obalił"
+  },
+  {
+   "kod": "R06",
+   "p_losowo": 9.1639e-06,
+   "prog": 0.0038461538,
+   "werdykt": "nie obalił"
+  },
+  {
+   "kod": "R07",
+   "p_losowo": 0.3932916309,
+   "prog": 0.0038461538,
+   "werdykt": "obalił"
+  },
+  {
+   "kod": "R08",
+   "p_losowo": 0.9273282401,
+   "prog": 0.0038461538,
+   "werdykt": "obalił"
+  },
+  {
+   "kod": "R09",
+   "p_losowo": 0.9980761606,
+   "prog": 0.0038461538,
+   "werdykt": "obalił"
+  },
+  {
+   "kod": "R10",
+   "p_losowo": 0.0275277803,
+   "prog": 0.0038461538,
+   "werdykt": "obalił"
+  },
+  {
+   "kod": "R11",
+   "p_losowo": null,
+   "prog": 0.0038461538,
+   "werdykt": "brak trafień"
+  },
+  {
+   "kod": "R12",
+   "p_losowo": 6e-10,
+   "prog": 0.0038461538,
+   "werdykt": "nie obalił"
+  },
+  {
+   "kod": "R13",
+   "p_losowo": 0.4645752955,
+   "prog": 0.0038461538,
+   "werdykt": "obalił"
+  },
+  {
+   "kod": "R14",
+   "p_losowo": 0.0010675224,
+   "prog": 0.0038461538,
+   "werdykt": "nie obalił"
+  }
+ ],
+ "7c_tylko_slabe_reguly": [
+  {
+   "alerty_wszystkie": 10234,
+   "kolejka_wszystka": 9670,
+   "alerty_tylko_ze_slabych_regul": 8586,
+   "blokady": 237,
+   "kolejka": 8349,
+   "przejrzane": 7323,
+   "z_etykieta": 12,
+   "z_etykieta_zatrzymane": 10,
+   "kwota_z_etykieta": 13470.48
+  }
+ ],
+ "2_odtworzenie": [
+  {
+   "decyzja_zapisana": "blokada",
+   "decyzja_odtworzona": "blokada",
+   "zdarzenia": 564,
+   "nieznane_kody": 0,
+   "przejrzane": 0,
+   "z_decyzja_analityka": 0,
+   "niezgodne_przejrzane_decyzja": 0
+  },
+  {
+   "decyzja_zapisana": "kolejka",
+   "decyzja_odtworzona": "kolejka",
+   "zdarzenia": 9670,
+   "nieznane_kody": 0,
+   "przejrzane": 8474,
+   "z_decyzja_analityka": 8474,
+   "niezgodne_przejrzane_decyzja": 0
+  },
+  {
+   "decyzja_zapisana": "przepusc",
+   "decyzja_odtworzona": "przepusc",
+   "zdarzenia": 116947,
+   "nieznane_kody": 0,
+   "przejrzane": 0,
+   "z_decyzja_analityka": 0,
+   "niezgodne_przejrzane_decyzja": 0
+  }
+ ],
+ "3_dzialanie_regul": [
+  {
+   "typ_zdarzenia": "punkty",
+   "zdarzenia": 46859,
+   "alerty": 1589,
+   "alerty_pct": 3.39,
+   "blokady": 0,
+   "kolejka": 1589,
+   "przejrzane": 1390,
+   "nieprzejrzane": 199,
+   "odrzucone_przez_analityka": 32,
+   "zatwierdzone_przez_analityka": 1358,
+   "dni": 90,
+   "przejrzane_na_dzien": 15.4
+  },
+  {
+   "typ_zdarzenia": "zamowienie",
+   "zdarzenia": 71897,
+   "alerty": 5891,
+   "alerty_pct": 8.19,
+   "blokady": 564,
+   "kolejka": 5327,
+   "przejrzane": 4642,
+   "nieprzejrzane": 685,
+   "odrzucone_przez_analityka": 118,
+   "zatwierdzone_przez_analityka": 4524,
+   "dni": 90,
+   "przejrzane_na_dzien": 51.6
+  },
+  {
+   "typ_zdarzenia": "zwrot",
+   "zdarzenia": 8425,
+   "alerty": 2754,
+   "alerty_pct": 32.69,
+   "blokady": 0,
+   "kolejka": 2754,
+   "przejrzane": 2442,
+   "nieprzejrzane": 312,
+   "odrzucone_przez_analityka": 63,
+   "zatwierdzone_przez_analityka": 2379,
+   "dni": 90,
+   "przejrzane_na_dzien": 27.1
+  },
+  {
+   "typ_zdarzenia": "razem",
+   "zdarzenia": 127181,
+   "alerty": 10234,
+   "alerty_pct": 8.05,
+   "blokady": 564,
+   "kolejka": 9670,
+   "przejrzane": 8474,
+   "nieprzejrzane": 1196,
+   "odrzucone_przez_analityka": 213,
+   "zatwierdzone_przez_analityka": 8261,
+   "dni": 90,
+   "przejrzane_na_dzien": 94.2
+  }
+ ],
+ "4_naduzycia": [
+  {
+   "typ_naduzycia": "blik",
+   "naduzycia": 40,
+   "trafione_przez_regule": 9,
+   "zablokowane": 3,
+   "zlapane_przez_analitykow": 4,
+   "przeszly": 33,
+   "przeszly_bez_reguly": 31,
+   "przeszly_nieprzejrzane": 2,
+   "przeszly_zatwierdzone": 0,
+   "zatrzymane_pct": 17.5
+  },
+  {
+   "typ_naduzycia": "karta",
+   "naduzycia": 30,
+   "trafione_przez_regule": 23,
+   "zablokowane": 8,
+   "zlapane_przez_analitykow": 10,
+   "przeszly": 12,
+   "przeszly_bez_reguly": 7,
+   "przeszly_nieprzejrzane": 2,
+   "przeszly_zatwierdzone": 3,
+   "zatrzymane_pct": 60.0
+  },
+  {
+   "typ_naduzycia": "punkty",
+   "naduzycia": 90,
+   "trafione_przez_regule": 4,
+   "zablokowane": 0,
+   "zlapane_przez_analitykow": 4,
+   "przeszly": 86,
+   "przeszly_bez_reguly": 86,
+   "przeszly_nieprzejrzane": 0,
+   "przeszly_zatwierdzone": 0,
+   "zatrzymane_pct": 4.4
+  },
+  {
+   "typ_naduzycia": "raty",
+   "naduzycia": 25,
+   "trafione_przez_regule": 5,
+   "zablokowane": 3,
+   "zlapane_przez_analitykow": 2,
+   "przeszly": 20,
+   "przeszly_bez_reguly": 20,
+   "przeszly_nieprzejrzane": 0,
+   "przeszly_zatwierdzone": 0,
+   "zatrzymane_pct": 20.0
+  },
+  {
+   "typ_naduzycia": "zwrot",
+   "naduzycia": 40,
+   "trafione_przez_regule": 5,
+   "zablokowane": 0,
+   "zlapane_przez_analitykow": 4,
+   "przeszly": 36,
+   "przeszly_bez_reguly": 35,
+   "przeszly_nieprzejrzane": 1,
+   "przeszly_zatwierdzone": 0,
+   "zatrzymane_pct": 10.0
+  },
+  {
+   "typ_naduzycia": "razem",
+   "naduzycia": 225,
+   "trafione_przez_regule": 46,
+   "zablokowane": 14,
+   "zlapane_przez_analitykow": 24,
+   "przeszly": 187,
+   "przeszly_bez_reguly": 179,
+   "przeszly_nieprzejrzane": 5,
+   "przeszly_zatwierdzone": 3,
+   "zatrzymane_pct": 16.9
+  }
+ ],
+ "5_kwoty": [
+  {
+   "typ_naduzycia": "blik",
+   "kwota_naduzyc": 55623.14,
+   "trafione_przez_regule": 17242.82,
+   "zablokowane": 6021.44,
+   "zlapane_przez_analitykow": 7532.86,
+   "przeszly": 42068.84,
+   "przeszly_bez_reguly": 38380.32,
+   "przeszly_nieprzejrzane": 3688.52,
+   "przeszly_zatwierdzone": 0.0,
+   "zatrzymane_pct": 24.4
+  },
+  {
+   "typ_naduzycia": "karta",
+   "kwota_naduzyc": 35999.83,
+   "trafione_przez_regule": 28234.81,
+   "zablokowane": 13215.57,
+   "zlapane_przez_analitykow": 9999.29,
+   "przeszly": 12784.97,
+   "przeszly_bez_reguly": 7765.02,
+   "przeszly_nieprzejrzane": 1908.66,
+   "przeszly_zatwierdzone": 3111.29,
+   "zatrzymane_pct": 64.5
+  },
+  {
+   "typ_naduzycia": "punkty",
+   "kwota_naduzyc": 17996.0,
+   "trafione_przez_regule": 3810.0,
+   "zablokowane": 0.0,
+   "zlapane_przez_analitykow": 3810.0,
+   "przeszly": 14186.0,
+   "przeszly_bez_reguly": 14186.0,
+   "przeszly_nieprzejrzane": 0.0,
+   "przeszly_zatwierdzone": 0.0,
+   "zatrzymane_pct": 21.2
+  },
+  {
+   "typ_naduzycia": "raty",
+   "kwota_naduzyc": 179999.94,
+   "trafione_przez_regule": 48391.83,
+   "zablokowane": 27843.11,
+   "zlapane_przez_analitykow": 20548.72,
+   "przeszly": 131608.11,
+   "przeszly_bez_reguly": 131608.11,
+   "przeszly_nieprzejrzane": 0.0,
+   "przeszly_zatwierdzone": 0.0,
+   "zatrzymane_pct": 26.9
+  },
+  {
+   "typ_naduzycia": "zwrot",
+   "kwota_naduzyc": 33969.58,
+   "trafione_przez_regule": 6276.94,
+   "zablokowane": 0.0,
+   "zlapane_przez_analitykow": 3240.96,
+   "przeszly": 30728.62,
+   "przeszly_bez_reguly": 27692.64,
+   "przeszly_nieprzejrzane": 3035.98,
+   "przeszly_zatwierdzone": 0.0,
+   "zatrzymane_pct": 9.5
+  },
+  {
+   "typ_naduzycia": "razem",
+   "kwota_naduzyc": 323588.49,
+   "trafione_przez_regule": 103956.4,
+   "zablokowane": 47080.12,
+   "zlapane_przez_analitykow": 45131.83,
+   "przeszly": 231376.54,
+   "przeszly_bez_reguly": 219632.09,
+   "przeszly_nieprzejrzane": 8633.16,
+   "przeszly_zatwierdzone": 3111.29,
+   "zatrzymane_pct": 28.5
+  }
+ ],
+ "5b_kwota_etykiety": [
+  {
+   "typ_zdarzenia": "punkty",
+   "etykiety": 386,
+   "rowne_kwocie_zdarzenia": 386,
+   "najwieksza_roznica_pln": 0.0
+  },
+  {
+   "typ_zdarzenia": "zamowienie",
+   "etykiety": 1095,
+   "rowne_kwocie_zdarzenia": 1095,
+   "najwieksza_roznica_pln": 0.0
+  },
+  {
+   "typ_zdarzenia": "zwrot",
+   "etykiety": 757,
+   "rowne_kwocie_zdarzenia": 674,
+   "najwieksza_roznica_pln": 0.01
+  },
+  {
+   "typ_zdarzenia": "razem",
+   "etykiety": 2238,
+   "rowne_kwocie_zdarzenia": 2155,
+   "najwieksza_roznica_pln": 0.01
+  }
+ ],
+ "6_precyzja": [
+  {
+   "grupa": "wszystkie zdarzenia (stopa nadużyć)",
+   "zdarzenia": 127181,
+   "z_etykieta": 225,
+   "precyzja_pct": 0.177,
+   "z_etykieta_lub_odrzuc": 414,
+   "precyzja_z_odrzuc_pct": 0.326
+  },
+  {
+   "grupa": "alerty: trafiła dowolna reguła",
+   "zdarzenia": 10234,
+   "z_etykieta": 46,
+   "precyzja_pct": 0.449,
+   "z_etykieta_lub_odrzuc": 235,
+   "precyzja_z_odrzuc_pct": 2.296
+  },
+  {
+   "grupa": "blokady",
+   "zdarzenia": 564,
+   "z_etykieta": 14,
+   "precyzja_pct": 2.482,
+   "z_etykieta_lub_odrzuc": 14,
+   "precyzja_z_odrzuc_pct": 2.482
+  },
+  {
+   "grupa": "kolejka",
+   "zdarzenia": 9670,
+   "z_etykieta": 32,
+   "precyzja_pct": 0.331,
+   "z_etykieta_lub_odrzuc": 221,
+   "precyzja_z_odrzuc_pct": 2.285
+  },
+  {
+   "grupa": "kolejka: przejrzane",
+   "zdarzenia": 8474,
+   "z_etykieta": 27,
+   "precyzja_pct": 0.319,
+   "z_etykieta_lub_odrzuc": 216,
+   "precyzja_z_odrzuc_pct": 2.549
+  },
+  {
+   "grupa": "kolejka: odrzucone przez analityka",
+   "zdarzenia": 213,
+   "z_etykieta": 24,
+   "precyzja_pct": 11.268,
+   "z_etykieta_lub_odrzuc": 213,
+   "precyzja_z_odrzuc_pct": 100.0
+  },
+  {
+   "grupa": "kolejka: zatwierdzone przez analityka",
+   "zdarzenia": 8261,
+   "z_etykieta": 3,
+   "precyzja_pct": 0.036,
+   "z_etykieta_lub_odrzuc": 3,
+   "precyzja_z_odrzuc_pct": 0.036
+  },
+  {
+   "grupa": "kolejka: nieprzejrzane, przepuszczone po 24 h",
+   "zdarzenia": 1196,
+   "z_etykieta": 5,
+   "precyzja_pct": 0.418,
+   "z_etykieta_lub_odrzuc": 5,
+   "precyzja_z_odrzuc_pct": 0.418
+  },
+  {
+   "grupa": "bez alertu (przepuszczone przez reguły)",
+   "zdarzenia": 116947,
+   "z_etykieta": 179,
+   "precyzja_pct": 0.153,
+   "z_etykieta_lub_odrzuc": 179,
+   "precyzja_z_odrzuc_pct": 0.153
+  }
+ ],
+ "7_reguly": [
+  {
+   "kod": "R01",
+   "akcja": "blokada",
+   "opis": "zamówienie > 2 000 PLN i konto młodsze niż 7 dni",
+   "trafienia": 219,
+   "trafienia_zamowienia": 219,
+   "trafienia_zwroty": 0,
+   "trafienia_punkty": 0,
+   "przejrzane": 0,
+   "odrzucone": 0,
+   "z_etykieta": 4,
+   "precyzja_pct": 1.826,
+   "oczekiwane_z_etykieta_losowo": 0.29,
+   "kwota_z_etykieta": 20010.36,
+   "trafienia_2024_2026": 2733
+  },
+  {
+   "kod": "R02",
+   "akcja": "kolejka",
+   "opis": "adres dostawy ≠ adres rozliczeniowy i kwota > 1 000 PLN",
+   "trafienia": 174,
+   "trafienia_zamowienia": 174,
+   "trafienia_zwroty": 0,
+   "trafienia_punkty": 0,
+   "przejrzane": 135,
+   "odrzucone": 14,
+   "z_etykieta": 19,
+   "precyzja_pct": 10.92,
+   "oczekiwane_z_etykieta_losowo": 0.23,
+   "kwota_z_etykieta": 53317.61,
+   "trafienia_2024_2026": 1330
+  },
+  {
+   "kod": "R03",
+   "akcja": "blokada",
+   "opis": "piątek lub sobota 18:00–24:00 (czas lokalny), kwota > 1 500 PLN, pierwsze zamówienie z tego urządzenia",
+   "trafienia": 289,
+   "trafienia_zamowienia": 289,
+   "trafienia_zwroty": 0,
+   "trafienia_punkty": 0,
+   "przejrzane": 0,
+   "odrzucone": 0,
+   "z_etykieta": 3,
+   "precyzja_pct": 1.038,
+   "oczekiwane_z_etykieta_losowo": 0.38,
+   "kwota_z_etykieta": 17400.27,
+   "trafienia_2024_2026": 2824
+  },
+  {
+   "kod": "R04",
+   "akcja": "kolejka",
+   "opis": "karta z BIN spoza PL i dostawa w PL",
+   "trafienia": 666,
+   "trafienia_zamowienia": 666,
+   "trafienia_zwroty": 0,
+   "trafienia_punkty": 0,
+   "przejrzane": 566,
+   "odrzucone": 18,
+   "z_etykieta": 7,
+   "precyzja_pct": 1.051,
+   "oczekiwane_z_etykieta_losowo": 0.88,
+   "kwota_z_etykieta": 5902.24,
+   "trafienia_2024_2026": 7807
+  },
+  {
+   "kod": "R05",
+   "akcja": "blokada",
+   "opis": "≥ 3 odmowy autoryzacji z urządzenia w 60 min",
+   "trafienia": 66,
+   "trafienia_zamowienia": 66,
+   "trafienia_zwroty": 0,
+   "trafienia_punkty": 0,
+   "przejrzane": 0,
+   "odrzucone": 0,
+   "z_etykieta": 5,
+   "precyzja_pct": 7.576,
+   "oczekiwane_z_etykieta_losowo": 0.09,
+   "kwota_z_etykieta": 5149.32,
+   "trafienia_2024_2026": 562
+  },
+  {
+   "kod": "R06",
+   "akcja": "kolejka",
+   "opis": "≥ 2 różne karty na koncie w 24 h",
+   "trafienia": 535,
+   "trafienia_zamowienia": 535,
+   "trafienia_zwroty": 0,
+   "trafienia_punkty": 0,
+   "przejrzane": 472,
+   "odrzucone": 13,
+   "z_etykieta": 7,
+   "precyzja_pct": 1.308,
+   "oczekiwane_z_etykieta_losowo": 0.71,
+   "kwota_z_etykieta": 7260.16,
+   "trafienia_2024_2026": 6572
+  },
+  {
+   "kod": "R07",
+   "akcja": "kolejka",
+   "opis": "e-mail z domeny jednorazowej",
+   "trafienia": 2898,
+   "trafienia_zamowienia": 1951,
+   "trafienia_zwroty": 232,
+   "trafienia_punkty": 715,
+   "przejrzane": 2490,
+   "odrzucone": 50,
+   "z_etykieta": 6,
+   "precyzja_pct": 0.207,
+   "oczekiwane_z_etykieta_losowo": 5.05,
+   "kwota_z_etykieta": 21435.6,
+   "trafienia_2024_2026": 30146
+  },
+  {
+   "kod": "R08",
+   "akcja": "kolejka",
+   "opis": "zwrot > 80% wartości zamówienia w ciągu 3 dni od dostawy",
+   "trafienia": 1511,
+   "trafienia_zamowienia": 0,
+   "trafienia_zwroty": 1511,
+   "trafienia_punkty": 0,
+   "przejrzane": 1359,
+   "odrzucone": 37,
+   "z_etykieta": 4,
+   "precyzja_pct": 0.265,
+   "oczekiwane_z_etykieta_losowo": 7.17,
+   "kwota_z_etykieta": 3240.96,
+   "trafienia_2024_2026": 17610
+  },
+  {
+   "kod": "R09",
+   "akcja": "kolejka",
+   "opis": "zwrot bez numeru przesyłki zwrotnej",
+   "trafienia": 1314,
+   "trafienia_zamowienia": 0,
+   "trafienia_zwroty": 1314,
+   "trafienia_punkty": 0,
+   "przejrzane": 1149,
+   "odrzucone": 29,
+   "z_etykieta": 1,
+   "precyzja_pct": 0.076,
+   "oczekiwane_z_etykieta_losowo": 6.24,
+   "kwota_z_etykieta": 3035.98,
+   "trafienia_2024_2026": 15995
+  },
+  {
+   "kod": "R10",
+   "akcja": "kolejka",
+   "opis": "wymiana > 5 000 pkt w jednej operacji",
+   "trafienia": 586,
+   "trafienia_zamowienia": 0,
+   "trafienia_zwroty": 0,
+   "trafienia_punkty": 586,
+   "przejrzane": 531,
+   "odrzucone": 15,
+   "z_etykieta": 4,
+   "precyzja_pct": 0.683,
+   "oczekiwane_z_etykieta_losowo": 1.13,
+   "kwota_z_etykieta": 3810.0,
+   "trafienia_2024_2026": 6712
+  },
+  {
+   "kod": "R11",
+   "akcja": "kolejka",
+   "opis": "> 3 polecenia z jednego konta w 24 h",
+   "trafienia": 0,
+   "trafienia_zamowienia": 0,
+   "trafienia_zwroty": 0,
+   "trafienia_punkty": 0,
+   "przejrzane": 0,
+   "odrzucone": 0,
+   "z_etykieta": 0,
+   "precyzja_pct": null,
+   "oczekiwane_z_etykieta_losowo": 0.0,
+   "kwota_z_etykieta": 0.0,
+   "trafienia_2024_2026": 0
+  },
+  {
+   "kod": "R12",
+   "akcja": "kolejka",
+   "opis": "raty, konto młodsze niż 30 dni i kwota > 3 000 PLN",
+   "trafienia": 10,
+   "trafienia_zamowienia": 10,
+   "trafienia_zwroty": 0,
+   "trafienia_punkty": 0,
+   "przejrzane": 2,
+   "odrzucone": 2,
+   "z_etykieta": 4,
+   "precyzja_pct": 40.0,
+   "oczekiwane_z_etykieta_losowo": 0.01,
+   "kwota_z_etykieta": 34579.36,
+   "trafienia_2024_2026": 142
+  },
+  {
+   "kod": "R13",
+   "akcja": "kolejka",
+   "opis": "IP spoza PL",
+   "trafienia": 2519,
+   "trafienia_zamowienia": 2224,
+   "trafienia_zwroty": 0,
+   "trafienia_punkty": 295,
+   "przejrzane": 2186,
+   "odrzucone": 51,
+   "z_etykieta": 4,
+   "precyzja_pct": 0.159,
+   "oczekiwane_z_etykieta_losowo": 3.51,
+   "kwota_z_etykieta": 7755.26,
+   "trafienia_2024_2026": 27787
+  },
+  {
+   "kod": "R14",
+   "akcja": "blokada",
+   "opis": "karta, e-mail lub urządzenie na czarnej liście",
+   "trafienia": 36,
+   "trafienia_zamowienia": 36,
+   "trafienia_zwroty": 0,
+   "trafienia_punkty": 0,
+   "przejrzane": 0,
+   "odrzucone": 0,
+   "z_etykieta": 2,
+   "precyzja_pct": 5.556,
+   "oczekiwane_z_etykieta_losowo": 0.05,
+   "kwota_z_etykieta": 4520.17,
+   "trafienia_2024_2026": 319
+  }
+ ],
+ "7b_stopa_typow": [
+  {
+   "typ_zdarzenia": "punkty",
+   "zdarzenia": 46859,
+   "z_etykieta": 90,
+   "stopa": 0.0019206556
+  },
+  {
+   "typ_zdarzenia": "zamowienie",
+   "zdarzenia": 71897,
+   "z_etykieta": 95,
+   "stopa": 0.0013213347
+  },
+  {
+   "typ_zdarzenia": "zwrot",
+   "zdarzenia": 8425,
+   "z_etykieta": 40,
+   "stopa": 0.0047477745
+  }
+ ],
+ "8_statusy": [
+  {
+   "decyzja": "zablokowane przez reguły",
+   "status_zamowienia": "anulowane",
+   "zamowienia": 412,
+   "z_etykieta": 6,
+   "kwota_z_etykieta": 33864.55
+  },
+  {
+   "decyzja": "zablokowane przez reguły",
+   "status_zamowienia": "chargeback",
+   "zamowienia": 8,
+   "z_etykieta": 8,
+   "kwota_z_etykieta": 13215.57
+  },
+  {
+   "decyzja": "zablokowane przez reguły",
+   "status_zamowienia": "zrealizowane",
+   "zamowienia": 125,
+   "z_etykieta": 0,
+   "kwota_z_etykieta": 0.0
+  },
+  {
+   "decyzja": "zablokowane przez reguły",
+   "status_zamowienia": "zwrot",
+   "zamowienia": 19,
+   "z_etykieta": 0,
+   "kwota_z_etykieta": 0.0
+  },
+  {
+   "decyzja": "odrzucone przez analityka",
+   "status_zamowienia": "anulowane",
+   "zamowienia": 3,
+   "z_etykieta": 0,
+   "kwota_z_etykieta": 0.0
+  },
+  {
+   "decyzja": "odrzucone przez analityka",
+   "status_zamowienia": "chargeback",
+   "zamowienia": 10,
+   "z_etykieta": 10,
+   "kwota_z_etykieta": 9999.29
+  },
+  {
+   "decyzja": "odrzucone przez analityka",
+   "status_zamowienia": "zrealizowane",
+   "zamowienia": 94,
+   "z_etykieta": 6,
+   "kwota_z_etykieta": 28081.58
+  },
+  {
+   "decyzja": "odrzucone przez analityka",
+   "status_zamowienia": "zwrot",
+   "zamowienia": 11,
+   "z_etykieta": 0,
+   "kwota_z_etykieta": 0.0
+  }
+ ],
+ "9_kwartaly": [
+  {
+   "kwartal": "2024-Q1",
+   "zdarzenia": 88553,
+   "alerty": 8601,
+   "alerty_z_etykieta": 75,
+   "precyzja_alertow_pct": 0.872,
+   "naduzycia": 158,
+   "stopa_naduzyc_pct": 0.178,
+   "zatrzymane": 67,
+   "zatrzymane_pct": 42.4
+  },
+  {
+   "kwartal": "2024-Q2",
+   "zdarzenia": 108545,
+   "alerty": 10492,
+   "alerty_z_etykieta": 82,
+   "precyzja_alertow_pct": 0.782,
+   "naduzycia": 195,
+   "stopa_naduzyc_pct": 0.18,
+   "zatrzymane": 76,
+   "zatrzymane_pct": 39.0
+  },
+  {
+   "kwartal": "2024-Q3",
+   "zdarzenia": 93978,
+   "alerty": 8930,
+   "alerty_z_etykieta": 62,
+   "precyzja_alertow_pct": 0.694,
+   "naduzycia": 168,
+   "stopa_naduzyc_pct": 0.179,
+   "zatrzymane": 60,
+   "zatrzymane_pct": 35.7
+  },
+  {
+   "kwartal": "2024-Q4",
+   "zdarzenia": 87078,
+   "alerty": 8321,
+   "alerty_z_etykieta": 59,
+   "precyzja_alertow_pct": 0.709,
+   "naduzycia": 157,
+   "stopa_naduzyc_pct": 0.18,
+   "zatrzymane": 57,
+   "zatrzymane_pct": 36.3
+  },
+  {
+   "kwartal": "2025-Q1",
+   "zdarzenia": 98319,
+   "alerty": 9252,
+   "alerty_z_etykieta": 59,
+   "precyzja_alertow_pct": 0.638,
+   "naduzycia": 177,
+   "stopa_naduzyc_pct": 0.18,
+   "zatrzymane": 54,
+   "zatrzymane_pct": 30.5
+  },
+  {
+   "kwartal": "2025-Q2",
+   "zdarzenia": 141896,
+   "alerty": 12203,
+   "alerty_z_etykieta": 74,
+   "precyzja_alertow_pct": 0.606,
+   "naduzycia": 255,
+   "stopa_naduzyc_pct": 0.18,
+   "zatrzymane": 56,
+   "zatrzymane_pct": 22.0
+  },
+  {
+   "kwartal": "2025-Q3",
+   "zdarzenia": 132696,
+   "alerty": 10858,
+   "alerty_z_etykieta": 66,
+   "precyzja_alertow_pct": 0.608,
+   "naduzycia": 238,
+   "stopa_naduzyc_pct": 0.179,
+   "zatrzymane": 61,
+   "zatrzymane_pct": 25.6
+  },
+  {
+   "kwartal": "2025-Q4",
+   "zdarzenia": 121871,
+   "alerty": 10049,
+   "alerty_z_etykieta": 55,
+   "precyzja_alertow_pct": 0.547,
+   "naduzycia": 219,
+   "stopa_naduzyc_pct": 0.18,
+   "zatrzymane": 47,
+   "zatrzymane_pct": 21.5
+  },
+  {
+   "kwartal": "2026-Q1",
+   "zdarzenia": 127181,
+   "alerty": 10234,
+   "alerty_z_etykieta": 46,
+   "precyzja_alertow_pct": 0.449,
+   "naduzycia": 225,
+   "stopa_naduzyc_pct": 0.177,
+   "zatrzymane": 38,
+   "zatrzymane_pct": 16.9
+  }
+ ],
+ "10_kompletnosc": [
+  {
+   "zdarzenia_z_okresu": "zdarzenia 2024-01-01 – 2025-03-31",
+   "etykiety": 855,
+   "etykiety_po_183_dniach": 0,
+   "najdluzsze_opoznienie_dni": 164,
+   "najkrotsza_obserwacja_dni": null
+  },
+  {
+   "zdarzenia_z_okresu": "zdarzenia Q1 2026",
+   "etykiety": 225,
+   "etykiety_po_183_dniach": 0,
+   "najdluzsze_opoznienie_dni": 132,
+   "najkrotsza_obserwacja_dni": 183
+  }
+ ]
+}
