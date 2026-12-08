@@ -154,7 +154,7 @@ def test_autoenkoder_wymaga_waskiego_gardla_wezszego_niz_wejscie():
 
 def test_wersje_v2_sa_w_porownaniu_z_nazwami():
     assert {"v0_reguly", "v2_if", "v2_ae", "v2_hybryda"} <= set(porownanie.WERSJE)
-    nazwy = [m.NAZWA for m in porownanie.WERSJE.values()]
+    nazwy = [porownanie.modul_wersji(w).NAZWA for w in porownanie.WERSJE]
     assert len(nazwy) == len(set(nazwy))
 
 

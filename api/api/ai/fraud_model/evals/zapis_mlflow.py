@@ -2,8 +2,8 @@
 
 Uruchomienie z katalogu głównego repozytorium. Serwer musi działać (`poetry run pypyr start_mlflow`), a pliki
 wyników muszą być aktualne (`evals/porownanie.py`, `evals/c2_reguly.py`, `evals/c2_blokady.py`, `evals/c2_anomalie.py`,
-`evals/c2_hybryda.py`), a wersje z uczonym modelem (v2) muszą mieć zapisane artefakty, których kopia trafia do MLflow
-pod `model/`:
+`evals/c2_hybryda.py`, `evals/c2_lgbm.py`), a wersje z uczonym modelem (v2, v3) muszą mieć zapisane artefakty, których
+kopia trafia do MLflow pod `model/`:
 
     PYTHONPATH=api poetry run python -m api.ai.fraud_model.evals.zapis_mlflow                      # wszystkie wersje
     PYTHONPATH=api poetry run python -m api.ai.fraud_model.evals.zapis_mlflow --wersja v0_reguly
@@ -233,7 +233,80 @@ def zapis_v2_hybryda() -> Zapis:
     )
 
 
-WERSJE = {"v0_reguly": zapis_v0_reguly, "v2_if": zapis_v2_if, "v2_ae": zapis_v2_ae, "v2_hybryda": zapis_v2_hybryda}
+def zapis_v3_lgbm() -> Zapis:
+    """Nadużycia v3, LightGBM: miary top 100 (Q1 2026), wybór wariantu na kalibracji, sprawdziany L i celowy błąd.
+
+    Wynik „ewaluacji na wczoraj” (wrzesień 2026 z etykietami z eksportu) ma prefiks `bledna_ewaluacja_na_wczoraj/`,
+    żeby nikt nie wziął go za miarę modelu; porównujemy tylko metryki `top100/`.
+    """
+    parametry, metryki, tagi = _top100("v3_lgbm")
+    lgbm = _czytaj(KATALOG / "wyniki_c2_lgbm.json")
+    katalog = KATALOG_MODELU / "versions" / "v3_lgbm"
+    artefakty = _czytaj(katalog / "artefakty.json")
+    wybrany = artefakty["wybor_wariantu"]["wybrany"]
+    parametry.update(
+        {
+            "dzien_wdrozenia_T": artefakty["dzien_wdrozenia_T"],
+            "okres_uczenia": f"{artefakty['okres_uczenia']['od']} - {artefakty['okres_uczenia']['do_wylacznie']}",
+            "okres_kalibracji": f"{artefakty['okres_kalibracji']['od']} - "
+            f"{artefakty['okres_kalibracji']['do_wylacznie']}",
+            "embargo": f"{artefakty['embargo']['od']} - {artefakty['embargo']['do_wylacznie']}",
+            "etykiety_uczace": artefakty["etykiety"],
+            "wariant": wybrany,
+            "wariant_odrzucony": artefakty["wybor_wariantu"]["odrzucony"],
+            "regula_wyboru": artefakty["wybor_wariantu"]["regula"],
+            "uczciwe_na_naduzycie_w_probkowaniu": artefakty["uczciwe_na_naduzycie_w_probkowaniu"],
+            "ziarno": artefakty["ziarno"],
+            "platt_a": artefakty["warianty"][wybrany]["kalibracja"]["a"],
+            "platt_b": artefakty["warianty"][wybrany]["kalibracja"]["b"],
+            **{f"lgbm_{k}": v for k, v in artefakty["parametry_lgbm"].items()},
+            **{f"biblioteka_{b}": v for b, v in artefakty["biblioteki"].items()},
+        }
+    )
+    for wariant, m in artefakty["wybor_wariantu"]["miary_kalibracji"].items():
+        metryki[f"kalibracja/{wariant}/zlapane"] = m["zlapane"]
+        metryki[f"kalibracja/{wariant}/precyzja"] = m["precyzja"]
+    q1 = lgbm["q1"]
+    metryki["q1/wariant_odrzucony_zlapane"] = q1["v3_odrzucony"]["zlapane"]
+    metryki["q1/linia_kwoty_zlapane"] = q1["kolejka_kwoty"]["zlapane"]
+    for typ, t in lgbm["q1_wedlug_typu"]["v3_lgbm"].items():
+        metryki[f"typ/{typ}/zlapane"] = t["zlapane"]
+        metryki[f"typ/{typ}/wybrane"] = t["wybrane"]
+    metryki["l3/zlapane"] = lgbm["l3"]["zlapane"]
+    metryki["l3/suma_priorytetow"] = lgbm["l3"]["suma_priorytetow"]
+    for ziarno, s in lgbm["l4"].items():
+        metryki[f"l4/wspolne_ziarno_{ziarno}"] = s["srednio"]
+    marzec = lgbm["marzec"]
+    metryki["marzec/precyzja_eksport"] = marzec["v3_eksport"]["precyzja"]
+    metryki["marzec/precyzja_na_wczoraj"] = marzec["v3_na_wczoraj"]["precyzja"]
+    metryki["marzec/precyzja_skorygowana"] = marzec["precyzja_skorygowana"]
+    wrzesien = lgbm["wrzesien"]
+    for k in ("zlapane", "naduzycia", "precyzja", "recall"):
+        metryki[f"bledna_ewaluacja_na_wczoraj/wrzesien_{k}"] = wrzesien["v3_lgbm"][k]
+    metryki["bledna_ewaluacja_na_wczoraj/wrzesien_precyzja_skorygowana"] = wrzesien["precyzja_skorygowana"]
+    tagi.update({f"sprawdzian/{s['id']}": s["werdykt"] for s in lgbm["sprawdziany"]})
+    tagi["bledna_ewaluacja_na_wczoraj"] = "wrzesień 2026 z etykietami z eksportu: celowy błąd, nie miara modelu"
+    return Zapis(
+        nazwa_w_porownaniu="Nadużycia v3, LightGBM",
+        opis="LightGBM uczony na etykietach w symulacji wdrożenia 2026-01-01 (uczenie 2024-01-01 - 2025-06-30 "
+        "z etykietami sprzed T, wybór wariantu i kalibracja Platta na 2025-07 - 2025-09, Q4 2025 embargo); top 100 "
+        "dziennie w Q1 2026. Raport: docs/c2_lgbm.md; porównanie: api/api/ai/fraud_model/evals/porownanie.md.",
+        parametry=parametry,
+        metryki=metryki,
+        tagi=tagi,
+        pliki=[WYNIKI_POROWNANIA, KATALOG / "wyniki_c2_lgbm.json"],
+        raport="docs/c2_lgbm.md",
+        model=[katalog / "artefakty.json", *(katalog / "artefakty" / plik for plik in artefakty["pliki"])],
+    )
+
+
+WERSJE = {
+    "v0_reguly": zapis_v0_reguly,
+    "v2_if": zapis_v2_if,
+    "v2_ae": zapis_v2_ae,
+    "v2_hybryda": zapis_v2_hybryda,
+    "v3_lgbm": zapis_v3_lgbm,
+}
 
 
 def zapisz(wersja: str, adres: str | None = None, katalog_artefaktow: Path | None = None) -> tuple[str, bool]:

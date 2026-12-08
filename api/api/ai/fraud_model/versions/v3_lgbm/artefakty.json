@@ -1,0 +1,160 @@
+{
+  "wersja": "v3_lgbm",
+  "dzien_wdrozenia_T": "2026-01-01",
+  "okres_uczenia": {
+    "od": "2024-01-01",
+    "do_wylacznie": "2025-07-01"
+  },
+  "okres_kalibracji": {
+    "od": "2025-07-01",
+    "do_wylacznie": "2025-10-01"
+  },
+  "embargo": {
+    "od": "2025-10-01",
+    "do_wylacznie": "2026-01-01"
+  },
+  "etykiety": "data_etykiety < 2026-01-01",
+  "ziarno": 0,
+  "parametry_lgbm": {
+    "n_estimators": 400,
+    "learning_rate": 0.03,
+    "num_leaves": 15,
+    "min_child_samples": 50,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "deterministic": true,
+    "force_row_wise": true,
+    "n_jobs": 4,
+    "verbose": -1
+  },
+  "uczciwe_na_naduzycie_w_probkowaniu": 20,
+  "cechy_liczbowe": [
+    "kwota_pln",
+    "godzina_lokalna",
+    "zamowienia_urzadzenia_1h",
+    "zamowienia_urzadzenia_24h",
+    "konta_urzadzenia_7d",
+    "karty_konta_24h",
+    "odmowy_urzadzenia_60min",
+    "wiek_konta_dni",
+    "wczesniejsze_zdarzenia_konta",
+    "kwota_do_mediany_konta",
+    "nowe_urzadzenie_konta",
+    "zmiana_adresu_na_paczkomat",
+    "zwroty_konta_90d",
+    "polecenia_czlonka_bez_weryfikacji",
+    "wymiany_punktow_czlonka_24h"
+  ],
+  "cechy_kategorialne": {
+    "typ_zdarzenia": [
+      "zamowienie",
+      "zwrot",
+      "punkty"
+    ],
+    "rodzaj_zdarzenia": [
+      "zamowienie",
+      "zwrot",
+      "wymiana",
+      "polecenie",
+      "opinia"
+    ],
+    "metoda_platnosci": [
+      "karta",
+      "blik",
+      "przelew",
+      "raty",
+      "pobranie"
+    ]
+  },
+  "wybor_wariantu": {
+    "regula": "więcej złapanych w top 100 dziennie na kalibracji; różnica < 2 → recall ważony",
+    "wybrany": "probkowanie",
+    "odrzucony": "wagi_klas",
+    "miary_kalibracji": {
+      "wagi_klas": {
+        "dni": 92,
+        "zdarzenia": 132696,
+        "naduzycia": 233,
+        "wartosc_naduzyc_pln": 404535.02,
+        "wybrane": 9200,
+        "wybrane_na_dzien": 100.0,
+        "blokady": 0,
+        "zlapane": 157.0,
+        "zlapana_wartosc_pln": 359121.05,
+        "recall": 0.6738,
+        "precyzja": 0.01707,
+        "recall_wartosc": 0.8877,
+        "uczciwe_blokady": 0
+      },
+      "probkowanie": {
+        "dni": 92,
+        "zdarzenia": 132696,
+        "naduzycia": 233,
+        "wartosc_naduzyc_pln": 404535.02,
+        "wybrane": 9200,
+        "wybrane_na_dzien": 100.0,
+        "blokady": 0,
+        "zlapane": 176.0,
+        "zlapana_wartosc_pln": 386914.84,
+        "recall": 0.7554,
+        "precyzja": 0.01913,
+        "recall_wartosc": 0.9564,
+        "uczciwe_blokady": 0
+      }
+    }
+  },
+  "warianty": {
+    "probkowanie": {
+      "plik": "model.joblib",
+      "uczenie": {
+        "zdarzenia": 618369,
+        "naduzycia": 1110,
+        "uczciwe": 617259,
+        "wiersze_uczace": 23310,
+        "uczciwe_w_uczeniu": 22200,
+        "scale_pos_weight": null
+      },
+      "kalibracja": {
+        "zdarzenia": 132696,
+        "naduzycia": 233,
+        "a": 0.9820771122725875,
+        "b": -3.3058270056090433
+      }
+    },
+    "wagi_klas": {
+      "plik": "wariant_odrzucony.joblib",
+      "uczenie": {
+        "zdarzenia": 618369,
+        "naduzycia": 1110,
+        "uczciwe": 617259,
+        "wiersze_uczace": 618369,
+        "uczciwe_w_uczeniu": 617259,
+        "scale_pos_weight": 556.0891891891891
+      },
+      "kalibracja": {
+        "zdarzenia": 132696,
+        "naduzycia": 233,
+        "a": 0.17895829698089488,
+        "b": -5.815560415223848
+      }
+    }
+  },
+  "biblioteki": {
+    "lightgbm": "4.7.0",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "pliki": {
+    "model.joblib": {
+      "bajty": 288728,
+      "sha256": "25398288645d58a04367ab623ce1eecc83a48c68ffe3336235e0d1f46150af78"
+    },
+    "wariant_odrzucony.joblib": {
+      "bajty": 294706,
+      "sha256": "3633a7e4877139d12c4a6a704c15242a3ad4eb77acaec6dfa41adc05d5b9ebb8"
+    }
+  }
+}

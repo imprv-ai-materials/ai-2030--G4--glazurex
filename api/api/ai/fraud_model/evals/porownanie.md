@@ -1,6 +1,6 @@
 # Porównanie wersji Nadużyć
 
-Plik generuje `api/api/ai/fraud_model/evals/porownanie.py` (nie edytuj ręcznie). Raporty: `docs/c2_reguly.md` (v0, v1), `docs/c2_anomalie.md` (v2).
+Plik generuje `api/api/ai/fraud_model/evals/porownanie.py` (nie edytuj ręcznie). Raporty: `docs/c2_reguly.md` (v0, v1), `docs/c2_anomalie.md` (v2), `docs/c2_lgbm.md` (v3).
 Wiersze w `evals/porownanie.md` w katalogu głównym repozytorium to oficjalna historia wersji (zasada 4), a
 każda wersja ma przebieg o nazwie swojego katalogu w eksperymencie MLflow `fraud` (`zapis_mlflow.py`).
 
@@ -23,6 +23,7 @@ Jak liczymy (szczegóły w opisie `porownanie.py`):
 | Nadużycia v2, Isolation Forest (`v2_if`) | Q1 2026 (2026-01-01 – 2026-03-31, czas lokalny) | 65,00 z 225 | 28,9% | 0,72% | 75,7% | 0 |
 | Nadużycia v2, autoenkoder (`v2_ae`) | Q1 2026 (2026-01-01 – 2026-03-31, czas lokalny) | 82,00 z 225 | 36,4% | 0,91% | 74,5% | 0 |
 | Nadużycia v2, hybryda (`v2_hybryda`) | Q1 2026 (2026-01-01 – 2026-03-31, czas lokalny) | 66,00 z 225 | 29,3% | 0,73% | 75,8% | 95 |
+| Nadużycia v3, LightGBM (`v3_lgbm`) | Q1 2026 (2026-01-01 – 2026-03-31, czas lokalny) | 145,00 z 225 | 64,4% | 1,61% | 94,1% | 0 |
 
 ## Sprawdziany
 
@@ -39,3 +40,6 @@ Jak liczymy (szczegóły w opisie `porownanie.py`):
 - **Nadużycia v2, hybryda (`v2_hybryda`)**: wybrane zdarzenia: 9 000 (100,00 dziennie), w tym blokady: 102; złapana wartość: 245 246,28 zł.
   - T1, wartość oczekiwana zgodna z losowaniami: średnia z 1 000 losowań 66,000 wobec 66,00 (błąd standardowy 0,0000; przedział 2,5.-97,5. percentyla 66-66): nie obalił.
   - T2, lepiej niż 100 losowych zdarzeń dziennie: 66,00 wobec średnio 15,96 i 97,5. percentyla 24 przy losowym wyborze: nie obalił.
+- **Nadużycia v3, LightGBM (`v3_lgbm`)**: wybrane zdarzenia: 9 000 (100,00 dziennie), w tym blokady: 0; złapana wartość: 304 416,52 zł.
+  - T1, wartość oczekiwana zgodna z losowaniami: średnia z 1 000 losowań 145,000 wobec 145,00 (błąd standardowy 0,0000; przedział 2,5.-97,5. percentyla 145-145): nie obalił.
+  - T2, lepiej niż 100 losowych zdarzeń dziennie: 145,00 wobec średnio 15,96 i 97,5. percentyla 24 przy losowym wyborze: nie obalił.

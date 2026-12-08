@@ -229,6 +229,9 @@ z uzasadnieniem.
 
 - Python 3.12 i Poetry (`.venv` w katalogu projektu). Biblioteki do danych: DuckDB, pandas, pyarrow, scikit-learn
   (wersje w `poetry.lock`). Kolejną bibliotekę dodajesz `poetry add <pakiet>` dopiero wtedy, gdy jest potrzebna.
+- PyTorch i LightGBM nie mogą liczyć w jednym procesie: każda przynosi własne `libomp.dylib` i na macOS proces kończy
+  się błędem pamięci (kod 139) w obu kolejnościach importu. Moduły, które ładują obie, rozdzielasz na osobne procesy
+  (tak robią `ai/fraud_model/evals/porownanie.py` i `versions/v3_lgbm`; opis w `ai/fraud_model/__init__.py`).
 - DuckDB uruchamiasz z `.venv` (`poetry run python`), a nie z systemowego `duckdb`: wersja w systemie może być inna
   niż w projekcie. W duckdb 2.x relacja (`con.sql(...)`) nie ma `fetchone()`, więc używasz
   `con.execute(...).fetchone()` albo `fetchall()`.

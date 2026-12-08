@@ -20,6 +20,15 @@ Wersja z uczonym modelem ma też klasę dziedziczącą po `ModelNaduzyc`:
 - `wczytaj()` zwraca model zapisany przez wersję w `versions/<wersja>/artefakty/` bez uczenia; wersja bez zapisanych
   artefaktów rzuca `NotImplementedError`.
 Wersja nie sięga sama do bazy w `dopasuj` i `priorytet`: cechy podaje jej kod, który czyta bazę.
+
+Wersja uczona na etykietach (od Nadużyć v3, `versions/v3_lgbm`; rozszerzenie z 2026-12-08, które nie zmienia niczego
+w wersjach v0 i v2) dziedziczy po `ModelNadzorowany`:
+- `dopasuj(cechy, etykiety)` dostaje oprócz cech Series `etykiety` (0/1, ten sam indeks `id_zdarzenia`): 1 tylko wtedy,
+  gdy etykieta nadużycia była znana w dniu wdrożenia T (`ryzyko_etykiety.data_etykiety < T`). Etykiet późniejszych niż
+  T model nie widzi, tak jak nie widziałby ich w dniu wdrożenia;
+- `priorytet`, `blokada` i `wczytaj` działają tak samo jak wyżej, więc kontekst nie odróżnia wersji nadzorowanej
+  od wersji bez nadzoru.
+Żaden model nie dostaje decyzji reguł ani analityków.
 """
 
 from abc import ABC, abstractmethod
@@ -52,3 +61,11 @@ class ModelNaduzyc(ABC):
     def wczytaj(cls) -> "ModelNaduzyc":
         """Model zapisany przez wersję (artefakty), bez uczenia."""
         raise NotImplementedError(f"{cls.__name__} nie zapisuje artefaktów.")
+
+
+class ModelNadzorowany(ModelNaduzyc):
+    """Model uczony na etykietach znanych w dniu wdrożenia T; priorytet, blokada i wczytaj jak w `ModelNaduzyc`."""
+
+    @abstractmethod
+    def dopasuj(self, cechy: pd.DataFrame, etykiety: pd.Series | None = None) -> "ModelNadzorowany":
+        """Uczy model na `cechy_zdarzen` i etykietach 0/1 (ten sam indeks `id_zdarzenia`); bez etykiet rzuca błąd."""

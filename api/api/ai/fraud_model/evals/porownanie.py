@@ -34,10 +34,15 @@ Sprawdziany (hipoteza, sprawdzian, próg obalenia), zapisane przed pierwszym uru
   ile przewiduje miara. Próg: ta liczba leży poza przedziałem od 2,5. do 97,5. percentyla losowań z T1.
 
 Nowa wersja potrzebuje własnego wpisu w `WERSJE` (katalog z `versions/`, funkcja `priorytety(con, od, do)`;
-kontrakt: `ai/fraud_model/base.py`). Wersje z uczonym modelem (v2) czytają zapisane artefakty, więc najpierw
+kontrakt: `ai/fraud_model/base.py`). Wersje z uczonym modelem (v2, v3) czytają zapisane artefakty, więc najpierw
 trzeba je wytrenować (`python -m api.ai.fraud_model.versions.<wersja>.model`).
+
+`zbior_oceny` przyjmuje też dzień odcięcia etykiet (`etykiety_przed`): liczą się wtedy tylko etykiety z `data_etykiety`
+wcześniejszą niż ten dzień. Ocena wersji zawsze bierze etykiety z eksportu; odcięcie służy do wyboru wariantu na danych
+znanych w dniu wdrożenia (`versions/v3_lgbm`) i do sprawdzianów w `evals/c2_lgbm.py`.
 """
 
+import importlib
 import json
 from pathlib import Path
 
@@ -46,10 +51,6 @@ import pandas as pd
 
 from api.adapters.db.polaczenie import polacz
 from api.ai.fraud_model.evals.c2_reguly import DO, EKSPORT, LOKALNY, OD
-from api.ai.fraud_model.versions.v0_reguly import model as v0_reguly
-from api.ai.fraud_model.versions.v2_ae import model as v2_ae
-from api.ai.fraud_model.versions.v2_hybryda import model as v2_hybryda
-from api.ai.fraud_model.versions.v2_if import model as v2_if
 
 KATALOG = Path(__file__).resolve().parent
 SCIEZKA_WYNIKOW = KATALOG / "wyniki_porownanie.json"
@@ -58,7 +59,15 @@ TOP_N = 100
 ZIARNO, LOSOWANIA = 0, 1_000
 OKRES = "Q1 2026 (2026-01-01 – 2026-03-31, czas lokalny)"
 
-WERSJE = {"v0_reguly": v0_reguly, "v2_if": v2_if, "v2_ae": v2_ae, "v2_hybryda": v2_hybryda}
+# Katalog wersji -> moduł. Moduł ładujemy dopiero przy ocenie (`modul_wersji`), bo PyTorch (v2_ae) i LightGBM (v3)
+# nie mogą liczyć w jednym procesie (opis w `ai/fraud_model/__init__.py`).
+WERSJE = {w: f"api.ai.fraud_model.versions.{w}.model" for w in ("v0_reguly", "v2_if", "v2_ae", "v2_hybryda", "v3_lgbm")}
+
+
+def modul_wersji(wersja: str):
+    """Moduł wersji z `versions/` (z `NAZWA`, `OPIS` i `priorytety`), ładowany przy pierwszym użyciu."""
+    return importlib.import_module(WERSJE[wersja])
+
 
 ZAPYTANIE_ZBIORU = f"""
 SELECT r.id_zdarzenia,
@@ -66,7 +75,7 @@ SELECT r.id_zdarzenia,
        e.id_zdarzenia IS NOT NULL AS z_etykieta,
        coalesce(e.kwota_straty_pln, 0) AS wartosc
 FROM ryzyko_zdarzenia r
-LEFT JOIN ryzyko_etykiety e USING (id_zdarzenia)
+LEFT JOIN ryzyko_etykiety e ON e.id_zdarzenia = r.id_zdarzenia AND e.data_etykiety < $przed::DATE
 WHERE {LOKALNY} >= $od::TIMESTAMP AND {LOKALNY} < $do::TIMESTAMP
 ORDER BY r.id_zdarzenia
 """
@@ -84,8 +93,13 @@ WHERE {LOKALNY} >= $od::TIMESTAMP AND {LOKALNY} < $do::TIMESTAMP
 """
 
 
-def zbior_oceny(con, od: str = OD, do: str = DO) -> pd.DataFrame:
-    return con.execute(ZAPYTANIE_ZBIORU, {"od": od, "do": do}).df()
+# Dzień po eksporcie: domyślnie liczą się wszystkie etykiety, które dotarły do eksportu.
+PO_EKSPORCIE = "2026-10-01"
+
+
+def zbior_oceny(con, od: str = OD, do: str = DO, etykiety_przed: str = PO_EKSPORCIE) -> pd.DataFrame:
+    """Zdarzenia z czasem lokalnym w [od, do); etykieta, gdy `data_etykiety` < `etykiety_przed` (domyślnie każda)."""
+    return con.execute(ZAPYTANIE_ZBIORU, {"od": od, "do": do, "przed": etykiety_przed}).df()
 
 
 def grupy_wyboru(zbior: pd.DataFrame, ranking: pd.DataFrame, top_n: int = TOP_N) -> pd.DataFrame:
@@ -160,7 +174,7 @@ def losowa_linia_bazowa(zbior: pd.DataFrame, rng: np.random.Generator, top_n: in
 
 
 def ocen_wersje(con, wersja: str, zbior: pd.DataFrame) -> dict:
-    modul = WERSJE[wersja]
+    modul = modul_wersji(wersja)
     g = grupy_wyboru(zbior, modul.priorytety(con, OD, DO))
     wynik = {"nazwa": modul.NAZWA, "opis": modul.OPIS, "miary": miary(g)}
     rng = np.random.default_rng(ZIARNO)
@@ -205,7 +219,7 @@ def tabela_porownania(wyniki: dict) -> str:
         "# Porównanie wersji Nadużyć",
         "",
         "Plik generuje `api/api/ai/fraud_model/evals/porownanie.py` (nie edytuj ręcznie). "
-        "Raporty: `docs/c2_reguly.md` (v0, v1), `docs/c2_anomalie.md` (v2).",
+        "Raporty: `docs/c2_reguly.md` (v0, v1), `docs/c2_anomalie.md` (v2), `docs/c2_lgbm.md` (v3).",
         "Wiersze w `evals/porownanie.md` w katalogu głównym repozytorium to oficjalna historia wersji (zasada 4), a",
         "każda wersja ma przebieg o nazwie swojego katalogu w eksperymencie MLflow `fraud` (`zapis_mlflow.py`).",
         "",

@@ -1,0 +1,695 @@
+{
+ "okresy": {
+  "T": "2026-01-01",
+  "OKRES_UCZENIA": [
+   "2024-01-01",
+   "2025-07-01"
+  ],
+  "OKRES_KALIBRACJI": [
+   "2025-07-01",
+   "2025-10-01"
+  ],
+  "EMBARGO": [
+   "2025-10-01",
+   "2026-01-01"
+  ]
+ },
+ "wybor_wariantu": {
+  "regula": "więcej złapanych w top 100 dziennie na kalibracji; różnica < 2 → recall ważony",
+  "wybrany": "probkowanie",
+  "odrzucony": "wagi_klas",
+  "miary_kalibracji": {
+   "wagi_klas": {
+    "dni": 92,
+    "zdarzenia": 132696,
+    "naduzycia": 233,
+    "wartosc_naduzyc_pln": 404535.02,
+    "wybrane": 9200,
+    "wybrane_na_dzien": 100.0,
+    "blokady": 0,
+    "zlapane": 157.0,
+    "zlapana_wartosc_pln": 359121.05,
+    "recall": 0.6738,
+    "precyzja": 0.01707,
+    "recall_wartosc": 0.8877,
+    "uczciwe_blokady": 0
+   },
+   "probkowanie": {
+    "dni": 92,
+    "zdarzenia": 132696,
+    "naduzycia": 233,
+    "wartosc_naduzyc_pln": 404535.02,
+    "wybrane": 9200,
+    "wybrane_na_dzien": 100.0,
+    "blokady": 0,
+    "zlapane": 176.0,
+    "zlapana_wartosc_pln": 386914.84,
+    "recall": 0.7554,
+    "precyzja": 0.01913,
+    "recall_wartosc": 0.9564,
+    "uczciwe_blokady": 0
+   }
+  }
+ },
+ "kalibracja_platta": {
+  "probkowanie": {
+   "zdarzenia": 132696,
+   "naduzycia": 233,
+   "a": 0.9820771122725875,
+   "b": -3.3058270056090433
+  },
+  "wagi_klas": {
+   "zdarzenia": 132696,
+   "naduzycia": 233,
+   "a": 0.17895829698089488,
+   "b": -5.815560415223848
+  }
+ },
+ "l0": {
+  "uczenie": {
+   "zdarzenia_baza": 618369,
+   "naduzycia_przed_T_baza": 1110,
+   "od": "2024-01-01 00:10:04",
+   "do": "2025-06-30 23:57:40",
+   "zdarzenia_artefakty": 618369,
+   "naduzycia_artefakty": 1110
+  },
+  "kalibracja": {
+   "zdarzenia_baza": 132696,
+   "naduzycia_przed_T_baza": 233,
+   "od": "2025-07-01 00:03:07",
+   "do": "2025-09-30 23:58:01",
+   "zdarzenia_artefakty": 132696,
+   "naduzycia_artefakty": 233
+  },
+  "etykiety_wedlug_T": [
+   {
+    "zbior": "uczenie",
+    "typ_zdarzenia": "punkty",
+    "przed_T": 12,
+    "od_T": 0
+   },
+   {
+    "zbior": "uczenie",
+    "typ_zdarzenia": "zamowienie",
+    "przed_T": 599,
+    "od_T": 0
+   },
+   {
+    "zbior": "uczenie",
+    "typ_zdarzenia": "zwrot",
+    "przed_T": 499,
+    "od_T": 0
+   },
+   {
+    "zbior": "kalibracja",
+    "typ_zdarzenia": "punkty",
+    "przed_T": 42,
+    "od_T": 0
+   },
+   {
+    "zbior": "kalibracja",
+    "typ_zdarzenia": "zamowienie",
+    "przed_T": 115,
+    "od_T": 5
+   },
+   {
+    "zbior": "kalibracja",
+    "typ_zdarzenia": "zwrot",
+    "przed_T": 76,
+    "od_T": 0
+   }
+  ],
+  "zdarzenia_wedlug_typu": {
+   "uczenie": {
+    "zamowienie": 409152,
+    "punkty": 156927,
+    "zwrot": 52290
+   },
+   "kalibracja": {
+    "zamowienie": 72948,
+    "punkty": 50561,
+    "zwrot": 9187
+   }
+  }
+ },
+ "kalibracja_kompletnosc_w_T": [
+  {
+   "miesiac": "2025-07",
+   "obserwowane_policzonych_typow": 68,
+   "szacunek": 68.0,
+   "doszlo_pct": 100.0
+  },
+  {
+   "miesiac": "2025-08",
+   "obserwowane_policzonych_typow": 63,
+   "szacunek": 63.5,
+   "doszlo_pct": 99.2
+  },
+  {
+   "miesiac": "2025-09",
+   "obserwowane_policzonych_typow": 60,
+   "szacunek": 62.2,
+   "doszlo_pct": 96.5
+  }
+ ],
+ "q1": {
+  "v3_lgbm": {
+   "dni": 90,
+   "zdarzenia": 127181,
+   "naduzycia": 225,
+   "wartosc_naduzyc_pln": 323588.49,
+   "wybrane": 9000,
+   "wybrane_na_dzien": 100.0,
+   "blokady": 0,
+   "zlapane": 145.0,
+   "zlapana_wartosc_pln": 304416.52,
+   "recall": 0.6444,
+   "precyzja": 0.01611,
+   "recall_wartosc": 0.9408,
+   "uczciwe_blokady": 0
+  },
+  "v3_odrzucony": {
+   "dni": 90,
+   "zdarzenia": 127181,
+   "naduzycia": 225,
+   "wartosc_naduzyc_pln": 323588.49,
+   "wybrane": 9000,
+   "wybrane_na_dzien": 100.0,
+   "blokady": 0,
+   "zlapane": 111.0,
+   "zlapana_wartosc_pln": 272956.93,
+   "recall": 0.4933,
+   "precyzja": 0.01233,
+   "recall_wartosc": 0.8435,
+   "uczciwe_blokady": 0
+  },
+  "kolejka_kwoty": {
+   "dni": 90,
+   "zdarzenia": 127181,
+   "naduzycia": 225,
+   "wartosc_naduzyc_pln": 323588.49,
+   "wybrane": 9000,
+   "wybrane_na_dzien": 100.0,
+   "blokady": 0,
+   "zlapane": 125.5,
+   "zlapana_wartosc_pln": 300856.18,
+   "recall": 0.5578,
+   "precyzja": 0.01394,
+   "recall_wartosc": 0.9297,
+   "uczciwe_blokady": 0
+  },
+  "v0_reguly": {
+   "dni": 90,
+   "zdarzenia": 127181,
+   "naduzycia": 225,
+   "wartosc_naduzyc_pln": 323588.49,
+   "wybrane": 9000,
+   "wybrane_na_dzien": 100.0,
+   "blokady": 564,
+   "zlapane": 41.86,
+   "zlapana_wartosc_pln": 96451.94,
+   "recall": 0.1861,
+   "precyzja": 0.00465,
+   "recall_wartosc": 0.2981,
+   "uczciwe_blokady": 550
+  },
+  "v2_if": {
+   "dni": 90,
+   "zdarzenia": 127181,
+   "naduzycia": 225,
+   "wartosc_naduzyc_pln": 323588.49,
+   "wybrane": 9000,
+   "wybrane_na_dzien": 100.0,
+   "blokady": 0,
+   "zlapane": 65.0,
+   "zlapana_wartosc_pln": 244910.07,
+   "recall": 0.2889,
+   "precyzja": 0.00722,
+   "recall_wartosc": 0.7569,
+   "uczciwe_blokady": 0
+  },
+  "v2_ae": {
+   "dni": 90,
+   "zdarzenia": 127181,
+   "naduzycia": 225,
+   "wartosc_naduzyc_pln": 323588.49,
+   "wybrane": 9000,
+   "wybrane_na_dzien": 100.0,
+   "blokady": 0,
+   "zlapane": 82.0,
+   "zlapana_wartosc_pln": 241211.22,
+   "recall": 0.3644,
+   "precyzja": 0.00911,
+   "recall_wartosc": 0.7454,
+   "uczciwe_blokady": 0
+  },
+  "v2_hybryda": {
+   "dni": 90,
+   "zdarzenia": 127181,
+   "naduzycia": 225,
+   "wartosc_naduzyc_pln": 323588.49,
+   "wybrane": 9000,
+   "wybrane_na_dzien": 100.0,
+   "blokady": 102,
+   "zlapane": 66.0,
+   "zlapana_wartosc_pln": 245246.28,
+   "recall": 0.2933,
+   "precyzja": 0.00733,
+   "recall_wartosc": 0.7579,
+   "uczciwe_blokady": 95
+  }
+ },
+ "q1_t1_t2": {
+  "T1": {
+   "oczekiwane": 145.0,
+   "srednia_losowan": 145.0,
+   "blad_standardowy": 0.0,
+   "p2_5": 145.0,
+   "p97_5": 145.0,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "T2": {
+   "zlapane": 145.0,
+   "losowo": {
+    "oczekiwane": 15.97,
+    "srednia": 15.96,
+    "p97_5": 24.0,
+    "max": 31
+   },
+   "obalil": false,
+   "werdykt": "nie obalił"
+  }
+ },
+ "kalibracja_okres": {
+  "v3_lgbm": {
+   "dni": 92,
+   "zdarzenia": 132696,
+   "naduzycia": 233,
+   "wartosc_naduzyc_pln": 404535.02,
+   "wybrane": 9200,
+   "wybrane_na_dzien": 100.0,
+   "blokady": 0,
+   "zlapane": 176.0,
+   "zlapana_wartosc_pln": 386914.84,
+   "recall": 0.7554,
+   "precyzja": 0.01913,
+   "recall_wartosc": 0.9564,
+   "uczciwe_blokady": 0
+  },
+  "v3_odrzucony": {
+   "dni": 92,
+   "zdarzenia": 132696,
+   "naduzycia": 233,
+   "wartosc_naduzyc_pln": 404535.02,
+   "wybrane": 9200,
+   "wybrane_na_dzien": 100.0,
+   "blokady": 0,
+   "zlapane": 157.0,
+   "zlapana_wartosc_pln": 359121.05,
+   "recall": 0.6738,
+   "precyzja": 0.01707,
+   "recall_wartosc": 0.8877,
+   "uczciwe_blokady": 0
+  },
+  "kolejka_kwoty": {
+   "dni": 92,
+   "zdarzenia": 132696,
+   "naduzycia": 233,
+   "wartosc_naduzyc_pln": 404535.02,
+   "wybrane": 9200,
+   "wybrane_na_dzien": 100.0,
+   "blokady": 0,
+   "zlapane": 146.0,
+   "zlapana_wartosc_pln": 381445.1,
+   "recall": 0.6266,
+   "precyzja": 0.01587,
+   "recall_wartosc": 0.9429,
+   "uczciwe_blokady": 0
+  }
+ },
+ "q1_wedlug_typu": {
+  "v3_lgbm": {
+   "zamowienie": {
+    "zdarzenia": 71897,
+    "naduzycia": 95,
+    "wybrane": 4746.0,
+    "zlapane": 78.0
+   },
+   "zwrot": {
+    "zdarzenia": 8425,
+    "naduzycia": 40,
+    "wybrane": 4144.0,
+    "zlapane": 35.0
+   },
+   "punkty": {
+    "zdarzenia": 46859,
+    "naduzycia": 90,
+    "wybrane": 110.0,
+    "zlapane": 32.0
+   }
+  },
+  "v3_odrzucony": {
+   "zamowienie": {
+    "zdarzenia": 71897,
+    "naduzycia": 95,
+    "wybrane": 4840.0,
+    "zlapane": 69.0
+   },
+   "zwrot": {
+    "zdarzenia": 8425,
+    "naduzycia": 40,
+    "wybrane": 4072.0,
+    "zlapane": 32.0
+   },
+   "punkty": {
+    "zdarzenia": 46859,
+    "naduzycia": 90,
+    "wybrane": 88.0,
+    "zlapane": 10.0
+   }
+  },
+  "kolejka_kwoty": {
+   "zamowienie": {
+    "zdarzenia": 71897,
+    "naduzycia": 95,
+    "wybrane": 6617.0,
+    "zlapane": 66.0
+   },
+   "zwrot": {
+    "zdarzenia": 8425,
+    "naduzycia": 40,
+    "wybrane": 868.0,
+    "zlapane": 19.0
+   },
+   "punkty": {
+    "zdarzenia": 46859,
+    "naduzycia": 90,
+    "wybrane": 1515.0,
+    "zlapane": 40.5
+   }
+  },
+  "v0_reguly": {
+   "zamowienie": {
+    "zdarzenia": 71897,
+    "naduzycia": 95,
+    "wartosc_naduzyc_pln": 271622.91,
+    "wybrane": 5201.23,
+    "zlapane": 34.14,
+    "zlapana_wartosc_pln": 88420.76
+   },
+   "zwrot": {
+    "zdarzenia": 8425,
+    "naduzycia": 40,
+    "wartosc_naduzyc_pln": 33969.58,
+    "wybrane": 2309.45,
+    "zlapane": 4.29,
+    "zlapana_wartosc_pln": 4941.03
+   },
+   "punkty": {
+    "zdarzenia": 46859,
+    "naduzycia": 90,
+    "wartosc_naduzyc_pln": 17996.0,
+    "wybrane": 1489.32,
+    "zlapane": 3.44,
+    "zlapana_wartosc_pln": 3090.15
+   }
+  },
+  "v2_ae": {
+   "zamowienie": {
+    "zdarzenia": 71897,
+    "naduzycia": 95,
+    "wartosc_naduzyc_pln": 271622.91,
+    "wybrane": 3844.0,
+    "zlapane": 47.0,
+    "zlapana_wartosc_pln": 219262.41
+   },
+   "zwrot": {
+    "zdarzenia": 8425,
+    "naduzycia": 40,
+    "wartosc_naduzyc_pln": 33969.58,
+    "wybrane": 520.0,
+    "zlapane": 15.0,
+    "zlapana_wartosc_pln": 16618.31
+   },
+   "punkty": {
+    "zdarzenia": 46859,
+    "naduzycia": 90,
+    "wartosc_naduzyc_pln": 17996.0,
+    "wybrane": 4636.0,
+    "zlapane": 20.0,
+    "zlapana_wartosc_pln": 5330.5
+   }
+  }
+ },
+ "kalibracja_wedlug_typu": {
+  "v3_lgbm": {
+   "zamowienie": {
+    "zdarzenia": 72948,
+    "naduzycia": 115,
+    "wybrane": 4337.0,
+    "zlapane": 96.0
+   },
+   "zwrot": {
+    "zdarzenia": 9187,
+    "naduzycia": 76,
+    "wybrane": 4785.0,
+    "zlapane": 66.0
+   },
+   "punkty": {
+    "zdarzenia": 50561,
+    "naduzycia": 42,
+    "wybrane": 78.0,
+    "zlapane": 14.0
+   }
+  },
+  "v3_odrzucony": {
+   "zamowienie": {
+    "zdarzenia": 72948,
+    "naduzycia": 115,
+    "wybrane": 4341.0,
+    "zlapane": 89.0
+   },
+   "zwrot": {
+    "zdarzenia": 9187,
+    "naduzycia": 76,
+    "wybrane": 4795.0,
+    "zlapane": 60.0
+   },
+   "punkty": {
+    "zdarzenia": 50561,
+    "naduzycia": 42,
+    "wybrane": 64.0,
+    "zlapane": 8.0
+   }
+  }
+ },
+ "waznosc_cech": {
+  "kwota_pln": 43379.3,
+  "typ_zdarzenia": 7731.5,
+  "wiek_konta_dni": 7028.0,
+  "metoda_platnosci": 6765.8,
+  "kwota_do_mediany_konta": 4102.0,
+  "karty_konta_24h": 3695.1,
+  "polecenia_czlonka_bez_weryfikacji": 2680.3,
+  "nowe_urzadzenie_konta": 2245.6,
+  "godzina_lokalna": 1688.0,
+  "rodzaj_zdarzenia": 1669.0,
+  "zwroty_konta_90d": 1570.2,
+  "wczesniejsze_zdarzenia_konta": 1452.0,
+  "konta_urzadzenia_7d": 1321.7,
+  "wymiany_punktow_czlonka_24h": 769.0,
+  "zmiana_adresu_na_paczkomat": 756.4,
+  "odmowy_urzadzenia_60min": 163.3,
+  "zamowienia_urzadzenia_1h": 56.8,
+  "zamowienia_urzadzenia_24h": 35.4
+ },
+ "l3": {
+  "zlapane": 145.0,
+  "suma_priorytetow": 168.04,
+  "odchylenie": 11.95,
+  "od": 144.63,
+  "do": 191.46,
+  "wszystkie_q1_suma_priorytetow": 207.21,
+  "wszystkie_q1_naduzycia": 225
+ },
+ "l4": {
+  "1": {
+   "dni": 92,
+   "srednio": 0.8612,
+   "najmniej": 0.8,
+   "zlapane_kalibracja": 174.0
+  },
+  "2": {
+   "dni": 92,
+   "srednio": 0.8535,
+   "najmniej": 0.78,
+   "zlapane_kalibracja": 174.0
+  }
+ },
+ "marzec": {
+  "v3_eksport": {
+   "dni": 31,
+   "zdarzenia": 53348,
+   "naduzycia": 95,
+   "wybrane": 3100,
+   "zlapane": 56.0,
+   "recall": 0.5895,
+   "precyzja": 0.01806,
+   "recall_wartosc": 0.9333
+  },
+  "v3_na_wczoraj": {
+   "dni": 31,
+   "zdarzenia": 53348,
+   "naduzycia": 26,
+   "wybrane": 3100,
+   "zlapane": 25.0,
+   "recall": 0.9615,
+   "precyzja": 0.00806,
+   "recall_wartosc": 0.9938
+  },
+  "kolejka_kwoty_eksport": {
+   "dni": 31,
+   "zdarzenia": 53348,
+   "naduzycia": 95,
+   "wybrane": 3100,
+   "zlapane": 53.5,
+   "recall": 0.5632,
+   "precyzja": 0.01726,
+   "recall_wartosc": 0.9226
+  },
+  "kolejka_kwoty_na_wczoraj": {
+   "dni": 31,
+   "zdarzenia": 53348,
+   "naduzycia": 26,
+   "wybrane": 3100,
+   "zlapane": 18.0,
+   "recall": 0.6923,
+   "precyzja": 0.00581,
+   "recall_wartosc": 0.9318
+  },
+  "kompletnosc_wybranych": {
+   "kompletnosc": 0.5305,
+   "waga_bez_grupy_pct": 0.0
+  },
+  "precyzja_skorygowana": 0.01519
+ },
+ "wrzesien": {
+  "v3_lgbm": {
+   "dni": 30,
+   "zdarzenia": 49091,
+   "naduzycia": 24,
+   "wartosc_naduzyc_pln": 35986.22,
+   "wybrane": 3000,
+   "wybrane_na_dzien": 100.0,
+   "blokady": 0,
+   "zlapane": 18.0,
+   "zlapana_wartosc_pln": 34457.9,
+   "recall": 0.75,
+   "precyzja": 0.006,
+   "recall_wartosc": 0.9575,
+   "uczciwe_blokady": 0
+  },
+  "kolejka_kwoty": {
+   "dni": 30,
+   "zdarzenia": 49091,
+   "naduzycia": 24,
+   "wartosc_naduzyc_pln": 35986.22,
+   "wybrane": 3000,
+   "wybrane_na_dzien": 100.0,
+   "blokady": 0,
+   "zlapane": 14.0,
+   "zlapana_wartosc_pln": 32025.05,
+   "recall": 0.5833,
+   "precyzja": 0.00467,
+   "recall_wartosc": 0.8899,
+   "uczciwe_blokady": 0
+  },
+  "v0_reguly": {
+   "dni": 30,
+   "zdarzenia": 49091,
+   "naduzycia": 24,
+   "wartosc_naduzyc_pln": 35986.22,
+   "wybrane": 3000,
+   "wybrane_na_dzien": 100.0,
+   "blokady": 169,
+   "zlapane": 8.4,
+   "zlapana_wartosc_pln": 20573.9,
+   "recall": 0.3501,
+   "precyzja": 0.0028,
+   "recall_wartosc": 0.5717,
+   "uczciwe_blokady": 166
+  },
+  "kompletnosc_wybranych": {
+   "kompletnosc": 0.4969,
+   "waga_bez_grupy_pct": 0.0
+  },
+  "precyzja_skorygowana": 0.01207,
+  "suma_priorytetow_wybranych": 62.29,
+  "wedlug_typu": {
+   "zamowienie": {
+    "zdarzenia": 28079,
+    "naduzycia": 14,
+    "wybrane": 1584.0,
+    "zlapane": 12.0
+   },
+   "zwrot": {
+    "zdarzenia": 3369,
+    "naduzycia": 8,
+    "wybrane": 1392.0,
+    "zlapane": 6.0
+   },
+   "punkty": {
+    "zdarzenia": 17643,
+    "naduzycia": 2,
+    "wybrane": 24.0,
+    "zlapane": 0.0
+   }
+  }
+ },
+ "sprawdziany": [
+  {
+   "id": "L0",
+   "obalil": false,
+   "werdykt": "nie obalił",
+   "wynik": "różnice: brak; okresy zgodne: True"
+  },
+  {
+   "id": "L1",
+   "obalil": false,
+   "werdykt": "nie obalił",
+   "wynik": "145.0 wobec 125.5 (kolejka kwoty)"
+  },
+  {
+   "id": "L2",
+   "obalil": false,
+   "werdykt": "nie obalił",
+   "wynik": "145.0 wobec 82.0 (v2_ae)"
+  },
+  {
+   "id": "L3",
+   "obalil": false,
+   "werdykt": "nie obalił",
+   "wynik": "złapane 145.0, suma priorytetów 168.04 (przedział 144.63-191.46)"
+  },
+  {
+   "id": "L4",
+   "obalil": false,
+   "werdykt": "nie obalił",
+   "wynik": "ziarno 1: 0.8612; ziarno 2: 0.8535"
+  },
+  {
+   "id": "L5",
+   "obalil": false,
+   "werdykt": "nie obalił",
+   "wynik": "precyzja na wczoraj / z eksportu = 0.4463"
+  },
+  {
+   "id": "L6",
+   "obalil": false,
+   "werdykt": "nie obalił",
+   "wynik": "|skorygowana − z eksportu| / z eksportu = 0.1589"
+  }
+ ]
+}
