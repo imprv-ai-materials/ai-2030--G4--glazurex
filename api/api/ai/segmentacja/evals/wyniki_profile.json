@@ -1,0 +1,4283 @@
+{
+  "t0": "2026-09-30",
+  "czlonkowie": 213916,
+  "kolejnosc": [
+    9,
+    7,
+    1,
+    6,
+    8,
+    5,
+    2,
+    4,
+    3,
+    0,
+    -1
+  ],
+  "segmenty": {
+    "9": {
+      "miary": {
+        "czlonkowie": 50586,
+        "aov_netto": 249.29397688014276,
+        "aov_mediana_czlonka": 218.9466666666667,
+        "marza_pct": 21.63151035330955,
+        "marza_na_czlonka": 233.58681611513066,
+        "sprzedaz_na_czlonka": 1079.845153204444,
+        "online_pct": 71.56097141161048,
+        "zwroty_pct": 15.74588355520629,
+        "promocje_pct": 74.69731059378694,
+        "transakcje_na_czlonka": 4.331613489898391,
+        "wykonawca_pct": 0.22931245799232988,
+        "pozyskany_online_pct": 81.6075594037876,
+        "kanaly_pct": {
+          "salon": 14.201557743249122,
+          "e-sklep": 55.75455659668683,
+          "polecenie": 4.001107025659274,
+          "kampania_social": 21.444668485351677,
+          "targi_budowlane": 0.18977582730399714,
+          "aplikacja": 4.408334321749101
+        },
+        "r_mediana": 118.0,
+        "f_mediana": 4.0,
+        "m_mediana": 750.855
+      },
+      "kategorie": [
+        [
+          "akcesoria",
+          38.15763766853349
+        ],
+        [
+          "armatura",
+          19.64455176709626
+        ],
+        [
+          "plytki_standard",
+          15.084778969742228
+        ],
+        [
+          "chemia_kleje",
+          9.80768063750336
+        ],
+        [
+          "ceramika_sanitarna",
+          8.269016879043086
+        ],
+        [
+          "meble",
+          5.81941929433131
+        ],
+        [
+          "plytki_premium",
+          3.2169147837502687
+        ]
+      ],
+      "z_cech": {
+        "aov_netto": 249.29397688014276,
+        "online_pct": 71.56097141161048,
+        "zwroty_pct": 15.74588355520629,
+        "promocje_pct": 74.69731059378694
+      },
+      "medoidy": [
+        {
+          "id_czlonka": "C0277947",
+          "srednia_odleglosc": 2.9887285182528203,
+          "cechy_w_iqr": 12,
+          "r_dni": 123,
+          "f_transakcje": 5,
+          "m_netto_pln": 784.13,
+          "aov_netto": 185.834,
+          "marza_pct": 21.40835369200469,
+          "online_pct": 80.92706393878407,
+          "zwroty_pct": 15.609630099981702,
+          "promocje_pct": 60.0,
+          "kanal_pozyskania": "e-sklep",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0058089",
+          "srednia_odleglosc": 3.0450350305585454,
+          "cechy_w_iqr": 11,
+          "r_dni": 75,
+          "f_transakcje": 5,
+          "m_netto_pln": 973.26,
+          "aov_netto": 223.35,
+          "marza_pct": 15.747481531229013,
+          "online_pct": 72.89366465189164,
+          "zwroty_pct": 12.848891873740767,
+          "promocje_pct": 80.0,
+          "kanal_pozyskania": "e-sklep",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0171574",
+          "srednia_odleglosc": 3.074284161899989,
+          "cechy_w_iqr": 11,
+          "r_dni": 119,
+          "f_transakcje": 6,
+          "m_netto_pln": 1109.73,
+          "aov_netto": 230.85666666666668,
+          "marza_pct": 20.61163492498953,
+          "online_pct": 85.30473453946894,
+          "zwroty_pct": 19.883188702946995,
+          "promocje_pct": 66.66666666666666,
+          "kanal_pozyskania": "e-sklep",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0117075",
+          "srednia_odleglosc": 3.082430723157342,
+          "cechy_w_iqr": 12,
+          "r_dni": 96,
+          "f_transakcje": 4,
+          "m_netto_pln": 833.61,
+          "aov_netto": 230.0425,
+          "marza_pct": 19.169283936663877,
+          "online_pct": 66.1942901855092,
+          "zwroty_pct": 9.406957410043798,
+          "promocje_pct": 75.0,
+          "kanal_pozyskania": "e-sklep",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0256175",
+          "srednia_odleglosc": 3.0838340866960032,
+          "cechy_w_iqr": 12,
+          "r_dni": 145,
+          "f_transakcje": 5,
+          "m_netto_pln": 638.68,
+          "aov_netto": 157.072,
+          "marza_pct": 23.950799633289193,
+          "online_pct": 76.65656514210043,
+          "zwroty_pct": 18.67678516858511,
+          "promocje_pct": 60.0,
+          "kanal_pozyskania": "kampania_social",
+          "typ_karty": "standard"
+        }
+      ]
+    },
+    "7": {
+      "miary": {
+        "czlonkowie": 28053,
+        "aov_netto": 491.59369181334773,
+        "aov_mediana_czlonka": 428.196,
+        "marza_pct": 32.5617223214409,
+        "marza_na_czlonka": 601.9922970805261,
+        "sprzedaz_na_czlonka": 1848.7728970163619,
+        "online_pct": 21.844659651302194,
+        "zwroty_pct": 5.14251544210578,
+        "promocje_pct": 19.009298490061706,
+        "transakcje_na_czlonka": 3.76077424874345,
+        "wykonawca_pct": 1.7431290771040533,
+        "pozyskany_online_pct": 49.196164403094144,
+        "kanaly_pct": {
+          "salon": 40.99026842048979,
+          "e-sklep": 38.52707375325277,
+          "polecenie": 9.428581613374684,
+          "kampania_social": 1.6361886429258903,
+          "targi_budowlane": 0.384985563041386,
+          "aplikacja": 9.032902006915482
+        },
+        "r_mediana": 125.0,
+        "f_mediana": 4.0,
+        "m_mediana": 1430.32
+      },
+      "kategorie": [
+        [
+          "armatura",
+          36.84771307837543
+        ],
+        [
+          "akcesoria",
+          20.961549030973686
+        ],
+        [
+          "ceramika_sanitarna",
+          14.443360976043847
+        ],
+        [
+          "meble",
+          13.986880378958675
+        ],
+        [
+          "plytki_standard",
+          7.115244341588869
+        ],
+        [
+          "chemia_kleje",
+          4.7395045541327985
+        ],
+        [
+          "plytki_premium",
+          1.9057476399266926
+        ]
+      ],
+      "z_cech": {
+        "aov_netto": 491.59369181334773,
+        "online_pct": 21.844659651302194,
+        "zwroty_pct": 5.14251544210578,
+        "promocje_pct": 19.009298490061706
+      },
+      "medoidy": [
+        {
+          "id_czlonka": "C0084743",
+          "srednia_odleglosc": 2.3794175131510453,
+          "cechy_w_iqr": 12,
+          "r_dni": 74,
+          "f_transakcje": 4,
+          "m_netto_pln": 1504.9,
+          "aov_netto": 376.225,
+          "marza_pct": 35.0913681972224,
+          "online_pct": 18.893614193634125,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 25.0,
+          "kanal_pozyskania": "e-sklep",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0331571",
+          "srednia_odleglosc": 2.3891478449719106,
+          "cechy_w_iqr": 11,
+          "r_dni": 113,
+          "f_transakcje": 4,
+          "m_netto_pln": 1424.86,
+          "aov_netto": 356.215,
+          "marza_pct": 31.294302598149997,
+          "online_pct": 12.810381370801341,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 25.0,
+          "kanal_pozyskania": "e-sklep",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0081499",
+          "srednia_odleglosc": 2.403225857122699,
+          "cechy_w_iqr": 12,
+          "r_dni": 100,
+          "f_transakcje": 4,
+          "m_netto_pln": 1516.17,
+          "aov_netto": 379.0425,
+          "marza_pct": 31.745120929711046,
+          "online_pct": 22.99412335028394,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 25.0,
+          "kanal_pozyskania": "salon",
+          "typ_karty": "wykonawca"
+        },
+        {
+          "id_czlonka": "C0319189",
+          "srednia_odleglosc": 2.4080547892929487,
+          "cechy_w_iqr": 12,
+          "r_dni": 109,
+          "f_transakcje": 4,
+          "m_netto_pln": 1501.82,
+          "aov_netto": 375.455,
+          "marza_pct": 33.16709059674262,
+          "online_pct": 8.096842497769373,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 25.0,
+          "kanal_pozyskania": "aplikacja",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0301785",
+          "srednia_odleglosc": 2.414766974661196,
+          "cechy_w_iqr": 11,
+          "r_dni": 79,
+          "f_transakcje": 4,
+          "m_netto_pln": 2209.97,
+          "aov_netto": 552.4925,
+          "marza_pct": 31.802241659389043,
+          "online_pct": 19.580356294429336,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 25.0,
+          "kanal_pozyskania": "e-sklep",
+          "typ_karty": "standard"
+        }
+      ]
+    },
+    "1": {
+      "miary": {
+        "czlonkowie": 27750,
+        "aov_netto": 292.84632811656246,
+        "aov_mediana_czlonka": 244.36054987212276,
+        "marza_pct": 23.252245573031566,
+        "marza_na_czlonka": 999.6937690090091,
+        "sprzedaz_na_czlonka": 4299.34289945946,
+        "online_pct": 10.845936179820727,
+        "zwroty_pct": 2.2909830045777184,
+        "promocje_pct": 4.799412867816713,
+        "transakcje_na_czlonka": 14.681225225225225,
+        "wykonawca_pct": 65.4990990990991,
+        "pozyskany_online_pct": 9.106306306306307,
+        "kanaly_pct": {
+          "salon": 76.56576576576578,
+          "e-sklep": 7.931531531531531,
+          "polecenie": 5.423423423423424,
+          "kampania_social": 0.7495495495495496,
+          "targi_budowlane": 8.904504504504503,
+          "aplikacja": 0.4252252252252252
+        },
+        "r_mediana": 42.0,
+        "f_mediana": 15.0,
+        "m_mediana": 3464.1099999999997
+      },
+      "kategorie": [
+        [
+          "chemia_kleje",
+          41.70862893494789
+        ],
+        [
+          "plytki_standard",
+          34.89939355028419
+        ],
+        [
+          "armatura",
+          8.493428189868554
+        ],
+        [
+          "ceramika_sanitarna",
+          5.707539839627159
+        ],
+        [
+          "akcesoria",
+          5.404344954906828
+        ],
+        [
+          "plytki_premium",
+          2.737387487966873
+        ],
+        [
+          "meble",
+          1.0492770423984983
+        ]
+      ],
+      "z_cech": {
+        "aov_netto": 292.84632811656246,
+        "online_pct": 10.845936179820727,
+        "zwroty_pct": 2.2909830045777184,
+        "promocje_pct": 4.799412867816713
+      },
+      "medoidy": [
+        {
+          "id_czlonka": "C0032858",
+          "srednia_odleglosc": 1.883162833912151,
+          "cechy_w_iqr": 12,
+          "r_dni": 33,
+          "f_transakcje": 15,
+          "m_netto_pln": 3652.14,
+          "aov_netto": 243.476,
+          "marza_pct": 21.148970192818457,
+          "online_pct": 3.3424238939361577,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 6.666666666666667,
+          "kanal_pozyskania": "polecenie",
+          "typ_karty": "wykonawca"
+        },
+        {
+          "id_czlonka": "C0183855",
+          "srednia_odleglosc": 1.8936984681504136,
+          "cechy_w_iqr": 12,
+          "r_dni": 49,
+          "f_transakcje": 15,
+          "m_netto_pln": 3660.13,
+          "aov_netto": 244.00866666666667,
+          "marza_pct": 21.099250573067078,
+          "online_pct": 16.973987262747496,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 6.666666666666667,
+          "kanal_pozyskania": "salon",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0079334",
+          "srednia_odleglosc": 1.8946343198530007,
+          "cechy_w_iqr": 12,
+          "r_dni": 34,
+          "f_transakcje": 15,
+          "m_netto_pln": 3250.62,
+          "aov_netto": 216.708,
+          "marza_pct": 22.10039930843962,
+          "online_pct": 16.519617795989685,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 0.0,
+          "kanal_pozyskania": "targi_budowlane",
+          "typ_karty": "wykonawca"
+        },
+        {
+          "id_czlonka": "C0147871",
+          "srednia_odleglosc": 1.8950403285374633,
+          "cechy_w_iqr": 11,
+          "r_dni": 40,
+          "f_transakcje": 13,
+          "m_netto_pln": 2541.39,
+          "aov_netto": 195.49153846153845,
+          "marza_pct": 22.277179024077377,
+          "online_pct": 14.911131310031124,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 7.6923076923076925,
+          "kanal_pozyskania": "salon",
+          "typ_karty": "wykonawca"
+        },
+        {
+          "id_czlonka": "C0004457",
+          "srednia_odleglosc": 1.9083650197479363,
+          "cechy_w_iqr": 12,
+          "r_dni": 51,
+          "f_transakcje": 15,
+          "m_netto_pln": 3011.29,
+          "aov_netto": 200.75266666666667,
+          "marza_pct": 21.468872144496213,
+          "online_pct": 9.580611631559895,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 0.0,
+          "kanal_pozyskania": "polecenie",
+          "typ_karty": "standard"
+        }
+      ]
+    },
+    "6": {
+      "miary": {
+        "czlonkowie": 25398,
+        "aov_netto": 1616.1023147762155,
+        "aov_mediana_czlonka": 1334.915,
+        "marza_pct": 31.677175186869462,
+        "marza_na_czlonka": 531.8703701078825,
+        "sprzedaz_na_czlonka": 1679.0334585400426,
+        "online_pct": 0.18901080228375777,
+        "zwroty_pct": 0.02496174629516286,
+        "promocje_pct": 0.015158979800659415,
+        "transakcje_na_czlonka": 1.0389400740215764,
+        "wykonawca_pct": 1.3938105362626978,
+        "pozyskany_online_pct": 24.41924560989054,
+        "kanaly_pct": {
+          "salon": 67.02496259547996,
+          "e-sklep": 17.525001968658948,
+          "polecenie": 5.811481218993621,
+          "kampania_social": 4.472793133317584,
+          "targi_budowlane": 2.7443105756358768,
+          "aplikacja": 2.421450507914009
+        },
+        "r_mediana": 351.0,
+        "f_mediana": 1.0,
+        "m_mediana": 1356.9450000000002
+      },
+      "kategorie": [
+        [
+          "plytki_standard",
+          52.041310703698024
+        ],
+        [
+          "ceramika_sanitarna",
+          18.815299388702375
+        ],
+        [
+          "armatura",
+          10.896133311905231
+        ],
+        [
+          "meble",
+          5.585205923220163
+        ],
+        [
+          "plytki_premium",
+          5.443526343521995
+        ],
+        [
+          "chemia_kleje",
+          4.95032346072867
+        ],
+        [
+          "akcesoria",
+          2.2682008682235337
+        ]
+      ],
+      "z_cech": {
+        "aov_netto": 1616.1023147762155,
+        "online_pct": 0.18901080228375777,
+        "zwroty_pct": 0.02496174629516286,
+        "promocje_pct": 0.015158979800659415
+      },
+      "medoidy": [
+        {
+          "id_czlonka": "C0059684",
+          "srednia_odleglosc": 2.1580834214638127,
+          "cechy_w_iqr": 12,
+          "r_dni": 268,
+          "f_transakcje": 1,
+          "m_netto_pln": 1585.26,
+          "aov_netto": 1585.26,
+          "marza_pct": 31.53047449629714,
+          "online_pct": 0.0,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 0.0,
+          "kanal_pozyskania": "salon",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0195120",
+          "srednia_odleglosc": 2.159195123609959,
+          "cechy_w_iqr": 12,
+          "r_dni": 298,
+          "f_transakcje": 1,
+          "m_netto_pln": 1113.37,
+          "aov_netto": 1113.37,
+          "marza_pct": 30.208286553436867,
+          "online_pct": 0.0,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 0.0,
+          "kanal_pozyskania": "salon",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0291485",
+          "srednia_odleglosc": 2.165391471628622,
+          "cechy_w_iqr": 11,
+          "r_dni": 299,
+          "f_transakcje": 1,
+          "m_netto_pln": 1463.36,
+          "aov_netto": 1463.36,
+          "marza_pct": 31.167996938552374,
+          "online_pct": 0.0,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 0.0,
+          "kanal_pozyskania": "e-sklep",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0201449",
+          "srednia_odleglosc": 2.1697047005428716,
+          "cechy_w_iqr": 11,
+          "r_dni": 334,
+          "f_transakcje": 1,
+          "m_netto_pln": 1550.72,
+          "aov_netto": 1550.72,
+          "marza_pct": 30.944335534461413,
+          "online_pct": 0.0,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 0.0,
+          "kanal_pozyskania": "salon",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0243453",
+          "srednia_odleglosc": 2.1741541991986586,
+          "cechy_w_iqr": 11,
+          "r_dni": 249,
+          "f_transakcje": 1,
+          "m_netto_pln": 1604.07,
+          "aov_netto": 1604.07,
+          "marza_pct": 32.05097034418698,
+          "online_pct": 0.0,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 0.0,
+          "kanal_pozyskania": "e-sklep",
+          "typ_karty": "standard"
+        }
+      ]
+    },
+    "8": {
+      "miary": {
+        "czlonkowie": 20818,
+        "aov_netto": 1174.8183131936814,
+        "aov_mediana_czlonka": 996.5899999999999,
+        "marza_pct": 30.492974007747943,
+        "marza_na_czlonka": 908.5502637140936,
+        "sprzedaz_na_czlonka": 2979.539691613027,
+        "online_pct": 3.2979152323056877,
+        "zwroty_pct": 0.3953866696386121,
+        "promocje_pct": 49.17989317777189,
+        "transakcje_na_czlonka": 2.536170621577481,
+        "wykonawca_pct": 1.6283985012969546,
+        "pozyskany_online_pct": 25.97271591891632,
+        "kanaly_pct": {
+          "salon": 65.40974156979537,
+          "e-sklep": 18.479200691709096,
+          "polecenie": 5.812277836487655,
+          "kampania_social": 5.086943990777212,
+          "targi_budowlane": 2.8052646748006533,
+          "aplikacja": 2.4065712364300125
+        },
+        "r_mediana": 179.0,
+        "f_mediana": 2.0,
+        "m_mediana": 2383.215
+      },
+      "kategorie": [
+        [
+          "plytki_standard",
+          51.23126261444255
+        ],
+        [
+          "ceramika_sanitarna",
+          19.59462849403165
+        ],
+        [
+          "armatura",
+          9.484105477538467
+        ],
+        [
+          "plytki_premium",
+          6.153096608427874
+        ],
+        [
+          "meble",
+          5.642457030489662
+        ],
+        [
+          "chemia_kleje",
+          5.373869205476484
+        ],
+        [
+          "akcesoria",
+          2.5205805695933052
+        ]
+      ],
+      "z_cech": {
+        "aov_netto": 1174.8183131936814,
+        "online_pct": 3.2979152323056877,
+        "zwroty_pct": 0.3953866696386121,
+        "promocje_pct": 49.17989317777189
+      },
+      "medoidy": [
+        {
+          "id_czlonka": "C0375264",
+          "srednia_odleglosc": 1.9054782568027244,
+          "cechy_w_iqr": 12,
+          "r_dni": 160,
+          "f_transakcje": 2,
+          "m_netto_pln": 2507.77,
+          "aov_netto": 1253.885,
+          "marza_pct": 30.081307296921167,
+          "online_pct": 0.0,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 50.0,
+          "kanal_pozyskania": "salon",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0053397",
+          "srednia_odleglosc": 1.9083897447732796,
+          "cechy_w_iqr": 11,
+          "r_dni": 184,
+          "f_transakcje": 2,
+          "m_netto_pln": 2290.04,
+          "aov_netto": 1145.02,
+          "marza_pct": 30.627412621613598,
+          "online_pct": 0.0,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 50.0,
+          "kanal_pozyskania": "salon",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0114878",
+          "srednia_odleglosc": 1.9170603597202538,
+          "cechy_w_iqr": 11,
+          "r_dni": 198,
+          "f_transakcje": 2,
+          "m_netto_pln": 2495.98,
+          "aov_netto": 1247.99,
+          "marza_pct": 29.22619572272214,
+          "online_pct": 0.0,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 50.0,
+          "kanal_pozyskania": "salon",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0187369",
+          "srednia_odleglosc": 1.9178963515042693,
+          "cechy_w_iqr": 10,
+          "r_dni": 187,
+          "f_transakcje": 2,
+          "m_netto_pln": 2584.89,
+          "aov_netto": 1292.445,
+          "marza_pct": 32.17428981504049,
+          "online_pct": 0.0,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 50.0,
+          "kanal_pozyskania": "targi_budowlane",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0217893",
+          "srednia_odleglosc": 1.926487664627212,
+          "cechy_w_iqr": 12,
+          "r_dni": 137,
+          "f_transakcje": 2,
+          "m_netto_pln": 1990.3,
+          "aov_netto": 995.15,
+          "marza_pct": 32.4488770537105,
+          "online_pct": 0.0,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 50.0,
+          "kanal_pozyskania": "salon",
+          "typ_karty": "standard"
+        }
+      ]
+    },
+    "5": {
+      "miary": {
+        "czlonkowie": 18440,
+        "aov_netto": 1440.0623606152155,
+        "aov_mediana_czlonka": 1239.9508333333333,
+        "marza_pct": 31.458461477634323,
+        "marza_na_czlonka": 1073.3955401301516,
+        "sprzedaz_na_czlonka": 3412.1043741865506,
+        "online_pct": 4.332749857108572,
+        "zwroty_pct": 0.28060341982078707,
+        "promocje_pct": 0.13503616222649456,
+        "transakcje_na_czlonka": 2.36941431670282,
+        "wykonawca_pct": 1.843817787418655,
+        "pozyskany_online_pct": 23.649674620390456,
+        "kanaly_pct": {
+          "salon": 67.90130151843817,
+          "e-sklep": 16.599783080260302,
+          "polecenie": 5.547722342733189,
+          "kampania_social": 4.8101952277657265,
+          "targi_budowlane": 2.901301518438178,
+          "aplikacja": 2.239696312364425
+        },
+        "r_mediana": 331.0,
+        "f_mediana": 2.0,
+        "m_mediana": 2817.21
+      },
+      "kategorie": [
+        [
+          "plytki_standard",
+          54.251618634494086
+        ],
+        [
+          "ceramika_sanitarna",
+          18.425640458500848
+        ],
+        [
+          "armatura",
+          9.895434921093681
+        ],
+        [
+          "meble",
+          5.479784508770043
+        ],
+        [
+          "chemia_kleje",
+          5.238963584826731
+        ],
+        [
+          "plytki_premium",
+          4.405421929565779
+        ],
+        [
+          "akcesoria",
+          2.303135962748832
+        ]
+      ],
+      "z_cech": {
+        "aov_netto": 1440.0623606152155,
+        "online_pct": 4.332749857108572,
+        "zwroty_pct": 0.28060341982078707,
+        "promocje_pct": 0.13503616222649456
+      },
+      "medoidy": [
+        {
+          "id_czlonka": "C0313827",
+          "srednia_odleglosc": 1.6945713532082458,
+          "cechy_w_iqr": 12,
+          "r_dni": 237,
+          "f_transakcje": 2,
+          "m_netto_pln": 2462.32,
+          "aov_netto": 1231.16,
+          "marza_pct": 30.687319276129827,
+          "online_pct": 0.0,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 0.0,
+          "kanal_pozyskania": "salon",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0326911",
+          "srednia_odleglosc": 1.7136843172771896,
+          "cechy_w_iqr": 12,
+          "r_dni": 288,
+          "f_transakcje": 3,
+          "m_netto_pln": 2273.85,
+          "aov_netto": 757.9499999999999,
+          "marza_pct": 30.416254370341054,
+          "online_pct": 0.0,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 0.0,
+          "kanal_pozyskania": "salon",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0148030",
+          "srednia_odleglosc": 1.7167223624862085,
+          "cechy_w_iqr": 12,
+          "r_dni": 338,
+          "f_transakcje": 2,
+          "m_netto_pln": 3389.45,
+          "aov_netto": 1694.725,
+          "marza_pct": 29.38382333416926,
+          "online_pct": 0.0,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 0.0,
+          "kanal_pozyskania": "salon",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0030767",
+          "srednia_odleglosc": 1.7186275828362976,
+          "cechy_w_iqr": 12,
+          "r_dni": 239,
+          "f_transakcje": 2,
+          "m_netto_pln": 2735.83,
+          "aov_netto": 1367.915,
+          "marza_pct": 31.307135311770104,
+          "online_pct": 0.0,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 0.0,
+          "kanal_pozyskania": "e-sklep",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0371390",
+          "srednia_odleglosc": 1.7200587832217686,
+          "cechy_w_iqr": 11,
+          "r_dni": 196,
+          "f_transakcje": 2,
+          "m_netto_pln": 2770.83,
+          "aov_netto": 1385.415,
+          "marza_pct": 32.518054157057634,
+          "online_pct": 0.0,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 0.0,
+          "kanal_pozyskania": "salon",
+          "typ_karty": "standard"
+        }
+      ]
+    },
+    "2": {
+      "miary": {
+        "czlonkowie": 16181,
+        "aov_netto": 2270.002194344388,
+        "aov_mediana_czlonka": 2050.99,
+        "marza_pct": 40.507314395186214,
+        "marza_na_czlonka": 2745.082789073605,
+        "sprzedaz_na_czlonka": 6776.7582967678145,
+        "online_pct": 6.4039810924337175,
+        "zwroty_pct": 3.066494598691533,
+        "promocje_pct": 12.269697346085373,
+        "transakcje_na_czlonka": 2.9853531920153267,
+        "wykonawca_pct": 0.2595636858043384,
+        "pozyskany_online_pct": 29.930165008343117,
+        "kanaly_pct": {
+          "salon": 52.65434769173722,
+          "e-sklep": 27.995797540325075,
+          "polecenie": 16.772758173166057,
+          "kampania_social": 1.0691551820035845,
+          "targi_budowlane": 0.6427291267535999,
+          "aplikacja": 0.8652122860144613
+        },
+        "r_mediana": 162.0,
+        "f_mediana": 3.0,
+        "m_mediana": 5237.4
+      },
+      "kategorie": [
+        [
+          "plytki_premium",
+          55.48868023253285
+        ],
+        [
+          "ceramika_sanitarna",
+          13.810113455575047
+        ],
+        [
+          "plytki_standard",
+          10.625159010474377
+        ],
+        [
+          "armatura",
+          9.751188909085434
+        ],
+        [
+          "meble",
+          6.7390089415753875
+        ],
+        [
+          "akcesoria",
+          2.288139993163626
+        ],
+        [
+          "chemia_kleje",
+          1.2977094575932777
+        ]
+      ],
+      "z_cech": {
+        "aov_netto": 2270.002194344388,
+        "online_pct": 6.4039810924337175,
+        "zwroty_pct": 3.066494598691533,
+        "promocje_pct": 12.269697346085373
+      },
+      "medoidy": [
+        {
+          "id_czlonka": "C0051074",
+          "srednia_odleglosc": 2.103765517806885,
+          "cechy_w_iqr": 11,
+          "r_dni": 162,
+          "f_transakcje": 3,
+          "m_netto_pln": 4491.29,
+          "aov_netto": 1497.0966666666666,
+          "marza_pct": 41.68780016431805,
+          "online_pct": 10.491863139543428,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 0.0,
+          "kanal_pozyskania": "salon",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0139692",
+          "srednia_odleglosc": 2.1142078118071606,
+          "cechy_w_iqr": 12,
+          "r_dni": 165,
+          "f_transakcje": 3,
+          "m_netto_pln": 6477.83,
+          "aov_netto": 2159.2766666666666,
+          "marza_pct": 41.5210031754461,
+          "online_pct": 3.158619475966489,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 0.0,
+          "kanal_pozyskania": "salon",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0171198",
+          "srednia_odleglosc": 2.1179522087584832,
+          "cechy_w_iqr": 10,
+          "r_dni": 157,
+          "f_transakcje": 3,
+          "m_netto_pln": 7016.8,
+          "aov_netto": 2338.9333333333334,
+          "marza_pct": 41.68110819746893,
+          "online_pct": 13.447867974005245,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 0.0,
+          "kanal_pozyskania": "e-sklep",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0029222",
+          "srednia_odleglosc": 2.1289293063354187,
+          "cechy_w_iqr": 10,
+          "r_dni": 140,
+          "f_transakcje": 3,
+          "m_netto_pln": 5144.6,
+          "aov_netto": 1835.9466666666667,
+          "marza_pct": 40.99628892633047,
+          "online_pct": 6.594962816639553,
+          "zwroty_pct": 6.594962816639553,
+          "promocje_pct": 0.0,
+          "kanal_pozyskania": "salon",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0171676",
+          "srednia_odleglosc": 2.1323510133218035,
+          "cechy_w_iqr": 12,
+          "r_dni": 126,
+          "f_transakcje": 3,
+          "m_netto_pln": 6638.6,
+          "aov_netto": 2212.866666666667,
+          "marza_pct": 43.37405477058416,
+          "online_pct": 11.294550055734641,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 0.0,
+          "kanal_pozyskania": "e-sklep",
+          "typ_karty": "standard"
+        }
+      ]
+    },
+    "4": {
+      "miary": {
+        "czlonkowie": 10940,
+        "aov_netto": 321.61823374802873,
+        "aov_mediana_czlonka": 242.12166666666667,
+        "marza_pct": 31.470629392556706,
+        "marza_na_czlonka": 158.40099177330896,
+        "sprzedaz_na_czlonka": 503.3295959780622,
+        "online_pct": 99.10598649710666,
+        "zwroty_pct": 0.6604060683443915,
+        "promocje_pct": 0.4088546229776298,
+        "transakcje_na_czlonka": 1.5649908592321755,
+        "wykonawca_pct": 0.923217550274223,
+        "pozyskany_online_pct": 40.073126142595974,
+        "kanaly_pct": {
+          "salon": 49.57952468007313,
+          "e-sklep": 29.414990859232176,
+          "polecenie": 8.86654478976234,
+          "kampania_social": 4.862888482632541,
+          "targi_budowlane": 1.4808043875685557,
+          "aplikacja": 5.795246800731261
+        },
+        "r_mediana": 252.0,
+        "f_mediana": 1.0,
+        "m_mediana": 323.28499999999997
+      },
+      "kategorie": [
+        [
+          "plytki_standard",
+          34.41459007552445
+        ],
+        [
+          "armatura",
+          20.008983395396005
+        ],
+        [
+          "ceramika_sanitarna",
+          16.803786647969627
+        ],
+        [
+          "akcesoria",
+          11.427761766726261
+        ],
+        [
+          "meble",
+          9.111424906920298
+        ],
+        [
+          "chemia_kleje",
+          5.366450794148345
+        ],
+        [
+          "plytki_premium",
+          2.8670024133150136
+        ]
+      ],
+      "z_cech": {
+        "aov_netto": 321.61823374802873,
+        "online_pct": 99.10598649710666,
+        "zwroty_pct": 0.6604060683443915,
+        "promocje_pct": 0.4088546229776298
+      },
+      "medoidy": [
+        {
+          "id_czlonka": "C0054621",
+          "srednia_odleglosc": 2.9286288137852656,
+          "cechy_w_iqr": 12,
+          "r_dni": 176,
+          "f_transakcje": 2,
+          "m_netto_pln": 456.9,
+          "aov_netto": 228.45,
+          "marza_pct": 30.04377325454148,
+          "online_pct": 100.0,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 0.0,
+          "kanal_pozyskania": "salon",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0235464",
+          "srednia_odleglosc": 2.937118244988635,
+          "cechy_w_iqr": 11,
+          "r_dni": 204,
+          "f_transakcje": 1,
+          "m_netto_pln": 452.98,
+          "aov_netto": 452.98,
+          "marza_pct": 29.79380988123096,
+          "online_pct": 100.0,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 0.0,
+          "kanal_pozyskania": "polecenie",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0044404",
+          "srednia_odleglosc": 2.942844101086234,
+          "cechy_w_iqr": 10,
+          "r_dni": 427,
+          "f_transakcje": 2,
+          "m_netto_pln": 387.6,
+          "aov_netto": 193.8,
+          "marza_pct": 30.835913312693496,
+          "online_pct": 100.0,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 0.0,
+          "kanal_pozyskania": "salon",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0028635",
+          "srednia_odleglosc": 2.949895977352918,
+          "cechy_w_iqr": 12,
+          "r_dni": 245,
+          "f_transakcje": 2,
+          "m_netto_pln": 497.82,
+          "aov_netto": 248.91,
+          "marza_pct": 29.94054075770359,
+          "online_pct": 100.0,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 0.0,
+          "kanal_pozyskania": "salon",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0187554",
+          "srednia_odleglosc": 2.9514457383856842,
+          "cechy_w_iqr": 12,
+          "r_dni": 210,
+          "f_transakcje": 1,
+          "m_netto_pln": 344.78,
+          "aov_netto": 344.78,
+          "marza_pct": 30.158361853935844,
+          "online_pct": 100.0,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 0.0,
+          "kanal_pozyskania": "salon",
+          "typ_karty": "standard"
+        }
+      ]
+    },
+    "3": {
+      "miary": {
+        "czlonkowie": 5934,
+        "aov_netto": 1279.4527645204862,
+        "aov_mediana_czlonka": 1140.195,
+        "marza_pct": 28.185525231181494,
+        "marza_na_czlonka": 539.8976002696327,
+        "sprzedaz_na_czlonka": 1915.513710819009,
+        "online_pct": 1.2394637503647117,
+        "zwroty_pct": 0.1911583801661828,
+        "promocje_pct": 99.92120666366502,
+        "transakcje_na_czlonka": 1.4971351533535557,
+        "wykonawca_pct": 0.6909336029659588,
+        "pozyskany_online_pct": 30.06403774856758,
+        "kanaly_pct": {
+          "salon": 60.448264239973035,
+          "e-sklep": 20.79541624536569,
+          "polecenie": 6.774519716885743,
+          "kampania_social": 6.437478934951129,
+          "targi_budowlane": 2.7131782945736433,
+          "aplikacja": 2.8311425682507583
+        },
+        "r_mediana": 255.0,
+        "f_mediana": 1.0,
+        "m_mediana": 1549.7849999999999
+      },
+      "kategorie": [
+        [
+          "plytki_standard",
+          48.42089042957746
+        ],
+        [
+          "ceramika_sanitarna",
+          19.18380988447337
+        ],
+        [
+          "plytki_premium",
+          11.43984633668534
+        ],
+        [
+          "armatura",
+          9.727030715472292
+        ],
+        [
+          "meble",
+          5.1928162288850475
+        ],
+        [
+          "chemia_kleje",
+          4.201228583419833
+        ],
+        [
+          "akcesoria",
+          1.8343778214866626
+        ]
+      ],
+      "z_cech": {
+        "aov_netto": 1279.4527645204862,
+        "online_pct": 1.2394637503647117,
+        "zwroty_pct": 0.1911583801661828,
+        "promocje_pct": 99.92120666366502
+      },
+      "medoidy": [
+        {
+          "id_czlonka": "C0141539",
+          "srednia_odleglosc": 2.2604798177665195,
+          "cechy_w_iqr": 12,
+          "r_dni": 166,
+          "f_transakcje": 2,
+          "m_netto_pln": 1872.31,
+          "aov_netto": 936.155,
+          "marza_pct": 27.013154872857594,
+          "online_pct": 0.0,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 100.0,
+          "kanal_pozyskania": "salon",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0116501",
+          "srednia_odleglosc": 2.26346241448633,
+          "cechy_w_iqr": 11,
+          "r_dni": 243,
+          "f_transakcje": 2,
+          "m_netto_pln": 1630.87,
+          "aov_netto": 815.435,
+          "marza_pct": 30.178984223144703,
+          "online_pct": 0.0,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 100.0,
+          "kanal_pozyskania": "e-sklep",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0262192",
+          "srednia_odleglosc": 2.269589123276406,
+          "cechy_w_iqr": 10,
+          "r_dni": 184,
+          "f_transakcje": 1,
+          "m_netto_pln": 1537.63,
+          "aov_netto": 1537.63,
+          "marza_pct": 27.52807892665986,
+          "online_pct": 0.0,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 100.0,
+          "kanal_pozyskania": "salon",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0024256",
+          "srednia_odleglosc": 2.273139032687055,
+          "cechy_w_iqr": 12,
+          "r_dni": 200,
+          "f_transakcje": 1,
+          "m_netto_pln": 914.13,
+          "aov_netto": 914.13,
+          "marza_pct": 26.26431689147058,
+          "online_pct": 0.0,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 100.0,
+          "kanal_pozyskania": "salon",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0277571",
+          "srednia_odleglosc": 2.274671605275165,
+          "cechy_w_iqr": 11,
+          "r_dni": 214,
+          "f_transakcje": 1,
+          "m_netto_pln": 1788.24,
+          "aov_netto": 1788.24,
+          "marza_pct": 30.178835055697217,
+          "online_pct": 0.0,
+          "zwroty_pct": 0.0,
+          "promocje_pct": 100.0,
+          "kanal_pozyskania": "salon",
+          "typ_karty": "standard"
+        }
+      ]
+    },
+    "0": {
+      "miary": {
+        "czlonkowie": 4054,
+        "aov_netto": 803.0484723726978,
+        "aov_mediana_czlonka": 383.54499999999996,
+        "marza_pct": 30.81276879729725,
+        "marza_na_czlonka": 281.68287617168227,
+        "sprzedaz_na_czlonka": 914.1758016773557,
+        "online_pct": 16.642794020520988,
+        "zwroty_pct": 99.99955451446434,
+        "promocje_pct": 32.3726977248104,
+        "transakcje_na_czlonka": 1.138381845091268,
+        "wykonawca_pct": 0.2713369511593488,
+        "pozyskany_online_pct": 45.01726689689196,
+        "kanaly_pct": {
+          "salon": 46.176615688209175,
+          "e-sklep": 32.53576714356192,
+          "polecenie": 6.857424765663541,
+          "kampania_social": 9.102121361618156,
+          "targi_budowlane": 1.9486926492353234,
+          "aplikacja": 3.3793783917118896
+        },
+        "r_mediana": 363.0,
+        "f_mediana": 1.0,
+        "m_mediana": 0.0
+      },
+      "kategorie": [
+        [
+          "plytki_standard",
+          39.11024315334468
+        ],
+        [
+          "ceramika_sanitarna",
+          15.660464416107542
+        ],
+        [
+          "plytki_premium",
+          12.798832358396393
+        ],
+        [
+          "armatura",
+          12.784292153029952
+        ],
+        [
+          "akcesoria",
+          7.096523871778208
+        ],
+        [
+          "chemia_kleje",
+          6.308236272036724
+        ],
+        [
+          "meble",
+          6.241407775306491
+        ]
+      ],
+      "z_cech": {
+        "aov_netto": 803.0484723726978,
+        "online_pct": 16.642794020520988,
+        "zwroty_pct": 99.99955451446434,
+        "promocje_pct": 32.3726977248104
+      },
+      "medoidy": [
+        {
+          "id_czlonka": "C0120861",
+          "srednia_odleglosc": 3.790541748108843,
+          "cechy_w_iqr": 11,
+          "r_dni": 354,
+          "f_transakcje": 1,
+          "m_netto_pln": 0.0,
+          "aov_netto": 975.23,
+          "marza_pct": 28.489689611681342,
+          "online_pct": 0.0,
+          "zwroty_pct": 100.0,
+          "promocje_pct": 0.0,
+          "kanal_pozyskania": "e-sklep",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0274992",
+          "srednia_odleglosc": 3.8128946525724707,
+          "cechy_w_iqr": 11,
+          "r_dni": 401,
+          "f_transakcje": 1,
+          "m_netto_pln": 0.0,
+          "aov_netto": 2044.26,
+          "marza_pct": 30.617925312827136,
+          "online_pct": 0.0,
+          "zwroty_pct": 100.0,
+          "promocje_pct": 0.0,
+          "kanal_pozyskania": "salon",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0143373",
+          "srednia_odleglosc": 3.82625575902521,
+          "cechy_w_iqr": 9,
+          "r_dni": 259,
+          "f_transakcje": 1,
+          "m_netto_pln": 0.0,
+          "aov_netto": 738.9,
+          "marza_pct": 32.71213966707268,
+          "online_pct": 0.0,
+          "zwroty_pct": 100.0,
+          "promocje_pct": 0.0,
+          "kanal_pozyskania": "e-sklep",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0343513",
+          "srednia_odleglosc": 3.8289781831325973,
+          "cechy_w_iqr": 11,
+          "r_dni": 490,
+          "f_transakcje": 1,
+          "m_netto_pln": 0.0,
+          "aov_netto": 1931.48,
+          "marza_pct": 29.582496324062376,
+          "online_pct": 0.0,
+          "zwroty_pct": 100.0,
+          "promocje_pct": 0.0,
+          "kanal_pozyskania": "salon",
+          "typ_karty": "standard"
+        },
+        {
+          "id_czlonka": "C0078206",
+          "srednia_odleglosc": 3.833096792532605,
+          "cechy_w_iqr": 10,
+          "r_dni": 480,
+          "f_transakcje": 1,
+          "m_netto_pln": 0.0,
+          "aov_netto": 1820.68,
+          "marza_pct": 31.021376628512417,
+          "online_pct": 0.0,
+          "zwroty_pct": 100.0,
+          "promocje_pct": 0.0,
+          "kanal_pozyskania": "e-sklep",
+          "typ_karty": "standard"
+        }
+      ]
+    },
+    "-1": {
+      "miary": {
+        "czlonkowie": 5762,
+        "aov_netto": 979.7317869683964,
+        "aov_mediana_czlonka": 692.6300000000001,
+        "marza_pct": 32.31556255311692,
+        "marza_na_czlonka": 704.1485282887886,
+        "sprzedaz_na_czlonka": 2178.9765446025685,
+        "online_pct": 16.904879613890365,
+        "zwroty_pct": 37.076636910074726,
+        "promocje_pct": 22.341006632852128,
+        "transakcje_na_czlonka": 2.2240541478653246,
+        "wykonawca_pct": 1.8049288441513365,
+        "pozyskany_online_pct": 30.44081916001388,
+        "kanaly_pct": {
+          "salon": 58.243665393960434,
+          "e-sklep": 23.915307185005208,
+          "polecenie": 9.40645609163485,
+          "kampania_social": 4.25199583477959,
+          "targi_budowlane": 1.9090593543908365,
+          "aplikacja": 2.273516140229087
+        },
+        "r_mediana": 233.5,
+        "f_mediana": 2.0,
+        "m_mediana": 923.545
+      },
+      "kategorie": [
+        [
+          "plytki_standard",
+          44.90342701188457
+        ],
+        [
+          "ceramika_sanitarna",
+          16.49793154270758
+        ],
+        [
+          "plytki_premium",
+          14.997371480757213
+        ],
+        [
+          "armatura",
+          9.69541366471668
+        ],
+        [
+          "meble",
+          5.997959811729447
+        ],
+        [
+          "chemia_kleje",
+          4.956421521672872
+        ],
+        [
+          "akcesoria",
+          2.951474966531659
+        ]
+      ],
+      "z_cech": {
+        "aov_netto": 979.7317869683964,
+        "online_pct": 16.904879613890365,
+        "zwroty_pct": 37.076636910074726,
+        "promocje_pct": 22.341006632852128
+      }
+    }
+  },
+  "wszyscy_z_segmentem": {
+    "miary": {
+      "czlonkowie": 208154,
+      "aov_netto": 560.725563771448,
+      "aov_mediana_czlonka": 447.705,
+      "marza_pct": 30.395717070123407,
+      "marza_na_czlonka": 764.617819931397,
+      "sprzedaz_na_czlonka": 2515.5446017852164,
+      "online_pct": 15.554980522107389,
+      "zwroty_pct": 4.117625701670008,
+      "promocje_pct": 26.30904867818129,
+      "transakcje_na_czlonka": 4.486231347944311,
+      "wykonawca_pct": 9.61259452136399,
+      "pozyskany_online_pct": 41.515416470497804,
+      "kanaly_pct": {
+        "salon": 49.23950536621924,
+        "e-sklep": 30.20504049886142,
+        "polecenie": 6.844451704026826,
+        "kampania_social": 7.712078557222057,
+        "targi_budowlane": 2.4006264592561277,
+        "aplikacja": 3.5982974144143283
+      },
+      "r_mediana": 159.0,
+      "f_mediana": 3.0,
+      "m_mediana": 1543.045
+    },
+    "kategorie": [
+      [
+        "plytki_standard",
+        30.971258128121413
+      ],
+      [
+        "plytki_premium",
+        14.838958869915109
+      ],
+      [
+        "armatura",
+        13.388315014523963
+      ],
+      [
+        "ceramika_sanitarna",
+        13.257308822840097
+      ],
+      [
+        "chemia_kleje",
+        13.129201460564314
+      ],
+      [
+        "akcesoria",
+        8.737710063876662
+      ],
+      [
+        "meble",
+        5.677247640158434
+      ]
+    ]
+  },
+  "szum": {
+    "czlonkowie": 5762,
+    "liczby_cech_kont": {
+      "status_czlonka_nieaktywny": 61,
+      "ma_konto_esklep": 3628,
+      "konto_esklep_nieaktywne": 108,
+      "email_jednorazowy": 104,
+      "urzadzenie_wspoldzielone": 282,
+      "polecenie": 772,
+      "opinia": 1071,
+      "korekta": 470,
+      "wymiana": 1914,
+      "etykieta_naduzycia": 36,
+      "sygnal_ryzyka": 376
+    },
+    "kont_w_segmentach_pct": {
+      "9": {
+        "status_czlonka_nieaktywny": 0.017791483809749733,
+        "ma_konto_esklep": 97.95793302494762,
+        "konto_esklep_nieaktywne": 1.1169098169454,
+        "email_jednorazowy": 2.635116435377377,
+        "urzadzenie_wspoldzielone": 6.693551575534733,
+        "polecenie": 21.58897718736409,
+        "opinia": 31.46127387024078,
+        "korekta": 14.067133198908788,
+        "wymiana": 54.38065868026727,
+        "etykieta_naduzycia": 0.6167714387379907,
+        "sygnal_ryzyka": 8.288854623808959
+      },
+      "7": {
+        "status_czlonka_nieaktywny": 0.007129362278544184,
+        "ma_konto_esklep": 88.62866716572204,
+        "konto_esklep_nieaktywne": 1.0373222115281788,
+        "email_jednorazowy": 2.1744554949559762,
+        "urzadzenie_wspoldzielone": 6.099169429294549,
+        "polecenie": 20.29016504473675,
+        "opinia": 28.581613374683634,
+        "korekta": 12.889886999607885,
+        "wymiana": 51.22446797133996,
+        "etykieta_naduzycia": 0.2673510854454069,
+        "sygnal_ryzyka": 7.282643567532884
+      },
+      "1": {
+        "status_czlonka_nieaktywny": 0.0,
+        "ma_konto_esklep": 87.96036036036035,
+        "konto_esklep_nieaktywne": 1.1063063063063063,
+        "email_jednorazowy": 2.2666666666666666,
+        "urzadzenie_wspoldzielone": 6.05045045045045,
+        "polecenie": 36.93693693693694,
+        "opinia": 66.57657657657657,
+        "korekta": 25.070270270270274,
+        "wymiana": 75.47027027027026,
+        "etykieta_naduzycia": 0.36036036036036034,
+        "sygnal_ryzyka": 7.416216216216216
+      },
+      "6": {
+        "status_czlonka_nieaktywny": 0.0,
+        "ma_konto_esklep": 11.107173793212063,
+        "konto_esklep_nieaktywne": 0.18111662335616976,
+        "email_jednorazowy": 0.255925663438066,
+        "urzadzenie_wspoldzielone": 0.511851326876132,
+        "polecenie": 7.000551224505866,
+        "opinia": 8.721159146389478,
+        "korekta": 3.9766910780376405,
+        "wymiana": 18.78494369635404,
+        "etykieta_naduzycia": 0.027561225293330185,
+        "sygnal_ryzyka": 0.7126545397275377
+      },
+      "8": {
+        "status_czlonka_nieaktywny": 0.019214141608223653,
+        "ma_konto_esklep": 28.182342203862042,
+        "konto_esklep_nieaktywne": 0.441925256989144,
+        "email_jednorazowy": 0.7061197041022192,
+        "urzadzenie_wspoldzielone": 1.9550389086367568,
+        "polecenie": 11.898357190892497,
+        "opinia": 22.634258814487463,
+        "korekta": 6.883466231146124,
+        "wymiana": 30.30550485157076,
+        "etykieta_naduzycia": 0.08646363723700644,
+        "sygnal_ryzyka": 2.4498030550485157
+      },
+      "5": {
+        "status_czlonka_nieaktywny": 0.0,
+        "ma_konto_esklep": 40.699566160520604,
+        "konto_esklep_nieaktywne": 0.56941431670282,
+        "email_jednorazowy": 1.1496746203904555,
+        "urzadzenie_wspoldzielone": 2.6518438177874186,
+        "polecenie": 10.835140997830802,
+        "opinia": 19.745119305856836,
+        "korekta": 5.558568329718004,
+        "wymiana": 27.380694143167027,
+        "etykieta_naduzycia": 0.0650759219088937,
+        "sygnal_ryzyka": 3.2212581344902387
+      },
+      "2": {
+        "status_czlonka_nieaktywny": 0.0,
+        "ma_konto_esklep": 70.98448797972932,
+        "konto_esklep_nieaktywne": 0.7786910574130153,
+        "email_jednorazowy": 1.9714479945615229,
+        "urzadzenie_wspoldzielone": 4.746307397565045,
+        "polecenie": 17.49582844076386,
+        "opinia": 24.22594400840492,
+        "korekta": 10.635931030220629,
+        "wymiana": 45.07138001359619,
+        "etykieta_naduzycia": 0.23484333477535382,
+        "sygnal_ryzyka": 5.679500648909214
+      },
+      "4": {
+        "status_czlonka_nieaktywny": 5.155393053016454,
+        "ma_konto_esklep": 100.0,
+        "konto_esklep_nieaktywne": 6.307129798903108,
+        "email_jednorazowy": 2.7787934186471666,
+        "urzadzenie_wspoldzielone": 8.254113345521024,
+        "polecenie": 12.723948811700184,
+        "opinia": 13.784277879341863,
+        "korekta": 6.5630712979890315,
+        "wymiana": 30.027422303473493,
+        "etykieta_naduzycia": 1.5722120658135286,
+        "sygnal_ryzyka": 13.025594149908592
+      },
+      "3": {
+        "status_czlonka_nieaktywny": 0.0,
+        "ma_konto_esklep": 19.53151331311089,
+        "konto_esklep_nieaktywne": 0.2527805864509606,
+        "email_jednorazowy": 0.5898213683855746,
+        "urzadzenie_wspoldzielone": 1.1459386585776878,
+        "polecenie": 9.30232558139535,
+        "opinia": 13.296258847320525,
+        "korekta": 4.937647455342097,
+        "wymiana": 23.542298618132797,
+        "etykieta_naduzycia": 0.05055611729019212,
+        "sygnal_ryzyka": 1.4155712841253791
+      },
+      "0": {
+        "status_czlonka_nieaktywny": 0.0,
+        "ma_konto_esklep": 58.26344351258017,
+        "konto_esklep_nieaktywne": 0.8386778490379871,
+        "email_jednorazowy": 1.5293537247163296,
+        "urzadzenie_wspoldzielone": 3.70004933399112,
+        "polecenie": 8.830784410458806,
+        "opinia": 10.384805130735076,
+        "korekta": 5.451406018746916,
+        "wymiana": 25.65367538233843,
+        "etykieta_naduzycia": 0.32067094227923043,
+        "sygnal_ryzyka": 4.8100641341884565
+      },
+      "-1": {
+        "status_czlonka_nieaktywny": 1.0586601874349184,
+        "ma_konto_esklep": 62.96424852481777,
+        "konto_esklep_nieaktywne": 1.8743491843110032,
+        "email_jednorazowy": 1.8049288441513365,
+        "urzadzenie_wspoldzielone": 4.894133981256508,
+        "polecenie": 13.39812565081569,
+        "opinia": 18.587296077750782,
+        "korekta": 8.156889968760847,
+        "wymiana": 33.217632766400556,
+        "etykieta_naduzycia": 0.6247830614370011,
+        "sygnal_ryzyka": 6.525511975008677
+      }
+    },
+    "srednio_operacji_szum": {
+      "polecenia": 0.14578271433530024,
+      "opinie": 0.21450885109337037,
+      "korekty": 0.08608122179798681,
+      "wymiany": 0.45123221103783406
+    },
+    "srednio_operacji_z_segmentem": {
+      "polecenia": 0.21444219183873478,
+      "opinie": 0.4236718967687385,
+      "korekty": 0.12822717795478347,
+      "wymiany": 0.7198612565696552
+    },
+    "max_czlonkow_na_urzadzeniu_szum": 7,
+    "wzorce_zakupow_pct": {
+      "jeden_zakup": {
+        "szum": 23.030197847969454,
+        "z_segmentem": 22.373338970185536
+      },
+      "tylko_esklep": {
+        "szum": 35.36966331135022,
+        "z_segmentem": 18.566061665881993
+      },
+      "tylko_salon": {
+        "szum": 41.02742103436307,
+        "z_segmentem": 38.92502666295147
+      },
+      "czesciowy_zwrot": {
+        "szum": 57.32384588684485,
+        "z_segmentem": 21.579215388606514
+      },
+      "calkowity_zwrot": {
+        "szum": 0.0,
+        "z_segmentem": 1.9466356639795537
+      },
+      "premium_ponad_polowa": {
+        "szum": 23.498785144047204,
+        "z_segmentem": 5.426270934020004
+      },
+      "kody_czesciowo": {
+        "szum": 27.073932662270046,
+        "z_segmentem": 40.434005592013605
+      }
+    },
+    "typy_kont_pct": {
+      "status_czlonka": {
+        "aktywny": {
+          "szum": 98.94133981256508,
+          "szum_liczba": 5701,
+          "z_segmentem": 99.72184056035435
+        },
+        "zablokowany": {
+          "szum": 1.0586601874349184,
+          "szum_liczba": 61,
+          "z_segmentem": 0.278159439645647
+        }
+      },
+      "status_konta_esklep": {
+        "aktywne": {
+          "szum": 61.08989934050677,
+          "szum_liczba": 3520,
+          "z_segmentem": 66.63047551332187
+        },
+        "brak konta e-sklepu": {
+          "szum": 37.035751475182224,
+          "szum_liczba": 2134,
+          "z_segmentem": 32.27850533739443
+        },
+        "usuniete": {
+          "szum": 0.8156889968760846,
+          "szum_liczba": 47,
+          "z_segmentem": 0.8128597096380564
+        },
+        "zablokowane": {
+          "szum": 1.0586601874349184,
+          "szum_liczba": 61,
+          "z_segmentem": 0.278159439645647
+        }
+      },
+      "typ_karty": {
+        "standard": {
+          "szum": 98.19507115584867,
+          "szum_liczba": 5658,
+          "z_segmentem": 90.38740547863601
+        },
+        "wykonawca": {
+          "szum": 1.8049288441513365,
+          "szum_liczba": 104,
+          "z_segmentem": 9.61259452136399
+        }
+      }
+    },
+    "krzyzowka_zwrot_premium": [
+      {
+        "czesciowy_zwrot": true,
+        "premium_ponad_polowa": true,
+        "szum_liczba": 111,
+        "szum_pct": 1.9264144394307532,
+        "z_segmentem_pct": 0.8291937699972137
+      },
+      {
+        "czesciowy_zwrot": true,
+        "premium_ponad_polowa": false,
+        "szum_liczba": 3192,
+        "szum_pct": 55.39743144741409,
+        "z_segmentem_pct": 20.7500216186093
+      },
+      {
+        "czesciowy_zwrot": false,
+        "premium_ponad_polowa": true,
+        "szum_liczba": 1243,
+        "szum_pct": 21.572370704616453,
+        "z_segmentem_pct": 4.5970771640227905
+      },
+      {
+        "czesciowy_zwrot": false,
+        "premium_ponad_polowa": false,
+        "szum_liczba": 1216,
+        "szum_pct": 21.1037834085387,
+        "z_segmentem_pct": 73.82370744737071
+      }
+    ]
+  },
+  "sprawdziany": {
+    "1_dwie_drogi": {
+      "najwieksza_roznica": 0.0,
+      "obalil": false
+    },
+    "2_rozpietosc": {
+      "aov_netto": {
+        "rozpietosc": 2020.7082174642371,
+        "losowa_max": 50.34959657764364,
+        "obalil": false
+      },
+      "marza_pct": {
+        "rozpietosc": 18.87580404187656,
+        "losowa_max": 0.9137852096458197,
+        "obalil": false
+      },
+      "online_pct": {
+        "rozpietosc": 98.91697569482295,
+        "losowa_max": 2.0158069420257014,
+        "obalil": false
+      },
+      "zwroty_pct": {
+        "rozpietosc": 99.9745927681692,
+        "losowa_max": 0.846209321401822,
+        "obalil": false
+      },
+      "promocje_pct": {
+        "rozpietosc": 99.90604768386436,
+        "losowa_max": 2.3799285865876314,
+        "obalil": false
+      },
+      "pozyskany_online_pct": {
+        "rozpietosc": 72.5012530974813,
+        "losowa_max": 2.738718237398089,
+        "obalil": false
+      },
+      "wykonawca_pct": {
+        "rozpietosc": 65.26978664110676,
+        "losowa_max": 1.9202466879936217,
+        "obalil": false
+      }
+    },
+    "3_medoidy_w_iqr": {
+      "min": 9,
+      "mediana": 11.5,
+      "obalil": false
+    },
+    "4_szum_cechy_kont": {
+      "status_czlonka_nieaktywny": {
+        "szum_pct": 1.0586601874349184,
+        "z_segmentem_pct": 0.278159439645647,
+        "losowe_p0_5": 0.10413051023950018,
+        "losowe_p99_5": 0.4859423811176675,
+        "obalil": false
+      },
+      "ma_konto_esklep": {
+        "szum_pct": 62.96424852481777,
+        "z_segmentem_pct": 67.72149466260558,
+        "losowe_p0_5": 66.17407150295035,
+        "losowe_p99_5": 69.19481082957306,
+        "obalil": false
+      },
+      "konto_esklep_nieaktywne": {
+        "szum_pct": 1.8743491843110032,
+        "z_segmentem_pct": 1.0910191492837034,
+        "losowe_p0_5": 0.7288267962513016,
+        "losowe_p99_5": 1.5098923984727526,
+        "obalil": false
+      },
+      "email_jednorazowy": {
+        "szum_pct": 1.8049288441513365,
+        "z_segmentem_pct": 1.785216714547883,
+        "losowe_p0_5": 1.3189864630336687,
+        "losowe_p99_5": 2.273516140229087,
+        "obalil": true
+      },
+      "urzadzenie_wspoldzielone": {
+        "szum_pct": 4.894133981256508,
+        "z_segmentem_pct": 4.655687615899766,
+        "losowe_p0_5": 3.9915827837556406,
+        "losowe_p99_5": 5.397518222839292,
+        "obalil": true
+      },
+      "polecenie": {
+        "szum_pct": 13.39812565081569,
+        "z_segmentem_pct": 18.375337490511832,
+        "losowe_p0_5": 17.059701492537314,
+        "losowe_p99_5": 19.73290524123568,
+        "obalil": false
+      },
+      "opinia": {
+        "szum_pct": 18.587296077750782,
+        "z_segmentem_pct": 28.63937277208221,
+        "losowe_p0_5": 27.073498785144047,
+        "losowe_p99_5": 30.076449149600837,
+        "obalil": false
+      },
+      "korekta": {
+        "szum_pct": 8.156889968760847,
+        "z_segmentem_pct": 11.582770448802329,
+        "losowe_p0_5": 10.534363068379037,
+        "losowe_p99_5": 12.686827490454704,
+        "obalil": false
+      },
+      "wymiana": {
+        "szum_pct": 33.217632766400556,
+        "z_segmentem_pct": 44.18171161736023,
+        "losowe_p0_5": 42.450364456785834,
+        "losowe_p99_5": 45.956438736549806,
+        "obalil": false
+      },
+      "etykieta_naduzycia": {
+        "szum_pct": 0.6247830614370011,
+        "z_segmentem_pct": 0.360310154981408,
+        "losowe_p0_5": 0.15619576535925028,
+        "losowe_p99_5": 0.5727178063172509,
+        "obalil": false
+      },
+      "sygnal_ryzyka": {
+        "szum_pct": 6.525511975008677,
+        "z_segmentem_pct": 5.862006014777521,
+        "losowe_p0_5": 5.119576535925026,
+        "losowe_p99_5": 6.595105866018744,
+        "obalil": true
+      }
+    },
+    "5_sygnal_ryzyka": {
+      "szum_pct": 6.525511975008677,
+      "z_segmentem_pct": 5.862006014777521,
+      "iloraz": 1.1131875263448257,
+      "obalil": true
+    }
+  },
+  "historia_medoidow": [
+    {
+      "id_czlonka": "C0004457",
+      "data_czas": "2024-12-18T12:25:05.000",
+      "kanal": "salon",
+      "id_salonu": "S15",
+      "wartosc_netto": 174.0,
+      "marza_pln": 28.82,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 165.96; ceramika_sanitarna 4.71; plytki_standard 3.33",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0004457",
+      "data_czas": "2025-01-18T13:22:07.000",
+      "kanal": "salon",
+      "id_salonu": "S15",
+      "wartosc_netto": 200.81,
+      "marza_pln": 56.59,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 176.45; plytki_premium 24.36",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0004457",
+      "data_czas": "2025-01-18T18:26:58.000",
+      "kanal": "salon",
+      "id_salonu": "S15",
+      "wartosc_netto": 239.0,
+      "marza_pln": 64.32,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 193.71; chemia_kleje 45.29",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0004457",
+      "data_czas": "2025-02-01T13:41:56.000",
+      "kanal": "salon",
+      "id_salonu": "S15",
+      "wartosc_netto": 102.94,
+      "marza_pln": 21.93,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 68.62; chemia_kleje 34.32",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0004457",
+      "data_czas": "2025-02-10T12:10:38.000",
+      "kanal": "salon",
+      "id_salonu": "S15",
+      "wartosc_netto": 196.29,
+      "marza_pln": 42.01,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 109.01; plytki_standard 87.28",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0004457",
+      "data_czas": "2025-03-15T14:10:42.000",
+      "kanal": "salon",
+      "id_salonu": "S12",
+      "wartosc_netto": 199.72,
+      "marza_pln": 51.85,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 142.01; armatura 57.71",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0004457",
+      "data_czas": "2025-04-18T18:10:00.000",
+      "kanal": "salon",
+      "id_salonu": "S15",
+      "wartosc_netto": 206.21,
+      "marza_pln": 40.44,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 123.37; plytki_standard 82.84",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0004457",
+      "data_czas": "2025-05-12T20:03:25.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 173.17,
+      "marza_pln": 38.78,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "meble 118.68; plytki_standard 31.52; chemia_kleje 22.97",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0004457",
+      "data_czas": "2025-07-31T09:51:32.000",
+      "kanal": "salon",
+      "id_salonu": "S15",
+      "wartosc_netto": 263.7,
+      "marza_pln": 63.23,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 152.98; chemia_kleje 110.72",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0004457",
+      "data_czas": "2025-10-06T19:08:21.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 115.33,
+      "marza_pln": 18.49,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 114.62; ceramika_sanitarna 0.71",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0004457",
+      "data_czas": "2026-03-02T15:08:22.000",
+      "kanal": "salon",
+      "id_salonu": "S15",
+      "wartosc_netto": 380.62,
+      "marza_pln": 75.16,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 219.57; plytki_standard 161.05",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0004457",
+      "data_czas": "2026-03-13T16:14:40.000",
+      "kanal": "salon",
+      "id_salonu": "S12",
+      "wartosc_netto": 77.94,
+      "marza_pln": 16.52,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 47.85; plytki_standard 30.09",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0004457",
+      "data_czas": "2026-03-14T17:04:02.000",
+      "kanal": "salon",
+      "id_salonu": "S15",
+      "wartosc_netto": 207.47,
+      "marza_pln": 36.12,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 145.33; plytki_standard 62.14",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0004457",
+      "data_czas": "2026-06-18T15:46:38.000",
+      "kanal": "salon",
+      "id_salonu": "S15",
+      "wartosc_netto": 384.97,
+      "marza_pln": 75.08,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 170.56; ceramika_sanitarna 131.87; plytki_standard 70.97; armatura 11.57",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0004457",
+      "data_czas": "2026-08-10T18:09:01.000",
+      "kanal": "salon",
+      "id_salonu": "S15",
+      "wartosc_netto": 89.12,
+      "marza_pln": 17.15,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "armatura 83.69; chemia_kleje 5.43",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0024256",
+      "data_czas": "2026-03-14T18:56:19.000",
+      "kanal": "salon",
+      "id_salonu": "S06",
+      "wartosc_netto": 914.13,
+      "marza_pln": 240.09,
+      "kod_promocji": "WIOSNA20",
+      "rabat_pct": 7.3,
+      "kategorie": "plytki_standard 525.07; meble 163.66; ceramika_sanitarna 132.87; armatura 82.05; plytki_premium 10.48",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0028635",
+      "data_czas": "2025-10-01T11:42:11.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 248.67,
+      "marza_pln": 74.6,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 179.55; ceramika_sanitarna 69.12",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0028635",
+      "data_czas": "2026-01-28T15:19:56.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 249.15,
+      "marza_pln": 74.45,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 97.52; armatura 89.81; meble 36.90; akcesoria 24.92",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0029222",
+      "data_czas": "2025-05-30T17:14:26.000",
+      "kanal": "salon",
+      "id_salonu": "S10",
+      "wartosc_netto": 2809.65,
+      "marza_pln": 1315.37,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_premium 2479.14; armatura 330.51",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0029222",
+      "data_czas": "2026-03-19T15:05:18.000",
+      "kanal": "salon",
+      "id_salonu": "S10",
+      "wartosc_netto": 2334.95,
+      "marza_pln": 835.19,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "meble 1303.54; ceramika_sanitarna 565.98; plytki_premium 465.43",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0029222",
+      "data_czas": "2026-05-13T16:47:23.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 363.24,
+      "marza_pln": 107.45,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "chemia_kleje 217.34; meble 99.89; plytki_premium 28.43; plytki_standard 17.58",
+      "zwrot": 363.24,
+      "data_zwrotu": "2026-05-15T00:00:00.000"
+    },
+    {
+      "id_czlonka": "C0030767",
+      "data_czas": "2026-01-24T18:24:16.000",
+      "kanal": "salon",
+      "id_salonu": "S05",
+      "wartosc_netto": 1614.16,
+      "marza_pln": 507.87,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 737.62; meble 455.32; ceramika_sanitarna 256.11; armatura 165.11",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0030767",
+      "data_czas": "2026-02-03T17:29:44.000",
+      "kanal": "salon",
+      "id_salonu": "S05",
+      "wartosc_netto": 1121.67,
+      "marza_pln": 348.64,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 840.90; armatura 150.77; ceramika_sanitarna 121.95; meble 8.05",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0032858",
+      "data_czas": "2025-03-22T10:48:35.000",
+      "kanal": "salon",
+      "id_salonu": "S01",
+      "wartosc_netto": 354.47,
+      "marza_pln": 74.15,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 242.33; akcesoria 105.49; plytki_standard 6.65",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0032858",
+      "data_czas": "2025-03-26T13:01:29.000",
+      "kanal": "salon",
+      "id_salonu": "S01",
+      "wartosc_netto": 277.84,
+      "marza_pln": 68.22,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 187.01; chemia_kleje 60.80; armatura 30.03",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0032858",
+      "data_czas": "2025-05-15T14:36:33.000",
+      "kanal": "salon",
+      "id_salonu": "S01",
+      "wartosc_netto": 188.33,
+      "marza_pln": 60.16,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 186.68; armatura 1.65",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0032858",
+      "data_czas": "2025-06-24T09:41:26.000",
+      "kanal": "salon",
+      "id_salonu": "S41",
+      "wartosc_netto": 232.0,
+      "marza_pln": 47.2,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 129.87; plytki_standard 102.13",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0032858",
+      "data_czas": "2025-06-28T14:50:42.000",
+      "kanal": "salon",
+      "id_salonu": "S05",
+      "wartosc_netto": 264.28,
+      "marza_pln": 41.19,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 253.82; armatura 10.46",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0032858",
+      "data_czas": "2025-07-21T10:00:15.000",
+      "kanal": "salon",
+      "id_salonu": "S41",
+      "wartosc_netto": 295.08,
+      "marza_pln": 58.46,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 144.74; armatura 103.96; ceramika_sanitarna 46.38",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0032858",
+      "data_czas": "2025-08-08T15:11:31.000",
+      "kanal": "salon",
+      "id_salonu": "S01",
+      "wartosc_netto": 266.29,
+      "marza_pln": 29.02,
+      "kod_promocji": "LATO25",
+      "rabat_pct": 15.0,
+      "kategorie": "chemia_kleje 266.29",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0032858",
+      "data_czas": "2025-09-11T11:07:30.000",
+      "kanal": "salon",
+      "id_salonu": "S01",
+      "wartosc_netto": 164.85,
+      "marza_pln": 36.56,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 91.13; chemia_kleje 65.22; armatura 8.50",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0032858",
+      "data_czas": "2026-03-03T10:23:47.000",
+      "kanal": "salon",
+      "id_salonu": "S01",
+      "wartosc_netto": 378.0,
+      "marza_pln": 100.16,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 378.00",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0032858",
+      "data_czas": "2026-03-30T16:10:23.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 122.07,
+      "marza_pln": 32.44,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "ceramika_sanitarna 56.77; plytki_premium 41.52; chemia_kleje 23.78",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0032858",
+      "data_czas": "2026-05-18T16:48:57.000",
+      "kanal": "salon",
+      "id_salonu": "S01",
+      "wartosc_netto": 153.0,
+      "marza_pln": 32.93,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "ceramika_sanitarna 73.00; chemia_kleje 42.00; plytki_standard 38.00",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0032858",
+      "data_czas": "2026-06-23T11:23:06.000",
+      "kanal": "salon",
+      "id_salonu": "S01",
+      "wartosc_netto": 341.32,
+      "marza_pln": 81.74,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 209.61; armatura 131.71",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0032858",
+      "data_czas": "2026-07-29T17:30:00.000",
+      "kanal": "salon",
+      "id_salonu": "S38",
+      "wartosc_netto": 97.93,
+      "marza_pln": 17.16,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 97.43; ceramika_sanitarna 0.50",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0032858",
+      "data_czas": "2026-07-29T19:34:18.000",
+      "kanal": "salon",
+      "id_salonu": "S01",
+      "wartosc_netto": 363.72,
+      "marza_pln": 53.54,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 363.72",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0032858",
+      "data_czas": "2026-08-28T17:36:07.000",
+      "kanal": "salon",
+      "id_salonu": "S01",
+      "wartosc_netto": 152.96,
+      "marza_pln": 39.46,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 90.17; akcesoria 33.12; chemia_kleje 15.34; armatura 14.33",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0044404",
+      "data_czas": "2025-06-16T22:38:36.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 210.14,
+      "marza_pln": 73.31,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 87.20; ceramika_sanitarna 73.48; akcesoria 49.46",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0044404",
+      "data_czas": "2025-07-30T14:52:21.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 177.46,
+      "marza_pln": 46.21,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "armatura 83.76; plytki_standard 61.39; chemia_kleje 32.31",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0051074",
+      "data_czas": "2025-11-26T16:25:11.000",
+      "kanal": "salon",
+      "id_salonu": "S32",
+      "wartosc_netto": 1950.56,
+      "marza_pln": 718.2,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "ceramika_sanitarna 674.21; plytki_premium 574.35; plytki_standard 430.37; armatura 271.63",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0051074",
+      "data_czas": "2026-01-14T18:49:07.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 471.22,
+      "marza_pln": 179.12,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 459.64; plytki_premium 11.58",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0051074",
+      "data_czas": "2026-04-21T17:58:35.000",
+      "kanal": "salon",
+      "id_salonu": "S32",
+      "wartosc_netto": 2069.51,
+      "marza_pln": 975.0,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_premium 2069.51",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0053397",
+      "data_czas": "2025-11-22T14:58:36.000",
+      "kanal": "salon",
+      "id_salonu": "S06",
+      "wartosc_netto": 1558.33,
+      "marza_pln": 481.87,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 983.52; ceramika_sanitarna 313.65; armatura 123.63; chemia_kleje 80.38; meble 57.15",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0053397",
+      "data_czas": "2026-03-30T17:42:47.000",
+      "kanal": "salon",
+      "id_salonu": "S06",
+      "wartosc_netto": 731.71,
+      "marza_pln": 219.51,
+      "kod_promocji": "MAIL-M26-098",
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 271.99; plytki_premium 160.75; chemia_kleje 131.16; ceramika_sanitarna 98.86; armatura 68.95",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0054621",
+      "data_czas": "2025-09-12T22:52:52.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 212.54,
+      "marza_pln": 63.96,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 100.67; ceramika_sanitarna 83.73; armatura 28.14",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0054621",
+      "data_czas": "2026-04-07T19:28:24.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 244.36,
+      "marza_pln": 73.31,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "meble 88.09; plytki_standard 79.61; armatura 76.66",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0058089",
+      "data_czas": "2024-12-07T21:18:33.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 143.49,
+      "marza_pln": 10.94,
+      "kod_promocji": "SWIETA10",
+      "rabat_pct": 27.1,
+      "kategorie": "ceramika_sanitarna 143.49",
+      "zwrot": 143.49,
+      "data_zwrotu": "2024-12-16T00:00:00.000"
+    },
+    {
+      "id_czlonka": "C0058089",
+      "data_czas": "2025-03-19T18:04:05.000",
+      "kanal": "salon",
+      "id_salonu": "S38",
+      "wartosc_netto": 302.71,
+      "marza_pln": 20.98,
+      "kod_promocji": "WIOSNA20",
+      "rabat_pct": 22.1,
+      "kategorie": "armatura 302.71",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0058089",
+      "data_czas": "2025-04-26T11:15:12.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 241.11,
+      "marza_pln": 41.74,
+      "kod_promocji": "REMONT25",
+      "rabat_pct": 31.8,
+      "kategorie": "akcesoria 241.11",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0058089",
+      "data_czas": "2026-07-11T22:11:08.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 307.13,
+      "marza_pln": 64.78,
+      "kod_promocji": "WAKACJE15",
+      "rabat_pct": 26.0,
+      "kategorie": "akcesoria 307.13",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0058089",
+      "data_czas": "2026-07-17T20:55:39.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 122.31,
+      "marza_pln": 37.42,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 122.31",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0059684",
+      "data_czas": "2026-01-05T10:43:21.000",
+      "kanal": "salon",
+      "id_salonu": "S31",
+      "wartosc_netto": 1585.26,
+      "marza_pln": 499.84,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 1007.81; ceramika_sanitarna 291.93; meble 149.20; armatura 110.45; chemia_kleje 25.87",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0078206",
+      "data_czas": "2025-06-07T17:58:01.000",
+      "kanal": "salon",
+      "id_salonu": "S39",
+      "wartosc_netto": 1820.68,
+      "marza_pln": 564.8,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 975.83; plytki_premium 233.90; armatura 231.32; ceramika_sanitarna 201.33; chemia_kleje 152.41; meble 25.89",
+      "zwrot": 1820.68,
+      "data_zwrotu": "2025-06-15T00:00:00.000"
+    },
+    {
+      "id_czlonka": "C0079334",
+      "data_czas": "2024-10-19T17:32:30.000",
+      "kanal": "salon",
+      "id_salonu": "S32",
+      "wartosc_netto": 236.78,
+      "marza_pln": 51.11,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 108.63; plytki_standard 105.18; armatura 22.97",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0079334",
+      "data_czas": "2024-11-08T11:39:41.000",
+      "kanal": "salon",
+      "id_salonu": "S35",
+      "wartosc_netto": 341.92,
+      "marza_pln": 49.69,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 341.92",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0079334",
+      "data_czas": "2025-02-09T16:25:05.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 159.38,
+      "marza_pln": 17.39,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 159.38",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0079334",
+      "data_czas": "2025-02-19T16:09:56.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 100.98,
+      "marza_pln": 19.35,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 66.85; plytki_standard 34.13",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0079334",
+      "data_czas": "2025-03-05T15:14:30.000",
+      "kanal": "salon",
+      "id_salonu": "S32",
+      "wartosc_netto": 99.08,
+      "marza_pln": 27.02,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 85.33; ceramika_sanitarna 8.36; chemia_kleje 5.39",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0079334",
+      "data_czas": "2025-03-29T12:44:24.000",
+      "kanal": "salon",
+      "id_salonu": "S28",
+      "wartosc_netto": 237.25,
+      "marza_pln": 63.77,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "akcesoria 92.91; ceramika_sanitarna 53.79; armatura 47.47; chemia_kleje 27.70; plytki_standard 15.38",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0079334",
+      "data_czas": "2025-04-09T17:04:37.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 276.63,
+      "marza_pln": 81.87,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 276.63",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0079334",
+      "data_czas": "2025-06-18T16:07:35.000",
+      "kanal": "salon",
+      "id_salonu": "S32",
+      "wartosc_netto": 149.28,
+      "marza_pln": 39.08,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "armatura 65.75; ceramika_sanitarna 31.82; akcesoria 30.13; plytki_standard 21.58",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0079334",
+      "data_czas": "2025-07-09T11:53:01.000",
+      "kanal": "salon",
+      "id_salonu": "S32",
+      "wartosc_netto": 95.23,
+      "marza_pln": 24.27,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 68.00; ceramika_sanitarna 15.96; chemia_kleje 11.27",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0079334",
+      "data_czas": "2025-07-28T15:18:49.000",
+      "kanal": "salon",
+      "id_salonu": "S32",
+      "wartosc_netto": 369.35,
+      "marza_pln": 71.65,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 254.03; plytki_standard 115.32",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0079334",
+      "data_czas": "2026-01-17T13:56:39.000",
+      "kanal": "salon",
+      "id_salonu": "S32",
+      "wartosc_netto": 306.59,
+      "marza_pln": 76.3,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 179.69; chemia_kleje 126.90",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0079334",
+      "data_czas": "2026-01-17T16:18:56.000",
+      "kanal": "salon",
+      "id_salonu": "S32",
+      "wartosc_netto": 180.79,
+      "marza_pln": 28.93,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 180.79",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0079334",
+      "data_czas": "2026-06-19T11:34:45.000",
+      "kanal": "salon",
+      "id_salonu": "S01",
+      "wartosc_netto": 273.28,
+      "marza_pln": 66.37,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 246.32; armatura 16.91; chemia_kleje 10.05",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0079334",
+      "data_czas": "2026-07-01T12:54:39.000",
+      "kanal": "salon",
+      "id_salonu": "S01",
+      "wartosc_netto": 276.65,
+      "marza_pln": 54.2,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "armatura 172.68; chemia_kleje 103.97",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0079334",
+      "data_czas": "2026-08-27T10:06:20.000",
+      "kanal": "salon",
+      "id_salonu": "S01",
+      "wartosc_netto": 147.43,
+      "marza_pln": 47.4,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 147.43",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0081499",
+      "data_czas": "2024-11-13T09:39:30.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 149.67,
+      "marza_pln": 47.78,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "armatura 149.67",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0081499",
+      "data_czas": "2025-09-06T18:32:27.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 198.96,
+      "marza_pln": 78.76,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "ceramika_sanitarna 105.13; akcesoria 93.83",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0081499",
+      "data_czas": "2026-01-12T10:35:50.000",
+      "kanal": "salon",
+      "id_salonu": "S11",
+      "wartosc_netto": 446.12,
+      "marza_pln": 152.07,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "armatura 283.54; akcesoria 162.58",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0081499",
+      "data_czas": "2026-06-22T17:26:38.000",
+      "kanal": "salon",
+      "id_salonu": "S11",
+      "wartosc_netto": 721.42,
+      "marza_pln": 202.7,
+      "kod_promocji": "LATO20",
+      "rabat_pct": 6.1,
+      "kategorie": "meble 449.05; armatura 260.47; akcesoria 11.90",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0084743",
+      "data_czas": "2024-11-02T09:36:40.000",
+      "kanal": "salon",
+      "id_salonu": "S28",
+      "wartosc_netto": 458.82,
+      "marza_pln": 181.69,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "akcesoria 230.56; armatura 207.16; ceramika_sanitarna 21.10",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0084743",
+      "data_czas": "2025-07-17T21:15:33.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 64.16,
+      "marza_pln": 25.84,
+      "kod_promocji": "WAKACJE15",
+      "rabat_pct": 7.9,
+      "kategorie": "akcesoria 64.16",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0084743",
+      "data_czas": "2025-10-04T09:30:17.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 220.17,
+      "marza_pln": 64.28,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "armatura 220.17",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0084743",
+      "data_czas": "2026-07-18T17:46:44.000",
+      "kanal": "salon",
+      "id_salonu": "S28",
+      "wartosc_netto": 761.75,
+      "marza_pln": 256.28,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "meble 388.95; armatura 194.05; ceramika_sanitarna 178.75",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0114878",
+      "data_czas": "2026-03-10T13:39:28.000",
+      "kanal": "salon",
+      "id_salonu": "S20",
+      "wartosc_netto": 1158.31,
+      "marza_pln": 339.72,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 597.65; ceramika_sanitarna 359.38; armatura 112.02; chemia_kleje 69.52; plytki_premium 19.74",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0114878",
+      "data_czas": "2026-03-16T12:05:05.000",
+      "kanal": "salon",
+      "id_salonu": "S20",
+      "wartosc_netto": 1337.67,
+      "marza_pln": 389.76,
+      "kod_promocji": "WIOSNA20",
+      "rabat_pct": 5.3,
+      "kategorie": "plytki_standard 647.46; meble 295.81; plytki_premium 150.57; armatura 137.70; chemia_kleje 106.13",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0116501",
+      "data_czas": "2025-01-31T11:37:57.000",
+      "kanal": "salon",
+      "id_salonu": "S13",
+      "wartosc_netto": 1194.27,
+      "marza_pln": 361.2,
+      "kod_promocji": "NOWYROK10",
+      "rabat_pct": 8.8,
+      "kategorie": "plytki_standard 918.01; plytki_premium 192.22; ceramika_sanitarna 84.04",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0116501",
+      "data_czas": "2026-01-30T10:10:36.000",
+      "kanal": "salon",
+      "id_salonu": "S07",
+      "wartosc_netto": 436.6,
+      "marza_pln": 130.98,
+      "kod_promocji": "MAIL-M26-075",
+      "rabat_pct": 0.0,
+      "kategorie": "armatura 244.62; ceramika_sanitarna 191.98",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0117075",
+      "data_czas": "2025-06-16T14:45:31.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 267.98,
+      "marza_pln": 44.4,
+      "kod_promocji": "LATO20",
+      "rabat_pct": 20.2,
+      "kategorie": "meble 267.98",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0117075",
+      "data_czas": "2025-09-23T19:06:52.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 254.56,
+      "marza_pln": 52.92,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "armatura 254.56",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0117075",
+      "data_czas": "2026-02-20T18:42:06.000",
+      "kanal": "salon",
+      "id_salonu": "S02",
+      "wartosc_netto": 311.07,
+      "marza_pln": 64.42,
+      "kod_promocji": "ZIMA15",
+      "rabat_pct": 29.3,
+      "kategorie": "akcesoria 311.07",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0117075",
+      "data_czas": "2026-06-26T10:16:25.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 86.56,
+      "marza_pln": 14.65,
+      "kod_promocji": "LATO20",
+      "rabat_pct": 26.1,
+      "kategorie": "akcesoria 86.56",
+      "zwrot": 86.56,
+      "data_zwrotu": "2026-07-03T00:00:00.000"
+    },
+    {
+      "id_czlonka": "C0120861",
+      "data_czas": "2025-10-11T17:11:58.000",
+      "kanal": "salon",
+      "id_salonu": "S17",
+      "wartosc_netto": 975.23,
+      "marza_pln": 277.84,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "meble 377.60; plytki_standard 327.68; armatura 117.33; ceramika_sanitarna 100.44; plytki_premium 52.18",
+      "zwrot": 975.23,
+      "data_zwrotu": "2025-10-15T00:00:00.000"
+    },
+    {
+      "id_czlonka": "C0139692",
+      "data_czas": "2024-11-01T19:09:45.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 204.61,
+      "marza_pln": 96.92,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_premium 204.61",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0139692",
+      "data_czas": "2025-05-19T18:28:16.000",
+      "kanal": "salon",
+      "id_salonu": "S39",
+      "wartosc_netto": 4245.0,
+      "marza_pln": 1663.81,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_premium 2119.27; ceramika_sanitarna 1264.24; armatura 533.34; plytki_standard 328.15",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0139692",
+      "data_czas": "2026-04-18T17:51:40.000",
+      "kanal": "salon",
+      "id_salonu": "S39",
+      "wartosc_netto": 2028.22,
+      "marza_pln": 928.93,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_premium 1519.75; plytki_standard 508.47",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0141539",
+      "data_czas": "2025-10-14T15:05:07.000",
+      "kanal": "salon",
+      "id_salonu": "S33",
+      "wartosc_netto": 1389.89,
+      "marza_pln": 361.06,
+      "kod_promocji": "REMONT15",
+      "rabat_pct": 8.8,
+      "kategorie": "plytki_standard 660.65; ceramika_sanitarna 376.83; meble 310.78; plytki_premium 28.78; chemia_kleje 12.85",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0141539",
+      "data_czas": "2026-04-17T13:36:29.000",
+      "kanal": "salon",
+      "id_salonu": "S33",
+      "wartosc_netto": 482.42,
+      "marza_pln": 144.71,
+      "kod_promocji": "MAIL-M26-106",
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 403.55; armatura 78.87",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0143373",
+      "data_czas": "2026-01-14T15:19:22.000",
+      "kanal": "salon",
+      "id_salonu": "S28",
+      "wartosc_netto": 738.9,
+      "marza_pln": 241.71,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 368.83; akcesoria 117.58; armatura 103.52; plytki_premium 87.31; chemia_kleje 61.66",
+      "zwrot": 738.9,
+      "data_zwrotu": "2026-01-25T00:00:00.000"
+    },
+    {
+      "id_czlonka": "C0147871",
+      "data_czas": "2024-11-20T13:40:24.000",
+      "kanal": "salon",
+      "id_salonu": "S22",
+      "wartosc_netto": 255.54,
+      "marza_pln": 64.87,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 153.68; chemia_kleje 56.64; armatura 45.22",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0147871",
+      "data_czas": "2025-05-11T18:22:59.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 180.85,
+      "marza_pln": 31.3,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 151.07; plytki_standard 29.78",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0147871",
+      "data_czas": "2025-05-19T13:03:51.000",
+      "kanal": "salon",
+      "id_salonu": "S26",
+      "wartosc_netto": 67.72,
+      "marza_pln": 16.83,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 33.56; armatura 13.29; chemia_kleje 9.70; akcesoria 7.32; plytki_premium 3.85",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0147871",
+      "data_czas": "2025-06-30T18:00:37.000",
+      "kanal": "salon",
+      "id_salonu": "S22",
+      "wartosc_netto": 155.93,
+      "marza_pln": 32.64,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 86.34; chemia_kleje 69.59",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0147871",
+      "data_czas": "2026-03-09T16:35:03.000",
+      "kanal": "salon",
+      "id_salonu": "S22",
+      "wartosc_netto": 254.65,
+      "marza_pln": 50.63,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 138.44; ceramika_sanitarna 116.21",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0147871",
+      "data_czas": "2026-03-31T17:34:08.000",
+      "kanal": "salon",
+      "id_salonu": "S26",
+      "wartosc_netto": 174.61,
+      "marza_pln": 39.01,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 92.28; chemia_kleje 82.33",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0147871",
+      "data_czas": "2026-05-09T18:02:01.000",
+      "kanal": "salon",
+      "id_salonu": "S26",
+      "wartosc_netto": 199.71,
+      "marza_pln": 36.25,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 134.04; armatura 65.67",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0147871",
+      "data_czas": "2026-05-18T18:42:10.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 60.82,
+      "marza_pln": 9.58,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 54.72; plytki_standard 6.10",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0147871",
+      "data_czas": "2026-05-21T13:46:09.000",
+      "kanal": "salon",
+      "id_salonu": "S22",
+      "wartosc_netto": 229.72,
+      "marza_pln": 61.57,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 208.08; chemia_kleje 21.64",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0147871",
+      "data_czas": "2026-05-29T10:46:55.000",
+      "kanal": "salon",
+      "id_salonu": "S32",
+      "wartosc_netto": 215.09,
+      "marza_pln": 59.7,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "akcesoria 149.65; chemia_kleje 65.44",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0147871",
+      "data_czas": "2026-06-08T13:06:04.000",
+      "kanal": "salon",
+      "id_salonu": "S26",
+      "wartosc_netto": 280.76,
+      "marza_pln": 81.21,
+      "kod_promocji": "LATO20",
+      "rabat_pct": 15.0,
+      "kategorie": "plytki_standard 280.76",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0147871",
+      "data_czas": "2026-06-22T13:07:03.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 137.28,
+      "marza_pln": 35.99,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 97.70; chemia_kleje 39.58",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0147871",
+      "data_czas": "2026-08-21T15:32:01.000",
+      "kanal": "salon",
+      "id_salonu": "S26",
+      "wartosc_netto": 328.71,
+      "marza_pln": 46.57,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 319.63; armatura 9.08",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0148030",
+      "data_czas": "2025-10-25T10:05:27.000",
+      "kanal": "salon",
+      "id_salonu": "S28",
+      "wartosc_netto": 1335.74,
+      "marza_pln": 396.23,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "meble 574.14; plytki_standard 495.00; ceramika_sanitarna 266.60",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0148030",
+      "data_czas": "2025-10-27T15:40:09.000",
+      "kanal": "salon",
+      "id_salonu": "S28",
+      "wartosc_netto": 2053.71,
+      "marza_pln": 599.72,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 1237.50; ceramika_sanitarna 345.59; armatura 258.73; chemia_kleje 211.89",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0171198",
+      "data_czas": "2025-08-14T15:55:33.000",
+      "kanal": "salon",
+      "id_salonu": "S04",
+      "wartosc_netto": 3939.76,
+      "marza_pln": 1801.32,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_premium 3417.74; armatura 522.02",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0171198",
+      "data_czas": "2026-01-20T19:01:31.000",
+      "kanal": "salon",
+      "id_salonu": "S04",
+      "wartosc_netto": 2133.43,
+      "marza_pln": 767.37,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_premium 599.45; armatura 576.93; plytki_standard 572.09; ceramika_sanitarna 384.96",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0171198",
+      "data_czas": "2026-04-26T17:42:25.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 943.61,
+      "marza_pln": 355.99,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "ceramika_sanitarna 636.30; plytki_premium 307.31",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0171574",
+      "data_czas": "2025-05-16T12:19:32.000",
+      "kanal": "salon",
+      "id_salonu": "S39",
+      "wartosc_netto": 203.55,
+      "marza_pln": 37.9,
+      "kod_promocji": "MAJOWKA15",
+      "rabat_pct": 18.7,
+      "kategorie": "plytki_standard 203.55",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0171574",
+      "data_czas": "2025-09-12T22:49:24.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 142.46,
+      "marza_pln": 7.93,
+      "kod_promocji": "JESIEN20",
+      "rabat_pct": 25.2,
+      "kategorie": "ceramika_sanitarna 142.46",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0171574",
+      "data_czas": "2025-09-15T21:10:57.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 377.39,
+      "marza_pln": 90.62,
+      "kod_promocji": "JESIEN20",
+      "rabat_pct": 21.8,
+      "kategorie": "akcesoria 377.39",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0171574",
+      "data_czas": "2026-02-21T13:22:28.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 289.72,
+      "marza_pln": 63.71,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "armatura 289.72",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0171574",
+      "data_czas": "2026-04-02T19:59:31.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 96.61,
+      "marza_pln": 32.55,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 96.61",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0171574",
+      "data_czas": "2026-06-03T14:18:38.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 275.41,
+      "marza_pln": 52.79,
+      "kod_promocji": "LATO20",
+      "rabat_pct": 26.2,
+      "kategorie": "akcesoria 275.41",
+      "zwrot": 275.41,
+      "data_zwrotu": "2026-06-12T00:00:00.000"
+    },
+    {
+      "id_czlonka": "C0171676",
+      "data_czas": "2025-05-15T19:41:08.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 400.92,
+      "marza_pln": 176.39,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_premium 311.38; armatura 89.54",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0171676",
+      "data_czas": "2026-04-21T13:08:41.000",
+      "kanal": "salon",
+      "id_salonu": "S25",
+      "wartosc_netto": 5888.8,
+      "marza_pln": 2553.06,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_premium 3661.56; meble 1044.50; ceramika_sanitarna 832.45; plytki_standard 350.29",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0171676",
+      "data_czas": "2026-05-27T07:24:18.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 348.88,
+      "marza_pln": 149.98,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_premium 227.70; meble 112.20; armatura 8.98",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0183855",
+      "data_czas": "2024-10-01T17:31:55.000",
+      "kanal": "salon",
+      "id_salonu": "S27",
+      "wartosc_netto": 382.24,
+      "marza_pln": 78.76,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 254.96; plytki_standard 127.28",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0183855",
+      "data_czas": "2024-10-05T10:37:29.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 84.22,
+      "marza_pln": 10.1,
+      "kod_promocji": "REMONT15",
+      "rabat_pct": 15.0,
+      "kategorie": "chemia_kleje 78.18; plytki_standard 6.04",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0183855",
+      "data_czas": "2024-10-23T18:33:51.000",
+      "kanal": "salon",
+      "id_salonu": "S27",
+      "wartosc_netto": 207.27,
+      "marza_pln": 46.43,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 130.02; chemia_kleje 77.25",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0183855",
+      "data_czas": "2025-01-16T15:04:26.000",
+      "kanal": "salon",
+      "id_salonu": "S27",
+      "wartosc_netto": 266.06,
+      "marza_pln": 64.2,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "ceramika_sanitarna 154.03; plytki_standard 91.48; chemia_kleje 20.55",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0183855",
+      "data_czas": "2025-02-10T09:05:55.000",
+      "kanal": "salon",
+      "id_salonu": "S14",
+      "wartosc_netto": 245.74,
+      "marza_pln": 72.39,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 122.74; akcesoria 85.40; chemia_kleje 37.60",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0183855",
+      "data_czas": "2025-05-10T18:00:05.000",
+      "kanal": "salon",
+      "id_salonu": "S36",
+      "wartosc_netto": 259.74,
+      "marza_pln": 70.81,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 242.51; chemia_kleje 17.23",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0183855",
+      "data_czas": "2025-09-29T11:34:16.000",
+      "kanal": "salon",
+      "id_salonu": "S36",
+      "wartosc_netto": 207.81,
+      "marza_pln": 57.49,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 207.20; chemia_kleje 0.61",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0183855",
+      "data_czas": "2025-10-24T18:04:39.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 359.7,
+      "marza_pln": 45.38,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 333.12; plytki_standard 26.58",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0183855",
+      "data_czas": "2025-11-12T14:41:19.000",
+      "kanal": "salon",
+      "id_salonu": "S36",
+      "wartosc_netto": 253.14,
+      "marza_pln": 48.61,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "armatura 152.72; chemia_kleje 100.42",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0183855",
+      "data_czas": "2026-02-14T14:21:43.000",
+      "kanal": "salon",
+      "id_salonu": "S27",
+      "wartosc_netto": 299.6,
+      "marza_pln": 63.55,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 121.48; chemia_kleje 105.48; armatura 72.64",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0183855",
+      "data_czas": "2026-03-02T17:40:20.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 177.35,
+      "marza_pln": 39.23,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 93.03; chemia_kleje 84.32",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0183855",
+      "data_czas": "2026-04-01T18:50:42.000",
+      "kanal": "salon",
+      "id_salonu": "S31",
+      "wartosc_netto": 271.67,
+      "marza_pln": 57.42,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 159.09; chemia_kleje 112.58",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0183855",
+      "data_czas": "2026-04-17T16:14:20.000",
+      "kanal": "salon",
+      "id_salonu": "S27",
+      "wartosc_netto": 243.17,
+      "marza_pln": 39.63,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 243.17",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0183855",
+      "data_czas": "2026-06-02T15:43:33.000",
+      "kanal": "salon",
+      "id_salonu": "S27",
+      "wartosc_netto": 193.96,
+      "marza_pln": 45.2,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "plytki_standard 96.72; chemia_kleje 88.50; akcesoria 8.74",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0183855",
+      "data_czas": "2026-08-12T17:46:22.000",
+      "kanal": "salon",
+      "id_salonu": "S27",
+      "wartosc_netto": 208.46,
+      "marza_pln": 33.06,
+      "kod_promocji": null,
+      "rabat_pct": 12.0,
+      "kategorie": "chemia_kleje 208.46",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0187369",
+      "data_czas": "2025-01-25T16:23:12.000",
+      "kanal": "salon",
+      "id_salonu": "S13",
+      "wartosc_netto": 1831.13,
+      "marza_pln": 605.54,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 1200.40; ceramika_sanitarna 212.74; plytki_premium 199.75; akcesoria 148.12; chemia_kleje 70.12",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0187369",
+      "data_czas": "2026-03-27T11:04:27.000",
+      "kanal": "salon",
+      "id_salonu": "S31",
+      "wartosc_netto": 753.76,
+      "marza_pln": 226.13,
+      "kod_promocji": "MAIL-M26-097",
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 326.39; ceramika_sanitarna 208.85; armatura 181.63; plytki_premium 19.34; meble 17.55",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0187554",
+      "data_czas": "2026-03-04T19:50:51.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 344.78,
+      "marza_pln": 103.98,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 181.65; ceramika_sanitarna 66.48; armatura 60.76; meble 35.89",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0195120",
+      "data_czas": "2025-12-06T13:27:27.000",
+      "kanal": "salon",
+      "id_salonu": "S23",
+      "wartosc_netto": 1113.37,
+      "marza_pln": 336.33,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 621.23; ceramika_sanitarna 211.97; meble 149.62; armatura 130.55",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0201449",
+      "data_czas": "2025-10-31T14:17:09.000",
+      "kanal": "salon",
+      "id_salonu": "S26",
+      "wartosc_netto": 1550.72,
+      "marza_pln": 479.86,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 924.55; ceramika_sanitarna 277.86; armatura 235.28; plytki_premium 113.03",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0217893",
+      "data_czas": "2026-02-03T13:59:14.000",
+      "kanal": "salon",
+      "id_salonu": "S17",
+      "wartosc_netto": 284.09,
+      "marza_pln": 85.24,
+      "kod_promocji": "MAIL-M26-077",
+      "rabat_pct": 0.0,
+      "kategorie": "armatura 158.03; ceramika_sanitarna 71.52; chemia_kleje 29.48; plytki_standard 25.06",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0217893",
+      "data_czas": "2026-05-16T12:14:34.000",
+      "kanal": "salon",
+      "id_salonu": "S17",
+      "wartosc_netto": 1706.21,
+      "marza_pln": 560.59,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 1152.48; meble 307.51; ceramika_sanitarna 245.15; armatura 1.07",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0235464",
+      "data_czas": "2026-03-10T20:39:49.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 452.98,
+      "marza_pln": 134.96,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "meble 174.58; plytki_standard 125.73; armatura 74.64; ceramika_sanitarna 61.18; chemia_kleje 16.85",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0243453",
+      "data_czas": "2026-01-24T16:38:15.000",
+      "kanal": "salon",
+      "id_salonu": "S38",
+      "wartosc_netto": 1604.07,
+      "marza_pln": 514.12,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 1074.63; ceramika_sanitarna 274.68; armatura 204.45; akcesoria 38.00; plytki_premium 12.31",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0256175",
+      "data_czas": "2025-08-23T18:35:40.000",
+      "kanal": "salon",
+      "id_salonu": "S33",
+      "wartosc_netto": 183.33,
+      "marza_pln": 32.72,
+      "kod_promocji": "LATO25",
+      "rabat_pct": 18.4,
+      "kategorie": "plytki_standard 183.33",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0256175",
+      "data_czas": "2025-11-27T20:54:06.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 146.68,
+      "marza_pln": 18.74,
+      "kod_promocji": "BLACK30",
+      "rabat_pct": 18.2,
+      "kategorie": "armatura 146.68",
+      "zwrot": 146.68,
+      "data_zwrotu": "2025-12-03T00:00:00.000"
+    },
+    {
+      "id_czlonka": "C0256175",
+      "data_czas": "2025-12-30T14:48:24.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 142.75,
+      "marza_pln": 60.65,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "akcesoria 142.75",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0256175",
+      "data_czas": "2026-02-07T12:16:42.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 202.81,
+      "marza_pln": 34.94,
+      "kod_promocji": "ZIMA15",
+      "rabat_pct": 16.6,
+      "kategorie": "meble 202.81",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0256175",
+      "data_czas": "2026-05-08T19:56:46.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 109.79,
+      "marza_pln": 41.05,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "akcesoria 109.79",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0262192",
+      "data_czas": "2026-03-30T16:38:01.000",
+      "kanal": "salon",
+      "id_salonu": "S41",
+      "wartosc_netto": 1537.63,
+      "marza_pln": 423.28,
+      "kod_promocji": "WIOSNA20",
+      "rabat_pct": 5.7,
+      "kategorie": "plytki_standard 1016.82; ceramika_sanitarna 260.39; armatura 156.40; chemia_kleje 103.23; akcesoria 0.79",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0274992",
+      "data_czas": "2025-08-25T15:40:06.000",
+      "kanal": "salon",
+      "id_salonu": "S14",
+      "wartosc_netto": 2044.26,
+      "marza_pln": 625.91,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 922.60; akcesoria 420.60; meble 307.99; armatura 245.93; ceramika_sanitarna 147.14",
+      "zwrot": 2044.26,
+      "data_zwrotu": "2025-09-14T00:00:00.000"
+    },
+    {
+      "id_czlonka": "C0277571",
+      "data_czas": "2026-02-28T10:23:11.000",
+      "kanal": "salon",
+      "id_salonu": "S11",
+      "wartosc_netto": 1788.24,
+      "marza_pln": 539.67,
+      "kod_promocji": "ZIMA15",
+      "rabat_pct": 5.0,
+      "kategorie": "plytki_standard 1100.02; ceramika_sanitarna 358.31; meble 176.06; plytki_premium 153.85",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0277947",
+      "data_czas": "2025-04-15T16:23:29.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 145.04,
+      "marza_pln": 26.38,
+      "kod_promocji": "REMONT25",
+      "rabat_pct": 24.0,
+      "kategorie": "plytki_standard 145.04",
+      "zwrot": 145.04,
+      "data_zwrotu": "2025-04-30T00:00:00.000"
+    },
+    {
+      "id_czlonka": "C0277947",
+      "data_czas": "2025-06-08T08:22:37.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 64.9,
+      "marza_pln": 5.64,
+      "kod_promocji": "LATO20",
+      "rabat_pct": 26.5,
+      "kategorie": "ceramika_sanitarna 64.90",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0277947",
+      "data_czas": "2025-09-01T18:36:58.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 120.81,
+      "marza_pln": 1.03,
+      "kod_promocji": "JESIEN20",
+      "rabat_pct": 22.4,
+      "kategorie": "chemia_kleje 120.81",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0277947",
+      "data_czas": "2026-03-25T13:16:35.000",
+      "kanal": "salon",
+      "id_salonu": "S42",
+      "wartosc_netto": 177.22,
+      "marza_pln": 39.51,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "armatura 177.22",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0277947",
+      "data_czas": "2026-05-30T07:03:26.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 421.2,
+      "marza_pln": 126.36,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "akcesoria 421.20",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0291485",
+      "data_czas": "2025-12-05T12:24:50.000",
+      "kanal": "salon",
+      "id_salonu": "S10",
+      "wartosc_netto": 1463.36,
+      "marza_pln": 456.1,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 936.61; ceramika_sanitarna 244.49; armatura 153.72; chemia_kleje 128.54",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0301785",
+      "data_czas": "2025-01-09T22:44:45.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 432.72,
+      "marza_pln": 145.47,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "armatura 432.72",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0301785",
+      "data_czas": "2025-03-07T12:22:20.000",
+      "kanal": "salon",
+      "id_salonu": "S39",
+      "wartosc_netto": 858.26,
+      "marza_pln": 220.82,
+      "kod_promocji": "WIOSNA20",
+      "rabat_pct": 9.1,
+      "kategorie": "armatura 399.64; ceramika_sanitarna 261.97; plytki_standard 196.65",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0301785",
+      "data_czas": "2025-07-07T12:30:37.000",
+      "kanal": "salon",
+      "id_salonu": "S23",
+      "wartosc_netto": 516.47,
+      "marza_pln": 189.64,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "akcesoria 292.31; armatura 224.16",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0301785",
+      "data_czas": "2026-07-13T10:13:57.000",
+      "kanal": "salon",
+      "id_salonu": "S39",
+      "wartosc_netto": 402.52,
+      "marza_pln": 146.89,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "meble 318.32; akcesoria 84.20",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0313827",
+      "data_czas": "2026-02-04T09:36:51.000",
+      "kanal": "salon",
+      "id_salonu": "S05",
+      "wartosc_netto": 737.55,
+      "marza_pln": 248.6,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 589.32; armatura 64.09; plytki_premium 63.60; chemia_kleje 20.54",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0313827",
+      "data_czas": "2026-02-05T14:29:53.000",
+      "kanal": "salon",
+      "id_salonu": "S05",
+      "wartosc_netto": 1724.77,
+      "marza_pln": 507.02,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 924.46; ceramika_sanitarna 425.33; armatura 249.06; chemia_kleje 125.92",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0319189",
+      "data_czas": "2024-10-17T14:10:06.000",
+      "kanal": "salon",
+      "id_salonu": "S01",
+      "wartosc_netto": 430.34,
+      "marza_pln": 104.82,
+      "kod_promocji": "REMONT15",
+      "rabat_pct": 7.1,
+      "kategorie": "armatura 430.34",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0319189",
+      "data_czas": "2025-03-31T15:42:56.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 121.6,
+      "marza_pln": 36.5,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "ceramika_sanitarna 121.60",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0319189",
+      "data_czas": "2026-02-16T18:34:24.000",
+      "kanal": "salon",
+      "id_salonu": "S27",
+      "wartosc_netto": 547.55,
+      "marza_pln": 178.59,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "meble 353.08; armatura 139.72; ceramika_sanitarna 47.69; chemia_kleje 7.06",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0319189",
+      "data_czas": "2026-06-13T15:58:26.000",
+      "kanal": "salon",
+      "id_salonu": "S27",
+      "wartosc_netto": 402.33,
+      "marza_pln": 178.2,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "akcesoria 400.34; armatura 1.99",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0326911",
+      "data_czas": "2025-11-18T13:44:03.000",
+      "kanal": "salon",
+      "id_salonu": "S23",
+      "wartosc_netto": 758.28,
+      "marza_pln": 240.45,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 614.88; ceramika_sanitarna 120.81; meble 22.59",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0326911",
+      "data_czas": "2025-11-29T15:36:33.000",
+      "kanal": "salon",
+      "id_salonu": "S23",
+      "wartosc_netto": 704.99,
+      "marza_pln": 218.01,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 246.63; armatura 233.61; ceramika_sanitarna 125.45; plytki_premium 87.15; meble 12.15",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0326911",
+      "data_czas": "2025-12-16T12:07:04.000",
+      "kanal": "salon",
+      "id_salonu": "S23",
+      "wartosc_netto": 810.58,
+      "marza_pln": 233.16,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 451.87; ceramika_sanitarna 224.45; chemia_kleje 131.61; plytki_premium 2.65",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0331571",
+      "data_czas": "2024-12-09T16:44:49.000",
+      "kanal": "salon",
+      "id_salonu": "S26",
+      "wartosc_netto": 524.37,
+      "marza_pln": 194.54,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "akcesoria 230.68; ceramika_sanitarna 198.61; meble 95.08",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0331571",
+      "data_czas": "2025-10-23T02:10:18.000",
+      "kanal": "e-sklep",
+      "id_salonu": null,
+      "wartosc_netto": 182.53,
+      "marza_pln": 54.76,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "meble 88.67; plytki_premium 47.14; ceramika_sanitarna 27.99; armatura 18.73",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0331571",
+      "data_czas": "2026-04-03T17:18:41.000",
+      "kanal": "salon",
+      "id_salonu": "S26",
+      "wartosc_netto": 454.01,
+      "marza_pln": 103.05,
+      "kod_promocji": "REMONT25",
+      "rabat_pct": 9.9,
+      "kategorie": "armatura 393.28; meble 60.73",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0331571",
+      "data_czas": "2026-06-09T14:18:29.000",
+      "kanal": "salon",
+      "id_salonu": "S26",
+      "wartosc_netto": 263.95,
+      "marza_pln": 93.55,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "meble 158.59; armatura 105.36",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0343513",
+      "data_czas": "2025-05-28T12:44:15.000",
+      "kanal": "salon",
+      "id_salonu": "S02",
+      "wartosc_netto": 1931.48,
+      "marza_pln": 571.38,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "meble 809.47; plytki_standard 526.08; armatura 262.23; ceramika_sanitarna 178.90; chemia_kleje 154.80",
+      "zwrot": 1931.48,
+      "data_zwrotu": "2025-06-03T00:00:00.000"
+    },
+    {
+      "id_czlonka": "C0371390",
+      "data_czas": "2026-03-05T17:37:11.000",
+      "kanal": "salon",
+      "id_salonu": "S22",
+      "wartosc_netto": 1185.0,
+      "marza_pln": 365.79,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 607.86; ceramika_sanitarna 444.24; armatura 132.90",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0371390",
+      "data_czas": "2026-03-18T15:44:09.000",
+      "kanal": "salon",
+      "id_salonu": "S22",
+      "wartosc_netto": 1585.83,
+      "marza_pln": 535.23,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 940.59; plytki_premium 179.25; meble 170.25; ceramika_sanitarna 152.53; chemia_kleje 143.21",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0375264",
+      "data_czas": "2025-10-18T19:24:10.000",
+      "kanal": "salon",
+      "id_salonu": "S13",
+      "wartosc_netto": 2126.83,
+      "marza_pln": 640.08,
+      "kod_promocji": null,
+      "rabat_pct": 0.0,
+      "kategorie": "plytki_standard 1347.71; armatura 365.93; ceramika_sanitarna 328.53; chemia_kleje 84.66",
+      "zwrot": null,
+      "data_zwrotu": null
+    },
+    {
+      "id_czlonka": "C0375264",
+      "data_czas": "2026-04-23T12:12:49.000",
+      "kanal": "salon",
+      "id_salonu": "S13",
+      "wartosc_netto": 380.94,
+      "marza_pln": 114.29,
+      "kod_promocji": "MAIL-M26-111",
+      "rabat_pct": 0.0,
+      "kategorie": "ceramika_sanitarna 127.76; plytki_premium 106.63; plytki_standard 75.61; meble 70.94",
+      "zwrot": null,
+      "data_zwrotu": null
+    }
+  ]
+}
