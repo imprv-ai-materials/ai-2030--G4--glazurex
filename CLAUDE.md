@@ -195,7 +195,10 @@ z uzasadnieniem.
   ani przepuszczonych przez reguły nikt nie ocenia, a część kolejki przechodzi bez przeglądu (alerty nieprzejrzane
   w 24 h przechodzą automatycznie). Brak decyzji zapisano jako tekst `brak`, a nie null, więc
   `count(decyzja_analityka)` liczy wszystkie zdarzenia. Etykietą jest też `status_zamowienia = 'chargeback'`, ale
-  dociera z opóźnieniem: w lipcu i sierpniu 2026 dotyczy 0,015% zamówień, wcześniej 0,038-0,045%.
+  dociera z opóźnieniem: w lipcu i sierpniu 2026 dotyczy 0,015% zamówień, wcześniej 0,038-0,045%. Opóźnienie zależy
+  od typu nadużycia (połowa etykiet BLIK po 6 dniach, rat po 74; po 183 dniach żadna), więc obserwowana stopa
+  ostatnich miesięcy przed dniem odcięcia jest zaniżona (do eksportu doszło 27,8% etykiet z września 2026). Krzywe
+  dojrzałości i korekta: `docs/c2_dojrzalosc.md`, kod `ai/fraud_model/evals/c2_dojrzalosc.py`.
 - **Kwoty.** Wszystko w PLN. Sprzedaż i zamówienia mają kwotę netto i brutto (VAT 23%). `ryzyko_zdarzenia.kwota_pln` to
   kwota brutto (zamówienie, zwrot) albo wartość punktów: 1 pkt = 0,05 PLN, członek dostaje 1 pkt za 2 PLN netto zakupów.
 - **Sprzedaż to tylko członkowie Club.** `sprzedaz_transakcje` obejmuje paragony z kartą Club i zamówienia e-sklepu
