@@ -1,6 +1,6 @@
 # Porównanie wersji Nadużyć
 
-Plik generuje `api/api/ai/fraud_model/evals/porownanie.py` (nie edytuj ręcznie). Raporty: `docs/c2_reguly.md` (v0, v1), `docs/c2_anomalie.md` (v2), `docs/c2_lgbm.md` (v3), `docs/c2_przecieki.md` (v3 z grafem i wersje z przeciekiem: nie wdrażać).
+Plik generuje `api/api/ai/fraud_model/evals/porownanie.py` (nie edytuj ręcznie). Raporty: `docs/c2_reguly.md` (v0, v1), `docs/c2_anomalie.md` (v2), `docs/c2_lgbm.md` (v3), `docs/c2_przecieki.md` (v3 z grafem i wersje z przeciekiem: nie wdrażać), `docs/c2_decyzja.md` (v4: kalibracja w typach; decyzja kosztowa z `ryzyko_bc` ma własne miary w `wyniki_c2_decyzja.json`).
 Wiersze w `evals/porownanie.md` w katalogu głównym repozytorium to oficjalna historia wersji (zasada 4), a
 każda wersja ma przebieg o nazwie swojego katalogu w eksperymencie MLflow `fraud` (`zapis_mlflow.py`).
 
@@ -27,6 +27,7 @@ Jak liczymy (szczegóły w opisie `porownanie.py`):
 | Nadużycia v3, LightGBM z cechami grafu (`v3_lgbm_graf`) | Q1 2026 (2026-01-01 – 2026-03-31, czas lokalny) | 161,00 z 225 | 71,6% | 1,79% | 94,7% | 0 |
 | Nadużycia v3, przeciek (a): sąsiedzi z etykietą z eksportu (PRZECIEK - nie wdrażać) (`v3_lgbm_przeciek_sasiedzi`) | Q1 2026 (2026-01-01 – 2026-03-31, czas lokalny) | 160,00 z 225 | 71,1% | 1,78% | 94,4% | 0 |
 | Nadużycia v3, przeciek (b): status zamówienia z eksportu (PRZECIEK - nie wdrażać) (`v3_lgbm_przeciek_status`) | Q1 2026 (2026-01-01 – 2026-03-31, czas lokalny) | 173,00 z 225 | 76,9% | 1,92% | 96,1% | 0 |
+| Nadużycia v4, LightGBM z grafem, kalibracja izotoniczna w typach (`v4_kalibracja_typow`) | Q1 2026 (2026-01-01 – 2026-03-31, czas lokalny) | 189,48 z 225 | 84,2% | 2,10% | 94,6% | 0 |
 
 ## Sprawdziany
 
@@ -55,3 +56,6 @@ Jak liczymy (szczegóły w opisie `porownanie.py`):
 - **Nadużycia v3, przeciek (b): status zamówienia z eksportu (PRZECIEK - nie wdrażać) (`v3_lgbm_przeciek_status`)**: wybrane zdarzenia: 9 000 (100,00 dziennie), w tym blokady: 0; złapana wartość: 311 051,90 zł.
   - T1, wartość oczekiwana zgodna z losowaniami: średnia z 1 000 losowań 173,000 wobec 173,00 (błąd standardowy 0,0000; przedział 2,5.-97,5. percentyla 173-173): nie obalił.
   - T2, lepiej niż 100 losowych zdarzeń dziennie: 173,00 wobec średnio 15,96 i 97,5. percentyla 24 przy losowym wyborze: nie obalił.
+- **Nadużycia v4, LightGBM z grafem, kalibracja izotoniczna w typach (`v4_kalibracja_typow`)**: wybrane zdarzenia: 9 000 (100,00 dziennie), w tym blokady: 0; złapana wartość: 306 184,19 zł.
+  - T1, wartość oczekiwana zgodna z losowaniami: średnia z 1 000 losowań 189,457 wobec 189,48 (błąd standardowy 0,0349; przedział 2,5.-97,5. percentyla 188-192): nie obalił.
+  - T2, lepiej niż 100 losowych zdarzeń dziennie: 189,48 wobec średnio 15,96 i 97,5. percentyla 24 przy losowym wyborze: nie obalił.

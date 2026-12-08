@@ -357,6 +357,76 @@ def _zapis_v3_rodzina(wersja: str) -> Zapis:
     )
 
 
+def zapis_v4_kalibracja_typow() -> Zapis:
+    """Nadużycia v4: top 100 (Q1 2026), porównanie kalibracji (`c2_kalibracja.py`) i decyzja kosztowa `ryzyko_bc`.
+
+    Metryki `kalibracja/` pochodzą z okresu kalibracji (poza próbą) i z Q1 2026, `decyzja/` z decyzji kontekstu na
+    p tej wersji w Q1 2026 (`c2_decyzja.py`); między wersjami porównujemy tylko metryki `top100/`.
+    """
+    wersja = "v4_kalibracja_typow"
+    parametry, metryki, tagi = _top100(wersja)
+    kal = _czytaj(KATALOG / "wyniki_c2_kalibracja.json")
+    dec = _czytaj(KATALOG / "wyniki_c2_decyzja.json")
+    katalog = KATALOG_MODELU / "versions" / wersja
+    artefakty = _czytaj(katalog / "artefakty.json")
+    par = dec["parametry"]
+    parametry.update(
+        {
+            "model_bazowy": artefakty["model_bazowy"]["wersja"],
+            "model_bazowy_sha256": artefakty["model_bazowy"]["sha256"],
+            "kalibracja": artefakty["kalibracja"]["wariant"],
+            "okres_kalibracji": f"{artefakty['okres_kalibracji']['od']} - "
+            f"{artefakty['okres_kalibracji']['do_wylacznie']}",
+            "etykiety_kalibracji": artefakty["etykiety_kalibracji"],
+            "regula_wyboru_kalibracji": kal["wybor"]["regula"],
+            "decyzja_k_pln": round(par["k_pln"], 2),
+            **{f"decyzja_l_pln_{t}": round(v, 2) for t, v in par["l_pln"].items()},
+            "decyzja_koszt_przegladu_pln": round(par["koszt_przegladu_pln"], 4),
+            "decyzja_skutecznosc": par["skutecznosc"],
+            "decyzja_kolejka_dziennie": par["kolejka_dziennie"],
+            **{f"biblioteka_{b}": v for b, v in artefakty["biblioteki"].items()},
+        }
+    )
+    for okres, wyniki in (("oof", kal["kalibracja"]), ("q1", kal["q1"])):
+        for wariant, m in wyniki["warianty"].items():
+            metryki[f"kalibracja/{okres}/{wariant}/brier"] = m["brier"]
+            metryki[f"kalibracja/{okres}/{wariant}/auc"] = m["auc"]
+    for klucz, m in dec["warianty"].items():
+        for miara in ("zatrzymane", "recall_wartosc", "koszt_calkowity_pln", "koszt_przy_stalym_zespole_pln"):
+            metryki[f"decyzja/{klucz}/{miara}"] = m[miara]
+    glowny = dec["warianty"][f"{dec['kalibracja_wybrana']}/decyzja"]
+    for miara in (
+        "blokady",
+        "blokady_naduzycia",
+        "uczciwe_blokady",
+        "piatek_18_24_blokady",
+        "piatek_18_24_uczciwe",
+        "kolejka",
+        "kolejka_naduzycia",
+        "kolejka_zlapane",
+        "recall",
+        "recall_wartosc",
+        "koszt_calkowity_pln",
+    ):
+        metryki[f"decyzja/{miara}"] = glowny[miara]
+    metryki["decyzja/rules22_koszt_calkowity_pln"] = dec["rules22"]["koszt_calkowity_pln"]
+    tagi.update({f"sprawdzian/{kod}": s["werdykt"] for kod, s in kal["sprawdziany"].items() if "werdykt" in s})
+    tagi.update({f"sprawdzian/K4/{w}": s["werdykt"] for w, s in kal["sprawdziany"]["K4"].items()})
+    tagi.update({f"sprawdzian/{kod}": s["werdykt"] for kod, s in dec["sprawdziany"].items()})
+    return Zapis(
+        nazwa_w_porownaniu="Nadużycia v4, LightGBM z grafem, kalibracja izotoniczna w typach",
+        opis="Klasyfikator v3_lgbm_graf bez zmian, kalibracja izotoniczna osobno w typach zdarzeń (2025-07 - 2025-09, "
+        "etykiety sprzed 2026-01-01); top 100 dziennie w Q1 2026 i decyzja kosztowa ryzyko_bc (blokada p > K/(L+K), "
+        "kolejka 95 dziennie po p × L z warunkiem kosztu przeglądu). Raport: docs/c2_decyzja.md.",
+        parametry=parametry,
+        metryki=metryki,
+        tagi=tagi,
+        pliki=[WYNIKI_POROWNANIA, KATALOG / "wyniki_c2_kalibracja.json", KATALOG / "wyniki_c2_decyzja.json"],
+        raport="docs/c2_decyzja.md",
+        model=[katalog / "artefakty.json", *(katalog / "artefakty" / plik for plik in artefakty["pliki"])],
+    )
+
+
 WERSJE = {
     "v0_reguly": zapis_v0_reguly,
     "v2_if": zapis_v2_if,
@@ -364,6 +434,7 @@ WERSJE = {
     "v2_hybryda": zapis_v2_hybryda,
     "v3_lgbm": zapis_v3_lgbm,
     **{w: (lambda w=w: _zapis_v3_rodzina(w)) for w in NAZWY_RODZINY_V3},
+    "v4_kalibracja_typow": zapis_v4_kalibracja_typow,
 }
 
 

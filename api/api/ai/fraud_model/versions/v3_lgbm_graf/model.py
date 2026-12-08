@@ -44,6 +44,9 @@ OPIS = (
     "i osiem cech grafu powiązań kont z tabeli cechy_grafu (30 dni przed zdarzeniem, etykiety sąsiadów sprzed dnia "
     "zdarzenia); bez blokad."
 )
+# Priorytet to prawdopodobieństwo po kalibracji Platta (base.py). Wersje z przeciekiem dziedziczą klasę Model,
+# ale nie ten znacznik modułu.
+PRAWDOPODOBIENSTWO = True
 
 CECHY_GRAFU = (
     "konta_urzadzenia_30d",

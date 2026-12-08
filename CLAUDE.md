@@ -46,6 +46,10 @@ api/
         segment_czlonka.py     segment jednego członka z ostatniego przeliczenia (dla GET /segment/{id_czlonka})
         karty_segmentow.py     karty segmentów dla ekranu ui/ (GET /segmenty) i lista segmentu do Mailo (CSV)
       ryzyko_bc/               zamówienia, zwroty, operacje punktowe, kolejka → model ai/fraud_model
+        decyzja.py             blokada / kolejka / przepuść z p aktywnej wersji (tylko wersja z `PRAWDOPODOBIENSTWO`):
+                               blokada, gdy p > K / (L + K) w typie; kolejka do 95 dziennie po p × L, o ile
+                               p × L × skuteczność > koszt przeglądu (Nadużycia v4, docs/c2_decyzja.md)
+        parametry.py           K, L i koszt przeglądu liczone z danych wzorami właścicieli z zalozenia.yaml (`wzory`)
       jakosc_bc/               wady płytek, partie, MES, reklamacje           → model ai/wady_model
       doki_bc/                 operacje PZ/WZ, spory z przewoźnikami          → model ai/detektor_dok
         zalozenia.yaml         (w każdym _bc) wartości od właściciela kontekstu, na start pusty
@@ -58,7 +62,10 @@ api/
         evals/                 ocena wersji: kod, zbiory oceny, wyniki
         current.yaml           aktywna wersja (`version: vN`; `null`, póki żadnej nie ma)
         aktywny.py             (segmentacja) model aktywnej wersji z artefaktów (bez uczenia) i opisy segmentów
-                               z zatwierdzonych kart, przez kontrakt base.py
+                               z zatwierdzonych kart, przez kontrakt base.py; (fraud_model) moduł aktywnej wersji
+                               z current.yaml (bez wersji z przeciekiem) i znacznik `PRAWDOPODOBIENSTWO` z base.py
+        kalibracja.py          (fraud_model) kalibracja surowego wyniku: Platt albo izotoniczna, wspólna albo osobna
+                               w każdym typie zdarzenia (porównanie: evals/c2_kalibracja.py; wybór w v4_kalibracja_typow)
         cechy/                 (fraud_model) zapytania SQL cech zdarzeń ryzyka tylko z danych sprzed zdarzenia,
                                katalog.yaml (jedno zdanie na cechę) i zapis.py, który zapisuje tabelę cechy_zdarzen
                                (`PYTHONPATH=api poetry run python -m api.ai.fraud_model.cechy.zapis`)

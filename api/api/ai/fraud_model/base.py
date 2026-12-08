@@ -29,6 +29,12 @@ w wersjach v0 i v2) dziedziczy po `ModelNadzorowany`:
 - `priorytet`, `blokada` i `wczytaj` działają tak samo jak wyżej, więc kontekst nie odróżnia wersji nadzorowanej
   od wersji bez nadzoru.
 Żaden model nie dostaje decyzji reguł ani analityków.
+
+Wersja, której `priorytet` to skalibrowane prawdopodobieństwo nadużycia (od 0 do 1, w jednej skali dla wszystkich
+typów), ustawia w module `PRAWDOPODOBIENSTWO = True` (rozszerzenie z 2026-12-08 dla Nadużyć v4, nie zmienia niczego
+w innych wersjach). Tylko takiej wersji używa decyzja kosztowa kontekstu (`contexts_boundaries/ryzyko_bc/decyzja.py`),
+bo porównuje `priorytet` z progami K / (L + K). Wersja bez tego znacznika (np. v0 z priorytetem 2/1/0 albo v2
+z percentylem) nadaje się tylko do kolejki według kolejności. Aktywną wersję wczytuje `aktywny.py`.
 """
 
 from abc import ABC, abstractmethod

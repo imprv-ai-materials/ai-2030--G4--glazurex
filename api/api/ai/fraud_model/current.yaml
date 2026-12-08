@@ -1,2 +1,7 @@
 # Aktywna wersja z versions/ (np. v1). null: żadna wersja nie jest jeszcze aktywna.
-version: null
+# 2026-12-08: v3_lgbm_graf (Nadużycia v3, LightGBM z cechami grafu) z decyzji prowadzącego projekt, podjętej przed
+# Nadużyciami v4: najlepsza uczciwa wersja w porównaniu wersji trzeciej (161 z 225 nadużyć w top 100 dziennie
+# w Q1 2026, docs/c2_przecieki.md; wiersz „Nadużycia v3, LightGBM z cechami grafu (`v3_lgbm_graf`)” w
+# evals/porownanie.md). Wersji z przeciekiem (`*_przeciek_*`) nie wolno tu wpisać (test api/tests/test_przecieki.py).
+# Z tej wersji bierze prawdopodobieństwo nadużycia decyzja w contexts_boundaries/ryzyko_bc/decyzja.py.
+version: v3_lgbm_graf

@@ -350,6 +350,47 @@
      "werdykt": "nie obalił"
     }
    }
+  },
+  "v4_kalibracja_typow": {
+   "nazwa": "Nadużycia v4, LightGBM z grafem, kalibracja izotoniczna w typach",
+   "opis": "Klasyfikator LightGBM z v3_lgbm_graf bez zmian; kalibracja izotoniczna osobno dla zamówień, zwrotów i operacji punktowych na 2025-07 - 2025-09 z etykietami sprzed 2026-01-01; priorytet to prawdopodobieństwo; bez blokad.",
+   "miary": {
+    "dni": 90,
+    "zdarzenia": 127181,
+    "naduzycia": 225,
+    "wartosc_naduzyc_pln": 323588.49,
+    "wybrane": 9000,
+    "wybrane_na_dzien": 100.0,
+    "blokady": 0,
+    "zlapane": 189.48,
+    "zlapana_wartosc_pln": 306184.19,
+    "recall": 0.8421,
+    "precyzja": 0.02105,
+    "recall_wartosc": 0.9462,
+    "uczciwe_blokady": 0
+   },
+   "sprawdziany": {
+    "T1": {
+     "oczekiwane": 189.48,
+     "srednia_losowan": 189.457,
+     "blad_standardowy": 0.0349,
+     "p2_5": 188.0,
+     "p97_5": 192.0,
+     "obalil": false,
+     "werdykt": "nie obalił"
+    },
+    "T2": {
+     "zlapane": 189.48,
+     "losowo": {
+      "oczekiwane": 15.97,
+      "srednia": 15.96,
+      "p97_5": 24.0,
+      "max": 31
+     },
+     "obalil": false,
+     "werdykt": "nie obalił"
+    }
+   }
   }
  }
 }

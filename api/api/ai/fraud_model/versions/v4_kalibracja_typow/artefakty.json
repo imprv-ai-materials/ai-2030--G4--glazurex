@@ -1,0 +1,50 @@
+{
+  "wersja": "v4_kalibracja_typow",
+  "model_bazowy": {
+    "wersja": "v3_lgbm_graf",
+    "plik": "model.joblib",
+    "sha256": "379256d7ee4a1d41d1c48e42bee43a9793fea1edd1859b460ec4c43c0ab5fd88",
+    "wariant": "probkowanie"
+  },
+  "dzien_wdrozenia_T": "2026-01-01",
+  "okres_kalibracji": {
+    "od": "2025-07-01",
+    "do_wylacznie": "2025-10-01"
+  },
+  "etykiety_kalibracji": "data_etykiety < 2026-01-01",
+  "kalibracja": {
+    "zdarzenia": 132696,
+    "naduzycia": 233,
+    "naduzycia_w_typach": {
+      "punkty": 42,
+      "zamowienie": 115,
+      "zwrot": 76
+    },
+    "wariant": "izotoniczna_w_typach",
+    "zamowienie": {
+      "punkty": 40,
+      "schodki": 20
+    },
+    "zwrot": {
+      "punkty": 35,
+      "schodki": 18
+    },
+    "punkty": {
+      "punkty": 30,
+      "schodki": 15
+    }
+  },
+  "wybor_kalibracji": "api/api/ai/fraud_model/evals/c2_kalibracja.py (wyniki_c2_kalibracja.json)",
+  "biblioteki": {
+    "lightgbm": "4.7.0",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "pliki": {
+    "model.joblib": {
+      "bajty": 289744,
+      "sha256": "fb12cee3cb4afa1fd32ffe1ac0673dc200cb4993c0296d0c5354cdd51b794a0d"
+    }
+  }
+}

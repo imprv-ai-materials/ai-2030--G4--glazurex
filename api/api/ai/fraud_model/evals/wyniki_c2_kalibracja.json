@@ -1,0 +1,537 @@
+{
+ "kalibracja": {
+  "okres": {
+   "od": "2025-07-01",
+   "do_wylacznie": "2025-10-01",
+   "etykiety_przed": "2026-01-01"
+  },
+  "zdarzenia": 132696,
+  "naduzycia": 233,
+  "naduzycia_w_typach": {
+   "zamowienie": 115,
+   "zwrot": 76,
+   "punkty": 42
+  },
+  "zdarzenia_w_typach": {
+   "zamowienie": 72948,
+   "zwrot": 9187,
+   "punkty": 50561
+  },
+  "brier_stalej": 0.00175281,
+  "brier_bez_kalibracji": 0.00575937,
+  "warianty": {
+   "platt_wspolna": {
+    "brier": 0.00129605,
+    "auc": 0.95686,
+    "suma_p": 226.17,
+    "naduzycia": 233,
+    "typy": {
+     "zamowienie": {
+      "zdarzenia": 72948,
+      "naduzycia": 115,
+      "suma_p": 143.25,
+      "od": 122.24,
+      "do": 164.26,
+      "suma_p_do_naduzyc": 1.246,
+      "brier": 0.0011511,
+      "w_przedziale": false
+     },
+     "zwrot": {
+      "zdarzenia": 9187,
+      "naduzycia": 76,
+      "suma_p": 78.46,
+      "od": 62.84,
+      "do": 94.07,
+      "suma_p_do_naduzyc": 1.032,
+      "brier": 0.0053516,
+      "w_przedziale": true
+     },
+     "punkty": {
+      "zdarzenia": 50561,
+      "naduzycia": 42,
+      "suma_p": 4.46,
+      "od": 0.58,
+      "do": 8.34,
+      "suma_p_do_naduzyc": 0.106,
+      "brier": 0.0007683,
+      "w_przedziale": false
+     }
+    }
+   },
+   "izotoniczna_wspolna": {
+    "brier": 0.00127889,
+    "auc": 0.95358,
+    "suma_p": 233.61,
+    "naduzycia": 233,
+    "typy": {
+     "zamowienie": {
+      "zdarzenia": 72948,
+      "naduzycia": 115,
+      "suma_p": 155.44,
+      "od": 134.84,
+      "do": 176.04,
+      "suma_p_do_naduzyc": 1.352,
+      "brier": 0.0011475,
+      "w_przedziale": false
+     },
+     "zwrot": {
+      "zdarzenia": 9187,
+      "naduzycia": 76,
+      "suma_p": 72.65,
+      "od": 58.87,
+      "do": 86.42,
+      "suma_p_do_naduzyc": 0.956,
+      "brier": 0.0051355,
+      "w_przedziale": true
+     },
+     "punkty": {
+      "zdarzenia": 50561,
+      "naduzycia": 42,
+      "suma_p": 5.53,
+      "od": 1.33,
+      "do": 9.72,
+      "suma_p_do_naduzyc": 0.132,
+      "brier": 0.0007677,
+      "w_przedziale": false
+     }
+    }
+   },
+   "platt_w_typach": {
+    "brier": 0.00122599,
+    "auc": 0.96572,
+    "suma_p": 233.51,
+    "naduzycia": 233,
+    "typy": {
+     "zamowienie": {
+      "zdarzenia": 72948,
+      "naduzycia": 115,
+      "suma_p": 118.48,
+      "od": 99.6,
+      "do": 137.35,
+      "suma_p_do_naduzyc": 1.03,
+      "brier": 0.0011439,
+      "w_przedziale": true
+     },
+     "zwrot": {
+      "zdarzenia": 9187,
+      "naduzycia": 76,
+      "suma_p": 75.66,
+      "od": 61.52,
+      "do": 89.8,
+      "suma_p_do_naduzyc": 0.996,
+      "brier": 0.0050539,
+      "w_przedziale": true
+     },
+     "punkty": {
+      "zdarzenia": 50561,
+      "naduzycia": 42,
+      "suma_p": 39.37,
+      "od": 28.49,
+      "do": 50.25,
+      "suma_p_do_naduzyc": 0.937,
+      "brier": 0.0006489,
+      "w_przedziale": true
+     }
+    }
+   },
+   "izotoniczna_w_typach": {
+    "brier": 0.00121003,
+    "auc": 0.96327,
+    "suma_p": 233.55,
+    "naduzycia": 233,
+    "typy": {
+     "zamowienie": {
+      "zdarzenia": 72948,
+      "naduzycia": 115,
+      "suma_p": 115.46,
+      "od": 98.11,
+      "do": 132.81,
+      "suma_p_do_naduzyc": 1.004,
+      "brier": 0.0011365,
+      "w_przedziale": true
+     },
+     "zwrot": {
+      "zdarzenia": 9187,
+      "naduzycia": 76,
+      "suma_p": 76.57,
+      "od": 63.7,
+      "do": 89.45,
+      "suma_p_do_naduzyc": 1.008,
+      "brier": 0.004978,
+      "w_przedziale": true
+     },
+     "punkty": {
+      "zdarzenia": 50561,
+      "naduzycia": 42,
+      "suma_p": 41.51,
+      "od": 30.84,
+      "do": 52.19,
+      "suma_p_do_naduzyc": 0.988,
+      "brier": 0.0006315,
+      "w_przedziale": true
+     }
+    }
+   }
+  }
+ },
+ "q1": {
+  "okres": {
+   "od": "2026-01-01",
+   "do_wylacznie": "2026-04-01",
+   "etykiety": "eksport 2026-09-30"
+  },
+  "zdarzenia": 127181,
+  "naduzycia": 225,
+  "brier_stalej": 0.001766,
+  "brier_bez_kalibracji": 0.00623693,
+  "zgodnosc_z_v3_lgbm_graf_max_roznica_p": 0.0,
+  "warianty": {
+   "platt_wspolna": {
+    "brier": 0.00146964,
+    "auc": 0.93615,
+    "suma_p": 207.96,
+    "naduzycia": 225,
+    "typy": {
+     "zamowienie": {
+      "zdarzenia": 71897,
+      "naduzycia": 95,
+      "suma_p": 141.59,
+      "od": 120.29,
+      "do": 162.88,
+      "suma_p_do_naduzyc": 1.49,
+      "brier": 0.0010232,
+      "w_przedziale": false
+     },
+     "zwrot": {
+      "zdarzenia": 8425,
+      "naduzycia": 40,
+      "suma_p": 59.45,
+      "od": 45.23,
+      "do": 73.66,
+      "suma_p_do_naduzyc": 1.486,
+      "brier": 0.0036401,
+      "w_przedziale": false
+     },
+     "punkty": {
+      "zdarzenia": 46859,
+      "naduzycia": 90,
+      "suma_p": 6.93,
+      "od": 2.11,
+      "do": 11.76,
+      "suma_p_do_naduzyc": 0.077,
+      "brier": 0.0017644,
+      "w_przedziale": false
+     }
+    },
+    "kolejnosc": {
+     "tau_b": 1.0,
+     "pary": 8087439790.0,
+     "pary_zamienione": 0,
+     "pary_zamienione_pct": 0.0,
+     "pary_zrownane": 0,
+     "pary_zrownane_pct": 0.0,
+     "rozne_p": 119676,
+     "rozne_wyniki": 119676
+    }
+   },
+   "izotoniczna_wspolna": {
+    "brier": 0.00145714,
+    "auc": 0.93163,
+    "suma_p": 208.31,
+    "naduzycia": 225,
+    "typy": {
+     "zamowienie": {
+      "zdarzenia": 71897,
+      "naduzycia": 95,
+      "suma_p": 148.81,
+      "od": 127.76,
+      "do": 169.85,
+      "suma_p_do_naduzyc": 1.566,
+      "brier": 0.0010045,
+      "w_przedziale": false
+     },
+     "zwrot": {
+      "zdarzenia": 8425,
+      "naduzycia": 40,
+      "suma_p": 51.98,
+      "od": 39.23,
+      "do": 64.73,
+      "suma_p_do_naduzyc": 1.299,
+      "brier": 0.0035573,
+      "w_przedziale": true
+     },
+     "punkty": {
+      "zdarzenia": 46859,
+      "naduzycia": 90,
+      "suma_p": 7.52,
+      "od": 2.43,
+      "do": 12.61,
+      "suma_p_do_naduzyc": 0.084,
+      "brier": 0.0017741,
+      "w_przedziale": false
+     }
+    },
+    "kolejnosc": {
+     "tau_b": 0.779907,
+     "pary": 8087439790.0,
+     "pary_zamienione": 0,
+     "pary_zamienione_pct": 0.0,
+     "pary_zrownane": 3168177352,
+     "pary_zrownane_pct": 39.174,
+     "rozne_p": 46,
+     "rozne_wyniki": 119676
+    }
+   },
+   "platt_w_typach": {
+    "brier": 0.00130702,
+    "auc": 0.96296,
+    "suma_p": 230.83,
+    "naduzycia": 225,
+    "typy": {
+     "zamowienie": {
+      "zdarzenia": 71897,
+      "naduzycia": 95,
+      "suma_p": 118.94,
+      "od": 99.65,
+      "do": 138.24,
+      "suma_p_do_naduzyc": 1.252,
+      "brier": 0.0010114,
+      "w_przedziale": false
+     },
+     "zwrot": {
+      "zdarzenia": 8425,
+      "naduzycia": 40,
+      "suma_p": 54.08,
+      "od": 41.24,
+      "do": 66.93,
+      "suma_p_do_naduzyc": 1.352,
+      "brier": 0.0036328,
+      "w_przedziale": false
+     },
+     "punkty": {
+      "zdarzenia": 46859,
+      "naduzycia": 90,
+      "suma_p": 57.8,
+      "od": 45.74,
+      "do": 69.87,
+      "suma_p_do_naduzyc": 0.642,
+      "brier": 0.0013425,
+      "w_przedziale": false
+     }
+    },
+    "kolejnosc": {
+     "tau_b": 0.633524,
+     "pary": 8087439790.0,
+     "pary_zamienione": 1481910534,
+     "pary_zamienione_pct": 18.3236,
+     "pary_zrownane": 0,
+     "pary_zrownane_pct": 0.0,
+     "rozne_p": 119676,
+     "rozne_wyniki": 119676
+    }
+   },
+   "izotoniczna_w_typach": {
+    "brier": 0.00129591,
+    "auc": 0.9571,
+    "suma_p": 226.91,
+    "naduzycia": 225,
+    "typy": {
+     "zamowienie": {
+      "zdarzenia": 71897,
+      "naduzycia": 95,
+      "suma_p": 106.66,
+      "od": 89.02,
+      "do": 124.29,
+      "suma_p_do_naduzyc": 1.123,
+      "brier": 0.0009832,
+      "w_przedziale": true
+     },
+     "zwrot": {
+      "zdarzenia": 8425,
+      "naduzycia": 40,
+      "suma_p": 53.06,
+      "od": 41.08,
+      "do": 65.04,
+      "suma_p_do_naduzyc": 1.326,
+      "brier": 0.0037994,
+      "w_przedziale": false
+     },
+     "punkty": {
+      "zdarzenia": 46859,
+      "naduzycia": 90,
+      "suma_p": 67.19,
+      "od": 55.36,
+      "do": 79.02,
+      "suma_p_do_naduzyc": 0.747,
+      "brier": 0.0013257,
+      "w_przedziale": false
+     }
+    },
+    "kolejnosc": {
+     "tau_b": 0.717287,
+     "pary": 8087439790.0,
+     "pary_zamienione": 103536295,
+     "pary_zamienione_pct": 1.2802,
+     "pary_zrownane": 3521652114,
+     "pary_zrownane_pct": 43.5447,
+     "rozne_p": 80,
+     "rozne_wyniki": 119676
+    }
+   }
+  },
+  "roznice_brier": {
+   "izotoniczna_wspolna": {
+    "roznica": -1.2499746542549e-05,
+    "p2_5": -3.0046713890031488e-05,
+    "p97_5": 5.479333200182356e-06
+   },
+   "platt_w_typach": {
+    "roznica": -0.00016262150691043163,
+    "p2_5": -0.00022264207486363493,
+    "p97_5": -0.00010586039971732955
+   },
+   "izotoniczna_w_typach": {
+    "roznica": -0.00017372302578349565,
+    "p2_5": -0.0002515493950474156,
+    "p97_5": -9.512300675877903e-05
+   }
+  }
+ },
+ "sprawdziany": {
+  "K1": {
+   "roznica": -7.006240994258196e-05,
+   "p2_5": -0.0001111526513704362,
+   "p97_5": -3.2668491546137255e-05,
+   "wariant": "platt_w_typach",
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "K2": {
+   "roznica": -8.601583147745005e-05,
+   "p2_5": -0.00014354041466779484,
+   "p97_5": -3.2879039663798e-05,
+   "wariant": "izotoniczna_w_typach",
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "K3": {
+   "roznica": -1.7160530520138418e-05,
+   "p2_5": -3.505561503695125e-05,
+   "p97_5": 1.4837845758990305e-06,
+   "wariant": "izotoniczna_wspolna",
+   "obalil": true,
+   "werdykt": "obalił"
+  },
+  "K4": {
+   "izotoniczna_wspolna": {
+    "auc": 0.95358,
+    "auc_wspolnej_platta": 0.95686,
+    "obalil": false,
+    "werdykt": "nie obalił"
+   },
+   "platt_w_typach": {
+    "auc": 0.96572,
+    "auc_wspolnej_platta": 0.95686,
+    "obalil": false,
+    "werdykt": "nie obalił"
+   },
+   "izotoniczna_w_typach": {
+    "auc": 0.96327,
+    "auc_wspolnej_platta": 0.95686,
+    "obalil": false,
+    "werdykt": "nie obalił"
+   }
+  },
+  "K5": {
+   "wybrany": "izotoniczna_w_typach",
+   "roznica": -0.00017372302578349565,
+   "p2_5": -0.0002515493950474156,
+   "p97_5": -9.512300675877903e-05,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "K6": {
+   "wybrany": "izotoniczna_w_typach",
+   "typy": {
+    "zamowienie": {
+     "naduzycia": 95,
+     "suma_p": 106.66,
+     "od": 89.02,
+     "do": 124.29,
+     "w_przedziale": true
+    },
+    "zwrot": {
+     "naduzycia": 40,
+     "suma_p": 53.06,
+     "od": 41.08,
+     "do": 65.04,
+     "w_przedziale": false
+    },
+    "punkty": {
+     "naduzycia": 90,
+     "suma_p": 67.19,
+     "od": 55.36,
+     "do": 79.02,
+     "w_przedziale": false
+    }
+   },
+   "obalil": true,
+   "werdykt": "obalił"
+  }
+ },
+ "wybor": {
+  "regula": "najniższy Brier OOF wśród wariantów z nieobalonymi K1-K3 i K4; inaczej wspólna Platt",
+  "dopuszczone": [
+   "platt_wspolna",
+   "platt_w_typach",
+   "izotoniczna_w_typach"
+  ],
+  "wybrany": "izotoniczna_w_typach"
+ },
+ "kalibratory": {
+  "platt_wspolna": {
+   "wariant": "platt_wspolna",
+   "wspolna": {
+    "a": 1.0269157601953394,
+    "b": -3.295592045142875
+   }
+  },
+  "izotoniczna_wspolna": {
+   "wariant": "izotoniczna_wspolna",
+   "wspolna": {
+    "punkty": 54,
+    "schodki": 27
+   }
+  },
+  "platt_w_typach": {
+   "wariant": "platt_w_typach",
+   "zamowienie": {
+    "a": 1.0930436457611241,
+    "b": -3.5115533615105825
+   },
+   "zwrot": {
+    "a": 1.2822162724370822,
+    "b": -3.2403083375490445
+   },
+   "punkty": {
+    "a": 1.1751355634235414,
+    "b": -0.14860422134447457
+   }
+  },
+  "izotoniczna_w_typach": {
+   "wariant": "izotoniczna_w_typach",
+   "zamowienie": {
+    "punkty": 40,
+    "schodki": 20
+   },
+   "zwrot": {
+    "punkty": 35,
+    "schodki": 18
+   },
+   "punkty": {
+    "punkty": 30,
+    "schodki": 15
+   }
+  }
+ }
+}

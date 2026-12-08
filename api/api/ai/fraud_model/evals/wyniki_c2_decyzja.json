@@ -1,0 +1,1262 @@
+{
+ "top100_w_typach": {
+  "izotoniczna_w_typach": {
+   "zamowienie": {
+    "wybrane": 3098.0,
+    "zlapane": 73.33,
+    "naduzycia": 95,
+    "zlapana_wartosc_pln": 257277.25
+   },
+   "zwrot": {
+    "wybrane": 3731.0,
+    "zlapane": 34.52,
+    "naduzycia": 40,
+    "zlapana_wartosc_pln": 32858.68
+   },
+   "punkty": {
+    "wybrane": 2171.0,
+    "zlapane": 81.62,
+    "naduzycia": 90,
+    "zlapana_wartosc_pln": 16048.25
+   },
+   "razem": {
+    "wybrane": 9000.0,
+    "zlapane": 189.47,
+    "zlapana_wartosc_pln": 306184.18
+   }
+  },
+  "platt_wspolna": {
+   "zamowienie": {
+    "wybrane": 4720.0,
+    "zlapane": 80.0,
+    "naduzycia": 95,
+    "zlapana_wartosc_pln": 264304.83
+   },
+   "zwrot": {
+    "wybrane": 4167.0,
+    "zlapane": 36.0,
+    "naduzycia": 40,
+    "zlapana_wartosc_pln": 33322.77
+   },
+   "punkty": {
+    "wybrane": 113.0,
+    "zlapane": 45.0,
+    "naduzycia": 90,
+    "zlapana_wartosc_pln": 8729.5
+   },
+   "razem": {
+    "wybrane": 9000.0,
+    "zlapane": 161.0,
+    "zlapana_wartosc_pln": 306357.1
+   }
+  },
+  "platt_w_typach": {
+   "zamowienie": {
+    "wybrane": 4370.0,
+    "zlapane": 80.0,
+    "naduzycia": 95,
+    "zlapana_wartosc_pln": 264304.83
+   },
+   "zwrot": {
+    "wybrane": 3206.0,
+    "zlapane": 35.0,
+    "naduzycia": 40,
+    "zlapana_wartosc_pln": 33029.27
+   },
+   "punkty": {
+    "wybrane": 1424.0,
+    "zlapane": 77.0,
+    "naduzycia": 90,
+    "zlapana_wartosc_pln": 14971.0
+   },
+   "razem": {
+    "wybrane": 9000.0,
+    "zlapane": 192.0,
+    "zlapana_wartosc_pln": 312305.1
+   }
+  }
+ },
+ "okres": {
+  "od": "2026-01-01",
+  "do_wylacznie": "2026-04-01",
+  "etykiety": "eksport 2026-09-30"
+ },
+ "zbior": {
+  "zdarzenia": 127181,
+  "dni": 90,
+  "naduzycia": 225,
+  "wartosc_naduzyc_pln": 323588.49,
+  "piatek_18_24_zdarzenia": 8508,
+  "naduzycia_w_typach": {
+   "zamowienie": 95,
+   "zwrot": 40,
+   "punkty": 90
+  }
+ },
+ "parametry": {
+  "k_pln": 521.6703164281655,
+  "l_pln": {
+   "zamowienie": 2859.1885263157887,
+   "zwrot": 849.2395,
+   "punkty": 199.95555555555555
+  },
+  "koszt_przegladu_pln": 19.174798835815785,
+  "skutecznosc": 0.92,
+  "kolejka_dziennie": 95,
+  "pojemnosc_dziennie": 100,
+  "zrodla": {
+   "koszt_przegladu": {
+    "rok": 2025,
+    "etaty": 4.0,
+    "koszt_etatu_miesiecznie_pln": 14000.0,
+    "koszt_roczny_pln": 672000.0,
+    "przeglady": 35046,
+    "dni": 365,
+    "przeglady_dziennie": 96.01643835616439,
+    "koszt_przegladu_pln": 19.174798835815785
+   },
+   "k": {
+    "okres": {
+     "od": "2026-01-01",
+     "do_wylacznie": "2026-04-01",
+     "etykiety_przed": "2026-10-01"
+    },
+    "zablokowane_bez_etykiety": 550,
+    "srednia_netto_pln": 1869.8426545454556,
+    "marza_esklepu": 0.2696324822853747,
+    "transakcje_esklepu": 38646,
+    "obsluga_bok_pln": 17.5,
+    "k_pln": 521.6703164281655
+   },
+   "l": {
+    "zamowienie": {
+     "naduzycia": 95,
+     "suma_strat_pln": 271622.9099999999,
+     "l_pln": 2859.1885263157887
+    },
+    "zwrot": {
+     "naduzycia": 40,
+     "suma_strat_pln": 33969.58,
+     "l_pln": 849.2395
+    },
+    "punkty": {
+     "naduzycia": 90,
+     "suma_strat_pln": 17996.0,
+     "l_pln": 199.95555555555555
+    }
+   }
+  }
+ },
+ "progi_blokady": {
+  "zamowienie": 0.1543011230852721,
+  "zwrot": 0.38052854402002206,
+  "punkty": 0.7229096636933408
+ },
+ "progi_kolejki": {
+  "zamowienie": 0.007289541230246213,
+  "zwrot": 0.02454216113078331,
+  "punkty": 0.10423402635509707
+ },
+ "kalibracja_wybrana": "izotoniczna_w_typach",
+ "wybor_kalibracji": {
+  "regula": "najniższy Brier OOF wśród wariantów z nieobalonymi K1-K3 i K4; inaczej wspólna Platt",
+  "dopuszczone": [
+   "platt_wspolna",
+   "platt_w_typach",
+   "izotoniczna_w_typach"
+  ],
+  "wybrany": "izotoniczna_w_typach"
+ },
+ "warianty": {
+  "izotoniczna_w_typach/decyzja": {
+   "blokady": 162,
+   "blokady_naduzycia": 71,
+   "uczciwe_blokady": 91,
+   "blokady_wartosc_pln": 218395.48,
+   "bilans_blokad_pln": 170923.48,
+   "piatek_18_24_blokady": 12,
+   "piatek_18_24_naduzycia": 2,
+   "piatek_18_24_uczciwe": 10,
+   "kolejka": 1408,
+   "kolejka_dziennie": 15.64,
+   "dni_z_pelna_kolejka": 0,
+   "kolejka_max_dziennie": 36,
+   "etaty_na_srednia_kolejke": 0.63,
+   "etaty_na_najwieksza_kolejke": 1.44,
+   "kolejka_naduzycia": 56,
+   "kolejka_zlapane": 51.52,
+   "kolejka_wartosc_pln": 67469.17,
+   "zatrzymane": 122.52,
+   "recall": 0.5445,
+   "zatrzymana_wartosc_pln": 280467.12,
+   "recall_wartosc": 0.8667,
+   "recall_wartosc_bez_skutecznosci": 0.8834,
+   "koszt_uczciwych_blokad_pln": 47472.0,
+   "koszt_przegladow_pln": 26998.12,
+   "niezatrzymana_wartosc_pln": 43121.37,
+   "koszt_calkowity_pln": 117591.49,
+   "koszt_przy_stalym_zespole_pln": 258593.37,
+   "blokady_w_typach": {
+    "zamowienie": {
+     "blokady": 124,
+     "naduzycia": 41,
+     "uczciwe": 83,
+     "wartosc_naduzyc_pln": 199096.98
+    },
+    "zwrot": {
+     "blokady": 19,
+     "naduzycia": 12,
+     "uczciwe": 7,
+     "wartosc_naduzyc_pln": 17345.5
+    },
+    "punkty": {
+     "blokady": 19,
+     "naduzycia": 18,
+     "uczciwe": 1,
+     "wartosc_naduzyc_pln": 1953.0
+    }
+   },
+   "kolejka_w_typach": {
+    "zamowienie": {
+     "kolejka": 1268,
+     "naduzycia": 27
+    },
+    "zwrot": {
+     "kolejka": 80,
+     "naduzycia": 7
+    },
+    "punkty": {
+     "kolejka": 60,
+     "naduzycia": 22
+    }
+   },
+   "blokady_suma_p": 78.4,
+   "blokady_suma_p_od": 69.14,
+   "blokady_suma_p_do": 87.67
+  },
+  "izotoniczna_w_typach/samo_p": {
+   "blokady": 162,
+   "blokady_naduzycia": 71,
+   "uczciwe_blokady": 91,
+   "blokady_wartosc_pln": 218395.48,
+   "bilans_blokad_pln": 170923.48,
+   "piatek_18_24_blokady": 12,
+   "piatek_18_24_naduzycia": 2,
+   "piatek_18_24_uczciwe": 10,
+   "kolejka": 8550,
+   "kolejka_dziennie": 95.0,
+   "dni_z_pelna_kolejka": 90,
+   "kolejka_max_dziennie": 95,
+   "etaty_na_srednia_kolejke": 3.8,
+   "etaty_na_najwieksza_kolejke": 3.8,
+   "kolejka_naduzycia": 117,
+   "kolejka_zlapane": 107.64,
+   "kolejka_wartosc_pln": 87352.33,
+   "zatrzymane": 178.64,
+   "recall": 0.794,
+   "zatrzymana_wartosc_pln": 298759.62,
+   "recall_wartosc": 0.9233,
+   "recall_wartosc_bez_skutecznosci": 0.9449,
+   "koszt_uczciwych_blokad_pln": 47472.0,
+   "koszt_przegladow_pln": 163944.53,
+   "niezatrzymana_wartosc_pln": 24828.87,
+   "koszt_calkowity_pln": 236245.4,
+   "koszt_przy_stalym_zespole_pln": 240300.87,
+   "blokady_w_typach": {
+    "zamowienie": {
+     "blokady": 124,
+     "naduzycia": 41,
+     "uczciwe": 83,
+     "wartosc_naduzyc_pln": 199096.98
+    },
+    "zwrot": {
+     "blokady": 19,
+     "naduzycia": 12,
+     "uczciwe": 7,
+     "wartosc_naduzyc_pln": 17345.5
+    },
+    "punkty": {
+     "blokady": 19,
+     "naduzycia": 18,
+     "uczciwe": 1,
+     "wartosc_naduzyc_pln": 1953.0
+    }
+   },
+   "kolejka_w_typach": {
+    "zamowienie": {
+     "kolejka": 2848,
+     "naduzycia": 31
+    },
+    "zwrot": {
+     "kolejka": 3601,
+     "naduzycia": 23
+    },
+    "punkty": {
+     "kolejka": 2101,
+     "naduzycia": 63
+    }
+   },
+   "blokady_suma_p": 78.4,
+   "blokady_suma_p_od": 69.14,
+   "blokady_suma_p_do": 87.67
+  },
+  "izotoniczna_w_typach/samo_p_z_warunkiem": {
+   "blokady": 162,
+   "blokady_naduzycia": 71,
+   "uczciwe_blokady": 91,
+   "blokady_wartosc_pln": 218395.48,
+   "bilans_blokad_pln": 170923.48,
+   "piatek_18_24_blokady": 12,
+   "piatek_18_24_naduzycia": 2,
+   "piatek_18_24_uczciwe": 10,
+   "kolejka": 1408,
+   "kolejka_dziennie": 15.64,
+   "dni_z_pelna_kolejka": 0,
+   "kolejka_max_dziennie": 36,
+   "etaty_na_srednia_kolejke": 0.63,
+   "etaty_na_najwieksza_kolejke": 1.44,
+   "kolejka_naduzycia": 56,
+   "kolejka_zlapane": 51.52,
+   "kolejka_wartosc_pln": 67469.17,
+   "zatrzymane": 122.52,
+   "recall": 0.5445,
+   "zatrzymana_wartosc_pln": 280467.12,
+   "recall_wartosc": 0.8667,
+   "recall_wartosc_bez_skutecznosci": 0.8834,
+   "koszt_uczciwych_blokad_pln": 47472.0,
+   "koszt_przegladow_pln": 26998.12,
+   "niezatrzymana_wartosc_pln": 43121.37,
+   "koszt_calkowity_pln": 117591.49,
+   "koszt_przy_stalym_zespole_pln": 258593.37,
+   "blokady_w_typach": {
+    "zamowienie": {
+     "blokady": 124,
+     "naduzycia": 41,
+     "uczciwe": 83,
+     "wartosc_naduzyc_pln": 199096.98
+    },
+    "zwrot": {
+     "blokady": 19,
+     "naduzycia": 12,
+     "uczciwe": 7,
+     "wartosc_naduzyc_pln": 17345.5
+    },
+    "punkty": {
+     "blokady": 19,
+     "naduzycia": 18,
+     "uczciwe": 1,
+     "wartosc_naduzyc_pln": 1953.0
+    }
+   },
+   "kolejka_w_typach": {
+    "zamowienie": {
+     "kolejka": 1268,
+     "naduzycia": 27
+    },
+    "zwrot": {
+     "kolejka": 80,
+     "naduzycia": 7
+    },
+    "punkty": {
+     "kolejka": 60,
+     "naduzycia": 22
+    }
+   },
+   "blokady_suma_p": 78.4,
+   "blokady_suma_p_od": 69.14,
+   "blokady_suma_p_do": 87.67
+  },
+  "izotoniczna_w_typach/p_razy_l_bez_warunku": {
+   "blokady": 162,
+   "blokady_naduzycia": 71,
+   "uczciwe_blokady": 91,
+   "blokady_wartosc_pln": 218395.48,
+   "bilans_blokad_pln": 170923.48,
+   "piatek_18_24_blokady": 12,
+   "piatek_18_24_naduzycia": 2,
+   "piatek_18_24_uczciwe": 10,
+   "kolejka": 8550,
+   "kolejka_dziennie": 95.0,
+   "dni_z_pelna_kolejka": 90,
+   "kolejka_max_dziennie": 95,
+   "etaty_na_srednia_kolejke": 3.8,
+   "etaty_na_najwieksza_kolejke": 3.8,
+   "kolejka_naduzycia": 90,
+   "kolejka_zlapane": 82.8,
+   "kolejka_wartosc_pln": 87256.75,
+   "zatrzymane": 153.8,
+   "recall": 0.6836,
+   "zatrzymana_wartosc_pln": 298671.69,
+   "recall_wartosc": 0.923,
+   "recall_wartosc_bez_skutecznosci": 0.9446,
+   "koszt_uczciwych_blokad_pln": 47472.0,
+   "koszt_przegladow_pln": 163944.53,
+   "niezatrzymana_wartosc_pln": 24916.8,
+   "koszt_calkowity_pln": 236333.33,
+   "koszt_przy_stalym_zespole_pln": 240388.8,
+   "blokady_w_typach": {
+    "zamowienie": {
+     "blokady": 124,
+     "naduzycia": 41,
+     "uczciwe": 83,
+     "wartosc_naduzyc_pln": 199096.98
+    },
+    "zwrot": {
+     "blokady": 19,
+     "naduzycia": 12,
+     "uczciwe": 7,
+     "wartosc_naduzyc_pln": 17345.5
+    },
+    "punkty": {
+     "blokady": 19,
+     "naduzycia": 18,
+     "uczciwe": 1,
+     "wartosc_naduzyc_pln": 1953.0
+    }
+   },
+   "kolejka_w_typach": {
+    "zamowienie": {
+     "kolejka": 7496,
+     "naduzycia": 43
+    },
+    "zwrot": {
+     "kolejka": 816,
+     "naduzycia": 15
+    },
+    "punkty": {
+     "kolejka": 238,
+     "naduzycia": 32
+    }
+   },
+   "blokady_suma_p": 78.4,
+   "blokady_suma_p_od": 69.14,
+   "blokady_suma_p_do": 87.67
+  },
+  "platt_wspolna/decyzja": {
+   "blokady": 170,
+   "blokady_naduzycia": 52,
+   "uczciwe_blokady": 118,
+   "blokady_wartosc_pln": 218182.52,
+   "bilans_blokad_pln": 156625.42,
+   "piatek_18_24_blokady": 15,
+   "piatek_18_24_naduzycia": 2,
+   "piatek_18_24_uczciwe": 13,
+   "kolejka": 2392,
+   "kolejka_dziennie": 26.58,
+   "dni_z_pelna_kolejka": 0,
+   "kolejka_max_dziennie": 50,
+   "etaty_na_srednia_kolejke": 1.06,
+   "etaty_na_najwieksza_kolejke": 2.0,
+   "kolejka_naduzycia": 59,
+   "kolejka_zlapane": 54.28,
+   "kolejka_wartosc_pln": 68898.06,
+   "zatrzymane": 106.28,
+   "recall": 0.4724,
+   "zatrzymana_wartosc_pln": 281568.74,
+   "recall_wartosc": 0.8701,
+   "recall_wartosc_bez_skutecznosci": 0.8872,
+   "koszt_uczciwych_blokad_pln": 61557.1,
+   "koszt_przegladow_pln": 45866.12,
+   "niezatrzymana_wartosc_pln": 42019.75,
+   "koszt_calkowity_pln": 149442.97,
+   "koszt_przy_stalym_zespole_pln": 271576.85,
+   "blokady_w_typach": {
+    "zamowienie": {
+     "blokady": 160,
+     "naduzycia": 43,
+     "uczciwe": 117,
+     "wartosc_naduzyc_pln": 204686.96
+    },
+    "zwrot": {
+     "blokady": 10,
+     "naduzycia": 9,
+     "uczciwe": 1,
+     "wartosc_naduzyc_pln": 13495.56
+    },
+    "punkty": {
+     "blokady": 0,
+     "naduzycia": 0,
+     "uczciwe": 0,
+     "wartosc_naduzyc_pln": 0.0
+    }
+   },
+   "kolejka_w_typach": {
+    "zamowienie": {
+     "kolejka": 2172,
+     "naduzycia": 30
+    },
+    "zwrot": {
+     "kolejka": 202,
+     "naduzycia": 12
+    },
+    "punkty": {
+     "kolejka": 18,
+     "naduzycia": 17
+    }
+   },
+   "blokady_suma_p": 56.52,
+   "blokady_suma_p_od": 45.39,
+   "blokady_suma_p_do": 67.66
+  },
+  "platt_wspolna/samo_p": {
+   "blokady": 170,
+   "blokady_naduzycia": 52,
+   "uczciwe_blokady": 118,
+   "blokady_wartosc_pln": 218182.52,
+   "bilans_blokad_pln": 156625.42,
+   "piatek_18_24_blokady": 15,
+   "piatek_18_24_naduzycia": 2,
+   "piatek_18_24_uczciwe": 13,
+   "kolejka": 8550,
+   "kolejka_dziennie": 95.0,
+   "dni_z_pelna_kolejka": 90,
+   "kolejka_max_dziennie": 95,
+   "etaty_na_srednia_kolejke": 3.8,
+   "etaty_na_najwieksza_kolejke": 3.8,
+   "kolejka_naduzycia": 109,
+   "kolejka_zlapane": 100.28,
+   "kolejka_wartosc_pln": 88174.58,
+   "zatrzymane": 152.28,
+   "recall": 0.6768,
+   "zatrzymana_wartosc_pln": 299303.13,
+   "recall_wartosc": 0.9249,
+   "recall_wartosc_bez_skutecznosci": 0.9467,
+   "koszt_uczciwych_blokad_pln": 61557.1,
+   "koszt_przegladow_pln": 163944.53,
+   "niezatrzymana_wartosc_pln": 24285.36,
+   "koszt_calkowity_pln": 249786.98,
+   "koszt_przy_stalym_zespole_pln": 253842.45,
+   "blokady_w_typach": {
+    "zamowienie": {
+     "blokady": 160,
+     "naduzycia": 43,
+     "uczciwe": 117,
+     "wartosc_naduzyc_pln": 204686.96
+    },
+    "zwrot": {
+     "blokady": 10,
+     "naduzycia": 9,
+     "uczciwe": 1,
+     "wartosc_naduzyc_pln": 13495.56
+    },
+    "punkty": {
+     "blokady": 0,
+     "naduzycia": 0,
+     "uczciwe": 0,
+     "wartosc_naduzyc_pln": 0.0
+    }
+   },
+   "kolejka_w_typach": {
+    "zamowienie": {
+     "kolejka": 4428,
+     "naduzycia": 37
+    },
+    "zwrot": {
+     "kolejka": 4013,
+     "naduzycia": 27
+    },
+    "punkty": {
+     "kolejka": 109,
+     "naduzycia": 45
+    }
+   },
+   "blokady_suma_p": 56.52,
+   "blokady_suma_p_od": 45.39,
+   "blokady_suma_p_do": 67.66
+  },
+  "platt_wspolna/samo_p_z_warunkiem": {
+   "blokady": 170,
+   "blokady_naduzycia": 52,
+   "uczciwe_blokady": 118,
+   "blokady_wartosc_pln": 218182.52,
+   "bilans_blokad_pln": 156625.42,
+   "piatek_18_24_blokady": 15,
+   "piatek_18_24_naduzycia": 2,
+   "piatek_18_24_uczciwe": 13,
+   "kolejka": 2392,
+   "kolejka_dziennie": 26.58,
+   "dni_z_pelna_kolejka": 0,
+   "kolejka_max_dziennie": 50,
+   "etaty_na_srednia_kolejke": 1.06,
+   "etaty_na_najwieksza_kolejke": 2.0,
+   "kolejka_naduzycia": 59,
+   "kolejka_zlapane": 54.28,
+   "kolejka_wartosc_pln": 68898.06,
+   "zatrzymane": 106.28,
+   "recall": 0.4724,
+   "zatrzymana_wartosc_pln": 281568.74,
+   "recall_wartosc": 0.8701,
+   "recall_wartosc_bez_skutecznosci": 0.8872,
+   "koszt_uczciwych_blokad_pln": 61557.1,
+   "koszt_przegladow_pln": 45866.12,
+   "niezatrzymana_wartosc_pln": 42019.75,
+   "koszt_calkowity_pln": 149442.97,
+   "koszt_przy_stalym_zespole_pln": 271576.85,
+   "blokady_w_typach": {
+    "zamowienie": {
+     "blokady": 160,
+     "naduzycia": 43,
+     "uczciwe": 117,
+     "wartosc_naduzyc_pln": 204686.96
+    },
+    "zwrot": {
+     "blokady": 10,
+     "naduzycia": 9,
+     "uczciwe": 1,
+     "wartosc_naduzyc_pln": 13495.56
+    },
+    "punkty": {
+     "blokady": 0,
+     "naduzycia": 0,
+     "uczciwe": 0,
+     "wartosc_naduzyc_pln": 0.0
+    }
+   },
+   "kolejka_w_typach": {
+    "zamowienie": {
+     "kolejka": 2172,
+     "naduzycia": 30
+    },
+    "zwrot": {
+     "kolejka": 202,
+     "naduzycia": 12
+    },
+    "punkty": {
+     "kolejka": 18,
+     "naduzycia": 17
+    }
+   },
+   "blokady_suma_p": 56.52,
+   "blokady_suma_p_od": 45.39,
+   "blokady_suma_p_do": 67.66
+  },
+  "platt_wspolna/p_razy_l_bez_warunku": {
+   "blokady": 170,
+   "blokady_naduzycia": 52,
+   "uczciwe_blokady": 118,
+   "blokady_wartosc_pln": 218182.52,
+   "bilans_blokad_pln": 156625.42,
+   "piatek_18_24_blokady": 15,
+   "piatek_18_24_naduzycia": 2,
+   "piatek_18_24_uczciwe": 13,
+   "kolejka": 8550,
+   "kolejka_dziennie": 95.0,
+   "dni_z_pelna_kolejka": 90,
+   "kolejka_max_dziennie": 95,
+   "etaty_na_srednia_kolejke": 3.8,
+   "etaty_na_najwieksza_kolejke": 3.8,
+   "kolejka_naduzycia": 88,
+   "kolejka_zlapane": 80.96,
+   "kolejka_wartosc_pln": 81947.91,
+   "zatrzymane": 132.96,
+   "recall": 0.5909,
+   "zatrzymana_wartosc_pln": 293574.6,
+   "recall_wartosc": 0.9072,
+   "recall_wartosc_bez_skutecznosci": 0.9275,
+   "koszt_uczciwych_blokad_pln": 61557.1,
+   "koszt_przegladow_pln": 163944.53,
+   "niezatrzymana_wartosc_pln": 30013.89,
+   "koszt_calkowity_pln": 255515.52,
+   "koszt_przy_stalym_zespole_pln": 259570.99,
+   "blokady_w_typach": {
+    "zamowienie": {
+     "blokady": 160,
+     "naduzycia": 43,
+     "uczciwe": 117,
+     "wartosc_naduzyc_pln": 204686.96
+    },
+    "zwrot": {
+     "blokady": 10,
+     "naduzycia": 9,
+     "uczciwe": 1,
+     "wartosc_naduzyc_pln": 13495.56
+    },
+    "punkty": {
+     "blokady": 0,
+     "naduzycia": 0,
+     "uczciwe": 0,
+     "wartosc_naduzyc_pln": 0.0
+    }
+   },
+   "kolejka_w_typach": {
+    "zamowienie": {
+     "kolejka": 6913,
+     "naduzycia": 41
+    },
+    "zwrot": {
+     "kolejka": 1607,
+     "naduzycia": 23
+    },
+    "punkty": {
+     "kolejka": 30,
+     "naduzycia": 24
+    }
+   },
+   "blokady_suma_p": 56.52,
+   "blokady_suma_p_od": 45.39,
+   "blokady_suma_p_do": 67.66
+  },
+  "platt_w_typach/decyzja": {
+   "blokady": 165,
+   "blokady_naduzycia": 71,
+   "uczciwe_blokady": 94,
+   "blokady_wartosc_pln": 218395.48,
+   "bilans_blokad_pln": 169358.47,
+   "piatek_18_24_blokady": 13,
+   "piatek_18_24_naduzycia": 2,
+   "piatek_18_24_uczciwe": 11,
+   "kolejka": 1781,
+   "kolejka_dziennie": 19.79,
+   "dni_z_pelna_kolejka": 0,
+   "kolejka_max_dziennie": 46,
+   "etaty_na_srednia_kolejke": 0.79,
+   "etaty_na_najwieksza_kolejke": 1.84,
+   "kolejka_naduzycia": 60,
+   "kolejka_zlapane": 55.2,
+   "kolejka_wartosc_pln": 69228.88,
+   "zatrzymane": 126.2,
+   "recall": 0.5609,
+   "zatrzymana_wartosc_pln": 282086.05,
+   "recall_wartosc": 0.8717,
+   "recall_wartosc_bez_skutecznosci": 0.8889,
+   "koszt_uczciwych_blokad_pln": 49037.01,
+   "koszt_przegladow_pln": 34150.32,
+   "niezatrzymana_wartosc_pln": 41502.44,
+   "koszt_calkowity_pln": 124689.77,
+   "koszt_przy_stalym_zespole_pln": 258539.45,
+   "blokady_w_typach": {
+    "zamowienie": {
+     "blokady": 131,
+     "naduzycia": 41,
+     "uczciwe": 90,
+     "wartosc_naduzyc_pln": 199096.98
+    },
+    "zwrot": {
+     "blokady": 15,
+     "naduzycia": 12,
+     "uczciwe": 3,
+     "wartosc_naduzyc_pln": 17345.5
+    },
+    "punkty": {
+     "blokady": 19,
+     "naduzycia": 18,
+     "uczciwe": 1,
+     "wartosc_naduzyc_pln": 1953.0
+    }
+   },
+   "kolejka_w_typach": {
+    "zamowienie": {
+     "kolejka": 1547,
+     "naduzycia": 29
+    },
+    "zwrot": {
+     "kolejka": 186,
+     "naduzycia": 9
+    },
+    "punkty": {
+     "kolejka": 48,
+     "naduzycia": 22
+    }
+   },
+   "blokady_suma_p": 70.64,
+   "blokady_suma_p_od": 59.8,
+   "blokady_suma_p_do": 81.48
+  },
+  "platt_w_typach/samo_p": {
+   "blokady": 165,
+   "blokady_naduzycia": 71,
+   "uczciwe_blokady": 94,
+   "blokady_wartosc_pln": 218395.48,
+   "bilans_blokad_pln": 169358.47,
+   "piatek_18_24_blokady": 13,
+   "piatek_18_24_naduzycia": 2,
+   "piatek_18_24_uczciwe": 11,
+   "kolejka": 8550,
+   "kolejka_dziennie": 95.0,
+   "dni_z_pelna_kolejka": 90,
+   "kolejka_max_dziennie": 95,
+   "etaty_na_srednia_kolejke": 3.8,
+   "etaty_na_najwieksza_kolejke": 3.8,
+   "kolejka_naduzycia": 120,
+   "kolejka_zlapane": 110.4,
+   "kolejka_wartosc_pln": 93557.07,
+   "zatrzymane": 181.4,
+   "recall": 0.8062,
+   "zatrzymana_wartosc_pln": 304467.98,
+   "recall_wartosc": 0.9409,
+   "recall_wartosc_bez_skutecznosci": 0.964,
+   "koszt_uczciwych_blokad_pln": 49037.01,
+   "koszt_przegladow_pln": 163944.53,
+   "niezatrzymana_wartosc_pln": 19120.51,
+   "koszt_calkowity_pln": 232102.05,
+   "koszt_przy_stalym_zespole_pln": 236157.52,
+   "blokady_w_typach": {
+    "zamowienie": {
+     "blokady": 131,
+     "naduzycia": 41,
+     "uczciwe": 90,
+     "wartosc_naduzyc_pln": 199096.98
+    },
+    "zwrot": {
+     "blokady": 15,
+     "naduzycia": 12,
+     "uczciwe": 3,
+     "wartosc_naduzyc_pln": 17345.5
+    },
+    "punkty": {
+     "blokady": 19,
+     "naduzycia": 18,
+     "uczciwe": 1,
+     "wartosc_naduzyc_pln": 1953.0
+    }
+   },
+   "kolejka_w_typach": {
+    "zamowienie": {
+     "kolejka": 4108,
+     "naduzycia": 39
+    },
+    "zwrot": {
+     "kolejka": 3070,
+     "naduzycia": 22
+    },
+    "punkty": {
+     "kolejka": 1372,
+     "naduzycia": 59
+    }
+   },
+   "blokady_suma_p": 70.64,
+   "blokady_suma_p_od": 59.8,
+   "blokady_suma_p_do": 81.48
+  },
+  "platt_w_typach/samo_p_z_warunkiem": {
+   "blokady": 165,
+   "blokady_naduzycia": 71,
+   "uczciwe_blokady": 94,
+   "blokady_wartosc_pln": 218395.48,
+   "bilans_blokad_pln": 169358.47,
+   "piatek_18_24_blokady": 13,
+   "piatek_18_24_naduzycia": 2,
+   "piatek_18_24_uczciwe": 11,
+   "kolejka": 1781,
+   "kolejka_dziennie": 19.79,
+   "dni_z_pelna_kolejka": 0,
+   "kolejka_max_dziennie": 46,
+   "etaty_na_srednia_kolejke": 0.79,
+   "etaty_na_najwieksza_kolejke": 1.84,
+   "kolejka_naduzycia": 60,
+   "kolejka_zlapane": 55.2,
+   "kolejka_wartosc_pln": 69228.88,
+   "zatrzymane": 126.2,
+   "recall": 0.5609,
+   "zatrzymana_wartosc_pln": 282086.05,
+   "recall_wartosc": 0.8717,
+   "recall_wartosc_bez_skutecznosci": 0.8889,
+   "koszt_uczciwych_blokad_pln": 49037.01,
+   "koszt_przegladow_pln": 34150.32,
+   "niezatrzymana_wartosc_pln": 41502.44,
+   "koszt_calkowity_pln": 124689.77,
+   "koszt_przy_stalym_zespole_pln": 258539.45,
+   "blokady_w_typach": {
+    "zamowienie": {
+     "blokady": 131,
+     "naduzycia": 41,
+     "uczciwe": 90,
+     "wartosc_naduzyc_pln": 199096.98
+    },
+    "zwrot": {
+     "blokady": 15,
+     "naduzycia": 12,
+     "uczciwe": 3,
+     "wartosc_naduzyc_pln": 17345.5
+    },
+    "punkty": {
+     "blokady": 19,
+     "naduzycia": 18,
+     "uczciwe": 1,
+     "wartosc_naduzyc_pln": 1953.0
+    }
+   },
+   "kolejka_w_typach": {
+    "zamowienie": {
+     "kolejka": 1547,
+     "naduzycia": 29
+    },
+    "zwrot": {
+     "kolejka": 186,
+     "naduzycia": 9
+    },
+    "punkty": {
+     "kolejka": 48,
+     "naduzycia": 22
+    }
+   },
+   "blokady_suma_p": 70.64,
+   "blokady_suma_p_od": 59.8,
+   "blokady_suma_p_do": 81.48
+  },
+  "platt_w_typach/p_razy_l_bez_warunku": {
+   "blokady": 165,
+   "blokady_naduzycia": 71,
+   "uczciwe_blokady": 94,
+   "blokady_wartosc_pln": 218395.48,
+   "bilans_blokad_pln": 169358.47,
+   "piatek_18_24_blokady": 13,
+   "piatek_18_24_naduzycia": 2,
+   "piatek_18_24_uczciwe": 11,
+   "kolejka": 8550,
+   "kolejka_dziennie": 95.0,
+   "dni_z_pelna_kolejka": 90,
+   "kolejka_max_dziennie": 95,
+   "etaty_na_srednia_kolejke": 3.8,
+   "etaty_na_najwieksza_kolejke": 3.8,
+   "kolejka_naduzycia": 97,
+   "kolejka_zlapane": 89.24,
+   "kolejka_wartosc_pln": 87574.97,
+   "zatrzymane": 160.24,
+   "recall": 0.7122,
+   "zatrzymana_wartosc_pln": 298964.45,
+   "recall_wartosc": 0.9239,
+   "recall_wartosc_bez_skutecznosci": 0.9456,
+   "koszt_uczciwych_blokad_pln": 49037.01,
+   "koszt_przegladow_pln": 163944.53,
+   "niezatrzymana_wartosc_pln": 24624.04,
+   "koszt_calkowity_pln": 237605.58,
+   "koszt_przy_stalym_zespole_pln": 241661.05,
+   "blokady_w_typach": {
+    "zamowienie": {
+     "blokady": 131,
+     "naduzycia": 41,
+     "uczciwe": 90,
+     "wartosc_naduzyc_pln": 199096.98
+    },
+    "zwrot": {
+     "blokady": 15,
+     "naduzycia": 12,
+     "uczciwe": 3,
+     "wartosc_naduzyc_pln": 17345.5
+    },
+    "punkty": {
+     "blokady": 19,
+     "naduzycia": 18,
+     "uczciwe": 1,
+     "wartosc_naduzyc_pln": 1953.0
+    }
+   },
+   "kolejka_w_typach": {
+    "zamowienie": {
+     "kolejka": 6657,
+     "naduzycia": 42
+    },
+    "zwrot": {
+     "kolejka": 1550,
+     "naduzycia": 20
+    },
+    "punkty": {
+     "kolejka": 343,
+     "naduzycia": 35
+    }
+   },
+   "blokady_suma_p": 70.64,
+   "blokady_suma_p_od": 59.8,
+   "blokady_suma_p_do": 81.48
+  }
+ },
+ "rules22": {
+  "blokady": 564,
+  "blokady_naduzycia": 14,
+  "uczciwe_blokady": 550,
+  "blokady_wartosc_pln": 47080.12,
+  "bilans_blokad_pln": -239838.55,
+  "piatek_18_24_blokady": 251,
+  "piatek_18_24_naduzycia": 1,
+  "piatek_18_24_uczciwe": 250,
+  "kolejka": 8474,
+  "kolejka_dziennie": 94.16,
+  "dni_z_pelna_kolejka": 52,
+  "kolejka_max_dziennie": 116,
+  "etaty_na_srednia_kolejke": 3.77,
+  "etaty_na_najwieksza_kolejke": 4.64,
+  "kolejka_naduzycia": 27,
+  "kolejka_zlapane": 24.84,
+  "kolejka_wartosc_pln": 48243.12,
+  "zatrzymane": 38.84,
+  "recall": 0.1726,
+  "zatrzymana_wartosc_pln": 91463.79,
+  "recall_wartosc": 0.2827,
+  "recall_wartosc_bez_skutecznosci": 0.2946,
+  "koszt_uczciwych_blokad_pln": 286918.67,
+  "koszt_przegladow_pln": 162487.25,
+  "niezatrzymana_wartosc_pln": 232124.7,
+  "koszt_calkowity_pln": 681530.62,
+  "koszt_przy_stalym_zespole_pln": 687043.37,
+  "blokady_w_typach": {
+   "zamowienie": {
+    "blokady": 564,
+    "naduzycia": 14,
+    "uczciwe": 550,
+    "wartosc_naduzyc_pln": 47080.12
+   },
+   "zwrot": {
+    "blokady": 0,
+    "naduzycia": 0,
+    "uczciwe": 0,
+    "wartosc_naduzyc_pln": 0.0
+   },
+   "punkty": {
+    "blokady": 0,
+    "naduzycia": 0,
+    "uczciwe": 0,
+    "wartosc_naduzyc_pln": 0.0
+   }
+  },
+  "kolejka_w_typach": {
+   "zamowienie": {
+    "kolejka": 4642,
+    "naduzycia": 19
+   },
+   "zwrot": {
+    "kolejka": 2442,
+    "naduzycia": 4
+   },
+   "punkty": {
+    "kolejka": 1390,
+    "naduzycia": 4
+   }
+  },
+  "naprawde_odrzucone_naduzycia": 24
+ },
+ "przepusc_wszystko": {
+  "koszt_calkowity_pln": 323588.49,
+  "koszt_przy_stalym_zespole_pln": 491588.49
+ },
+ "koszt_zespolu_w_okresie_pln": 168000.0,
+ "remisy": {
+  "decyzja": {
+   "zatrzymana_wartosc_deterministycznie": 280467.12,
+   "zatrzymana_wartosc_oczekiwana": 280467.12,
+   "zatrzymane_deterministycznie": 122.52,
+   "zatrzymane_oczekiwane": 122.52,
+   "koszt_oczekiwany_pln": 117591.49,
+   "zdarzenia_w_remisie_na_granicy": 0
+  },
+  "samo_p": {
+   "zatrzymana_wartosc_deterministycznie": 298759.62,
+   "zatrzymana_wartosc_oczekiwana": 298774.62,
+   "zatrzymane_deterministycznie": 178.64,
+   "zatrzymane_oczekiwane": 178.79,
+   "koszt_oczekiwany_pln": 236230.4,
+   "zdarzenia_w_remisie_na_granicy": 1673
+  },
+  "samo_p_z_warunkiem": {
+   "zatrzymana_wartosc_deterministycznie": 280467.12,
+   "zatrzymana_wartosc_oczekiwana": 280467.12,
+   "zatrzymane_deterministycznie": 122.52,
+   "zatrzymane_oczekiwane": 122.52,
+   "koszt_oczekiwany_pln": 117591.49,
+   "zdarzenia_w_remisie_na_granicy": 0
+  },
+  "p_razy_l_bez_warunku": {
+   "zatrzymana_wartosc_deterministycznie": 298671.69,
+   "zatrzymana_wartosc_oczekiwana": 297937.91,
+   "zatrzymane_deterministycznie": 153.8,
+   "zatrzymane_oczekiwane": 153.19,
+   "koszt_oczekiwany_pln": 237067.11,
+   "zdarzenia_w_remisie_na_granicy": 7436
+  }
+ },
+ "zgodnosc_z_kontekstem": {
+  "platt_wspolna": 0,
+  "izotoniczna_w_typach": 0
+ },
+ "sprawdziany": {
+  "D1": {
+   "roznica": -18292.51,
+   "p2_5": -25489.6,
+   "p97_5": -12109.48,
+   "obalil": true,
+   "werdykt": "obalił"
+  },
+  "D2": {
+   "bilans_blokad_pln": 170923.48,
+   "blokady": 162,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "D5": {
+   "roznica": -563939.13,
+   "p2_5": -659116.05,
+   "p97_5": -472746.5,
+   "koszt_decyzji": 117591.49,
+   "koszt_rules22": 681530.62,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "D3": {
+   "parametry": {
+    "k_pln": 558.3355722374795,
+    "l_pln": {
+     "zamowienie": 2898.9236521739135,
+     "zwrot": 817.2144736842106,
+     "punkty": 215.48809523809524
+    },
+    "koszt_przegladu_pln": 19.174798835815785
+   },
+   "progi_blokady": {
+    "zamowienie": 0.16149658905965825,
+    "zwrot": 0.4058998608541106,
+    "punkty": 0.7215281668224538
+   },
+   "progi_kolejki": {
+    "zamowienie": 0.007189624546336787,
+    "zwrot": 0.025503920107611457,
+    "punkty": 0.0967207614165279
+   },
+   "wynik": {
+    "blokady": 162,
+    "blokady_naduzycia": 71,
+    "uczciwe_blokady": 91,
+    "blokady_wartosc_pln": 218395.48,
+    "bilans_blokad_pln": 167586.94,
+    "piatek_18_24_blokady": 12,
+    "piatek_18_24_naduzycia": 2,
+    "piatek_18_24_uczciwe": 10,
+    "kolejka": 1408,
+    "kolejka_dziennie": 15.64,
+    "dni_z_pelna_kolejka": 0,
+    "kolejka_max_dziennie": 36,
+    "etaty_na_srednia_kolejke": 0.63,
+    "etaty_na_najwieksza_kolejke": 1.44,
+    "kolejka_naduzycia": 56,
+    "kolejka_zlapane": 51.52,
+    "kolejka_wartosc_pln": 67469.17,
+    "zatrzymane": 122.52,
+    "recall": 0.5445,
+    "zatrzymana_wartosc_pln": 280467.12,
+    "recall_wartosc": 0.8667,
+    "recall_wartosc_bez_skutecznosci": 0.8834,
+    "koszt_uczciwych_blokad_pln": 50808.54,
+    "koszt_przegladow_pln": 26998.12,
+    "niezatrzymana_wartosc_pln": 43121.37,
+    "koszt_calkowity_pln": 120928.03,
+    "koszt_przy_stalym_zespole_pln": 261929.91,
+    "blokady_w_typach": {
+     "zamowienie": {
+      "blokady": 124,
+      "naduzycia": 41,
+      "uczciwe": 83,
+      "wartosc_naduzyc_pln": 199096.98
+     },
+     "zwrot": {
+      "blokady": 19,
+      "naduzycia": 12,
+      "uczciwe": 7,
+      "wartosc_naduzyc_pln": 17345.5
+     },
+     "punkty": {
+      "blokady": 19,
+      "naduzycia": 18,
+      "uczciwe": 1,
+      "wartosc_naduzyc_pln": 1953.0
+     }
+    },
+    "kolejka_w_typach": {
+     "zamowienie": {
+      "kolejka": 1268,
+      "naduzycia": 27
+     },
+     "zwrot": {
+      "kolejka": 80,
+      "naduzycia": 7
+     },
+     "punkty": {
+      "kolejka": 60,
+      "naduzycia": 22
+     }
+    },
+    "blokady_suma_p": 78.4,
+    "blokady_suma_p_od": 69.14,
+    "blokady_suma_p_do": 87.67
+   },
+   "D1": {
+    "roznica": -18292.51,
+    "p2_5": -25489.6,
+    "p97_5": -12109.48
+   },
+   "D5": {
+    "roznica": -580768.48,
+    "p2_5": -679644.66,
+    "p97_5": -488108.48
+   },
+   "werdykty_q1_parametry": {
+    "D1": true,
+    "D2": false,
+    "D5": false
+   },
+   "werdykty_parametry_z_kalibracji": {
+    "D1": true,
+    "D2": false,
+    "D5": false
+   },
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "D4": {
+   "uczciwe_blokady": 91,
+   "w_oknie": 10,
+   "udzial": 0.1099,
+   "udzial_zdarzen": 0.0669,
+   "typy": [
+    "punkty",
+    "zamowienie",
+    "zwrot"
+   ],
+   "p_wartosc": 0.08283458699087803,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "D6": {
+   "naduzycia": 71,
+   "suma_p": 78.4,
+   "od": 69.14,
+   "do": 87.67,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "D7": {
+   "zatrzymana_wartosc_deterministycznie": 280467.12,
+   "zatrzymana_wartosc_oczekiwana": 280467.12,
+   "zatrzymane_deterministycznie": 122.52,
+   "zatrzymane_oczekiwane": 122.52,
+   "koszt_oczekiwany_pln": 117591.49,
+   "zdarzenia_w_remisie_na_granicy": 0,
+   "roznica_pct": 0.0,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "D8": {
+   "roznica": -31851.48,
+   "p2_5": -42069.47,
+   "p97_5": -20984.29,
+   "koszt_wybranej": 117591.49,
+   "koszt_wspolnej_platta": 149442.97,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "D9": {
+   "roznica": -87.93,
+   "p2_5": -8366.91,
+   "p97_5": 10657.71,
+   "obalil": true,
+   "werdykt": "obalił"
+  },
+  "D10": {
+   "roznica": 18204.57,
+   "p2_5": 9236.38,
+   "p97_5": 30260.04,
+   "koszt_decyzji": 258593.37,
+   "koszt_bez_warunku": 240388.8,
+   "obalil": true,
+   "werdykt": "obalił"
+  }
+ }
+}

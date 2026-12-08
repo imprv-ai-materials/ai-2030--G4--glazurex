@@ -73,6 +73,7 @@ WERSJE = {
         "v3_lgbm_graf",
         "v3_lgbm_przeciek_sasiedzi",
         "v3_lgbm_przeciek_status",
+        "v4_kalibracja_typow",
     )
 }
 
@@ -233,7 +234,8 @@ def tabela_porownania(wyniki: dict) -> str:
         "",
         "Plik generuje `api/api/ai/fraud_model/evals/porownanie.py` (nie edytuj ręcznie). "
         "Raporty: `docs/c2_reguly.md` (v0, v1), `docs/c2_anomalie.md` (v2), `docs/c2_lgbm.md` (v3), "
-        "`docs/c2_przecieki.md` (v3 z grafem i wersje z przeciekiem: nie wdrażać).",
+        "`docs/c2_przecieki.md` (v3 z grafem i wersje z przeciekiem: nie wdrażać), `docs/c2_decyzja.md` (v4: "
+        "kalibracja w typach; decyzja kosztowa z `ryzyko_bc` ma własne miary w `wyniki_c2_decyzja.json`).",
         "Wiersze w `evals/porownanie.md` w katalogu głównym repozytorium to oficjalna historia wersji (zasada 4), a",
         "każda wersja ma przebieg o nazwie swojego katalogu w eksperymencie MLflow `fraud` (`zapis_mlflow.py`).",
         "",

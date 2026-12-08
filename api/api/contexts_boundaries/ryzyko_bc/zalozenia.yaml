@@ -1,8 +1,12 @@
 # Wartości od właścicieli kontekstu ryzyko_bc (CLAUDE.md, zasada 2). Każda ma podane, kto ją dał i kiedy.
 # Tych wartości nie wymyślamy: gdy brakuje potrzebnej, pytamy właściciela, a w raporcie piszemy, że jej nie ma.
+# Wartości liczone z danych (koszt przeglądu, K z wzoru Joanny Pietrzak, straty L) nie są tu wpisane: liczy je
+# ryzyko_bc/parametry.py zapytaniami SQL według wzorów z sekcji `wzory`, a wyniki są w docs/c2_decyzja.md.
 
 koszty:
   # Używa: api/api/ai/fraud_model/evals/c2_blokady.py (raport docs/c2_reguly.md, część „Uczciwe blokady”).
+  # Od Nadużyć v4 decyzja w ryzyko_bc/decyzja.py nie używa tej liczby: K liczymy wzorem `wzory.koszt_uczciwej_blokady`.
+  # Wartość zostaje, bo na niej stoją wiersze Nadużyć v0 i v1 w evals/porownanie.md.
   koszt_uczciwej_blokady_pln:
     wartosc: 506
     opis: >-
@@ -13,5 +17,76 @@ koszty:
     uwagi: >-
       Nie wiemy, z czego się składa (utracona sprzedaż, obsługa klienta, utrata klienta) ani czy dotyczy także blokady,
       po której zamówienie i tak zrealizowano (pytanie do Joanny Pietrzak w docs/c2_reguly.md).
-  # Brakuje (pytanie W4 w docs/c2_reguly.md): koszt przeoczonego nadużycia ponad jego kwotę, minuty pracy analityka
-  # na jeden przegląd i ich koszt. Bez nich nie liczymy kosztu reguł z akcją `kolejka`.
+  koszt_etatu_analityka_pln_miesiecznie:
+    wartosc: 14000
+    opis: >-
+      Miesięczny koszt jednego etatu analityka ryzyka. Wchodzi do kosztu jednego przeglądu
+      (`wzory.koszt_przegladu`).
+    podal: Joanna Pietrzak (szacunek)
+    data: 2026-12-08
+    uwagi: Szacunek, nie wartość z księgowości. Nie wiemy, czy obejmuje narzuty pracodawcy i narzędzia.
+  obsluga_bok_na_blokade_pln:
+    wartosc: 17.5
+    opis: >-
+      Koszt obsługi przez BOK jednej blokady (klient dzwoni albo pisze, że zamówienie nie przeszło). Wchodzi do K
+      (`wzory.koszt_uczciwej_blokady`).
+    podal: Joanna Pietrzak (szacunek)
+    data: 2026-12-08
+    uwagi: Szacunek na jedną blokadę, bez podziału na typy zdarzeń.
+
+analitycy:
+  pojemnosc_przegladow_dziennie:
+    wartosc: 100
+    opis: Ile zdarzeń zespół analityków ryzyka może przejrzeć w ciągu dnia.
+    podal: Robert Malinowski
+    data: 2026-12-08
+    uwagi: >-
+      Zgadza się z celem w ryzyko_analitycy (4 analityków po 25 przeglądów dziennie). Decyzja Nadużyć v4 kieruje do
+      kolejki najwyżej 95 zdarzeń dziennie (`decyzja.kolejka_dziennie`), czyli mniej niż pojemność.
+  skutecznosc_analityka:
+    wartosc: 0.92
+    opis: >-
+      Odsetek nadużyć w kolejce, które analityk rozpoznaje i zatrzymuje. Złapane w kolejce = 0,92 × nadużycia
+      w kolejce; warunek kolejki: p × L × 0,92 > koszt przeglądu.
+    podal: Robert Malinowski
+    data: 2026-12-08
+    uwagi: >-
+      W Q1 2026 analitycy odrzucili 24 z 27 przejrzanych nadużyć z etykietą (docs/c2_reguly.md), ale to tylko
+      zdarzenia, które trafiły do kolejki RULES-22.
+
+decyzja:
+  kolejka_dziennie:
+    wartosc: 95
+    opis: >-
+      Ile zdarzeń dziennie (czas lokalny) z najwyższym p × L trafia do kolejki, o ile spełniają warunek kosztu
+      przeglądu.
+    podal: prowadzący projekt (polecenie Nadużyć v4)
+    data: 2026-12-08
+    uwagi: >-
+      Mniej niż pojemność 100 (Robert Malinowski). Nie wiemy, na co jest pozostałe 5 przeglądów dziennie
+      (pytanie w docs/c2_decyzja.md).
+
+# Wzory, według których ryzyko_bc/parametry.py liczy wartości z danych. Wzór ma właściciela tak jak liczba.
+wzory:
+  koszt_przegladu:
+    wzor: 4 etaty × 12 × koszt_etatu_analityka_pln_miesiecznie / liczba przeglądów w 2025
+    przeglady: zdarzenia z `przegladniete = true` i czasem lokalnym w 2025 roku (ryzyko_zdarzenia)
+    etaty: suma `ryzyko_analitycy.etat` (w danych 4 analityków po 1 etacie)
+    podal: prowadzący projekt (polecenie Nadużyć v4)
+    data: 2026-12-08
+  koszt_uczciwej_blokady:
+    wzor: >-
+      K = średnia wartość netto zablokowanych zamówień bez etykiety × marża e-sklepu + obsluga_bok_na_blokade_pln
+    okres: Q1 2026 (czas lokalny 2026-01-01 – 2026-03-31), etykiety na dzień eksportu
+    zablokowane: zdarzenia typu `zamowienie` z `decyzja_regul = 'blokada'` (RULES-22) bez wiersza w ryzyko_etykiety
+    marza: suma `marza_pln` / suma `wartosc_netto` w sprzedaz_transakcje, kanał `e-sklep`, Q1 2026
+    podal: Joanna Pietrzak
+    data: 2026-12-08
+    uwagi: >-
+      Wzór jest dla zamówień. Dla zwrotów i operacji punktowych nikt nie podał K; decyzja Nadużyć v4 używa tego
+      samego K dla wszystkich typów (decyzja bez właściciela, pytanie w docs/c2_decyzja.md).
+  strata_przeoczonego_naduzycia:
+    wzor: L(typ) = średnia `ryzyko_etykiety.kwota_straty_pln` nadużyć danego typu zdarzenia
+    okres: zdarzenia z Q1 2026 (czas lokalny), etykiety na dzień eksportu
+    podal: Robert Malinowski
+    data: 2026-12-08
