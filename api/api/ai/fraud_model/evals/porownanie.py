@@ -33,7 +33,9 @@ Sprawdziany (hipoteza, sprawdzian, próg obalenia), zapisane przed pierwszym uru
   analityków: wśród zdarzeń zablokowanych albo przejrzanych (`przegladniete`) w Q1 2026 jest tyle nadużyć z etykietą,
   ile przewiduje miara. Próg: ta liczba leży poza przedziałem od 2,5. do 97,5. percentyla losowań z T1.
 
-Nowa wersja potrzebuje własnego wpisu w `WERSJE` (katalog z `versions/`, funkcja `priorytety(con, od, do)`).
+Nowa wersja potrzebuje własnego wpisu w `WERSJE` (katalog z `versions/`, funkcja `priorytety(con, od, do)`;
+kontrakt: `ai/fraud_model/base.py`). Wersje z uczonym modelem (v2) czytają zapisane artefakty, więc najpierw
+trzeba je wytrenować (`python -m api.ai.fraud_model.versions.<wersja>.model`).
 """
 
 import json
@@ -45,6 +47,8 @@ import pandas as pd
 from api.adapters.db.polaczenie import polacz
 from api.ai.fraud_model.evals.c2_reguly import DO, EKSPORT, LOKALNY, OD
 from api.ai.fraud_model.versions.v0_reguly import model as v0_reguly
+from api.ai.fraud_model.versions.v2_ae import model as v2_ae
+from api.ai.fraud_model.versions.v2_if import model as v2_if
 
 KATALOG = Path(__file__).resolve().parent
 SCIEZKA_WYNIKOW = KATALOG / "wyniki_porownanie.json"
@@ -53,7 +57,7 @@ TOP_N = 100
 ZIARNO, LOSOWANIA = 0, 1_000
 OKRES = "Q1 2026 (2026-01-01 – 2026-03-31, czas lokalny)"
 
-WERSJE = {"v0_reguly": v0_reguly}
+WERSJE = {"v0_reguly": v0_reguly, "v2_if": v2_if, "v2_ae": v2_ae}
 
 ZAPYTANIE_ZBIORU = f"""
 SELECT r.id_zdarzenia,
@@ -200,7 +204,7 @@ def tabela_porownania(wyniki: dict) -> str:
         "# Porównanie wersji Nadużyć",
         "",
         "Plik generuje `api/api/ai/fraud_model/evals/porownanie.py` (nie edytuj ręcznie). "
-        "Raport: `docs/c2_reguly.md`.",
+        "Raporty: `docs/c2_reguly.md` (v0, v1), `docs/c2_anomalie.md` (v2).",
         "Wiersze w `evals/porownanie.md` w katalogu głównym repozytorium to oficjalna historia wersji (zasada 4), a",
         "każda wersja ma przebieg o nazwie swojego katalogu w eksperymencie MLflow `fraud` (`zapis_mlflow.py`).",
         "",

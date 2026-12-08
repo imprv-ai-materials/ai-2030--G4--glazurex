@@ -101,3 +101,17 @@ def test_v0_reguly_ma_przebieg_w_eksperymencie_fraud_z_liczbami_z_wynikow(adres,
     assert przebieg.data.metrics["top100/uczciwe_blokady"] == wyniki["miary"]["uczciwe_blokady"]
     assert przebieg.data.tags["sprawdzian/T2"] == wyniki["sprawdziany"]["T2"]["werdykt"]
     assert przebieg.data.params["top_n_dziennie"] == "100"
+
+
+@pytest.mark.parametrize("wersja", ["v2_if", "v2_ae"])
+def test_zapis_v2_bierze_liczby_z_wynikow_porownania_i_sprawdzianow_a(wersja):
+    zapis = zapis_mlflow.WERSJE[wersja]()
+    porownanie = json.loads(zapis_mlflow.WYNIKI_POROWNANIA.read_text(encoding="utf-8"))["wersje"][wersja]
+    anomalie = json.loads((zapis_mlflow.KATALOG / "wyniki_c2_anomalie.json").read_text(encoding="utf-8"))
+
+    assert zapis.metryki["top100/zlapane"] == porownanie["miary"]["zlapane"]
+    assert zapis.metryki["a2/linia_kwoty_zlapane"] == anomalie["a2_linia_kwoty"]["zlapane"]
+    werdykty = {s["id"].split()[0]: s["werdykt"] for s in anomalie["sprawdziany"] if s["id"].endswith(wersja)}
+    assert {k.removeprefix("sprawdzian/"): v for k, v in zapis.tagi.items() if k.startswith("sprawdzian/A")} == werdykty
+    assert zapis.raport == "docs/c2_anomalie.md"
+    assert [p.name for p in zapis.model] == ["artefakty.json", "model.joblib"]

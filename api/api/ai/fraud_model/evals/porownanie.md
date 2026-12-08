@@ -1,6 +1,6 @@
 # Porównanie wersji Nadużyć
 
-Plik generuje `api/api/ai/fraud_model/evals/porownanie.py` (nie edytuj ręcznie). Raport: `docs/c2_reguly.md`.
+Plik generuje `api/api/ai/fraud_model/evals/porownanie.py` (nie edytuj ręcznie). Raporty: `docs/c2_reguly.md` (v0, v1), `docs/c2_anomalie.md` (v2).
 Wiersze w `evals/porownanie.md` w katalogu głównym repozytorium to oficjalna historia wersji (zasada 4), a
 każda wersja ma przebieg o nazwie swojego katalogu w eksperymencie MLflow `fraud` (`zapis_mlflow.py`).
 
@@ -20,6 +20,8 @@ Jak liczymy (szczegóły w opisie `porownanie.py`):
 | Wersja | Okres testowy | Złapane nadużycia w top 100 dziennie | Recall | Precyzja | Recall ważony wartością | Uczciwe blokady |
 |---|---|---|---|---|---|---|
 | Nadużycia v0 (`v0_reguly`) | Q1 2026 (2026-01-01 – 2026-03-31, czas lokalny) | 41,86 z 225 | 18,6% | 0,46% | 29,8% | 550 |
+| Nadużycia v2, Isolation Forest (`v2_if`) | Q1 2026 (2026-01-01 – 2026-03-31, czas lokalny) | 65,00 z 225 | 28,9% | 0,72% | 75,7% | 0 |
+| Nadużycia v2, autoenkoder (`v2_ae`) | Q1 2026 (2026-01-01 – 2026-03-31, czas lokalny) | 82,00 z 225 | 36,4% | 0,91% | 74,5% | 0 |
 
 ## Sprawdziany
 
@@ -27,3 +29,9 @@ Jak liczymy (szczegóły w opisie `porownanie.py`):
   - T1, wartość oczekiwana zgodna z losowaniami: średnia z 1 000 losowań 41,850 wobec 41,86 (błąd standardowy 0,0631; przedział 2,5.-97,5. percentyla 38-46): nie obalił.
   - T2, lepiej niż 100 losowych zdarzeń dziennie: 41,86 wobec średnio 15,96 i 97,5. percentyla 24 przy losowym wyborze: nie obalił.
   - T3, zgodność z prawdziwymi przeglądami: zdarzenia naprawdę zablokowane albo przejrzane w okresie (blokady: 564, przeglądy: 8 474, razem: 9 038) zawierają nadużycia z etykietą: 41, wobec przedziału 38-46 z T1: nie obalił.
+- **Nadużycia v2, Isolation Forest (`v2_if`)**: wybrane zdarzenia: 9 000 (100,00 dziennie), w tym blokady: 0; złapana wartość: 244 910,07 zł.
+  - T1, wartość oczekiwana zgodna z losowaniami: średnia z 1 000 losowań 65,000 wobec 65,00 (błąd standardowy 0,0000; przedział 2,5.-97,5. percentyla 65-65): nie obalił.
+  - T2, lepiej niż 100 losowych zdarzeń dziennie: 65,00 wobec średnio 15,96 i 97,5. percentyla 24 przy losowym wyborze: nie obalił.
+- **Nadużycia v2, autoenkoder (`v2_ae`)**: wybrane zdarzenia: 9 000 (100,00 dziennie), w tym blokady: 0; złapana wartość: 241 211,22 zł.
+  - T1, wartość oczekiwana zgodna z losowaniami: średnia z 1 000 losowań 82,000 wobec 82,00 (błąd standardowy 0,0000; przedział 2,5.-97,5. percentyla 82-82): nie obalił.
+  - T2, lepiej niż 100 losowych zdarzeń dziennie: 82,00 wobec średnio 15,96 i 97,5. percentyla 24 przy losowym wyborze: nie obalił.

@@ -73,6 +73,21 @@ def zapisz_cechy(con: duckdb.DuckDBPyConnection, tabela: str = TABELA) -> int:
     return con.execute(f"SELECT count(*) FROM {tabela}").fetchone()[0]
 
 
+def wczytaj_cechy(con: duckdb.DuckDBPyConnection, od: str, do: str, tabela: str = TABELA) -> pd.DataFrame:
+    """Zapisane cechy zdarzeń z czasem lokalnym w [od, do), z indeksem `id_zdarzenia` (wejście wersji modelu)."""
+    jest = con.execute(
+        "SELECT count(*) FROM information_schema.tables WHERE table_name = $tabela", {"tabela": tabela}
+    ).fetchone()[0]
+    if not jest:
+        raise ValueError(f"Brak tabeli {tabela}. Zapisz ją: PYTHONPATH=api poetry run python -m {__name__}")
+    cechy = con.execute(
+        f"SELECT * FROM {tabela} WHERE czas_lokalny >= $od::TIMESTAMP AND czas_lokalny < $do::TIMESTAMP "
+        "ORDER BY id_zdarzenia",
+        {"od": od, "do": do},
+    ).df()
+    return cechy.set_index("id_zdarzenia")
+
+
 def _sprawdz_kolumny(kolumny: tuple[str, ...]) -> None:
     if kolumny != KOLUMNY:
         raise ValueError(f"Kolumny cech {kolumny} nie zgadzają się z katalog.yaml {KOLUMNY}")

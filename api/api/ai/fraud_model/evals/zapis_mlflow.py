@@ -1,7 +1,8 @@
 """Zapis ocenionych wersji Nadużyć w MLflow: eksperyment `fraud`, przebieg o nazwie katalogu z `versions/`.
 
 Uruchomienie z katalogu głównego repozytorium. Serwer musi działać (`poetry run pypyr start_mlflow`), a pliki
-wyników muszą być aktualne (`evals/porownanie.py`, `evals/c2_reguly.py`, `evals/c2_blokady.py`):
+wyników muszą być aktualne (`evals/porownanie.py`, `evals/c2_reguly.py`, `evals/c2_blokady.py`, `evals/c2_anomalie.py`),
+a wersje z uczonym modelem (v2) muszą mieć zapisane artefakty, których kopia trafia do MLflow pod `model/`:
 
     PYTHONPATH=api poetry run python -m api.ai.fraud_model.evals.zapis_mlflow                      # wszystkie wersje
     PYTHONPATH=api poetry run python -m api.ai.fraud_model.evals.zapis_mlflow --wersja v0_reguly
@@ -41,6 +42,8 @@ class Zapis:
     tagi: dict[str, str] = field(default_factory=dict)
     pliki: list[Path] = field(default_factory=list)
     raport: str = "docs/c2_reguly.md"
+    # pliki modelu (artefakty.json i artefakty/ wersji): kopia w MLflow pod `model/`, wchodzą też do skrótu wyników
+    model: list[Path] = field(default_factory=list)
 
 
 def _czytaj(sciezka: Path) -> dict:
@@ -132,7 +135,65 @@ def zapis_v0_reguly() -> Zapis:
     )
 
 
-WERSJE = {"v0_reguly": zapis_v0_reguly}
+def _zapis_v2(wersja: str) -> Zapis:
+    """Nadużycia v2 (`v2_if`, `v2_ae`): miary top 100, sprawdziany A z docs/c2_anomalie.md i zapisany model."""
+    parametry, metryki, tagi = _top100(wersja)
+    anomalie = _czytaj(KATALOG / "wyniki_c2_anomalie.json")
+    katalog = KATALOG_MODELU / "versions" / wersja
+    artefakty = _czytaj(katalog / "artefakty.json")
+    parametry.update(
+        {
+            "okres_uczenia_od": artefakty["okres_uczenia"]["od"],
+            "okres_uczenia_do_wylacznie": artefakty["okres_uczenia"]["do_wylacznie"],
+            "ziarno": artefakty["ziarno"],
+            "normalizacja": "percentyl wyniku wśród zdarzeń uczących tego samego typu",
+            **{f"detektor_{k}": json.dumps(v, ensure_ascii=False) for k, v in artefakty["parametry_detektora"].items()},
+            **{f"cechy_{t}": v["liczba_cech"] for t, v in artefakty["typy"].items()},
+            **{f"zdarzenia_uczace_{t}": v["zdarzenia_uczace"] for t, v in artefakty["typy"].items()},
+            **{f"biblioteka_{b}": v for b, v in artefakty["biblioteki"].items()},
+        }
+    )
+    for typ, t in anomalie["wedlug_typu"][wersja].items():
+        metryki[f"typ/{typ}/zlapane"] = t["zlapane"]
+        metryki[f"typ/{typ}/wybrane"] = t["wybrane"]
+    metryki["a2/linia_kwoty_zlapane"] = anomalie["a2_linia_kwoty"]["zlapane"]
+    for ziarno, s in anomalie["a3_ziarna"][wersja].items():
+        metryki[f"a3/wspolne_ziarno_{ziarno}"] = s["srednio"]
+    for typ, v in anomalie["a4_kalibracja"][wersja].items():
+        metryki[f"a4/q4_powyzej_0_99/{typ}"] = v
+    if wersja == "v2_ae":
+        for typ, v in anomalie["a5_waskie_gardlo"]["r2_q4"].items():
+            metryki[f"a5/r2_q4/{typ}"] = v
+        for typ, v in anomalie["a6_domyslne_warstwy"]["r2_q4"].items():
+            metryki[f"a6/r2_q4_warstwy_64_32/{typ}"] = v
+    for s in anomalie["sprawdziany"]:
+        kod, w = s["id"].split(" ", 1)
+        if w == wersja:
+            tagi[f"sprawdzian/{kod}"] = s["werdykt"]
+    modul = {"v2_if": "Isolation Forest", "v2_ae": "autoenkoder"}[wersja]
+    return Zapis(
+        nazwa_w_porownaniu=f"Nadużycia v2, {modul}",
+        opis=f"{modul} osobno dla zamówień, zwrotów i operacji punktowych, bez etykiet; priorytet = percentyl wyniku "
+        "wśród zdarzeń uczących tego samego typu; top 100 dziennie w Q1 2026. Raport: docs/c2_anomalie.md; "
+        "porównanie: api/api/ai/fraud_model/evals/porownanie.md.",
+        parametry=parametry,
+        metryki=metryki,
+        tagi=tagi,
+        pliki=[WYNIKI_POROWNANIA, KATALOG / "wyniki_c2_anomalie.json"],
+        raport="docs/c2_anomalie.md",
+        model=[katalog / "artefakty.json", *(katalog / "artefakty" / plik for plik in artefakty["pliki"])],
+    )
+
+
+def zapis_v2_if() -> Zapis:
+    return _zapis_v2("v2_if")
+
+
+def zapis_v2_ae() -> Zapis:
+    return _zapis_v2("v2_ae")
+
+
+WERSJE = {"v0_reguly": zapis_v0_reguly, "v2_if": zapis_v2_if, "v2_ae": zapis_v2_ae}
 
 
 def zapisz(wersja: str, adres: str | None = None, katalog_artefaktow: Path | None = None) -> tuple[str, bool]:
@@ -142,7 +203,7 @@ def zapisz(wersja: str, adres: str | None = None, katalog_artefaktow: Path | Non
     if not (KATALOG_MODELU / "versions" / wersja).is_dir():
         raise FileNotFoundError(f"Brak katalogu versions/{wersja}")
     zapis = WERSJE[wersja]()
-    skrot = _skrot(zapis.pliki)
+    skrot = _skrot([*zapis.pliki, *zapis.model])
     id_eksperymentu = eksperyment(EKSPERYMENT, adres, katalog_artefaktow)
     juz_sa = mlflow.search_runs(
         experiment_ids=[id_eksperymentu],
@@ -167,6 +228,8 @@ def zapisz(wersja: str, adres: str | None = None, katalog_artefaktow: Path | Non
         for plik in zapis.pliki:
             mlflow.log_artifact(str(plik), artifact_path="wyniki")
         mlflow.log_artifact(str(KATALOG / "porownanie.md"), artifact_path="wyniki")
+        for plik in zapis.model:
+            mlflow.log_artifact(str(plik), artifact_path="model")
         return run.info.run_id, True
 
 

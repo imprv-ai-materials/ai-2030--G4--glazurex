@@ -1,0 +1,136 @@
+{
+  "wersja": "v2_ae",
+  "ziarno": 0,
+  "okres_uczenia": {
+    "od": "2024-01-01",
+    "do_wylacznie": "2025-10-01"
+  },
+  "parametry_detektora": {
+    "detektor": "pyod.models.auto_encoder.AutoEncoder",
+    "hidden_neuron_list": [
+      8,
+      4,
+      2
+    ],
+    "device": "cpu",
+    "pozostale": "domyślne PyOD 3.6.9 (preprocessing, epoch_num 10, batch_size 32, lr 0,001, dropout 0,2, batch_norm)",
+    "wynik": "decision_function (błąd odtworzenia)"
+  },
+  "typy": {
+    "zamowienie": {
+      "zdarzenia_uczace": 482100,
+      "liczba_cech": 24,
+      "kolumny": [
+        "kwota_pln",
+        "wiek_konta_dni",
+        "wczesniejsze_zdarzenia_konta",
+        "kwota_do_mediany_konta",
+        "godzina_sin",
+        "godzina_cos",
+        "metoda_platnosci=karta",
+        "metoda_platnosci=blik",
+        "metoda_platnosci=przelew",
+        "metoda_platnosci=raty",
+        "metoda_platnosci=pobranie",
+        "zamowienia_urzadzenia_1h",
+        "zamowienia_urzadzenia_24h",
+        "konta_urzadzenia_7d",
+        "karty_konta_24h",
+        "odmowy_urzadzenia_60min",
+        "zwroty_konta_90d",
+        "polecenia_czlonka_bez_weryfikacji",
+        "wymiany_punktow_czlonka_24h",
+        "nowe_urzadzenie_konta",
+        "zmiana_adresu_na_paczkomat"
+      ],
+      "wskazniki_pustosci": {
+        "kwota_do_mediany_konta_pusta": [
+          "kwota_do_mediany_konta",
+          "nowe_urzadzenie_konta"
+        ],
+        "polecenia_czlonka_bez_weryfikacji_pusta": [
+          "polecenia_czlonka_bez_weryfikacji",
+          "wymiany_punktow_czlonka_24h"
+        ],
+        "zmiana_adresu_na_paczkomat_pusta": [
+          "zmiana_adresu_na_paczkomat"
+        ]
+      }
+    },
+    "zwrot": {
+      "zdarzenia_uczace": 61477,
+      "liczba_cech": 15,
+      "kolumny": [
+        "kwota_pln",
+        "wiek_konta_dni",
+        "wczesniejsze_zdarzenia_konta",
+        "kwota_do_mediany_konta",
+        "godzina_sin",
+        "godzina_cos",
+        "zamowienia_urzadzenia_1h",
+        "zamowienia_urzadzenia_24h",
+        "konta_urzadzenia_7d",
+        "karty_konta_24h",
+        "zwroty_konta_90d",
+        "polecenia_czlonka_bez_weryfikacji",
+        "wymiany_punktow_czlonka_24h"
+      ],
+      "wskazniki_pustosci": {
+        "kwota_do_mediany_konta_pusta": [
+          "kwota_do_mediany_konta"
+        ],
+        "polecenia_czlonka_bez_weryfikacji_pusta": [
+          "polecenia_czlonka_bez_weryfikacji",
+          "wymiany_punktow_czlonka_24h"
+        ]
+      }
+    },
+    "punkty": {
+      "zdarzenia_uczace": 207488,
+      "liczba_cech": 18,
+      "kolumny": [
+        "kwota_pln",
+        "wiek_konta_dni",
+        "wczesniejsze_zdarzenia_konta",
+        "kwota_do_mediany_konta",
+        "godzina_sin",
+        "godzina_cos",
+        "rodzaj_zdarzenia=wymiana",
+        "rodzaj_zdarzenia=polecenie",
+        "rodzaj_zdarzenia=opinia",
+        "zamowienia_urzadzenia_1h",
+        "zamowienia_urzadzenia_24h",
+        "konta_urzadzenia_7d",
+        "polecenia_czlonka_bez_weryfikacji",
+        "wymiany_punktow_czlonka_24h",
+        "nowe_urzadzenie_konta"
+      ],
+      "wskazniki_pustosci": {
+        "kwota_do_mediany_konta_pusta": [
+          "kwota_do_mediany_konta"
+        ],
+        "zamowienia_urzadzenia_1h_pusta": [
+          "zamowienia_urzadzenia_1h",
+          "zamowienia_urzadzenia_24h",
+          "konta_urzadzenia_7d",
+          "odmowy_urzadzenia_60min"
+        ],
+        "nowe_urzadzenie_konta_pusta": [
+          "nowe_urzadzenie_konta"
+        ]
+      }
+    }
+  },
+  "biblioteki": {
+    "scikit-learn": "1.9.1",
+    "pyod": "3.6.9",
+    "torch": "2.15.0",
+    "numpy": "2.5.5"
+  },
+  "pliki": {
+    "model.joblib": {
+      "bajty": 4171408,
+      "sha256": "e824ae72bef04f74adc44e4dc34255245f742d2325d919b016b86fd4314091b8"
+    }
+  }
+}

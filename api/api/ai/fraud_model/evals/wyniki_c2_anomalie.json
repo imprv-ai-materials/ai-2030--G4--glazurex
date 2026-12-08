@@ -1,0 +1,384 @@
+{
+  "okresy": {
+    "uczenie": [
+      "2024-01-01",
+      "2025-10-01"
+    ],
+    "q4_2025": [
+      "2025-10-01",
+      "2026-01-01"
+    ],
+    "q1_2026": [
+      "2026-01-01",
+      "2026-04-01"
+    ]
+  },
+  "zdarzenia": {
+    "uczenie": {
+      "zamowienie": 482100,
+      "punkty": 207488,
+      "zwrot": 61477
+    },
+    "q4_2025": {
+      "zamowienie": 67271,
+      "punkty": 45777,
+      "zwrot": 8823
+    },
+    "q1_2026": {
+      "zamowienie": 71897,
+      "punkty": 46859,
+      "zwrot": 8425
+    }
+  },
+  "top100": {
+    "v0_reguly": {
+      "dni": 90,
+      "zdarzenia": 127181,
+      "naduzycia": 225,
+      "wartosc_naduzyc_pln": 323588.49,
+      "wybrane": 9000,
+      "wybrane_na_dzien": 100.0,
+      "blokady": 564,
+      "zlapane": 41.86,
+      "zlapana_wartosc_pln": 96451.94,
+      "recall": 0.1861,
+      "precyzja": 0.00465,
+      "recall_wartosc": 0.2981,
+      "uczciwe_blokady": 550
+    },
+    "v2_if": {
+      "dni": 90,
+      "zdarzenia": 127181,
+      "naduzycia": 225,
+      "wartosc_naduzyc_pln": 323588.49,
+      "wybrane": 9000,
+      "wybrane_na_dzien": 100.0,
+      "blokady": 0,
+      "zlapane": 65.0,
+      "zlapana_wartosc_pln": 244910.07,
+      "recall": 0.2889,
+      "precyzja": 0.00722,
+      "recall_wartosc": 0.7569,
+      "uczciwe_blokady": 0
+    },
+    "v2_ae": {
+      "dni": 90,
+      "zdarzenia": 127181,
+      "naduzycia": 225,
+      "wartosc_naduzyc_pln": 323588.49,
+      "wybrane": 9000,
+      "wybrane_na_dzien": 100.0,
+      "blokady": 0,
+      "zlapane": 82.0,
+      "zlapana_wartosc_pln": 241211.22,
+      "recall": 0.3644,
+      "precyzja": 0.00911,
+      "recall_wartosc": 0.7454,
+      "uczciwe_blokady": 0
+    }
+  },
+  "t1_t2": {
+    "v2_if": {
+      "T1": {
+        "oczekiwane": 65.0,
+        "srednia_losowan": 65.0,
+        "blad_standardowy": 0.0,
+        "p2_5": 65.0,
+        "p97_5": 65.0,
+        "obalil": false,
+        "werdykt": "nie obalił"
+      },
+      "T2": {
+        "zlapane": 65.0,
+        "losowo": {
+          "oczekiwane": 15.97,
+          "srednia": 15.96,
+          "p97_5": 24.0,
+          "max": 31
+        },
+        "obalil": false,
+        "werdykt": "nie obalił"
+      }
+    },
+    "v2_ae": {
+      "T1": {
+        "oczekiwane": 82.0,
+        "srednia_losowan": 82.0,
+        "blad_standardowy": 0.0,
+        "p2_5": 82.0,
+        "p97_5": 82.0,
+        "obalil": false,
+        "werdykt": "nie obalił"
+      },
+      "T2": {
+        "zlapane": 82.0,
+        "losowo": {
+          "oczekiwane": 15.97,
+          "srednia": 15.96,
+          "p97_5": 24.0,
+          "max": 31
+        },
+        "obalil": false,
+        "werdykt": "nie obalił"
+      }
+    }
+  },
+  "a2_linia_kwoty": {
+    "dni": 90,
+    "zdarzenia": 127181,
+    "naduzycia": 225,
+    "wartosc_naduzyc_pln": 323588.49,
+    "wybrane": 9000,
+    "wybrane_na_dzien": 100.0,
+    "blokady": 0,
+    "zlapane": 126.0,
+    "zlapana_wartosc_pln": 300367.38,
+    "recall": 0.56,
+    "precyzja": 0.014,
+    "recall_wartosc": 0.9282,
+    "uczciwe_blokady": 0
+  },
+  "wedlug_typu": {
+    "v0_reguly": {
+      "zamowienie": {
+        "zdarzenia": 71897,
+        "naduzycia": 95,
+        "wartosc_naduzyc_pln": 271622.91,
+        "wybrane": 5201.23,
+        "zlapane": 34.14,
+        "zlapana_wartosc_pln": 88420.76
+      },
+      "zwrot": {
+        "zdarzenia": 8425,
+        "naduzycia": 40,
+        "wartosc_naduzyc_pln": 33969.58,
+        "wybrane": 2309.45,
+        "zlapane": 4.29,
+        "zlapana_wartosc_pln": 4941.03
+      },
+      "punkty": {
+        "zdarzenia": 46859,
+        "naduzycia": 90,
+        "wartosc_naduzyc_pln": 17996.0,
+        "wybrane": 1489.32,
+        "zlapane": 3.44,
+        "zlapana_wartosc_pln": 3090.15
+      }
+    },
+    "v2_if": {
+      "zamowienie": {
+        "zdarzenia": 71897,
+        "naduzycia": 95,
+        "wartosc_naduzyc_pln": 271622.91,
+        "wybrane": 3705.0,
+        "zlapane": 46.0,
+        "zlapana_wartosc_pln": 227474.51
+      },
+      "zwrot": {
+        "zdarzenia": 8425,
+        "naduzycia": 40,
+        "wartosc_naduzyc_pln": 33969.58,
+        "wybrane": 481.0,
+        "zlapane": 9.0,
+        "zlapana_wartosc_pln": 13495.56
+      },
+      "punkty": {
+        "zdarzenia": 46859,
+        "naduzycia": 90,
+        "wartosc_naduzyc_pln": 17996.0,
+        "wybrane": 4814.0,
+        "zlapane": 10.0,
+        "zlapana_wartosc_pln": 3940.0
+      }
+    },
+    "v2_ae": {
+      "zamowienie": {
+        "zdarzenia": 71897,
+        "naduzycia": 95,
+        "wartosc_naduzyc_pln": 271622.91,
+        "wybrane": 3844.0,
+        "zlapane": 47.0,
+        "zlapana_wartosc_pln": 219262.41
+      },
+      "zwrot": {
+        "zdarzenia": 8425,
+        "naduzycia": 40,
+        "wartosc_naduzyc_pln": 33969.58,
+        "wybrane": 520.0,
+        "zlapane": 15.0,
+        "zlapana_wartosc_pln": 16618.31
+      },
+      "punkty": {
+        "zdarzenia": 46859,
+        "naduzycia": 90,
+        "wartosc_naduzyc_pln": 17996.0,
+        "wybrane": 4636.0,
+        "zlapane": 20.0,
+        "zlapana_wartosc_pln": 5330.5
+      }
+    },
+    "linia_kwoty": {
+      "zamowienie": {
+        "zdarzenia": 71897,
+        "naduzycia": 95,
+        "wartosc_naduzyc_pln": 271622.91,
+        "wybrane": 6409.0,
+        "zlapane": 65.0,
+        "zlapana_wartosc_pln": 258955.35
+      },
+      "zwrot": {
+        "zdarzenia": 8425,
+        "naduzycia": 40,
+        "wartosc_naduzyc_pln": 33969.58,
+        "wybrane": 839.0,
+        "zlapane": 19.0,
+        "zlapana_wartosc_pln": 28601.03
+      },
+      "punkty": {
+        "zdarzenia": 46859,
+        "naduzycia": 90,
+        "wartosc_naduzyc_pln": 17996.0,
+        "wybrane": 1752.0,
+        "zlapane": 42.0,
+        "zlapana_wartosc_pln": 12811.0
+      }
+    }
+  },
+  "remisy_q1": {
+    "v2_if": {
+      "zamowienie": 0,
+      "zwrot": 0,
+      "punkty": 2,
+      "razem": 2
+    },
+    "v2_ae": {
+      "zamowienie": 6,
+      "zwrot": 1,
+      "punkty": 3,
+      "razem": 10
+    }
+  },
+  "wspolne_if_ae_q1": {
+    "dni": 90,
+    "srednio": 0.5861,
+    "najmniej": 0.44
+  },
+  "a3_ziarna": {
+    "v2_if": {
+      "1": {
+        "dni": 92,
+        "srednio": 0.7997,
+        "najmniej": 0.72
+      },
+      "2": {
+        "dni": 92,
+        "srednio": 0.8128,
+        "najmniej": 0.74
+      }
+    },
+    "v2_ae": {
+      "1": {
+        "dni": 92,
+        "srednio": 0.948,
+        "najmniej": 0.88
+      },
+      "2": {
+        "dni": 92,
+        "srednio": 0.9476,
+        "najmniej": 0.89
+      }
+    }
+  },
+  "a4_kalibracja": {
+    "v2_if": {
+      "zamowienie": 0.01382,
+      "zwrot": 0.01111,
+      "punkty": 0.03515
+    },
+    "v2_ae": {
+      "zamowienie": 0.01686,
+      "zwrot": 0.01315,
+      "punkty": 0.02045
+    }
+  },
+  "a5_waskie_gardlo": {
+    "warstwy": [
+      8,
+      4,
+      2
+    ],
+    "liczba_cech": {
+      "zamowienie": 24,
+      "zwrot": 15,
+      "punkty": 18
+    },
+    "r2_q4": {
+      "zamowienie": 0.0784,
+      "zwrot": 0.0868,
+      "punkty": 0.1405
+    }
+  },
+  "a6_domyslne_warstwy": {
+    "warstwy": [
+      64,
+      32
+    ],
+    "r2_q4": {
+      "zamowienie": 0.7597,
+      "zwrot": 0.9025,
+      "punkty": 0.6879
+    }
+  },
+  "sprawdziany": [
+    {
+      "id": "A1 v2_if",
+      "werdykt": "nie obalił",
+      "wynik": "złapane 65.0 wobec 41.86 (v0)"
+    },
+    {
+      "id": "A2 v2_if",
+      "werdykt": "obalił",
+      "wynik": "złapane 65.0 wobec 126.0 (linia kwoty)"
+    },
+    {
+      "id": "A3 v2_if",
+      "werdykt": "nie obalił",
+      "wynik": "ziarno 1: 0.7997, ziarno 2: 0.8128"
+    },
+    {
+      "id": "A4 v2_if",
+      "werdykt": "obalił",
+      "wynik": "zamowienie: 0.01382, zwrot: 0.01111, punkty: 0.03515"
+    },
+    {
+      "id": "A1 v2_ae",
+      "werdykt": "nie obalił",
+      "wynik": "złapane 82.0 wobec 41.86 (v0)"
+    },
+    {
+      "id": "A2 v2_ae",
+      "werdykt": "obalił",
+      "wynik": "złapane 82.0 wobec 126.0 (linia kwoty)"
+    },
+    {
+      "id": "A3 v2_ae",
+      "werdykt": "nie obalił",
+      "wynik": "ziarno 1: 0.948, ziarno 2: 0.9476"
+    },
+    {
+      "id": "A4 v2_ae",
+      "werdykt": "obalił",
+      "wynik": "zamowienie: 0.01686, zwrot: 0.01315, punkty: 0.02045"
+    },
+    {
+      "id": "A5 v2_ae",
+      "werdykt": "nie obalił",
+      "wynik": "warstwa 2 wobec cech {'zamowienie': 24, 'zwrot': 15, 'punkty': 18}; R² {'zamowienie': 0.0784, 'zwrot': 0.0868, 'punkty': 0.1405}"
+    },
+    {
+      "id": "A6 v2_ae",
+      "werdykt": "nie obalił",
+      "wynik": "R² domyślnych warstw {'zamowienie': 0.7597, 'zwrot': 0.9025, 'punkty': 0.6879} wobec {'zamowienie': 0.0784, 'zwrot': 0.0868, 'punkty': 0.1405}"
+    }
+  ]
+}
