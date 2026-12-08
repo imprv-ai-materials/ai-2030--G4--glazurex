@@ -1,0 +1,12 @@
+# Redpanda (API Kafki, localhost:19092) i Redis (localhost:16379) w Docker Compose (dev/strumien/compose.yaml).
+# Uruchomienie z katalogu głównego repozytorium:
+#   poetry run pypyr start_strumien
+# Czeka, aż obie usługi przejdą kontrolę zdrowia. Zatrzymanie: poetry run pypyr stop_strumien.
+context_parser: pypyr.parser.keyvaluepairs
+steps:
+  - pypyr.steps.debug
+
+  - name: pypyr.steps.cmd
+    description: Redpanda i Redis (docker compose up -d --wait)
+    in:
+      cmd: docker compose -f dev/strumien/compose.yaml up -d --wait

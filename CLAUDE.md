@@ -50,6 +50,11 @@ api/
                                blokada, gdy p > K / (L + K) w typie; kolejka do 95 dziennie po p × L, o ile
                                p × L × skuteczność > koszt przeglądu (Nadużycia v4, docs/c2_decyzja.md)
         parametry.py           K, L i koszt przeglądu liczone z danych wzorami właścicieli z zalozenia.yaml (`wzory`)
+        strumien/              cechy aktywnego modelu online (docs/c2_strumien.md): producent odtwarza zdarzenia do
+                               Redpandy (temat `ryzyko.strumien`), konsument po każdym zdarzeniu liczy w Redis liczniki
+                               prędkości i historię konta (stan.py), graf_w_tle.py co 15 minut czasu zdarzeń zapisuje
+                               migawkę cech grafu, rozruch.py wpisuje historię sprzed początku strumienia, zgodnosc.py
+                               porównuje cechy online z `cechy_zdarzen` i `cechy_grafu`; całość: odtworzenie.py
       jakosc_bc/               wady płytek, partie, MES, reklamacje           → model ai/wady_model
       doki_bc/                 operacje PZ/WZ, spory z przewoźnikami          → model ai/detektor_dok
         zalozenia.yaml         (w każdym _bc) wartości od właściciela kontekstu, na start pusty
@@ -79,7 +84,9 @@ api/
     data_platform/             budowa glazurex.duckdb z data/ (budowa_bazy.py), wspólne zapytania i kontrole danych
     adapters/                  połączenia ze światem: baza DuckDB (db/polaczenie.py), MLflow (mlflow/sledzenie.py),
                                LLM (llm/openai_json.py: OpenAI przez endpoint UE, klucz z .env), Mailo
-                               (mailo/lista_segmentow.py: CSV importu list), pliki, API modeli, systemy firmy
+                               (mailo/lista_segmentow.py: CSV importu list), strumień (strumien/kafka.py: Redpanda przez
+                               API Kafki, GLAZUREX_KAFKA; strumien/redis_cechy.py: Redis z cechami, GLAZUREX_REDIS),
+                               pliki, API modeli, systemy firmy
     main.py                    API FastAPI (`pypyr start_api`, port 8101): endpointy, np. GET /segment/{id_czlonka},
                                i funkcje Inngest pod /api/inngest
     inngest_app.py             funkcje Inngest (zadania w tle); serwuje je main.py, serwer Inngest woła
@@ -91,8 +98,11 @@ edge/                          kod przy urządzeniach, poza API
 ui/                            panel Next.js dla marketingu (pnpm, `ui/package.json`, port 3100); dane tylko z API
   app/segmenty/                ekran kart segmentów; app/lista/[kod]/ pobiera listę do Mailo przez API
   components/  lib/  tests/    komponenty, typy odpowiedzi API i formatowanie po polsku, testy vitest
-dev/                           pipeline'y pypyr (install, format, lint, test, precommit, start_mlflow, start_api)
+dev/                           pipeline'y pypyr (install, format, lint, test, precommit, start_mlflow, start_api,
+                               start_strumien, stop_strumien)
   mlflow/                      baza przebiegów i artefakty MLflow (`pypyr start_mlflow`); lokalnie, poza gitem
+  strumien/compose.yaml        Redpanda (localhost:19092) i Redis (localhost:16379) w Docker Compose
+                               (`pypyr start_strumien`); bez trwałych wolumenów
 docs/                          raporty (zasada 5)
   img/                         wykresy do raportów (np. mapa segmentów w HTML z Plotly)
 evals/porownanie.md            porównanie wszystkich wersji wszystkich modeli (zasada 4)
@@ -263,5 +273,10 @@ z uzasadnieniem.
 - Panel (`ui/`, Node ≥ 20.19, pnpm): `pnpm --dir ui install`, potem `pnpm --dir ui dev` (http://localhost:3100,
   karty segmentów pod /segmenty) albo `build` i `start`; testy `pnpm --dir ui test`, typy `pnpm --dir ui typecheck`.
   Panel bierze dane z API (`GLAZUREX_API_URL`, domyślnie http://127.0.0.1:8101), więc najpierw `pypyr start_api`.
+- Strumień zdarzeń ryzyka: `poetry run pypyr start_strumien` stawia Redpandę (API Kafki, localhost:19092) i Redis
+  (localhost:16379); porty hosta nie są domyślne, bo 6379 zajmują usługi innych projektów. Odtworzenie Q1 2026 i
+  porównanie cech: `PYTHONPATH=api poetry run python -m api.contexts_boundaries.ryzyko_bc.strumien.odtworzenie
+  --tempo 20000` (rozruch stanu z glazurex.duckdb ok. 2 min; usuwa wcześniejsze klucze `ryzyko:*` w Redis). Testy
+  strumienia używają fakeredis, bez Dockera.
 - Klucze API trzymasz tylko w `.env`, który jest w `.gitignore`.
 - Dane leżą w Git LFS. Jeśli Parquet to 3 linie tekstu zamiast danych, brakuje `git lfs pull`.

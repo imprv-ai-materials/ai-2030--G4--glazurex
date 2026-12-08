@@ -1,0 +1,11 @@
+# Zatrzymuje Redpandę i Redis z dev/strumien/compose.yaml. Stan znika (usługi nie mają trwałych wolumenów).
+# Uruchomienie z katalogu głównego repozytorium:
+#   poetry run pypyr stop_strumien
+context_parser: pypyr.parser.keyvaluepairs
+steps:
+  - pypyr.steps.debug
+
+  - name: pypyr.steps.cmd
+    description: Redpanda i Redis (docker compose down)
+    in:
+      cmd: docker compose -f dev/strumien/compose.yaml down

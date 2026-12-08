@@ -1,0 +1,776 @@
+{
+ "okres": {
+  "od": "2026-01-01 00:00:00",
+  "do_wylacznie": "2026-04-01 00:00:00"
+ },
+ "losowe": [
+  {
+   "id_zdarzenia": "E00875038",
+   "typ": "punkty",
+   "rodzaj": "wymiana",
+   "czas_lokalny": "2026-01-02 21:44:25",
+   "czas_zgodny": "True",
+   "cechy": 18,
+   "rozne": [],
+   "niepuste": 14,
+   "przyklad": {
+    "wczesniejsze_zdarzenia_konta": {
+     "online": 4,
+     "tabela": 4
+    },
+    "wiek_konta_dni": {
+     "online": 3741,
+     "tabela": 3741
+    },
+    "kwota_do_mediany_konta": {
+     "online": 0.819047619047619,
+     "tabela": 0.819047619047619
+    }
+   },
+   "rozne_cechy_grafu": [
+    "wezly_komponentu"
+   ]
+  },
+  {
+   "id_zdarzenia": "E00878147",
+   "typ": "zamowienie",
+   "rodzaj": "zamowienie",
+   "czas_lokalny": "2026-01-05 20:20:46",
+   "czas_zgodny": "True",
+   "cechy": 18,
+   "rozne": [],
+   "niepuste": 16,
+   "przyklad": {
+    "wczesniejsze_zdarzenia_konta": {
+     "online": 1,
+     "tabela": 1
+    },
+    "wiek_konta_dni": {
+     "online": 595,
+     "tabela": 595
+    },
+    "kwota_do_mediany_konta": {
+     "online": 0.2439777782900348,
+     "tabela": 0.2439777782900348
+    }
+   },
+   "rozne_cechy_grafu": [
+    "wezly_komponentu"
+   ]
+  },
+  {
+   "id_zdarzenia": "E00882505",
+   "typ": "punkty",
+   "rodzaj": "opinia",
+   "czas_lokalny": "2026-01-09 20:44:39",
+   "czas_zgodny": "True",
+   "cechy": 18,
+   "rozne": [],
+   "niepuste": 13,
+   "przyklad": {
+    "wczesniejsze_zdarzenia_konta": {
+     "online": 1,
+     "tabela": 1
+    },
+    "wiek_konta_dni": {
+     "online": 3168,
+     "tabela": 3168
+    },
+    "kwota_do_mediany_konta": {
+     "online": null,
+     "tabela": null
+    }
+   },
+   "rozne_cechy_grafu": [
+    "wezly_komponentu"
+   ]
+  },
+  {
+   "id_zdarzenia": "E00895225",
+   "typ": "punkty",
+   "rodzaj": "wymiana",
+   "czas_lokalny": "2026-01-21 18:16:57",
+   "czas_zgodny": "True",
+   "cechy": 18,
+   "rozne": [],
+   "niepuste": 14,
+   "przyklad": {
+    "wczesniejsze_zdarzenia_konta": {
+     "online": 2,
+     "tabela": 2
+    },
+    "wiek_konta_dni": {
+     "online": 1507,
+     "tabela": 1507
+    },
+    "kwota_do_mediany_konta": {
+     "online": 0.13348946135831383,
+     "tabela": 0.13348946135831383
+    }
+   },
+   "rozne_cechy_grafu": [
+    "wezly_komponentu"
+   ]
+  },
+  {
+   "id_zdarzenia": "E00907244",
+   "typ": "zamowienie",
+   "rodzaj": "zamowienie",
+   "czas_lokalny": "2026-02-01 16:27:53",
+   "czas_zgodny": "True",
+   "cechy": 18,
+   "rozne": [],
+   "niepuste": 18,
+   "przyklad": {
+    "wczesniejsze_zdarzenia_konta": {
+     "online": 4,
+     "tabela": 4
+    },
+    "wiek_konta_dni": {
+     "online": 1467,
+     "tabela": 1467
+    },
+    "kwota_do_mediany_konta": {
+     "online": 2.1958458510307675,
+     "tabela": 2.1958458510307675
+    }
+   },
+   "rozne_cechy_grafu": [
+    "wezly_komponentu"
+   ]
+  },
+  {
+   "id_zdarzenia": "E00912082",
+   "typ": "zamowienie",
+   "rodzaj": "zamowienie",
+   "czas_lokalny": "2026-02-05 02:42:46",
+   "czas_zgodny": "True",
+   "cechy": 18,
+   "rozne": [],
+   "niepuste": 18,
+   "przyklad": {
+    "wczesniejsze_zdarzenia_konta": {
+     "online": 1,
+     "tabela": 1
+    },
+    "wiek_konta_dni": {
+     "online": 698,
+     "tabela": 698
+    },
+    "kwota_do_mediany_konta": {
+     "online": 12.314876106986313,
+     "tabela": 12.314876106986313
+    }
+   },
+   "rozne_cechy_grafu": [
+    "wezly_komponentu"
+   ]
+  },
+  {
+   "id_zdarzenia": "E00936985",
+   "typ": "punkty",
+   "rodzaj": "opinia",
+   "czas_lokalny": "2026-02-22 12:49:30",
+   "czas_zgodny": "True",
+   "cechy": 18,
+   "rozne": [],
+   "niepuste": 14,
+   "przyklad": {
+    "wczesniejsze_zdarzenia_konta": {
+     "online": 3,
+     "tabela": 3
+    },
+    "wiek_konta_dni": {
+     "online": 5631,
+     "tabela": 5631
+    },
+    "kwota_do_mediany_konta": {
+     "online": 1.0,
+     "tabela": 1.0
+    }
+   },
+   "rozne_cechy_grafu": [
+    "wezly_komponentu"
+   ]
+  },
+  {
+   "id_zdarzenia": "E00937935",
+   "typ": "zamowienie",
+   "rodzaj": "zamowienie",
+   "czas_lokalny": "2026-02-22 22:21:24",
+   "czas_zgodny": "True",
+   "cechy": 18,
+   "rozne": [],
+   "niepuste": 13,
+   "przyklad": {
+    "wczesniejsze_zdarzenia_konta": {
+     "online": 0,
+     "tabela": 0
+    },
+    "wiek_konta_dni": {
+     "online": 212,
+     "tabela": 212
+    },
+    "kwota_do_mediany_konta": {
+     "online": null,
+     "tabela": null
+    }
+   },
+   "rozne_cechy_grafu": [
+    "wezly_komponentu"
+   ]
+  },
+  {
+   "id_zdarzenia": "E00942074",
+   "typ": "zamowienie",
+   "rodzaj": "zamowienie",
+   "czas_lokalny": "2026-02-25 20:50:04",
+   "czas_zgodny": "True",
+   "cechy": 18,
+   "rozne": [],
+   "niepuste": 13,
+   "przyklad": {
+    "wczesniejsze_zdarzenia_konta": {
+     "online": 0,
+     "tabela": 0
+    },
+    "wiek_konta_dni": {
+     "online": 4,
+     "tabela": 4
+    },
+    "kwota_do_mediany_konta": {
+     "online": null,
+     "tabela": null
+    }
+   },
+   "rozne_cechy_grafu": [
+    "wezly_komponentu"
+   ]
+  },
+  {
+   "id_zdarzenia": "E00944147",
+   "typ": "punkty",
+   "rodzaj": "opinia",
+   "czas_lokalny": "2026-02-27 11:36:41",
+   "czas_zgodny": "True",
+   "cechy": 18,
+   "rozne": [],
+   "niepuste": 13,
+   "przyklad": {
+    "wczesniejsze_zdarzenia_konta": {
+     "online": 1,
+     "tabela": 1
+    },
+    "wiek_konta_dni": {
+     "online": 705,
+     "tabela": 705
+    },
+    "kwota_do_mediany_konta": {
+     "online": null,
+     "tabela": null
+    }
+   },
+   "rozne_cechy_grafu": [
+    "wezly_komponentu"
+   ]
+  },
+  {
+   "id_zdarzenia": "E00950085",
+   "typ": "zamowienie",
+   "rodzaj": "zamowienie",
+   "czas_lokalny": "2026-03-02 23:15:59",
+   "czas_zgodny": "True",
+   "cechy": 18,
+   "rozne": [],
+   "niepuste": 13,
+   "przyklad": {
+    "wczesniejsze_zdarzenia_konta": {
+     "online": 0,
+     "tabela": 0
+    },
+    "wiek_konta_dni": {
+     "online": 639,
+     "tabela": 639
+    },
+    "kwota_do_mediany_konta": {
+     "online": null,
+     "tabela": null
+    }
+   },
+   "rozne_cechy_grafu": [
+    "wezly_komponentu"
+   ]
+  },
+  {
+   "id_zdarzenia": "E00953347",
+   "typ": "zamowienie",
+   "rodzaj": "zamowienie",
+   "czas_lokalny": "2026-03-04 22:03:11",
+   "czas_zgodny": "True",
+   "cechy": 18,
+   "rozne": [],
+   "niepuste": 16,
+   "przyklad": {
+    "wczesniejsze_zdarzenia_konta": {
+     "online": 3,
+     "tabela": 3
+    },
+    "wiek_konta_dni": {
+     "online": 1561,
+     "tabela": 1561
+    },
+    "kwota_do_mediany_konta": {
+     "online": 1.176363287250384,
+     "tabela": 1.176363287250384
+    }
+   },
+   "rozne_cechy_grafu": [
+    "wezly_komponentu"
+   ]
+  },
+  {
+   "id_zdarzenia": "E00953934",
+   "typ": "zamowienie",
+   "rodzaj": "zamowienie",
+   "czas_lokalny": "2026-03-05 12:01:25",
+   "czas_zgodny": "True",
+   "cechy": 18,
+   "rozne": [],
+   "niepuste": 16,
+   "przyklad": {
+    "wczesniejsze_zdarzenia_konta": {
+     "online": 4,
+     "tabela": 4
+    },
+    "wiek_konta_dni": {
+     "online": 1840,
+     "tabela": 1840
+    },
+    "kwota_do_mediany_konta": {
+     "online": 4.07427335256268,
+     "tabela": 4.07427335256268
+    }
+   },
+   "rozne_cechy_grafu": [
+    "wezly_komponentu"
+   ]
+  },
+  {
+   "id_zdarzenia": "E00955524",
+   "typ": "zamowienie",
+   "rodzaj": "zamowienie",
+   "czas_lokalny": "2026-03-06 10:34:49",
+   "czas_zgodny": "True",
+   "cechy": 18,
+   "rozne": [],
+   "niepuste": 18,
+   "przyklad": {
+    "wczesniejsze_zdarzenia_konta": {
+     "online": 4,
+     "tabela": 4
+    },
+    "wiek_konta_dni": {
+     "online": 475,
+     "tabela": 475
+    },
+    "kwota_do_mediany_konta": {
+     "online": 4.788279356686495,
+     "tabela": 4.788279356686495
+    }
+   },
+   "rozne_cechy_grafu": [
+    "wezly_komponentu"
+   ]
+  },
+  {
+   "id_zdarzenia": "E00965712",
+   "typ": "zamowienie",
+   "rodzaj": "zamowienie",
+   "czas_lokalny": "2026-03-12 09:56:10",
+   "czas_zgodny": "True",
+   "cechy": 18,
+   "rozne": [],
+   "niepuste": 13,
+   "przyklad": {
+    "wczesniejsze_zdarzenia_konta": {
+     "online": 0,
+     "tabela": 0
+    },
+    "wiek_konta_dni": {
+     "online": 722,
+     "tabela": 722
+    },
+    "kwota_do_mediany_konta": {
+     "online": null,
+     "tabela": null
+    }
+   },
+   "rozne_cechy_grafu": [
+    "wezly_komponentu"
+   ]
+  },
+  {
+   "id_zdarzenia": "E00976361",
+   "typ": "zamowienie",
+   "rodzaj": "zamowienie",
+   "czas_lokalny": "2026-03-18 11:57:00",
+   "czas_zgodny": "True",
+   "cechy": 18,
+   "rozne": [],
+   "niepuste": 16,
+   "przyklad": {
+    "wczesniejsze_zdarzenia_konta": {
+     "online": 1,
+     "tabela": 1
+    },
+    "wiek_konta_dni": {
+     "online": 422,
+     "tabela": 422
+    },
+    "kwota_do_mediany_konta": {
+     "online": 4.302062541583499,
+     "tabela": 4.302062541583499
+    }
+   },
+   "rozne_cechy_grafu": [
+    "wezly_komponentu"
+   ]
+  },
+  {
+   "id_zdarzenia": "E00981104",
+   "typ": "zamowienie",
+   "rodzaj": "zamowienie",
+   "czas_lokalny": "2026-03-20 22:10:29",
+   "czas_zgodny": "True",
+   "cechy": 18,
+   "rozne": [],
+   "niepuste": 15,
+   "przyklad": {
+    "wczesniejsze_zdarzenia_konta": {
+     "online": 0,
+     "tabela": 0
+    },
+    "wiek_konta_dni": {
+     "online": 405,
+     "tabela": 405
+    },
+    "kwota_do_mediany_konta": {
+     "online": null,
+     "tabela": null
+    }
+   },
+   "rozne_cechy_grafu": [
+    "wezly_komponentu"
+   ]
+  },
+  {
+   "id_zdarzenia": "E00989014",
+   "typ": "zamowienie",
+   "rodzaj": "zamowienie",
+   "czas_lokalny": "2026-03-25 17:25:19",
+   "czas_zgodny": "True",
+   "cechy": 18,
+   "rozne": [],
+   "niepuste": 13,
+   "przyklad": {
+    "wczesniejsze_zdarzenia_konta": {
+     "online": 0,
+     "tabela": 0
+    },
+    "wiek_konta_dni": {
+     "online": 203,
+     "tabela": 203
+    },
+    "kwota_do_mediany_konta": {
+     "online": null,
+     "tabela": null
+    }
+   },
+   "rozne_cechy_grafu": [
+    "wezly_komponentu"
+   ]
+  },
+  {
+   "id_zdarzenia": "E00991860",
+   "typ": "zamowienie",
+   "rodzaj": "zamowienie",
+   "czas_lokalny": "2026-03-27 12:18:37",
+   "czas_zgodny": "True",
+   "cechy": 18,
+   "rozne": [],
+   "niepuste": 13,
+   "przyklad": {
+    "wczesniejsze_zdarzenia_konta": {
+     "online": 0,
+     "tabela": 0
+    },
+    "wiek_konta_dni": {
+     "online": 338,
+     "tabela": 338
+    },
+    "kwota_do_mediany_konta": {
+     "online": null,
+     "tabela": null
+    }
+   },
+   "rozne_cechy_grafu": [
+    "wezly_komponentu",
+    "konta_komponentu",
+    "wiek_najmlodszego_konta_dni",
+    "sasiedzi_30d"
+   ]
+  },
+  {
+   "id_zdarzenia": "E00996392",
+   "typ": "zamowienie",
+   "rodzaj": "zamowienie",
+   "czas_lokalny": "2026-03-29 20:42:57",
+   "czas_zgodny": "True",
+   "cechy": 18,
+   "rozne": [],
+   "niepuste": 16,
+   "przyklad": {
+    "wczesniejsze_zdarzenia_konta": {
+     "online": 1,
+     "tabela": 1
+    },
+    "wiek_konta_dni": {
+     "online": 273,
+     "tabela": 273
+    },
+    "kwota_do_mediany_konta": {
+     "online": 2.021081941129674,
+     "tabela": 2.021081941129674
+    }
+   },
+   "rozne_cechy_grafu": [
+    "wezly_komponentu"
+   ]
+  }
+ ],
+ "pokrycie": {
+  "typ_zdarzenia": {
+   "niepuste": 127181,
+   "niezerowe": 127181,
+   "rozne": 0
+  },
+  "rodzaj_zdarzenia": {
+   "niepuste": 127181,
+   "niezerowe": 127181,
+   "rozne": 0
+  },
+  "kwota_pln": {
+   "niepuste": 127181,
+   "niezerowe": 127181,
+   "rozne": 0
+  },
+  "metoda_platnosci": {
+   "niepuste": 71897,
+   "niezerowe": 71897,
+   "rozne": 0
+  },
+  "godzina_lokalna": {
+   "niepuste": 127181,
+   "niezerowe": 126010,
+   "rozne": 0
+  },
+  "zamowienia_urzadzenia_1h": {
+   "niepuste": 108501,
+   "niezerowe": 33,
+   "rozne": 0
+  },
+  "zamowienia_urzadzenia_24h": {
+   "niepuste": 108501,
+   "niezerowe": 495,
+   "rozne": 0
+  },
+  "konta_urzadzenia_7d": {
+   "niepuste": 108501,
+   "niezerowe": 82295,
+   "rozne": 0
+  },
+  "karty_konta_24h": {
+   "niepuste": 80322,
+   "niezerowe": 20142,
+   "rozne": 0
+  },
+  "odmowy_urzadzenia_60min": {
+   "niepuste": 108501,
+   "niezerowe": 2183,
+   "rozne": 0
+  },
+  "wiek_konta_dni": {
+   "niepuste": 127181,
+   "niezerowe": 126030,
+   "rozne": 0
+  },
+  "wczesniejsze_zdarzenia_konta": {
+   "niepuste": 127181,
+   "niezerowe": 88489,
+   "rozne": 0
+  },
+  "kwota_do_mediany_konta": {
+   "niepuste": 71511,
+   "niezerowe": 71511,
+   "rozne": 0
+  },
+  "nowe_urzadzenie_konta": {
+   "niepuste": 77549,
+   "niezerowe": 5379,
+   "rozne": 0
+  },
+  "zmiana_adresu_na_paczkomat": {
+   "niepuste": 46825,
+   "niezerowe": 1217,
+   "rozne": 0
+  },
+  "zwroty_konta_90d": {
+   "niepuste": 80322,
+   "niezerowe": 2833,
+   "rozne": 0
+  },
+  "polecenia_czlonka_bez_weryfikacji": {
+   "niepuste": 91290,
+   "niezerowe": 931,
+   "rozne": 0
+  },
+  "wymiany_punktow_czlonka_24h": {
+   "niepuste": 91290,
+   "niezerowe": 113,
+   "rozne": 0
+  }
+ },
+ "graf": {
+  "zgodnosc": {
+   "konta_urzadzenia_30d": 1.0,
+   "konta_karty_30d": 1.0,
+   "wezly_komponentu": 0.2602,
+   "konta_komponentu": 0.9564,
+   "polecenia_w_komponencie": 0.9999,
+   "wiek_najmlodszego_konta_dni": 0.9723,
+   "sasiedzi_30d": 0.9564,
+   "sasiedzi_z_etykieta": 0.9992
+  },
+  "srednia_roznica": {
+   "konta_urzadzenia_30d": 0.0,
+   "konta_karty_30d": 0.0,
+   "wezly_komponentu": 3.2617,
+   "konta_komponentu": 0.2861,
+   "polecenia_w_komponencie": 0.0001,
+   "wiek_najmlodszego_konta_dni": 18.5812,
+   "sasiedzi_30d": 0.2808,
+   "sasiedzi_z_etykieta": 0.001
+  },
+  "zdarzenia_z_roznica": 94084,
+  "wezly_rozne": 94083,
+  "wezly_rozne_konto_spoza_migawki": 78694,
+  "wezly_rozne_online_mniej": 94078
+ },
+ "model": {
+  "wersja": "v3_lgbm_graf",
+  "online": {
+   "dni": 90,
+   "zdarzenia": 127181,
+   "naduzycia": 225,
+   "wartosc_naduzyc_pln": 323588.49,
+   "wybrane": 9000,
+   "wybrane_na_dzien": 100.0,
+   "blokady": 0,
+   "zlapane": 157.0,
+   "zlapana_wartosc_pln": 302124.81,
+   "recall": 0.6978,
+   "precyzja": 0.01744,
+   "recall_wartosc": 0.9337,
+   "uczciwe_blokady": 0
+  },
+  "tabele": {
+   "dni": 90,
+   "zdarzenia": 127181,
+   "naduzycia": 225,
+   "wartosc_naduzyc_pln": 323588.49,
+   "wybrane": 9000,
+   "wybrane_na_dzien": 100.0,
+   "blokady": 0,
+   "zlapane": 161.0,
+   "zlapana_wartosc_pln": 306357.1,
+   "recall": 0.7156,
+   "precyzja": 0.01789,
+   "recall_wartosc": 0.9467,
+   "uczciwe_blokady": 0
+  },
+  "roznica_zlapanych": -4.0,
+  "roznica_wartosci_pln": -4232.29
+ },
+ "konsument": {
+  "wiadomosci": 550865,
+  "zdarzenia": 127181,
+  "grupy": 197836,
+  "rozny_czas_utc": 0,
+  "czekanie_na_graf_s": 58.97986813518219
+ },
+ "graf_w_tle": {
+  "wiadomosci": 550865,
+  "migawki": 8300,
+  "zapisy_kont": 232517,
+  "liczenie_s": 16.81527910521254,
+  "czekanie_na_konsumenta_s": 427.9038995858282,
+  "wezly": 160510,
+  "krawedzie": 118238
+ },
+ "przepustowosc": {
+  "zdarzenia": 127181,
+  "sekundy": 485.0,
+  "zdarzenia_na_sekunde": 262.2,
+  "razy_szybciej_niz_w_danych": 16032
+ },
+ "sprawdziany": {
+  "S1": {
+   "zdarzenia": 20,
+   "rozne_wartosci": 0,
+   "rozne_czasy": 0,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "S2": {
+   "zdarzenia": 127181,
+   "rozne_wartosci": 0,
+   "zdarzenia_z_roznica": 0,
+   "rozne_czasy": 0,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "S4": {
+   "zgodnosc": {
+    "konta_urzadzenia_30d": 1.0,
+    "konta_karty_30d": 1.0,
+    "wezly_komponentu": 0.2602,
+    "konta_komponentu": 0.9564,
+    "polecenia_w_komponencie": 0.9999,
+    "wiek_najmlodszego_konta_dni": 0.9723,
+    "sasiedzi_30d": 0.9564,
+    "sasiedzi_z_etykieta": 0.9992
+   },
+   "prog": 0.9,
+   "obalil": true,
+   "werdykt": "obalił"
+  },
+  "S5": {
+   "roznica_zlapanych": -4.0,
+   "prog": 5,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "S6": {
+   "rozny_czas_utc": 0,
+   "rozne_czasy_z_tabela": 0,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  },
+  "S7": {
+   "zdarzenia_q1": 127181,
+   "bez_cech": 0,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  }
+ }
+}

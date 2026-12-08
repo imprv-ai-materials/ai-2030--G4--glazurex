@@ -1,0 +1,62 @@
+{
+ "tempo": 20000.0,
+ "okres": {
+  "od": "2026-01-01 00:00:00",
+  "do_wylacznie": "2026-04-01 00:00:00"
+ },
+ "cechy_modelu": [
+  "kwota_pln",
+  "godzina_lokalna",
+  "zamowienia_urzadzenia_1h",
+  "zamowienia_urzadzenia_24h",
+  "konta_urzadzenia_7d",
+  "karty_konta_24h",
+  "odmowy_urzadzenia_60min",
+  "wiek_konta_dni",
+  "wczesniejsze_zdarzenia_konta",
+  "kwota_do_mediany_konta",
+  "nowe_urzadzenie_konta",
+  "zmiana_adresu_na_paczkomat",
+  "zwroty_konta_90d",
+  "polecenia_czlonka_bez_weryfikacji",
+  "wymiany_punktow_czlonka_24h",
+  "konta_urzadzenia_30d",
+  "konta_karty_30d",
+  "wezly_komponentu",
+  "konta_komponentu",
+  "polecenia_w_komponencie",
+  "wiek_najmlodszego_konta_dni",
+  "sasiedzi_30d",
+  "sasiedzi_z_etykieta",
+  "typ_zdarzenia",
+  "rodzaj_zdarzenia",
+  "metoda_platnosci"
+ ],
+ "rozruch": {
+  "poczatek": "2026-01-01 00:00:00",
+  "historia": 1119942,
+  "platnosci": 554,
+  "weryfikacje": 21670,
+  "sekundy": 158.7
+ },
+ "producent": {
+  "wiadomosci": {
+   "etykieta": 200,
+   "uzycie": 345913,
+   "platnosc": 70485,
+   "zdarzenie": 127181,
+   "weryfikacja": 7086
+  },
+  "tempo": 20000.0,
+  "sekundy": 388.8
+ },
+ "kroki": {
+  "rozruch_cech_s": 162.5,
+  "budowa_wiadomosci_s": 20.2,
+  "czekanie_na_rozruch_grafu_s": 0.0,
+  "producent_s": 388.8,
+  "do_konca_konsumenta_s": 487.4,
+  "porownanie_s": 78.1,
+  "razem_s": 748.2
+ }
+}
