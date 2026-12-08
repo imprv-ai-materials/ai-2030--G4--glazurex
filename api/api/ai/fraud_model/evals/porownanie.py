@@ -48,6 +48,7 @@ from api.adapters.db.polaczenie import polacz
 from api.ai.fraud_model.evals.c2_reguly import DO, EKSPORT, LOKALNY, OD
 from api.ai.fraud_model.versions.v0_reguly import model as v0_reguly
 from api.ai.fraud_model.versions.v2_ae import model as v2_ae
+from api.ai.fraud_model.versions.v2_hybryda import model as v2_hybryda
 from api.ai.fraud_model.versions.v2_if import model as v2_if
 
 KATALOG = Path(__file__).resolve().parent
@@ -57,7 +58,7 @@ TOP_N = 100
 ZIARNO, LOSOWANIA = 0, 1_000
 OKRES = "Q1 2026 (2026-01-01 – 2026-03-31, czas lokalny)"
 
-WERSJE = {"v0_reguly": v0_reguly, "v2_if": v2_if, "v2_ae": v2_ae}
+WERSJE = {"v0_reguly": v0_reguly, "v2_if": v2_if, "v2_ae": v2_ae, "v2_hybryda": v2_hybryda}
 
 ZAPYTANIE_ZBIORU = f"""
 SELECT r.id_zdarzenia,

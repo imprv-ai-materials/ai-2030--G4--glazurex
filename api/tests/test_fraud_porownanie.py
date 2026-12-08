@@ -115,3 +115,17 @@ def test_zapis_v2_bierze_liczby_z_wynikow_porownania_i_sprawdzianow_a(wersja):
     assert {k.removeprefix("sprawdzian/"): v for k, v in zapis.tagi.items() if k.startswith("sprawdzian/A")} == werdykty
     assert zapis.raport == "docs/c2_anomalie.md"
     assert [p.name for p in zapis.model] == ["artefakty.json", "model.joblib"]
+
+
+def test_zapis_v2_hybryda_bierze_liczby_z_wynikow_i_model_v2_if():
+    zapis = zapis_mlflow.WERSJE["v2_hybryda"]()
+    porownanie = json.loads(zapis_mlflow.WYNIKI_POROWNANIA.read_text(encoding="utf-8"))["wersje"]["v2_hybryda"]
+    hybryda = json.loads((zapis_mlflow.KATALOG / "wyniki_c2_hybryda.json").read_text(encoding="utf-8"))
+
+    assert zapis.metryki["top100/zlapane"] == porownanie["miary"]["zlapane"]
+    assert zapis.metryki["top100/uczciwe_blokady"] == porownanie["miary"]["uczciwe_blokady"]
+    assert zapis.metryki["hybryda/blokady_z_etykieta"] == hybryda["hybryda"]["blokady"]["z_etykieta"]
+    werdykty = {s["id"]: s["werdykt"] for s in hybryda["sprawdziany"] if s["id"].startswith("H")}
+    assert {k.removeprefix("sprawdzian/"): v for k, v in zapis.tagi.items() if k.startswith("sprawdzian/H")} == werdykty
+    assert zapis.parametry["reguly_blokujace"] == "R05,R14"
+    assert [p.parent.name for p in zapis.model][0] == "v2_if"

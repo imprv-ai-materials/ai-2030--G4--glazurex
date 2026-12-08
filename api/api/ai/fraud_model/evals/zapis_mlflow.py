@@ -1,8 +1,9 @@
 """Zapis ocenionych wersji Nadużyć w MLflow: eksperyment `fraud`, przebieg o nazwie katalogu z `versions/`.
 
 Uruchomienie z katalogu głównego repozytorium. Serwer musi działać (`poetry run pypyr start_mlflow`), a pliki
-wyników muszą być aktualne (`evals/porownanie.py`, `evals/c2_reguly.py`, `evals/c2_blokady.py`, `evals/c2_anomalie.py`),
-a wersje z uczonym modelem (v2) muszą mieć zapisane artefakty, których kopia trafia do MLflow pod `model/`:
+wyników muszą być aktualne (`evals/porownanie.py`, `evals/c2_reguly.py`, `evals/c2_blokady.py`, `evals/c2_anomalie.py`,
+`evals/c2_hybryda.py`), a wersje z uczonym modelem (v2) muszą mieć zapisane artefakty, których kopia trafia do MLflow
+pod `model/`:
 
     PYTHONPATH=api poetry run python -m api.ai.fraud_model.evals.zapis_mlflow                      # wszystkie wersje
     PYTHONPATH=api poetry run python -m api.ai.fraud_model.evals.zapis_mlflow --wersja v0_reguly
@@ -193,7 +194,46 @@ def zapis_v2_ae() -> Zapis:
     return _zapis_v2("v2_ae")
 
 
-WERSJE = {"v0_reguly": zapis_v0_reguly, "v2_if": zapis_v2_if, "v2_ae": zapis_v2_ae}
+def zapis_v2_hybryda() -> Zapis:
+    """Nadużycia v2, hybryda: blokady R05 i R14, kolejka z `v2_if`; model to artefakty `v2_if` (nic nowego nie uczy)."""
+    parametry, metryki, tagi = _top100("v2_hybryda")
+    hyb = _czytaj(KATALOG / "wyniki_c2_hybryda.json")
+    katalog_if = KATALOG_MODELU / "versions" / "v2_if"
+    artefakty = _czytaj(katalog_if / "artefakty.json")
+    h = hyb["hybryda"]
+    parametry.update(
+        {
+            "reguly_blokujace": "R05,R14",
+            "kolejka": "priorytet v2_if (percentyl wyniku Isolation Forest w swoim typie)",
+            "model_kolejki": "v2_if",
+            "model_kolejki_sha256": artefakty["pliki"]["model.joblib"]["sha256"],
+        }
+    )
+    metryki.update(
+        {
+            "hybryda/blokady_z_etykieta": h["blokady"]["z_etykieta"],
+            "hybryda/blokady_odsetek_naduzyc": h["blokady"]["odsetek_naduzyc"],
+            "hybryda/kolejka_zlapane": h["kolejka"]["zlapane"],
+            "hybryda/kolejka_odsetek_naduzyc": h["kolejka"]["odsetek_naduzyc"],
+            **{f"hybryda/uczciwe_blokady_{kod}": x["uczciwe"] for kod, x in h["blokady"]["wedlug_reguly"].items()},
+        }
+    )
+    tagi.update({f"sprawdzian/{s['id']}": s["werdykt"] for s in hyb["sprawdziany"] if s["id"].startswith("H")})
+    return Zapis(
+        nazwa_w_porownaniu="Nadużycia v2, hybryda",
+        opis="Blokady tylko z reguł R05 i R14 (jak dziś), kolejka do 100 zdarzeń dziennie z priorytetu v2_if "
+        "(Isolation Forest). Raport: docs/c2_anomalie.md (tabele 11-13); porównanie: "
+        "api/api/ai/fraud_model/evals/porownanie.md.",
+        parametry=parametry,
+        metryki=metryki,
+        tagi=tagi,
+        pliki=[WYNIKI_POROWNANIA, KATALOG / "wyniki_c2_hybryda.json"],
+        raport="docs/c2_anomalie.md",
+        model=[katalog_if / "artefakty.json", *(katalog_if / "artefakty" / plik for plik in artefakty["pliki"])],
+    )
+
+
+WERSJE = {"v0_reguly": zapis_v0_reguly, "v2_if": zapis_v2_if, "v2_ae": zapis_v2_ae, "v2_hybryda": zapis_v2_hybryda}
 
 
 def zapisz(wersja: str, adres: str | None = None, katalog_artefaktow: Path | None = None) -> tuple[str, bool]:

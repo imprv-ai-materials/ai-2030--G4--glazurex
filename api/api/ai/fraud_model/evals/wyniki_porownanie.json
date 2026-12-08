@@ -145,6 +145,47 @@
      "werdykt": "nie obalił"
     }
    }
+  },
+  "v2_hybryda": {
+   "nazwa": "Nadużycia v2, hybryda",
+   "opis": "Blokady tylko z reguł R05 i R14 (jak zapisała je bramka), kolejka do 100 zdarzeń dziennie według priorytetu Nadużyć v2, Isolation Forest (v2_if); pozostałe reguły RULES-22 nie działają; nic nie jest uczone od nowa.",
+   "miary": {
+    "dni": 90,
+    "zdarzenia": 127181,
+    "naduzycia": 225,
+    "wartosc_naduzyc_pln": 323588.49,
+    "wybrane": 9000,
+    "wybrane_na_dzien": 100.0,
+    "blokady": 102,
+    "zlapane": 66.0,
+    "zlapana_wartosc_pln": 245246.28,
+    "recall": 0.2933,
+    "precyzja": 0.00733,
+    "recall_wartosc": 0.7579,
+    "uczciwe_blokady": 95
+   },
+   "sprawdziany": {
+    "T1": {
+     "oczekiwane": 66.0,
+     "srednia_losowan": 66.0,
+     "blad_standardowy": 0.0,
+     "p2_5": 66.0,
+     "p97_5": 66.0,
+     "obalil": false,
+     "werdykt": "nie obalił"
+    },
+    "T2": {
+     "zlapane": 66.0,
+     "losowo": {
+      "oczekiwane": 15.97,
+      "srednia": 15.96,
+      "p97_5": 24.0,
+      "max": 31
+     },
+     "obalil": false,
+     "werdykt": "nie obalił"
+    }
+   }
   }
  }
 }

@@ -1,5 +1,6 @@
 """Nadużycia v2: macierz cech typu, normalizacja percentylowa, Isolation Forest i autoenkoder (dane syntetyczne)."""
 
+import duckdb
 import numpy as np
 import pandas as pd
 import pytest
@@ -9,6 +10,7 @@ from api.ai.fraud_model.base import KOLUMNY_WYNIKU, TYPY_ZDARZEN, ModelNaduzyc
 from api.ai.fraud_model.cechy.zapis import KOLUMNY
 from api.ai.fraud_model.evals import porownanie
 from api.ai.fraud_model.versions.v2_ae import model as v2_ae
+from api.ai.fraud_model.versions.v2_hybryda import model as v2_hybryda
 from api.ai.fraud_model.versions.v2_if import model as v2_if
 
 
@@ -151,6 +153,25 @@ def test_autoenkoder_wymaga_waskiego_gardla_wezszego_niz_wejscie():
 
 
 def test_wersje_v2_sa_w_porownaniu_z_nazwami():
-    assert {"v0_reguly", "v2_if", "v2_ae"} <= set(porownanie.WERSJE)
+    assert {"v0_reguly", "v2_if", "v2_ae", "v2_hybryda"} <= set(porownanie.WERSJE)
     nazwy = [m.NAZWA for m in porownanie.WERSJE.values()]
     assert len(nazwy) == len(set(nazwy))
+
+
+def test_hybryda_blokuje_tylko_przy_r05_albo_r14():
+    con = duckdb.connect()
+    con.execute("""
+        CREATE TABLE ryzyko_zdarzenia AS SELECT * FROM (VALUES
+            ('E1', TIMESTAMP '2026-01-10 10:00:00', 'R05'),
+            ('E2', TIMESTAMP '2026-01-10 10:00:00', 'R01;R14'),
+            ('E3', TIMESTAMP '2026-01-10 10:00:00', 'R01;R03'),   -- dziś blokada, w hybrydzie nie
+            ('E4', TIMESTAMP '2026-01-10 10:00:00', 'R06'),
+            ('E5', TIMESTAMP '2026-01-10 10:00:00', NULL),
+            ('E6', TIMESTAMP '2025-12-31 22:59:59', 'R05')        -- 23:59:59 czasu lokalnego, poza okresem
+        ) t(id_zdarzenia, data_czas_utc, reguly_trafione)
+    """)
+
+    b = v2_hybryda.blokady(con, "2026-01-01", "2026-04-01")
+
+    assert b.to_dict() == {"E1": True, "E2": True, "E3": False, "E4": False, "E5": False}
+    assert v2_hybryda.REGULY_BLOKUJACE == ("R05", "R14")

@@ -22,6 +22,7 @@ Jak liczymy (szczegóły w opisie `porownanie.py`):
 | Nadużycia v0 (`v0_reguly`) | Q1 2026 (2026-01-01 – 2026-03-31, czas lokalny) | 41,86 z 225 | 18,6% | 0,46% | 29,8% | 550 |
 | Nadużycia v2, Isolation Forest (`v2_if`) | Q1 2026 (2026-01-01 – 2026-03-31, czas lokalny) | 65,00 z 225 | 28,9% | 0,72% | 75,7% | 0 |
 | Nadużycia v2, autoenkoder (`v2_ae`) | Q1 2026 (2026-01-01 – 2026-03-31, czas lokalny) | 82,00 z 225 | 36,4% | 0,91% | 74,5% | 0 |
+| Nadużycia v2, hybryda (`v2_hybryda`) | Q1 2026 (2026-01-01 – 2026-03-31, czas lokalny) | 66,00 z 225 | 29,3% | 0,73% | 75,8% | 95 |
 
 ## Sprawdziany
 
@@ -35,3 +36,6 @@ Jak liczymy (szczegóły w opisie `porownanie.py`):
 - **Nadużycia v2, autoenkoder (`v2_ae`)**: wybrane zdarzenia: 9 000 (100,00 dziennie), w tym blokady: 0; złapana wartość: 241 211,22 zł.
   - T1, wartość oczekiwana zgodna z losowaniami: średnia z 1 000 losowań 82,000 wobec 82,00 (błąd standardowy 0,0000; przedział 2,5.-97,5. percentyla 82-82): nie obalił.
   - T2, lepiej niż 100 losowych zdarzeń dziennie: 82,00 wobec średnio 15,96 i 97,5. percentyla 24 przy losowym wyborze: nie obalił.
+- **Nadużycia v2, hybryda (`v2_hybryda`)**: wybrane zdarzenia: 9 000 (100,00 dziennie), w tym blokady: 102; złapana wartość: 245 246,28 zł.
+  - T1, wartość oczekiwana zgodna z losowaniami: średnia z 1 000 losowań 66,000 wobec 66,00 (błąd standardowy 0,0000; przedział 2,5.-97,5. percentyla 66-66): nie obalił.
+  - T2, lepiej niż 100 losowych zdarzeń dziennie: 66,00 wobec średnio 15,96 i 97,5. percentyla 24 przy losowym wyborze: nie obalił.
