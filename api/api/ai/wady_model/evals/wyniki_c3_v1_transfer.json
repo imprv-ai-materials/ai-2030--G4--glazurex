@@ -1,0 +1,461 @@
+{
+ "wersja": "v1_transfer",
+ "zbior_oceny": "walidacja: 15% treningu (evals/podzial_walidacji.json)",
+ "miary": {
+  "zdjecia": 330,
+  "trafnosc": 0.8484848484848485,
+  "macro_f1": 0.8070920476461189,
+  "trafnosc_zrownowazona": 0.7597474560210933,
+  "klasy": [
+   {
+    "klasa": "ok",
+    "zdjecia": 180,
+    "precyzja": 0.8229665071770335,
+    "czulosc": 0.9555555555555556,
+    "f1": 0.884318766066838
+   },
+   {
+    "klasa": "pekniecie",
+    "zdjecia": 31,
+    "precyzja": 1.0,
+    "czulosc": 0.7741935483870968,
+    "f1": 0.8727272727272727
+   },
+   {
+    "klasa": "odprysk",
+    "zdjecia": 30,
+    "precyzja": 1.0,
+    "czulosc": 0.9333333333333333,
+    "f1": 0.9655172413793104
+   },
+   {
+    "klasa": "plama_szkliwa",
+    "zdjecia": 29,
+    "precyzja": 1.0,
+    "czulosc": 0.8620689655172413,
+    "f1": 0.9259259259259259
+   },
+   {
+    "klasa": "odchylka_odcienia",
+    "zdjecia": 30,
+    "precyzja": 0.7894736842105263,
+    "czulosc": 0.5,
+    "f1": 0.6122448979591837
+   },
+   {
+    "klasa": "wypaczenie",
+    "zdjecia": 30,
+    "precyzja": 0.64,
+    "czulosc": 0.5333333333333333,
+    "f1": 0.5818181818181818
+   }
+  ],
+  "macierz_pomylek": [
+   [
+    172,
+    0,
+    0,
+    0,
+    2,
+    6
+   ],
+   [
+    5,
+    24,
+    0,
+    0,
+    0,
+    2
+   ],
+   [
+    2,
+    0,
+    28,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    0,
+    0,
+    25,
+    1,
+    0
+   ],
+   [
+    14,
+    0,
+    0,
+    0,
+    15,
+    1
+   ],
+   [
+    13,
+    0,
+    0,
+    0,
+    1,
+    16
+   ]
+  ]
+ },
+ "miary_ziarno": {
+  "zdjecia": 330,
+  "trafnosc": 0.8272727272727273,
+  "macro_f1": 0.7668080829502357,
+  "trafnosc_zrownowazona": 0.7160497260330408,
+  "klasy": [
+   {
+    "klasa": "ok",
+    "zdjecia": 180,
+    "precyzja": 0.7899543378995434,
+    "czulosc": 0.9611111111111111,
+    "f1": 0.8671679197994987
+   },
+   {
+    "klasa": "pekniecie",
+    "zdjecia": 31,
+    "precyzja": 0.9615384615384616,
+    "czulosc": 0.8064516129032258,
+    "f1": 0.8771929824561403
+   },
+   {
+    "klasa": "odprysk",
+    "zdjecia": 30,
+    "precyzja": 0.9642857142857143,
+    "czulosc": 0.9,
+    "f1": 0.9310344827586207
+   },
+   {
+    "klasa": "plama_szkliwa",
+    "zdjecia": 29,
+    "precyzja": 1.0,
+    "czulosc": 0.8620689655172413,
+    "f1": 0.9259259259259259
+   },
+   {
+    "klasa": "odchylka_odcienia",
+    "zdjecia": 30,
+    "precyzja": 0.7333333333333333,
+    "czulosc": 0.36666666666666664,
+    "f1": 0.4888888888888889
+   },
+   {
+    "klasa": "wypaczenie",
+    "zdjecia": 30,
+    "precyzja": 0.7058823529411765,
+    "czulosc": 0.4,
+    "f1": 0.5106382978723404
+   }
+  ],
+  "macierz_pomylek": [
+   [
+    173,
+    0,
+    1,
+    0,
+    3,
+    3
+   ],
+   [
+    5,
+    25,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    2,
+    1,
+    27,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    0,
+    0,
+    25,
+    1,
+    0
+   ],
+   [
+    18,
+    0,
+    0,
+    0,
+    11,
+    1
+   ],
+   [
+    18,
+    0,
+    0,
+    0,
+    0,
+    12
+   ]
+  ]
+ },
+ "bazowa": {
+  "klasa": "ok",
+  "trafnosc": 0.5454545454545454,
+  "trafnosc_zrownowazona": 0.16666666666666666
+ },
+ "wada_ok": [
+  {
+   "swiatlo": "ciepłe (linie 2, 3)",
+   "zdjecia": 158,
+   "trafnosc_6_klas": 0.8987341772,
+   "trafnosc_wada_ok": 0.8987341772,
+   "zdjecia_wad": 23,
+   "wady_uznane_za_wade": 8,
+   "czulosc_wad": 0.347826087,
+   "zdjecia_ok": 135,
+   "ok_uznane_za_wade": 1,
+   "falszywe_alarmy": 0.0074074074,
+   "zdjecia_wad_krytycznych": 10,
+   "krytyczne_uznane_za_ok": 4
+  },
+  {
+   "swiatlo": "zimne (linia 1)",
+   "zdjecia": 172,
+   "trafnosc_6_klas": 0.8023255814,
+   "trafnosc_wada_ok": 0.8313953488,
+   "zdjecia_wad": 127,
+   "wady_uznane_za_wade": 105,
+   "czulosc_wad": 0.8267716535,
+   "zdjecia_ok": 45,
+   "ok_uznane_za_wade": 7,
+   "falszywe_alarmy": 0.1555555556,
+   "zdjecia_wad_krytycznych": 51,
+   "krytyczne_uznane_za_ok": 3
+  },
+  {
+   "swiatlo": "razem",
+   "zdjecia": 330,
+   "trafnosc_6_klas": 0.8484848485,
+   "trafnosc_wada_ok": 0.8636363636,
+   "zdjecia_wad": 150,
+   "wady_uznane_za_wade": 113,
+   "czulosc_wad": 0.7533333333,
+   "zdjecia_ok": 180,
+   "ok_uznane_za_wade": 8,
+   "falszywe_alarmy": 0.0444444444,
+   "zdjecia_wad_krytycznych": 61,
+   "krytyczne_uznane_za_ok": 7
+  }
+ ],
+ "wada_ok_ziarno": [
+  {
+   "swiatlo": "ciepłe (linie 2, 3)",
+   "zdjecia": 158,
+   "trafnosc_6_klas": 0.9050632911,
+   "trafnosc_wada_ok": 0.9113924051,
+   "zdjecia_wad": 23,
+   "wady_uznane_za_wade": 9,
+   "czulosc_wad": 0.3913043478,
+   "zdjecia_ok": 135,
+   "ok_uznane_za_wade": 0,
+   "falszywe_alarmy": 0.0,
+   "zdjecia_wad_krytycznych": 10,
+   "krytyczne_uznane_za_ok": 3
+  },
+  {
+   "swiatlo": "zimne (linia 1)",
+   "zdjecia": 172,
+   "trafnosc_6_klas": 0.7558139535,
+   "trafnosc_wada_ok": 0.773255814,
+   "zdjecia_wad": 127,
+   "wady_uznane_za_wade": 95,
+   "czulosc_wad": 0.7480314961,
+   "zdjecia_ok": 45,
+   "ok_uznane_za_wade": 7,
+   "falszywe_alarmy": 0.1555555556,
+   "zdjecia_wad_krytycznych": 51,
+   "krytyczne_uznane_za_ok": 4
+  },
+  {
+   "swiatlo": "razem",
+   "zdjecia": 330,
+   "trafnosc_6_klas": 0.8272727273,
+   "trafnosc_wada_ok": 0.8393939394,
+   "zdjecia_wad": 150,
+   "wady_uznane_za_wade": 104,
+   "czulosc_wad": 0.6933333333,
+   "zdjecia_ok": 180,
+   "ok_uznane_za_wade": 7,
+   "falszywe_alarmy": 0.0388888889,
+   "zdjecia_wad_krytycznych": 61,
+   "krytyczne_uznane_za_ok": 7
+  }
+ ],
+ "w3_tabela": [
+  {
+   "partia_w_czesci_uczacej": false,
+   "zdjecia": 199,
+   "zdjecia_wad": 70,
+   "zdjecia_linii_1": 85,
+   "trafne": 179,
+   "trafnosc": 0.8994974874
+  },
+  {
+   "partia_w_czesci_uczacej": true,
+   "zdjecia": 131,
+   "zdjecia_wad": 80,
+   "zdjecia_linii_1": 87,
+   "trafne": 101,
+   "trafnosc": 0.7709923664
+  }
+ ],
+ "w3_warstwy": [
+  {
+   "swiatlo": "ciepłe (linie 2, 3)",
+   "rodzaj": "ok",
+   "partia_w_czesci_uczacej": false,
+   "zdjecia": 103,
+   "trafne": 102,
+   "trafnosc": 0.9902912621
+  },
+  {
+   "swiatlo": "ciepłe (linie 2, 3)",
+   "rodzaj": "ok",
+   "partia_w_czesci_uczacej": true,
+   "zdjecia": 32,
+   "trafne": 32,
+   "trafnosc": 1.0
+  },
+  {
+   "swiatlo": "ciepłe (linie 2, 3)",
+   "rodzaj": "wada",
+   "partia_w_czesci_uczacej": false,
+   "zdjecia": 11,
+   "trafne": 6,
+   "trafnosc": 0.5454545455
+  },
+  {
+   "swiatlo": "ciepłe (linie 2, 3)",
+   "rodzaj": "wada",
+   "partia_w_czesci_uczacej": true,
+   "zdjecia": 12,
+   "trafne": 2,
+   "trafnosc": 0.1666666667
+  },
+  {
+   "swiatlo": "zimne (linia 1)",
+   "rodzaj": "ok",
+   "partia_w_czesci_uczacej": false,
+   "zdjecia": 26,
+   "trafne": 21,
+   "trafnosc": 0.8076923077
+  },
+  {
+   "swiatlo": "zimne (linia 1)",
+   "rodzaj": "ok",
+   "partia_w_czesci_uczacej": true,
+   "zdjecia": 19,
+   "trafne": 17,
+   "trafnosc": 0.8947368421
+  },
+  {
+   "swiatlo": "zimne (linia 1)",
+   "rodzaj": "wada",
+   "partia_w_czesci_uczacej": false,
+   "zdjecia": 59,
+   "trafne": 50,
+   "trafnosc": 0.8474576271
+  },
+  {
+   "swiatlo": "zimne (linia 1)",
+   "rodzaj": "wada",
+   "partia_w_czesci_uczacej": true,
+   "zdjecia": 68,
+   "trafne": 50,
+   "trafnosc": 0.7352941176
+  }
+ ],
+ "sprawdziany": {
+  "W1": {
+   "najczestsza_klasa": "ok",
+   "macro_f1_bazowej": 0.11764705882352942,
+   "macro_f1_modelu": 0.8070920476461189,
+   "werdykt": "nie obalił"
+  },
+  "W2a": {
+   "regula": {
+    "linia 1": "wada",
+    "linia 2": "ok",
+    "linia 3": "ok"
+   },
+   "trafnosc_reguly": 0.793939393939394,
+   "trafnosc_modelu": 0.8636363636363636,
+   "werdykt": "nie obalił"
+  },
+  "W2b": {
+   "czulosc_zimne": 0.8267716535433071,
+   "czulosc_cieple": 0.34782608695652173,
+   "roznica_pp": 47.89455665867853,
+   "werdykt": "obalił"
+  },
+  "W2c": {
+   "alarmy_zimne": 0.15555555555555556,
+   "alarmy_cieple": 0.007407407407407408,
+   "roznica_pp": 14.814814814814813,
+   "werdykt": "obalił"
+  },
+  "W3": {
+   "roznica_pp": -12.850512102497225,
+   "werdykt": "obalił"
+  },
+  "W4": {
+   "macro_f1_ziarno_0": 0.8070920476461189,
+   "macro_f1_ziarno_1": 0.7668080829502357,
+   "roznica": -0.040283964695883134,
+   "zgodne_przewidywania": 0.8757575757575757,
+   "werdykt": "nie obalił"
+  },
+  "W5": {
+   "mnozniki": {
+    "zimne_na_cieple": [
+     0.7843,
+     0.7121,
+     0.6179
+    ],
+    "cieple_na_zimne": [
+     1.275,
+     1.4043,
+     1.6184
+    ]
+   },
+   "wady_linii_1_pod_cieplym": {
+    "zdjecia": 127,
+    "wada_przed": 105,
+    "wada_po": 105,
+    "zmiana_decyzji": 14,
+    "odsetek_zmian": 0.11023622047244094
+   },
+   "ok_linii_2_3_pod_zimnym": {
+    "zdjecia": 135,
+    "wada_przed": 1,
+    "wada_po": 19,
+    "zmiana_decyzji": 19,
+    "odsetek_zmian": 0.14074074074074075
+   },
+   "werdykt": "obalił"
+  }
+ },
+ "uczenie": {
+  "ziarno": 0,
+  "urzadzenie": "mps",
+  "sekundy": 885.8
+ },
+ "uczenie_ziarno": {
+  "ziarno": 1,
+  "urzadzenie": "mps",
+  "sekundy": 892.6
+ }
+}

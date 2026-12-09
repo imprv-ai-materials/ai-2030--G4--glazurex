@@ -94,6 +94,12 @@ api/
                                (NetworkX; krawędzie z 30 dni przed zdarzeniem, paczkomat 7 dni), katalog.yaml i zapis.py,
                                który zapisuje tabelę cechy_grafu (`PYTHONPATH=api poetry run python -m
                                api.ai.fraud_model.graf.zapis`)
+        dane.py                (wady_model) Dataset PyTorch ze zdjęć z metadane_zdjec (320 × 320, normalizacja
+                               ImageNet, bez augmentacji) i podział treningu: 15% walidacji warstwami klasa × linia,
+                               ziarno 2026, zapisany w evals/podzial_walidacji.json (wspólna walidacja wszystkich wersji)
+        versions/v1_transfer/  (wady_model) EfficientNet-B0 z timm: model.py (kontrakt base.py, wagi
+                               artefakty/model.safetensors) i trening.py (5 epok głowicy + 15 epok całej sieci;
+                               `--ziarno 1` zapisuje model do sprawdzianu stabilności w artefakty/ziarno_1/)
     data_platform/             budowa glazurex.duckdb z data/ (budowa_bazy.py), wspólne zapytania i kontrole danych
     adapters/                  połączenia ze światem: baza DuckDB (db/polaczenie.py), MLflow (mlflow/sledzenie.py),
                                LLM (llm/openai_json.py: OpenAI przez endpoint UE, klucz z .env), Mailo
@@ -196,6 +202,9 @@ ryzyko_operacje.duckdb         dane pracy zespołu ryzyka, których nie da się 
   dziennie do przeglądu; generuje `porownanie.md` obok) i logujesz w MLflow, w eksperymencie `fraud`, pod nazwą
   folderu z `versions/` (np. `v0_reguly`): `PYTHONPATH=api poetry run python -m api.ai.fraud_model.evals.zapis_mlflow
   --wersja <folder>`. Nowa wersja potrzebuje wpisu w `WERSJE` w obu plikach.
+- Każdą wersję wad płytek oceniasz najpierw na wspólnej walidacji (`ai/wady_model/evals/podzial_walidacji.json`)
+  i logujesz w MLflow, w eksperymencie `wady`, pod nazwą folderu z `versions/`: `PYTHONPATH=api poetry run python -m
+  api.ai.wady_model.evals.zapis_mlflow --wersja <folder>` (nowa wersja potrzebuje funkcji w `WERSJE` w tym pliku).
 - Wersje porównujesz tylko na tym samym zbiorze oceny i tą samą metryką. Zmiana zbioru oceny oznacza nową linię bazową
   w osobnym wierszu.
 - Kolumny tabeli:
