@@ -56,6 +56,41 @@ def test_sprawdziany_para_i_werdykty():
     assert s["T3"]["roznica_macro_f1"] > 0 and set(s["T3"]) >= {"werdykt", "odsetek_losowan_bez_przewagi"}
 
 
+def test_zbior_bez_zimnego_swiatla_t4_t5_nie_dotyczy_a_t6_t7_wobec_test_a():
+    # test_B ma tylko linie 2 i 3: T4 i T5 nie da się policzyć w zbiorze, T6 i T7 porównują z test_A
+    test_a = _pred(["ok", "wypaczenie", "ok", "ok", "pekniecie", "ok", "plama_szkliwa", "wypaczenie"])
+    cieple = test_a.assign(linia=[2, 3, 2, 3, 2, 3, 2, 3])
+    pred_b = cieple.assign(przewidziana=["ok", "ok", "ok", "wypaczenie", "ok", "ok", "ok", "wypaczenie"])
+    m_a, m_b = porownanie.miary(test_a), porownanie.miary(pred_b)
+    test = {"a": m_b, porownanie.ZAWSZE_OK: porownanie.miary(porownanie.zawsze_ok(pred_b))}
+    s = porownanie.sprawdziany(test, {"a": m_b}, {"a": pred_b}, porownanie.losowania(8, ile=10), {"a": m_a})["a"]
+    assert s["T4"]["werdykt"] == s["T5"]["werdykt"] == porownanie.NIE_DOTYCZY
+    # test_A pod zimnym: wady 2 z 2 nazwane wadą; zbiór (ciepłe): 1 z 4 → 75 pp mniej
+    assert s["T6"]["roznica_pp"] == pytest.approx(75.0) and s["T6"]["werdykt"] == "obalił"
+    # ciepłe na test_A: wady 1 z 2, ok do kontrolera 0 z 2; zbiór: wady 1 z 4, ok 1 z 4
+    assert s["T7"]["roznica_wady_pp"] == pytest.approx(-25.0) and s["T7"]["roznica_kontroler_pp"] == pytest.approx(25.0)
+    assert s["T7"]["werdykt"] == "obalił"
+    assert porownanie.sprawdziany(test, {"a": m_b}, {"a": pred_b}, porownanie.losowania(8, ile=10))["a"].keys() == {
+        "T1",
+        "T2",
+        "T4",
+        "T5",
+    }
+
+
+def test_wersja_wskazana_nie_otwiera_zbioru_dla_innych_wersji(tmp_path, monkeypatch):
+    wyniki = {"zbiory": {"test_B": {"zdjecia": 8, "wersje": {"v1_transfer": {}}}}}
+    (tmp_path / "wyniki_porownanie.json").write_text(json.dumps(wyniki))
+
+    def zakazane():
+        raise AssertionError("wskazana wersja ma już wynik, więc ocena nie może sięgać do bazy")
+
+    monkeypatch.setattr(porownanie, "polacz", zakazane)
+    assert porownanie.ocen("test_B", tmp_path, wersje=["v1_transfer"]) == wyniki
+    with pytest.raises(KeyError):
+        porownanie.ocen("test_B", tmp_path, wersje=["v9_nie_ma"])
+
+
 def test_zbior_testowy_nie_jest_otwierany_drugi_raz(tmp_path, monkeypatch):
     wyniki = {"zbiory": {"test_A": {"zdjecia": 8, "wersje": {w: {} for w in porownanie.WERSJE}}}}
     (tmp_path / "wyniki_porownanie.json").write_text(json.dumps(wyniki))

@@ -4,11 +4,14 @@ Uruchomienie z katalogu głównego repozytorium (baza `glazurex.duckdb`, wersje 
 
     PYTHONPATH=api poetry run python -m api.ai.wady_model.evals.porownanie --proba         # próba kodu na walidacji
     PYTHONPATH=api poetry run python -m api.ai.wady_model.evals.porownanie --zbior test_A  # ocena wersji, raz
+    PYTHONPATH=api poetry run python -m api.ai.wady_model.evals.porownanie --zbior test_B --wersja v1_transfer
     PYTHONPATH=api poetry run python -m api.ai.wady_model.evals.porownanie                 # tabele z pliku wyników
 
-Zbiór testowy otwieramy raz dla każdej wersji (zasada 1). `--zbior` ocenia tylko te wersje z `WERSJE`, które nie mają
-jeszcze wyniku na tym zbiorze w `wyniki_porownanie.json`, i niczego nie stroi. Tabele (`porownanie.md`
-i `tabele_porownanie.md`) powstają z samego pliku wyników, bez ponownego czytania zdjęć i etykiet. `--proba` przechodzi
+Zbiór testowy otwieramy raz dla każdej wersji (zasada 1). `--zbior` ocenia tylko te wersje z `WERSJE` (albo tylko
+wskazane przez `--wersja`), które nie mają jeszcze wyniku na tym zbiorze w `wyniki_porownanie.json`, i niczego nie
+stroi. T3 (para wersji) powstaje tylko wtedy, gdy obie wersje pary są oceniane w tym samym uruchomieniu. Tabele
+(`porownanie.md` i `tabele_porownanie.md`) powstają z samego pliku wyników, bez ponownego czytania zdjęć i etykiet.
+`--proba` przechodzi
 całą ocenę na walidacji zamiast testu i zapisuje wyniki w katalogu tymczasowym: tak sprawdzamy kod, zanim dotknie
 zbioru testowego. Przy ocenie na zbiorze testowym każda wersja jest oceniana tym samym kodem także na walidacji
 (`evals/podzial_walidacji.json`), żeby porównać wynik testu z walidacją (T2). Przewidywania liczymy na CPU, więc ten sam
@@ -38,6 +41,19 @@ Sprawdziany: hipoteza, sprawdzian, próg obalenia. Zapisałem je przed pierwszą
   (jak W2b w docs/c3_v1_transfer.md).
 - T5. Odsetek do kontrolera nie zależy od światła. Sprawdzian: odsetek płytek `ok` oznaczonych jako wada w każdym
   świetle. Próg obalenia: pod zimnym o ponad 10 punktów procentowych więcej niż pod ciepłym (jak W2c).
+Gdy zbiór nie ma zdjęć wad (T4) albo zdjęć `ok` (T5) w jednym ze świateł, sprawdzianu nie da się policzyć w obrębie
+zbioru i werdykt brzmi „nie dotyczy”. Tak jest na test_B, który ma tylko linie 2 i 3 (docs/c3_zbiory.md, tabela 7a).
+Dla takiego zbioru dochodzą dwa sprawdziany, w których odniesieniem jest wynik tej samej wersji na test_A (klucz
+`swiatla` w `wyniki_porownanie.json`). Zapisałem je 2026-12-09 przed pierwszą oceną na test_B; wyniki test_A
+i walidacji już wtedy znałem, wyników test_B nie (docs/c3_skrot.md):
+- T6. Pod ciepłym światłem wersja wykrywa wady tak samo jak pod zimnym. Sprawdzian: odsetek zdjęć wad nazwanych dowolną
+  wadą na zbiorze (samo ciepłe światło) wobec odsetka pod zimnym światłem na test_A. Próg obalenia: na zbiorze o ponad
+  20 punktów procentowych mniej (jak T4). Test_B ma 300 zdjęć wad spod ciepłego światła, test_A tylko 30, więc T6
+  sprawdza T4 na dziesięć razy większej próbie, ale z innego okresu (wrzesień 2026).
+- T7. Wynik pod ciepłym światłem nie zależy od okresu zdjęć, czyli test_A przewiduje zbiór późniejszy w tym samym
+  świetle. Sprawdzian: odsetek wad nazwanych wadą i odsetek `ok` odesłanych do kontrolera pod ciepłym światłem na
+  zbiorze wobec ciepłego światła na test_A. Próg obalenia: wady różnią się o ponad 20 pp albo odesłania o ponad 10 pp
+  (w którąkolwiek stronę). Jeśli T6 obali, a T7 nie, spadek bierze się ze światła, a nie z okresu.
 Recall wad krytycznych nie ma progu odbioru: do niego potrzebny jest koszt przepuszczonej wady krytycznej i koszt
 niepotrzebnego odesłania do kontrolera od kierownika jakości, a `jakosc_bc/zalozenia.yaml` jest pusty. Ocenę „recall
 wystarcza” podpisujemy więc „niesprawdzony”.
@@ -71,6 +87,12 @@ PROG_T2 = 0.10
 PROG_T3 = 0.05
 PROG_T4_PP = 20.0
 PROG_T5_PP = 10.0
+PROG_T6_PP = 20.0
+PROG_T7_WADY_PP = 20.0
+PROG_T7_KONTROLER_PP = 10.0
+ZBIOR_ODNIESIENIA = "test_A"
+ZIMNE, CIEPLE = "zimne (linia 1)", "ciepłe (linie 2, 3)"
+NIE_DOTYCZY = "nie dotyczy"
 PARA_T3 = ("v1_transfer", "v1_linear_probe")
 CPU = torch.device("cpu")
 
@@ -96,7 +118,7 @@ def _werdykt(obalil: bool) -> str:
 
 
 def _swiatlo(linia: int) -> str:
-    return "zimne (linia 1)" if int(linia) == 1 else "ciepłe (linie 2, 3)"
+    return ZIMNE if int(linia) == 1 else CIEPLE
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -141,9 +163,7 @@ def miary(pred: pd.DataFrame) -> dict:
     precyzja, czulosc, f1, liczba = precision_recall_fscore_support(y, p, labels=list(KLASY), zero_division=0)
     krytyczne, ok, wady = np.isin(y, list(KRYTYCZNE)), y == "ok", y != "ok"
     swiatla = []
-    for swiatlo, maska in [
-        (s, pred["linia"].map(_swiatlo).to_numpy() == s) for s in ("zimne (linia 1)", "ciepłe (linie 2, 3)")
-    ]:
+    for swiatlo, maska in [(s, pred["linia"].map(_swiatlo).to_numpy() == s) for s in (ZIMNE, CIEPLE)]:
         swiatla.append(
             {
                 "swiatlo": swiatlo,
@@ -184,15 +204,67 @@ def przedzialy(pred: pd.DataFrame, indeksy: np.ndarray) -> dict[str, list[float]
 # --------------------------------------------------------------------------------------------------------------------
 
 
-def sprawdziany(test: dict, walidacja: dict, pred_test: dict[str, pd.DataFrame], indeksy: np.ndarray) -> dict:
+def _roznica_pp(a: dict, b: dict) -> float | None:
+    """a − b w punktach procentowych dla dwóch wyników `_odsetek`; None, gdy któregoś nie da się policzyć."""
+    if a["wartosc"] is None or b["wartosc"] is None:
+        return None
+    return 100 * (a["wartosc"] - b["wartosc"])
+
+
+def _sprawdzian_roznicy(roznica: float | None, prog: float, powod_braku: str) -> dict:
+    if roznica is None:
+        return {"roznica_pp": None, "werdykt": NIE_DOTYCZY, "powod": powod_braku}
+    return {"roznica_pp": roznica, "werdykt": _werdykt(roznica > prog)}
+
+
+def sprawdziany_okresu(m: dict, odniesienie: dict) -> dict:
+    """T6 i T7: zbiór bez zdjęć wad spod zimnego światła wobec wyniku tej samej wersji na `ZBIOR_ODNIESIENIA`."""
+    sw, ref = {s["swiatlo"]: s for s in m["swiatla"]}, {s["swiatlo"]: s for s in odniesienie["swiatla"]}
+    if sw[ZIMNE]["wady_nazwane_wada"]["zdjecia"] > 0 or sw[CIEPLE]["wady_nazwane_wada"]["zdjecia"] == 0:
+        return {}
+    t6 = _roznica_pp(ref[ZIMNE]["wady_nazwane_wada"], sw[CIEPLE]["wady_nazwane_wada"])
+    t7_wady = _roznica_pp(sw[CIEPLE]["wady_nazwane_wada"], ref[CIEPLE]["wady_nazwane_wada"])
+    t7_kontroler = _roznica_pp(sw[CIEPLE]["ok_do_kontrolera"], ref[CIEPLE]["ok_do_kontrolera"])
+    wynik = {
+        "T6": {
+            "zbior_odniesienia": ZBIOR_ODNIESIENIA,
+            "wady_nazwane_wada_zbior_cieple": sw[CIEPLE]["wady_nazwane_wada"],
+            "wady_nazwane_wada_odniesienie_zimne": ref[ZIMNE]["wady_nazwane_wada"],
+            **_sprawdzian_roznicy(t6, PROG_T6_PP, f"{ZBIOR_ODNIESIENIA} nie ma zdjęć wad spod zimnego światła"),
+        }
+    }
+    if t7_wady is None or t7_kontroler is None:
+        wynik["T7"] = {"werdykt": NIE_DOTYCZY, "powod": "brak zdjęć wad albo `ok` spod ciepłego światła"}
+    else:
+        wynik["T7"] = {
+            "zbior_odniesienia": ZBIOR_ODNIESIENIA,
+            "wady_nazwane_wada_zbior_cieple": sw[CIEPLE]["wady_nazwane_wada"],
+            "wady_nazwane_wada_odniesienie_cieple": ref[CIEPLE]["wady_nazwane_wada"],
+            "ok_do_kontrolera_zbior_cieple": sw[CIEPLE]["ok_do_kontrolera"],
+            "ok_do_kontrolera_odniesienie_cieple": ref[CIEPLE]["ok_do_kontrolera"],
+            "roznica_wady_pp": t7_wady,
+            "roznica_kontroler_pp": t7_kontroler,
+            "werdykt": _werdykt(abs(t7_wady) > PROG_T7_WADY_PP or abs(t7_kontroler) > PROG_T7_KONTROLER_PP),
+        }
+    return wynik
+
+
+def sprawdziany(
+    test: dict,
+    walidacja: dict,
+    pred_test: dict[str, pd.DataFrame],
+    indeksy: np.ndarray,
+    odniesienie: dict[str, dict] | None = None,
+) -> dict:
+    """T1-T5 dla ocenianych wersji; T6 i T7, gdy `odniesienie` (wyniki wersji na `ZBIOR_ODNIESIENIA`) ma wersję."""
     bazowa = test[ZAWSZE_OK]["macro_f1"]
     wynik: dict = {}
     for wersja in pred_test:
         m, w = test[wersja], walidacja[wersja]
         sw = {s["swiatlo"]: s for s in m["swiatla"]}
-        zimne, cieple = sw["zimne (linia 1)"], sw["ciepłe (linie 2, 3)"]
-        roznica_t4 = 100 * (zimne["wady_nazwane_wada"]["wartosc"] - cieple["wady_nazwane_wada"]["wartosc"])
-        roznica_t5 = 100 * (zimne["ok_do_kontrolera"]["wartosc"] - cieple["ok_do_kontrolera"]["wartosc"])
+        zimne, cieple = sw[ZIMNE], sw[CIEPLE]
+        roznica_t4 = _roznica_pp(zimne["wady_nazwane_wada"], cieple["wady_nazwane_wada"])
+        roznica_t5 = _roznica_pp(zimne["ok_do_kontrolera"], cieple["ok_do_kontrolera"])
         wynik[wersja] = {
             "T1": {
                 "macro_f1": m["macro_f1"],
@@ -205,9 +277,11 @@ def sprawdziany(test: dict, walidacja: dict, pred_test: dict[str, pd.DataFrame],
                 "roznica": m["macro_f1"] - w["macro_f1"],
                 "werdykt": _werdykt(abs(m["macro_f1"] - w["macro_f1"]) > PROG_T2),
             },
-            "T4": {"roznica_pp": roznica_t4, "werdykt": _werdykt(roznica_t4 > PROG_T4_PP)},
-            "T5": {"roznica_pp": roznica_t5, "werdykt": _werdykt(roznica_t5 > PROG_T5_PP)},
+            "T4": _sprawdzian_roznicy(roznica_t4, PROG_T4_PP, "zbiór nie ma zdjęć wad w obu światłach"),
+            "T5": _sprawdzian_roznicy(roznica_t5, PROG_T5_PP, "zbiór nie ma zdjęć `ok` w obu światłach"),
         }
+        if odniesienie and wersja in odniesienie:
+            wynik[wersja] |= sprawdziany_okresu(m, odniesienie[wersja])
     a, b = PARA_T3
     if a in pred_test and b in pred_test:
         ya, pa = pred_test[a]["etykieta"].to_numpy(), pred_test[a]["przewidziana"].to_numpy()
@@ -239,12 +313,18 @@ def _wczytaj_wyniki(sciezka: Path) -> dict:
     return json.loads(sciezka.read_text(encoding="utf-8")) if sciezka.exists() else {"zbiory": {}}
 
 
-def ocen(zbior: str, katalog: Path = KATALOG, proba: bool = False) -> dict:
-    """Ocenia na `zbior` wersje, które nie mają jeszcze na nim wyniku; `proba` bierze walidację zamiast testu."""
+def ocen(zbior: str, katalog: Path = KATALOG, proba: bool = False, wersje: list[str] | None = None) -> dict:
+    """Ocenia na `zbior` wersje (wszystkie z `WERSJE` albo `wersje`), które nie mają jeszcze na nim wyniku.
+
+    `proba` bierze walidację zamiast testu.
+    """
+    nieznane_wersje = set(wersje or []) - set(WERSJE)
+    if nieznane_wersje:
+        raise KeyError(f"Nie znam wersji {sorted(nieznane_wersje)}. Znane: {', '.join(WERSJE)}")
     sciezka = katalog / "wyniki_porownanie.json"
     wyniki = _wczytaj_wyniki(sciezka)
     juz = set(wyniki["zbiory"].get(zbior, {}).get("wersje", {}))
-    do_oceny = [w for w in WERSJE if w not in juz]
+    do_oceny = [w for w in WERSJE if w not in juz and (not wersje or w in wersje)]
     if not do_oceny:
         print(f"Wszystkie wersje mają już wynik na {zbior}; zbioru nie otwieram ponownie.")
         return wyniki
@@ -277,8 +357,15 @@ def ocen(zbior: str, katalog: Path = KATALOG, proba: bool = False) -> dict:
     bazowa = zawsze_ok(test)
     wyniki_testu[ZAWSZE_OK] = miary(bazowa) | {"przedzialy_95": przedzialy(bazowa, indeksy)}
     wyniki_walidacji[ZAWSZE_OK] = miary(zawsze_ok(walidacja))
+    odniesienie = None if zbior == ZBIOR_ODNIESIENIA else wyniki["zbiory"].get(ZBIOR_ODNIESIENIA, {}).get("wersje")
     wyniki_testu.setdefault("sprawdziany", {}).update(
-        sprawdziany(wyniki_testu["wersje"] | {ZAWSZE_OK: wyniki_testu[ZAWSZE_OK]}, wyniki_walidacji, pred_test, indeksy)
+        sprawdziany(
+            wyniki_testu["wersje"] | {ZAWSZE_OK: wyniki_testu[ZAWSZE_OK]},
+            wyniki_walidacji,
+            pred_test,
+            indeksy,
+            odniesienie,
+        )
     )
     sciezka.write_text(json.dumps(wyniki, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return wyniki
@@ -406,7 +493,8 @@ przedział 95% z bootstrapu po zdjęciach (1000 losowań, ziarno 2026).
 - **Odsetek do kontrolera**: ile płytek dobrych (`ok`) model oznaczył jako wadę, czyli odesłał do kontrolera bez
   potrzeby. Na taśmie dobre płytki to zdecydowana większość, więc ta liczba wyznacza obciążenie kontrolera.
 
-Raporty: `docs/c3_test_a.md` (test_A). Wiersze wszystkich produktów: `evals/porownanie.md` w katalogu głównym.
+Raporty: `docs/c3_test_a.md` (test_A), `docs/c3_skrot.md` (test_B). Wiersze wszystkich produktów: `evals/porownanie.md`
+w katalogu głównym.
 """
 
 
@@ -431,13 +519,22 @@ def main() -> None:
     grupa = parser.add_mutually_exclusive_group()
     grupa.add_argument("--zbior", choices=ZBIORY_TESTOWE, help="oceń wersje bez wyniku na tym zbiorze (raz)")
     grupa.add_argument("--proba", action="store_true", help="cała ocena na walidacji, zapis do katalogu tymczasowego")
+    parser.add_argument(
+        "--wersja",
+        action="append",
+        choices=list(WERSJE),
+        help="oceń tylko tę wersję (można powtórzyć); domyślnie wszystkie",
+    )
     argumenty = parser.parse_args()
     if argumenty.proba:
         katalog = Path(tempfile.mkdtemp(prefix="wady_porownanie_proba_"))
-        wyniki = ocen("proba_na_walidacji", katalog, proba=True)
+        wyniki = ocen("proba_na_walidacji", katalog, proba=True, wersje=argumenty.wersja)
+    elif argumenty.zbior:
+        katalog = KATALOG
+        wyniki = ocen(argumenty.zbior, wersje=argumenty.wersja)
     else:
         katalog = KATALOG
-        wyniki = ocen(argumenty.zbior) if argumenty.zbior else _wczytaj_wyniki(KATALOG / "wyniki_porownanie.json")
+        wyniki = _wczytaj_wyniki(KATALOG / "wyniki_porownanie.json")
     zapisz_tabele(wyniki, katalog)
     print((katalog / "porownanie.md").read_text(encoding="utf-8"))
     print(f"Wyniki i tabele: {katalog}")

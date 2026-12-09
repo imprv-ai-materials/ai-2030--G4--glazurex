@@ -102,8 +102,9 @@ api/
                                `--ziarno 1` zapisuje model do sprawdzianu stabilności w artefakty/ziarno_1/)
         versions/v1_linear_probe/  (wady_model) sama głowica na zamrożonej sieci: faza głowicy v1_transfer jako osobny
                                model (trening.py woła `ucz` z v1_transfer z `epoki_calosci=0`)
-        evals/porownanie.py    (wady_model) ocena wersji na zbiorach testowych, raz na wersję (`--zbior test_A`; próba
-                               kodu na walidacji: `--proba`), wyniki w wyniki_porownanie.json, przewidywania w
+        evals/porownanie.py    (wady_model) ocena wersji na zbiorach testowych, raz na wersję (`--zbior test_A`;
+                               `--wersja` ogranicza ocenę do wskazanej wersji; próba kodu na walidacji: `--proba`),
+                               wyniki w wyniki_porownanie.json, przewidywania w
                                evals/predykcje/, tabela evals/porownanie.md (accuracy, macro-F1, recall wad krytycznych,
                                odsetek do kontrolera)
     data_platform/             budowa glazurex.duckdb z data/ (budowa_bazy.py), wspólne zapytania i kontrole danych

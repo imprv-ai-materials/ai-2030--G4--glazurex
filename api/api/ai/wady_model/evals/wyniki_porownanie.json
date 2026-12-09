@@ -589,6 +589,429 @@
      "werdykt": "nie obalił"
     }
    }
+  },
+  "test_B": {
+   "zdjecia": 600,
+   "wersje": {
+    "v1_transfer": {
+     "trafnosc": 0.675,
+     "macro_f1": 0.500635258216866,
+     "recall_krytycznych": 0.6416666666666667,
+     "odsetek_do_kontrolera": 0.006666666666666667,
+     "zdjecia": 600,
+     "recall_krytycznych_liczby": {
+      "trafione": 77,
+      "zdjecia": 120,
+      "wartosc": 0.6416666666666667
+     },
+     "odsetek_do_kontrolera_liczby": {
+      "trafione": 2,
+      "zdjecia": 300,
+      "wartosc": 0.006666666666666667
+     },
+     "oznaczone_jako_wada_wszystkie": {
+      "trafione": 111,
+      "zdjecia": 600,
+      "wartosc": 0.185
+     },
+     "klasy": [
+      {
+       "klasa": "ok",
+       "zdjecia": 300,
+       "czulosc": 0.9933333333333333,
+       "precyzja": 0.6094069529652352,
+       "f1": 0.7553865652724968
+      },
+      {
+       "klasa": "pekniecie",
+       "zdjecia": 60,
+       "czulosc": 0.55,
+       "precyzja": 0.9428571428571428,
+       "f1": 0.6947368421052632
+      },
+      {
+       "klasa": "odprysk",
+       "zdjecia": 60,
+       "czulosc": 0.7,
+       "precyzja": 1.0,
+       "f1": 0.8235294117647058
+      },
+      {
+       "klasa": "plama_szkliwa",
+       "zdjecia": 60,
+       "czulosc": 0.5,
+       "precyzja": 1.0,
+       "f1": 0.6666666666666666
+      },
+      {
+       "klasa": "odchylka_odcienia",
+       "zdjecia": 60,
+       "czulosc": 0.03333333333333333,
+       "precyzja": 0.6666666666666666,
+       "f1": 0.06349206349206349
+      },
+      {
+       "klasa": "wypaczenie",
+       "zdjecia": 60,
+       "czulosc": 0.0,
+       "precyzja": 0.0,
+       "f1": 0.0
+      }
+     ],
+     "macierz_pomylek": [
+      [
+       298,
+       0,
+       0,
+       0,
+       1,
+       1
+      ],
+      [
+       27,
+       33,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       16,
+       2,
+       42,
+       0,
+       0,
+       0
+      ],
+      [
+       30,
+       0,
+       0,
+       30,
+       0,
+       0
+      ],
+      [
+       58,
+       0,
+       0,
+       0,
+       2,
+       0
+      ],
+      [
+       60,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "swiatla": [
+      {
+       "swiatlo": "zimne (linia 1)",
+       "zdjecia": 0,
+       "trafnosc": null,
+       "wady_nazwane_wada": {
+        "trafione": 0,
+        "zdjecia": 0,
+        "wartosc": null
+       },
+       "krytyczne_nazwane_wada": {
+        "trafione": 0,
+        "zdjecia": 0,
+        "wartosc": null
+       },
+       "ok_do_kontrolera": {
+        "trafione": 0,
+        "zdjecia": 0,
+        "wartosc": null
+       }
+      },
+      {
+       "swiatlo": "ciepłe (linie 2, 3)",
+       "zdjecia": 600,
+       "trafnosc": 0.675,
+       "wady_nazwane_wada": {
+        "trafione": 109,
+        "zdjecia": 300,
+        "wartosc": 0.36333333333333334
+       },
+       "krytyczne_nazwane_wada": {
+        "trafione": 77,
+        "zdjecia": 120,
+        "wartosc": 0.6416666666666667
+       },
+       "ok_do_kontrolera": {
+        "trafione": 2,
+        "zdjecia": 300,
+        "wartosc": 0.006666666666666667
+       }
+      }
+     ],
+     "przedzialy_95": {
+      "trafnosc": [
+       0.6383333333333333,
+       0.7116666666666667
+      ],
+      "macro_f1": [
+       0.4669298245656174,
+       0.5354906106604724
+      ],
+      "recall_krytycznych": [
+       0.558328488372093,
+       0.7288624511082137
+      ],
+      "odsetek_do_kontrolera": [
+       0.0,
+       0.017186605097365405
+      ]
+     }
+    }
+   },
+   "zawsze_ok": {
+    "trafnosc": 0.5,
+    "macro_f1": 0.1111111111111111,
+    "recall_krytycznych": 0.0,
+    "odsetek_do_kontrolera": 0.0,
+    "zdjecia": 600,
+    "recall_krytycznych_liczby": {
+     "trafione": 0,
+     "zdjecia": 120,
+     "wartosc": 0.0
+    },
+    "odsetek_do_kontrolera_liczby": {
+     "trafione": 0,
+     "zdjecia": 300,
+     "wartosc": 0.0
+    },
+    "oznaczone_jako_wada_wszystkie": {
+     "trafione": 0,
+     "zdjecia": 600,
+     "wartosc": 0.0
+    },
+    "klasy": [
+     {
+      "klasa": "ok",
+      "zdjecia": 300,
+      "czulosc": 1.0,
+      "precyzja": 0.5,
+      "f1": 0.6666666666666666
+     },
+     {
+      "klasa": "pekniecie",
+      "zdjecia": 60,
+      "czulosc": 0.0,
+      "precyzja": 0.0,
+      "f1": 0.0
+     },
+     {
+      "klasa": "odprysk",
+      "zdjecia": 60,
+      "czulosc": 0.0,
+      "precyzja": 0.0,
+      "f1": 0.0
+     },
+     {
+      "klasa": "plama_szkliwa",
+      "zdjecia": 60,
+      "czulosc": 0.0,
+      "precyzja": 0.0,
+      "f1": 0.0
+     },
+     {
+      "klasa": "odchylka_odcienia",
+      "zdjecia": 60,
+      "czulosc": 0.0,
+      "precyzja": 0.0,
+      "f1": 0.0
+     },
+     {
+      "klasa": "wypaczenie",
+      "zdjecia": 60,
+      "czulosc": 0.0,
+      "precyzja": 0.0,
+      "f1": 0.0
+     }
+    ],
+    "macierz_pomylek": [
+     [
+      300,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      60,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      60,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      60,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      60,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      60,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "swiatla": [
+     {
+      "swiatlo": "zimne (linia 1)",
+      "zdjecia": 0,
+      "trafnosc": null,
+      "wady_nazwane_wada": {
+       "trafione": 0,
+       "zdjecia": 0,
+       "wartosc": null
+      },
+      "krytyczne_nazwane_wada": {
+       "trafione": 0,
+       "zdjecia": 0,
+       "wartosc": null
+      },
+      "ok_do_kontrolera": {
+       "trafione": 0,
+       "zdjecia": 0,
+       "wartosc": null
+      }
+     },
+     {
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "zdjecia": 600,
+      "trafnosc": 0.5,
+      "wady_nazwane_wada": {
+       "trafione": 0,
+       "zdjecia": 300,
+       "wartosc": 0.0
+      },
+      "krytyczne_nazwane_wada": {
+       "trafione": 0,
+       "zdjecia": 120,
+       "wartosc": 0.0
+      },
+      "ok_do_kontrolera": {
+       "trafione": 0,
+       "zdjecia": 300,
+       "wartosc": 0.0
+      }
+     }
+    ],
+    "przedzialy_95": {
+     "trafnosc": [
+      0.46,
+      0.5383333333333333
+     ],
+     "macro_f1": [
+      0.1050228310502283,
+      0.11664860960635609
+     ],
+     "recall_krytycznych": [
+      0.0,
+      0.0
+     ],
+     "odsetek_do_kontrolera": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "sprawdziany": {
+    "v1_transfer": {
+     "T1": {
+      "macro_f1": 0.500635258216866,
+      "macro_f1_zawsze_ok": 0.1111111111111111,
+      "werdykt": "nie obalił"
+     },
+     "T2": {
+      "macro_f1_test": 0.500635258216866,
+      "macro_f1_walidacja": 0.8070920476461189,
+      "roznica": -0.3064567894292528,
+      "werdykt": "obalił"
+     },
+     "T4": {
+      "roznica_pp": null,
+      "werdykt": "nie dotyczy",
+      "powod": "zbiór nie ma zdjęć wad w obu światłach"
+     },
+     "T5": {
+      "roznica_pp": null,
+      "werdykt": "nie dotyczy",
+      "powod": "zbiór nie ma zdjęć `ok` w obu światłach"
+     },
+     "T6": {
+      "zbior_odniesienia": "test_A",
+      "wady_nazwane_wada_zbior_cieple": {
+       "trafione": 109,
+       "zdjecia": 300,
+       "wartosc": 0.36333333333333334
+      },
+      "wady_nazwane_wada_odniesienie_zimne": {
+       "trafione": 140,
+       "zdjecia": 170,
+       "wartosc": 0.8235294117647058
+      },
+      "roznica_pp": 46.01960784313725,
+      "werdykt": "obalił"
+     },
+     "T7": {
+      "zbior_odniesienia": "test_A",
+      "wady_nazwane_wada_zbior_cieple": {
+       "trafione": 109,
+       "zdjecia": 300,
+       "wartosc": 0.36333333333333334
+      },
+      "wady_nazwane_wada_odniesienie_cieple": {
+       "trafione": 12,
+       "zdjecia": 30,
+       "wartosc": 0.4
+      },
+      "ok_do_kontrolera_zbior_cieple": {
+       "trafione": 2,
+       "zdjecia": 300,
+       "wartosc": 0.006666666666666667
+      },
+      "ok_do_kontrolera_odniesienie_cieple": {
+       "trafione": 2,
+       "zdjecia": 180,
+       "wartosc": 0.011111111111111112
+      },
+      "roznica_wady_pp": -3.666666666666668,
+      "roznica_kontroler_pp": -0.4444444444444444,
+      "werdykt": "nie obalił"
+     }
+    }
+   }
   }
  },
  "walidacja": {

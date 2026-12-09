@@ -53,6 +53,44 @@
 | linia bazowa: zawsze `ok` | walidacja | 330 | 0,545 | 0,118 | 0 z 61 (0,0%) | 0 z 180 (0,0%) | 0 z 330 (0,0%) |
 | linia bazowa: zawsze `ok` | test_A | 440 | 0,545 | 0,118 | 0 z 80 (0,0%) | 0 z 240 (0,0%) | 0 z 440 (0,0%) |
 
+### test_B: klasy (czułość / F1)
+
+| Klasa | Zdjęcia | v1_transfer: czułość | v1_transfer: F1 |
+|---|---|---|---|
+| ok | 300 | 0,993 | 0,755 |
+| pekniecie | 60 | 0,550 | 0,695 |
+| odprysk | 60 | 0,700 | 0,824 |
+| plama_szkliwa | 60 | 0,500 | 0,667 |
+| odchylka_odcienia | 60 | 0,033 | 0,063 |
+| wypaczenie | 60 | 0,000 | 0,000 |
+
+### test_B: macierz pomyłek `v1_transfer` (wiersz: prawdziwa klasa, kolumna: przewidziana)
+
+| Prawdziwa klasa | → ok | → pekniecie | → odprysk | → plama_szkliwa | → odchylka_odcienia | → wypaczenie |
+|---|---|---|---|---|---|---|
+| ok | 298 | 0 | 0 | 0 | 1 | 1 |
+| pekniecie | 27 | 33 | 0 | 0 | 0 | 0 |
+| odprysk | 16 | 2 | 42 | 0 | 0 | 0 |
+| plama_szkliwa | 30 | 0 | 0 | 30 | 0 | 0 |
+| odchylka_odcienia | 58 | 0 | 0 | 0 | 2 | 0 |
+| wypaczenie | 60 | 0 | 0 | 0 | 0 | 0 |
+
+### test_B: według światła
+
+| Wersja | Światło | Zdjęcia | Trafność (6 klas) | Wady nazwane wadą | Krytyczne nazwane wadą | Ok do kontrolera |
+|---|---|---|---|---|---|---|
+| v1_transfer | zimne (linia 1) | 0 | – | 0 z 0 (–) | 0 z 0 (–) | 0 z 0 (–) |
+| v1_transfer | ciepłe (linie 2, 3) | 600 | 67,5% | 109 z 300 (36,3%) | 77 z 120 (64,2%) | 2 z 300 (0,7%) |
+
+### test_B: test a walidacja (te same miary, ten sam kod)
+
+| Wersja | Zbiór | Zdjęcia | Accuracy | Macro-F1 | Recall krytycznych | Odsetek do kontrolera | Oznaczone jako wada (wszystkie zdjęcia) |
+|---|---|---|---|---|---|---|---|
+| Wady płytek v1 (`v1_transfer`) | walidacja | 330 | 0,848 | 0,807 | 54 z 61 (88,5%) | 8 z 180 (4,4%) | 121 z 330 (36,7%) |
+| Wady płytek v1 (`v1_transfer`) | test_B | 600 | 0,675 | 0,501 | 77 z 120 (64,2%) | 2 z 300 (0,7%) | 111 z 600 (18,5%) |
+| linia bazowa: zawsze `ok` | walidacja | 330 | 0,545 | 0,118 | 0 z 61 (0,0%) | 0 z 180 (0,0%) | 0 z 330 (0,0%) |
+| linia bazowa: zawsze `ok` | test_B | 600 | 0,500 | 0,111 | 0 z 120 (0,0%) | 0 z 300 (0,0%) | 0 z 600 (0,0%) |
+
 ### test_A: sprawdziany
 
 ```json
@@ -111,6 +149,77 @@
   ],
   "odsetek_losowan_bez_przewagi": 0.0,
   "werdykt": "nie obalił"
+ }
+}
+```
+
+### test_B: sprawdziany
+
+```json
+{
+ "v1_transfer": {
+  "T1": {
+   "macro_f1": 0.500635258216866,
+   "macro_f1_zawsze_ok": 0.1111111111111111,
+   "werdykt": "nie obalił"
+  },
+  "T2": {
+   "macro_f1_test": 0.500635258216866,
+   "macro_f1_walidacja": 0.8070920476461189,
+   "roznica": -0.3064567894292528,
+   "werdykt": "obalił"
+  },
+  "T4": {
+   "roznica_pp": null,
+   "werdykt": "nie dotyczy",
+   "powod": "zbiór nie ma zdjęć wad w obu światłach"
+  },
+  "T5": {
+   "roznica_pp": null,
+   "werdykt": "nie dotyczy",
+   "powod": "zbiór nie ma zdjęć `ok` w obu światłach"
+  },
+  "T6": {
+   "zbior_odniesienia": "test_A",
+   "wady_nazwane_wada_zbior_cieple": {
+    "trafione": 109,
+    "zdjecia": 300,
+    "wartosc": 0.36333333333333334
+   },
+   "wady_nazwane_wada_odniesienie_zimne": {
+    "trafione": 140,
+    "zdjecia": 170,
+    "wartosc": 0.8235294117647058
+   },
+   "roznica_pp": 46.01960784313725,
+   "werdykt": "obalił"
+  },
+  "T7": {
+   "zbior_odniesienia": "test_A",
+   "wady_nazwane_wada_zbior_cieple": {
+    "trafione": 109,
+    "zdjecia": 300,
+    "wartosc": 0.36333333333333334
+   },
+   "wady_nazwane_wada_odniesienie_cieple": {
+    "trafione": 12,
+    "zdjecia": 30,
+    "wartosc": 0.4
+   },
+   "ok_do_kontrolera_zbior_cieple": {
+    "trafione": 2,
+    "zdjecia": 300,
+    "wartosc": 0.006666666666666667
+   },
+   "ok_do_kontrolera_odniesienie_cieple": {
+    "trafione": 2,
+    "zdjecia": 180,
+    "wartosc": 0.011111111111111112
+   },
+   "roznica_wady_pp": -3.666666666666668,
+   "roznica_kontroler_pp": -0.4444444444444444,
+   "werdykt": "nie obalił"
+  }
  }
 }
 ```

@@ -10,10 +10,13 @@ przedział 95% z bootstrapu po zdjęciach (1000 losowań, ziarno 2026).
 - **Odsetek do kontrolera**: ile płytek dobrych (`ok`) model oznaczył jako wadę, czyli odesłał do kontrolera bez
   potrzeby. Na taśmie dobre płytki to zdecydowana większość, więc ta liczba wyznacza obciążenie kontrolera.
 
-Raporty: `docs/c3_test_a.md` (test_A). Wiersze wszystkich produktów: `evals/porownanie.md` w katalogu głównym.
+Raporty: `docs/c3_test_a.md` (test_A), `docs/c3_skrot.md` (test_B). Wiersze wszystkich produktów: `evals/porownanie.md`
+w katalogu głównym.
 
 | Wersja | Zbiór testowy | Accuracy | Macro-F1 | Recall krytycznych | Odsetek do kontrolera |
 |---|---|---|---|---|---|
 | Wady płytek v1 (`v1_transfer`) | test_A (440 zdjęć) | 0,820 (0,784–0,855) | 0,772 (0,723–0,814) | 73 z 80: 91,2% (85,0%–97,1%) | 18 z 240: 7,5% (4,4%–11,2%) |
 | Wady płytek v1, sama głowica (`v1_linear_probe`) | test_A (440 zdjęć) | 0,648 (0,602–0,693) | 0,523 (0,465–0,574) | 60 z 80: 75,0% (65,5%–84,4%) | 41 z 240: 17,1% (12,1%–21,7%) |
 | linia bazowa: zawsze `ok` | test_A (440 zdjęć) | 0,545 (0,498–0,593) | 0,118 (0,111–0,124) | 0 z 80: 0,0% (0,0%–0,0%) | 0 z 240: 0,0% (0,0%–0,0%) |
+| Wady płytek v1 (`v1_transfer`) | test_B (600 zdjęć) | 0,675 (0,638–0,712) | 0,501 (0,467–0,535) | 77 z 120: 64,2% (55,8%–72,9%) | 2 z 300: 0,7% (0,0%–1,7%) |
+| linia bazowa: zawsze `ok` | test_B (600 zdjęć) | 0,500 (0,460–0,538) | 0,111 (0,105–0,117) | 0 z 120: 0,0% (0,0%–0,0%) | 0 z 300: 0,0% (0,0%–0,0%) |

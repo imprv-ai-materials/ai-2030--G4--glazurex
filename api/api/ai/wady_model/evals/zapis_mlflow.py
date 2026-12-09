@@ -130,7 +130,7 @@ def zapis_v1_transfer() -> Zapis:
     return Zapis(
         nazwa_w_porownaniu=f"{opis['nazwa']} (`{opis['wersja']}`)",
         opis=opis["opis"],
-        raport="docs/c3_v1_transfer.md, docs/c3_test_a.md",
+        raport="docs/c3_v1_transfer.md, docs/c3_test_a.md, docs/c3_skrot.md",
         parametry=_parametry(opis),
         metryki=metryki | metryki_testu,
         metryki_epok=opis["historia"],
