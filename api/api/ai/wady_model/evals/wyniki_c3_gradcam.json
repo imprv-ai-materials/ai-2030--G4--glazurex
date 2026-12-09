@@ -1,0 +1,729 @@
+{
+ "zbior": "test_B",
+ "zdjecia": 300,
+ "maska_czworokat": {
+  "trafione": 296,
+  "zdjecia": 300,
+  "wartosc": 0.9866666666666667
+ },
+ "zgodnosc_z_predykcjami": {
+  "v1_transfer": {
+   "trafione": 300,
+   "zdjecia": 300,
+   "wartosc": 1.0
+  },
+  "v2_augmentacja": {
+   "trafione": 300,
+   "zdjecia": 300,
+   "wartosc": 1.0
+  },
+  "v1_transfer_ziarno_1": {
+   "trafione": 300,
+   "zdjecia": 300,
+   "wartosc": 1.0
+  },
+  "v2_augmentacja_ziarno_1": {
+   "trafione": 300,
+   "zdjecia": 300,
+   "wartosc": 1.0
+  }
+ },
+ "srednie": [
+  {
+   "model": "mapa_rownomierna",
+   "mapa": "powierzchnia",
+   "poza": {
+    "srednia": 0.3907064866666667,
+    "przedzial_95": [
+     0.381085087,
+     0.40053250075
+    ],
+    "zdjecia": 300
+   },
+   "daleko": {
+    "srednia": 0.14680336,
+    "przedzial_95": [
+     0.13494947625,
+     0.15858684741666668
+    ],
+    "zdjecia": 300
+   },
+   "karta": {
+    "srednia": 0.012304869999999997,
+    "przedzial_95": [
+     0.012304609999999997,
+     0.012304999999999998
+    ],
+    "zdjecia": 300
+   }
+  },
+  {
+   "model": "v1_transfer",
+   "mapa": "przewidziana",
+   "poza": {
+    "srednia": 0.4157009133333333,
+    "przedzial_95": [
+     0.38937634624999995,
+     0.4385622316666667
+    ],
+    "zdjecia": 300
+   },
+   "daleko": {
+    "srednia": 0.13467488333333336,
+    "przedzial_95": [
+     0.12028176941666664,
+     0.15055947874999998
+    ],
+    "zdjecia": 300
+   },
+   "karta": {
+    "srednia": 0.048072519999999994,
+    "przedzial_95": [
+     0.04251654933333334,
+     0.053709754750000005
+    ],
+    "zdjecia": 300
+   },
+   "puste_mapy": 0,
+   "maks_roznica_bez_skalowania": 0.001332999999999973,
+   "mapy_z_minimum_dodatnim": 0
+  },
+  {
+   "model": "v2_augmentacja",
+   "mapa": "przewidziana",
+   "poza": {
+    "srednia": 0.24536097666666667,
+    "przedzial_95": [
+     0.22552644958333337,
+     0.26598851733333334
+    ],
+    "zdjecia": 300
+   },
+   "daleko": {
+    "srednia": 0.06446744333333333,
+    "przedzial_95": [
+     0.057262064,
+     0.07210440816666665
+    ],
+    "zdjecia": 300
+   },
+   "karta": {
+    "srednia": 0.03251120666666667,
+    "przedzial_95": [
+     0.028059750499999998,
+     0.037191803999999995
+    ],
+    "zdjecia": 300
+   },
+   "puste_mapy": 0,
+   "maks_roznica_bez_skalowania": 0.00048200000000003795,
+   "mapy_z_minimum_dodatnim": 0
+  },
+  {
+   "model": "v1_transfer",
+   "mapa": "prawdziwa",
+   "poza": {
+    "srednia": 0.29802567,
+    "przedzial_95": [
+     0.27535810016666673,
+     0.31964311558333336
+    ],
+    "zdjecia": 300
+   },
+   "daleko": {
+    "srednia": 0.08288086333333332,
+    "przedzial_95": [
+     0.07147033291666666,
+     0.09500883483333332
+    ],
+    "zdjecia": 300
+   },
+   "karta": {
+    "srednia": 0.019447413333333333,
+    "przedzial_95": [
+     0.015097287166666666,
+     0.024229156416666665
+    ],
+    "zdjecia": 300
+   },
+   "puste_mapy": 0,
+   "maks_roznica_bez_skalowania": 1.0000000000287557e-06,
+   "mapy_z_minimum_dodatnim": 0
+  },
+  {
+   "model": "v2_augmentacja",
+   "mapa": "prawdziwa",
+   "poza": {
+    "srednia": 0.22330430666666662,
+    "przedzial_95": [
+     0.20323987766666668,
+     0.24532801883333333
+    ],
+    "zdjecia": 300
+   },
+   "daleko": {
+    "srednia": 0.04586501333333333,
+    "przedzial_95": [
+     0.039801392,
+     0.05262939316666667
+    ],
+    "zdjecia": 300
+   },
+   "karta": {
+    "srednia": 0.01105383,
+    "przedzial_95": [
+     0.0076736965,
+     0.015116641916666666
+    ],
+    "zdjecia": 300
+   },
+   "puste_mapy": 0,
+   "maks_roznica_bez_skalowania": 1.0000000000287557e-06,
+   "mapy_z_minimum_dodatnim": 0
+  },
+  {
+   "model": "v1_transfer_ziarno_1",
+   "mapa": "przewidziana",
+   "poza": {
+    "srednia": 0.3283719033333333,
+    "przedzial_95": [
+     0.306764774,
+     0.3497851404166666
+    ],
+    "zdjecia": 300
+   },
+   "daleko": {
+    "srednia": 0.11908911000000001,
+    "przedzial_95": [
+     0.10538200708333334,
+     0.13346150599999998
+    ],
+    "zdjecia": 300
+   },
+   "karta": {
+    "srednia": 0.03995552,
+    "przedzial_95": [
+     0.03470134441666667,
+     0.04553932433333333
+    ],
+    "zdjecia": 300
+   },
+   "puste_mapy": 0,
+   "maks_roznica_bez_skalowania": 0.0018159999999999843,
+   "mapy_z_minimum_dodatnim": 0
+  },
+  {
+   "model": "v2_augmentacja_ziarno_1",
+   "mapa": "przewidziana",
+   "poza": {
+    "srednia": 0.23767480333333335,
+    "przedzial_95": [
+     0.21991665958333337,
+     0.25744153699999994
+    ],
+    "zdjecia": 300
+   },
+   "daleko": {
+    "srednia": 0.06483576333333334,
+    "przedzial_95": [
+     0.05785672075,
+     0.07213397816666667
+    ],
+    "zdjecia": 300
+   },
+   "karta": {
+    "srednia": 0.02495522,
+    "przedzial_95": [
+     0.021353173333333336,
+     0.02853839341666666
+    ],
+    "zdjecia": 300
+   },
+   "puste_mapy": 0,
+   "maks_roznica_bez_skalowania": 0.0004030000000000422,
+   "mapy_z_minimum_dodatnim": 0
+  },
+  {
+   "model": "v1_transfer",
+   "mapa": "losowe_wagi",
+   "poza": {
+    "srednia": 0.33989181,
+    "przedzial_95": [
+     0.31717588941666663,
+     0.36394416566666665
+    ],
+    "zdjecia": 300
+   },
+   "daleko": {
+    "srednia": 0.13378975,
+    "przedzial_95": [
+     0.11359401975,
+     0.15593419458333332
+    ],
+    "zdjecia": 300
+   },
+   "karta": {
+    "srednia": 0.006868546666666668,
+    "przedzial_95": [
+     0.0054980975833333326,
+     0.008636367249999999
+    ],
+    "zdjecia": 300
+   },
+   "puste_mapy": 0,
+   "maks_roznica_bez_skalowania": 0.0024959999999999982,
+   "mapy_z_minimum_dodatnim": 2,
+   "spearman": {
+    "mediana": -0.07008349999999999,
+    "kwartyle": [
+     -0.239118,
+     0.12676875
+    ],
+    "bez_korelacji_stala_mapa": 0
+   }
+  },
+  {
+   "model": "v2_augmentacja",
+   "mapa": "losowe_wagi",
+   "poza": {
+    "srednia": 0.3592524020618557,
+    "przedzial_95": [
+     0.33160901537800686,
+     0.39152993831615124
+    ],
+    "zdjecia": 291
+   },
+   "daleko": {
+    "srednia": 0.15300020962199312,
+    "przedzial_95": [
+     0.12672161778350516,
+     0.1831523981958763
+    ],
+    "zdjecia": 291
+   },
+   "karta": {
+    "srednia": 0.006307130584192439,
+    "przedzial_95": [
+     0.004997159450171822,
+     0.007840245962199312
+    ],
+    "zdjecia": 291
+   },
+   "puste_mapy": 9,
+   "maks_roznica_bez_skalowania": 1.2000000000012001e-05,
+   "mapy_z_minimum_dodatnim": 0,
+   "spearman": {
+    "mediana": 0.073429,
+    "kwartyle": [
+     -0.11204,
+     0.2948695
+    ],
+    "bez_korelacji_stala_mapa": 9
+   }
+  }
+ ],
+ "sprawdziany": {
+  "G0 v1": {
+   "a": 0.3907064866666667,
+   "b": 0.4157009133333333,
+   "roznica": -0.024994426666666625,
+   "przedzial_95": [
+    -0.05071359049999998,
+    0.0035585426666667314
+   ],
+   "odsetek_losowan_bez_wzrostu": 0.957,
+   "werdykt": "obalił"
+  },
+  "G0 v2": {
+   "a": 0.3907064866666667,
+   "b": 0.24536097666666667,
+   "roznica": 0.14534551,
+   "przedzial_95": [
+    0.1214585319166667,
+    0.16880874224999987
+   ],
+   "odsetek_losowan_bez_wzrostu": 0.0,
+   "werdykt": "nie obalił"
+  },
+  "G1": {
+   "a": 0.4157009133333333,
+   "b": 0.24536097666666667,
+   "roznica": 0.17033993666666664,
+   "przedzial_95": [
+    0.14890196066666658,
+    0.1929870896666666
+   ],
+   "odsetek_losowan_bez_wzrostu": 0.0,
+   "werdykt": "nie obalił"
+  },
+  "G2": {
+   "a": 0.3283719033333333,
+   "b": 0.23767480333333335,
+   "roznica": 0.09069709999999997,
+   "przedzial_95": [
+    0.07056144383333336,
+    0.11244933733333339
+   ],
+   "odsetek_losowan_bez_wzrostu": 0.0,
+   "werdykt": "nie obalił"
+  },
+  "G3": {
+   "a": 0.29802567,
+   "b": 0.22330430666666662,
+   "roznica": 0.0747213633333334,
+   "przedzial_95": [
+    0.058505829416666634,
+    0.08960145908333333
+   ],
+   "odsetek_losowan_bez_wzrostu": 0.0,
+   "werdykt": "nie obalił"
+  },
+  "G4": {
+   "a": 0.13467488333333336,
+   "b": 0.06446744333333333,
+   "roznica": 0.07020744000000002,
+   "przedzial_95": [
+    0.057828079416666664,
+    0.08284218133333333
+   ],
+   "odsetek_losowan_bez_wzrostu": 0.0,
+   "werdykt": "nie obalił"
+  },
+  "G5": {
+   "mediana_spearmana": {
+    "v1_transfer": -0.07008349999999999,
+    "v2_augmentacja": 0.073429
+   },
+   "werdykt": "nie obalił"
+  },
+  "G6 v1": {
+   "a": 0.5112098743455498,
+   "b": 0.24834117431192665,
+   "zdjecia_a": 191,
+   "zdjecia_b": 109,
+   "roznica": 0.2628687000336231,
+   "przedzial_95": [
+    0.21526341917959557,
+    0.3090480044118353
+   ],
+   "odsetek_losowan_bez_wzrostu": 0.0,
+   "werdykt": "nie obalił"
+  },
+  "G6 v2": {
+   "a": 0.2748391985815603,
+   "b": 0.21921991194968551,
+   "zdjecia_a": 141,
+   "zdjecia_b": 159,
+   "roznica": 0.05561928663187479,
+   "przedzial_95": [
+    0.015402070567375942,
+    0.09443116110999598
+   ],
+   "odsetek_losowan_bez_wzrostu": 0.004,
+   "werdykt": "nie obalił"
+  }
+ },
+ "klasy": [
+  {
+   "klasa": "pekniecie",
+   "zdjecia": 60,
+   "mapa_rownomierna": {
+    "poza": 0.39226106666666666,
+    "daleko": 0.1438776333333333,
+    "karta": 0.012304349999999999
+   },
+   "v1_transfer": {
+    "poza": 0.29469208333333335,
+    "daleko": 0.07552808333333333,
+    "karta": 0.025260766666666667,
+    "nazwane_wada": 0.55
+   },
+   "v2_augmentacja": {
+    "poza": 0.11489593333333334,
+    "daleko": 0.017527683333333332,
+    "karta": 0.0064227500000000005,
+    "nazwane_wada": 0.8
+   }
+  },
+  {
+   "klasa": "odprysk",
+   "zdjecia": 60,
+   "mapa_rownomierna": {
+    "poza": 0.40486971666666655,
+    "daleko": 0.16288725,
+    "karta": 0.012305
+   },
+   "v1_transfer": {
+    "poza": 0.48457525,
+    "daleko": 0.11254829999999999,
+    "karta": 0.03500098333333334,
+    "nazwane_wada": 0.7333333333333333
+   },
+   "v2_augmentacja": {
+    "poza": 0.45047088333333335,
+    "daleko": 0.0798587,
+    "karta": 0.014374416666666666,
+    "nazwane_wada": 0.9
+   }
+  },
+  {
+   "klasa": "plama_szkliwa",
+   "zdjecia": 60,
+   "mapa_rownomierna": {
+    "poza": 0.3903369333333334,
+    "daleko": 0.15112334999999996,
+    "karta": 0.012305
+   },
+   "v1_transfer": {
+    "poza": 0.2868189333333333,
+    "daleko": 0.10960038333333331,
+    "karta": 0.035633283333333335,
+    "nazwane_wada": 0.5
+   },
+   "v2_augmentacja": {
+    "poza": 0.1146272,
+    "daleko": 0.03404561666666666,
+    "karta": 0.019345983333333334,
+    "nazwane_wada": 0.7333333333333333
+   }
+  },
+  {
+   "klasa": "odchylka_odcienia",
+   "zdjecia": 60,
+   "mapa_rownomierna": {
+    "poza": 0.37653153333333333,
+    "daleko": 0.13326968333333333,
+    "karta": 0.012305
+   },
+   "v1_transfer": {
+    "poza": 0.49476266666666663,
+    "daleko": 0.1886797166666667,
+    "karta": 0.07574488333333333,
+    "nazwane_wada": 0.03333333333333333
+   },
+   "v2_augmentacja": {
+    "poza": 0.27475733333333335,
+    "daleko": 0.10494561666666667,
+    "karta": 0.06525998333333334,
+    "nazwane_wada": 0.05
+   }
+  },
+  {
+   "klasa": "wypaczenie",
+   "zdjecia": 60,
+   "mapa_rownomierna": {
+    "poza": 0.38953318333333337,
+    "daleko": 0.14285888333333333,
+    "karta": 0.012305
+   },
+   "v1_transfer": {
+    "poza": 0.5176556333333333,
+    "daleko": 0.18701793333333333,
+    "karta": 0.06872268333333334,
+    "nazwane_wada": 0.0
+   },
+   "v2_augmentacja": {
+    "poza": 0.27205353333333326,
+    "daleko": 0.08595960000000001,
+    "karta": 0.0571529,
+    "nazwane_wada": 0.16666666666666666
+   }
+  }
+ ],
+ "decyzje": [
+  {
+   "model": "v1_transfer",
+   "decyzja": "przepuszczona jako ok",
+   "zdjecia": 191,
+   "poza": 0.5112098743455498,
+   "daleko": 0.18669284293193716,
+   "karta": 0.07006770680628273,
+   "trafna_klasa": 0
+  },
+  {
+   "model": "v1_transfer",
+   "decyzja": "nazwana wadą",
+   "zdjecia": 109,
+   "poza": 0.24834117431192665,
+   "daleko": 0.04352414678899082,
+   "karta": 0.009530495412844037,
+   "trafna_klasa": 107
+  },
+  {
+   "model": "v2_augmentacja",
+   "decyzja": "przepuszczona jako ok",
+   "zdjecia": 141,
+   "poza": 0.2748391985815603,
+   "daleko": 0.0946202340425532,
+   "karta": 0.06252770212765958,
+   "trafna_klasa": 0
+  },
+  {
+   "model": "v2_augmentacja",
+   "decyzja": "nazwana wadą",
+   "zdjecia": 159,
+   "poza": 0.21921991194968551,
+   "daleko": 0.03772817610062893,
+   "karta": 0.00589280503144654,
+   "trafna_klasa": 155
+  }
+ ],
+ "przyklady": [
+  {
+   "id_zdjecia": "IMG-002149",
+   "etykieta": "pekniecie",
+   "linia": 2,
+   "v1_transfer": {
+    "przewidziana": "pekniecie",
+    "poza": 0.033921
+   },
+   "v2_augmentacja": {
+    "przewidziana": "pekniecie",
+    "poza": 0.025827
+   }
+  },
+  {
+   "id_zdjecia": "IMG-002783",
+   "etykieta": "pekniecie",
+   "linia": 3,
+   "v1_transfer": {
+    "przewidziana": "ok",
+    "poza": 0.559142
+   },
+   "v2_augmentacja": {
+    "przewidziana": "pekniecie",
+    "poza": 0.477612
+   }
+  },
+  {
+   "id_zdjecia": "IMG-007617",
+   "etykieta": "pekniecie",
+   "linia": 3,
+   "v1_transfer": {
+    "przewidziana": "ok",
+    "poza": 0.522652
+   },
+   "v2_augmentacja": {
+    "przewidziana": "ok",
+    "poza": 0.094242
+   }
+  },
+  {
+   "id_zdjecia": "IMG-002052",
+   "etykieta": "odprysk",
+   "linia": 2,
+   "v1_transfer": {
+    "przewidziana": "ok",
+    "poza": 0.466648
+   },
+   "v2_augmentacja": {
+    "przewidziana": "odprysk",
+    "poza": 0.38591
+   }
+  },
+  {
+   "id_zdjecia": "IMG-002493",
+   "etykieta": "odprysk",
+   "linia": 3,
+   "v1_transfer": {
+    "przewidziana": "pekniecie",
+    "poza": 0.473159
+   },
+   "v2_augmentacja": {
+    "przewidziana": "odprysk",
+    "poza": 0.50965
+   }
+  },
+  {
+   "id_zdjecia": "IMG-007712",
+   "etykieta": "odprysk",
+   "linia": 3,
+   "v1_transfer": {
+    "przewidziana": "odprysk",
+    "poza": 0.471475
+   },
+   "v2_augmentacja": {
+    "przewidziana": "odprysk",
+    "poza": 0.514146
+   }
+  },
+  {
+   "id_zdjecia": "IMG-002848",
+   "etykieta": "plama_szkliwa",
+   "linia": 2,
+   "v1_transfer": {
+    "przewidziana": "ok",
+    "poza": 0.204253
+   },
+   "v2_augmentacja": {
+    "przewidziana": "ok",
+    "poza": 0.22568
+   }
+  },
+  {
+   "id_zdjecia": "IMG-007567",
+   "etykieta": "plama_szkliwa",
+   "linia": 2,
+   "v1_transfer": {
+    "przewidziana": "ok",
+    "poza": 0.595148
+   },
+   "v2_augmentacja": {
+    "przewidziana": "plama_szkliwa",
+    "poza": 0.017419
+   }
+  },
+  {
+   "id_zdjecia": "IMG-002842",
+   "etykieta": "odchylka_odcienia",
+   "linia": 2,
+   "v1_transfer": {
+    "przewidziana": "ok",
+    "poza": 0.430529
+   },
+   "v2_augmentacja": {
+    "przewidziana": "ok",
+    "poza": 0.23188
+   }
+  },
+  {
+   "id_zdjecia": "IMG-007803",
+   "etykieta": "odchylka_odcienia",
+   "linia": 2,
+   "v1_transfer": {
+    "przewidziana": "ok",
+    "poza": 0.37068
+   },
+   "v2_augmentacja": {
+    "przewidziana": "ok",
+    "poza": 0.183295
+   }
+  },
+  {
+   "id_zdjecia": "IMG-002129",
+   "etykieta": "wypaczenie",
+   "linia": 3,
+   "v1_transfer": {
+    "przewidziana": "ok",
+    "poza": 0.42004
+   },
+   "v2_augmentacja": {
+    "przewidziana": "ok",
+    "poza": 0.433759
+   }
+  },
+  {
+   "id_zdjecia": "IMG-007376",
+   "etykieta": "wypaczenie",
+   "linia": 2,
+   "v1_transfer": {
+    "przewidziana": "ok",
+    "poza": 0.515748
+   },
+   "v2_augmentacja": {
+    "przewidziana": "wypaczenie",
+    "poza": 0.309214
+   }
+  }
+ ]
+}

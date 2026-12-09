@@ -2449,6 +2449,29 @@ testing = ["aiohttp (>=3.8.0,<4.0.0) ; python_version < \"3.14\"", "aiohttp (>=3
 urllib3 = ["packaging (>=20.0)", "urllib3 (>=1.26.15,<3.0.0)"]
 
 [[package]]
+name = "grad-cam"
+version = "1.5.7"
+description = "Many Class Activation Map methods implemented in Pytorch for classification, segmentation, object detection and more"
+optional = false
+python-versions = ">=3.8"
+groups = ["main"]
+files = [
+    {file = "grad_cam-1.5.7.tar.gz", hash = "sha256:f6be06f826677a2e922c3879df9be3944b14a69643d80e7bec9adfb26f6b5e42"},
+]
+
+[package.dependencies]
+matplotlib = "*"
+numpy = "*"
+opencv-python-headless = "*"
+Pillow = "*"
+scikit-learn = "*"
+scipy = "*"
+torch = ">=1.7.1"
+torchvision = ">=0.13"
+tqdm = "*"
+ttach = "*"
+
+[[package]]
 name = "graphene"
 version = "3.4"
 description = "GraphQL Framework for Python"
@@ -8132,6 +8155,21 @@ files = [
 ]
 
 [[package]]
+name = "ttach"
+version = "0.0.3"
+description = "Images test time augmentation with PyTorch."
+optional = false
+python-versions = ">=3.0.0"
+groups = ["main"]
+files = [
+    {file = "ttach-0.0.3-py3-none-any.whl", hash = "sha256:7000bb4334f856b0c79a341df386c92f1c76faf091043cc3cd7f541d2149faf8"},
+    {file = "ttach-0.0.3.tar.gz", hash = "sha256:120c4dd881feb0e9c8dd63b154f2655891c3e20689b68a94d162bfd5557bcb48"},
+]
+
+[package.extras]
+test = ["pytest"]
+
+[[package]]
 name = "typing-extensions"
 version = "4.16.0"
 description = "Backported and Experimental Type Hints for Python 3.9+"
@@ -8671,4 +8709,4 @@ testing = ["coverage[toml]", "zope.event", "zope.testing"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.12,<3.14"
-content-hash = "02e5a532f0f5917089e16d2cad2fce274a2473f535d2084cbd638489fb836352"
+content-hash = "b1b0fd06a6f33da4304d504e14e2a68a58c52eb9a75778dfd58ed565f9bf44cf"
