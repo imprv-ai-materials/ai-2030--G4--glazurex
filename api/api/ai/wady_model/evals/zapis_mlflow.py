@@ -1,13 +1,17 @@
 """Zapis ocenionych wersji Wad płytek w MLflow: eksperyment `wady`, przebieg o nazwie katalogu z `versions/`.
 
 Uruchomienie z katalogu głównego repozytorium. Serwer musi działać (`poetry run pypyr start_mlflow`), wersja musi mieć
-zapisane artefakty, a plik wyników oceny musi być aktualny (dla v1: `evals/c3_v1_transfer.py`):
+zapisane artefakty, a pliki wyników oceny muszą być aktualne (`evals/porownanie.py`; dla `v1_transfer` także
+`evals/c3_v1_transfer.py`):
 
-    PYTHONPATH=api poetry run python -m api.ai.wady_model.evals.zapis_mlflow --wersja v1_transfer
+    PYTHONPATH=api poetry run python -m api.ai.wady_model.evals.zapis_mlflow                       # wszystkie wersje
+    PYTHONPATH=api poetry run python -m api.ai.wady_model.evals.zapis_mlflow --wersja v1_linear_probe
 
-Liczby bierzemy z pliku wyników oceny i z `artefakty.json` wersji, więc MLflow pokazuje to samo co raport
-i `evals/porownanie.md`. Metryki `walidacja/*` pochodzą ze wspólnej walidacji (`evals/podzial_walidacji.json`) i tylko
-je porównujemy między wersjami; `epoka/*` to przebieg uczenia (krok = numer epoki). Kopia artefaktów wersji trafia
+Liczby bierzemy z plików wyników oceny i z `artefakty.json` wersji, więc MLflow pokazuje to samo co raporty,
+`evals/porownanie.md` obok i `evals/porownanie.md` w katalogu głównym. Metryki `walidacja/*` pochodzą ze wspólnej
+walidacji (`evals/podzial_walidacji.json`), a `test_A/*` (i kolejne zbiory testowe) z `wyniki_porownanie.json`; między
+wersjami porównujemy tylko metryki z tym samym przedrostkiem. Tag `sprawdzian/<zbiór>/<nazwa>` to werdykt sprawdzianu
+z oceny na zbiorze testowym. `epoka/*` to przebieg uczenia (krok = numer epoki). Kopia artefaktów wersji trafia
 pod `model/`. Przebieg dostaje tag `wyniki_sha256` (skrót plików wyników i modelu), więc ponowne uruchomienie z tymi
 samymi plikami niczego nie dubluje. Nowa wersja potrzebuje własnej funkcji w `WERSJE` (CLAUDE.md, zasada 4).
 """
@@ -24,6 +28,8 @@ from api.adapters.mlflow.sledzenie import KATALOG_GLOWNY, eksperyment, mlflow
 EKSPERYMENT = "wady"
 KATALOG = Path(__file__).resolve().parent
 KATALOG_MODELU = KATALOG.parent
+WYNIKI_POROWNANIA = KATALOG / "wyniki_porownanie.json"
+SWIATLA = {"zimne (linia 1)": "zimne", "ciepłe (linie 2, 3)": "cieple"}
 
 
 @dataclass
@@ -47,6 +53,62 @@ def _werdykty(sprawdziany: dict) -> dict[str, str]:
     return {f"sprawdzian/{nazwa}": s["werdykt"] for nazwa, s in sorted(sprawdziany.items()) if "werdykt" in s}
 
 
+def _liczba(x) -> bool:
+    return x is not None and x == x
+
+
+def metryki_porownania(przedrostek: str, m: dict) -> dict[str, float]:
+    """Metryki jednej wersji na jednym zbiorze z `wyniki_porownanie.json` (miary, klasy, światła, przedziały 95%)."""
+    metryki = {
+        f"{przedrostek}/{k}": m[k] for k in ("trafnosc", "macro_f1", "recall_krytycznych", "odsetek_do_kontrolera")
+    }
+    metryki |= {f"{przedrostek}/czulosc/{k['klasa']}": k["czulosc"] for k in m["klasy"]}
+    metryki |= {f"{przedrostek}/f1/{k['klasa']}": k["f1"] for k in m["klasy"]}
+    for s in m["swiatla"]:
+        nazwa = SWIATLA[s["swiatlo"]]
+        for klucz in ("wady_nazwane_wada", "krytyczne_nazwane_wada", "ok_do_kontrolera"):
+            metryki[f"{przedrostek}/{klucz}/{nazwa}"] = s[klucz]["wartosc"]
+    for klucz, (dol, gora) in m.get("przedzialy_95", {}).items():
+        metryki[f"{przedrostek}/{klucz}/przedzial_95_od"] = dol
+        metryki[f"{przedrostek}/{klucz}/przedzial_95_do"] = gora
+    return {k: float(v) for k, v in metryki.items() if _liczba(v)}
+
+
+def _z_porownania(wersja: str) -> tuple[dict[str, float], dict[str, str], list[Path]]:
+    """Metryki, werdykty i pliki wersji z `wyniki_porownanie.json`: walidacja i każdy zbiór testowy."""
+    if not WYNIKI_POROWNANIA.exists():
+        return {}, {}, []
+    wyniki = _czytaj(WYNIKI_POROWNANIA)
+    metryki, tagi, pliki = {}, {}, []
+    if wersja in wyniki.get("walidacja", {}):
+        metryki |= metryki_porownania("walidacja", wyniki["walidacja"][wersja])
+    for zbior, z in wyniki["zbiory"].items():
+        if wersja not in z["wersje"]:
+            continue
+        metryki |= metryki_porownania(zbior, z["wersje"][wersja])
+        for nazwa, s in z["sprawdziany"].get(wersja, {}).items():
+            tagi[f"sprawdzian/{zbior}/{nazwa}"] = s["werdykt"]
+        para = z["sprawdziany"].get("T3")
+        if para and wersja in para["wersje"]:
+            tagi[f"sprawdzian/{zbior}/T3"] = para["werdykt"]
+        pliki += [KATALOG / "predykcje" / f"{wersja}_{zbior}.csv", KATALOG / "predykcje" / f"{wersja}_walidacja.csv"]
+    if pliki:
+        pliki += [WYNIKI_POROWNANIA, KATALOG / "porownanie.md", KATALOG / "tabele_porownanie.md"]
+    return metryki, tagi, pliki
+
+
+def _parametry(opis: dict) -> dict[str, object]:
+    return {
+        "architektura": opis["architektura"],
+        "wagi_startowe": opis["wagi_startowe"],
+        "rozmiar_wejscia": opis["wejscie"]["rozmiar"],
+        "augmentacja": opis["wejscie"]["augmentacja"],
+        "podzial": opis["podzial"]["plik"],
+        **{f"uczenie/{k}": v for k, v in opis["uczenie"].items() if k != "fazy"},
+        **{f"uczenie/{f['faza']}/{k}": v for f in opis["uczenie"]["fazy"] for k, v in f.items() if k != "faza"},
+    }
+
+
 def zapis_v1_transfer() -> Zapis:
     katalog = KATALOG_MODELU / "versions" / "v1_transfer"
     opis = _czytaj(katalog / "artefakty.json")
@@ -64,34 +126,44 @@ def zapis_v1_transfer() -> Zapis:
         metryki[f"walidacja/czulosc_wad/{nazwa}"] = w["czulosc_wad"]
         metryki[f"walidacja/falszywe_alarmy/{nazwa}"] = w["falszywe_alarmy"]
         metryki[f"walidacja/krytyczne_uznane_za_ok/{nazwa}"] = w["krytyczne_uznane_za_ok"]
-    parametry = {
-        "architektura": opis["architektura"],
-        "wagi_startowe": opis["wagi_startowe"],
-        "rozmiar_wejscia": opis["wejscie"]["rozmiar"],
-        "augmentacja": opis["wejscie"]["augmentacja"],
-        "podzial": opis["podzial"]["plik"],
-        **{f"uczenie/{k}": v for k, v in opis["uczenie"].items() if k != "fazy"},
-        **{f"uczenie/{f['faza']}/{k}": v for f in opis["uczenie"]["fazy"] for k, v in f.items() if k != "faza"},
-    }
+    metryki_testu, tagi_testu, pliki_testu = _z_porownania("v1_transfer")
     return Zapis(
         nazwa_w_porownaniu=f"{opis['nazwa']} (`{opis['wersja']}`)",
         opis=opis["opis"],
-        raport="docs/c3_v1_transfer.md",
-        parametry=parametry,
-        metryki=metryki,
+        raport="docs/c3_v1_transfer.md, docs/c3_test_a.md",
+        parametry=_parametry(opis),
+        metryki=metryki | metryki_testu,
         metryki_epok=opis["historia"],
-        tagi=_werdykty(wyniki["sprawdziany"]),
+        tagi=_werdykty(wyniki["sprawdziany"]) | tagi_testu,
         pliki=[
             KATALOG / "wyniki_c3_v1_transfer.json",
             KATALOG / "predykcje_v1_transfer_walidacja.csv",
             KATALOG / "podzial_walidacji.json",
             KATALOG_GLOWNY / "docs" / "img" / "c3_v1_krzywe.svg",
+            *pliki_testu,
         ],
         model=[katalog / "artefakty.json", *sorted((katalog / "artefakty").glob("*.safetensors"))],
     )
 
 
-WERSJE = {"v1_transfer": zapis_v1_transfer}
+def zapis_v1_linear_probe() -> Zapis:
+    katalog = KATALOG_MODELU / "versions" / "v1_linear_probe"
+    opis = _czytaj(katalog / "artefakty.json")
+    metryki, tagi, pliki = _z_porownania("v1_linear_probe")
+    return Zapis(
+        nazwa_w_porownaniu=f"{opis['nazwa']} (`{opis['wersja']}`)",
+        opis=opis["opis"],
+        raport="docs/c3_test_a.md",
+        parametry=_parametry(opis),
+        metryki=metryki,
+        metryki_epok=opis["historia"],
+        tagi=tagi,
+        pliki=[KATALOG / "podzial_walidacji.json", *pliki],
+        model=[katalog / "artefakty.json", *sorted((katalog / "artefakty").glob("*.safetensors"))],
+    )
+
+
+WERSJE = {"v1_transfer": zapis_v1_transfer, "v1_linear_probe": zapis_v1_linear_probe}
 
 
 def zapisz(wersja: str, adres: str | None = None, katalog_artefaktow: Path | None = None) -> tuple[str, bool]:

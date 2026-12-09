@@ -103,7 +103,19 @@ def ocen_walidacje(siec, ladowarka, urzadzenie) -> dict[str, float]:
     }
 
 
-def ucz(ziarno: int = ZIARNO, urzadzenie: torch.device | None = None) -> tuple[Model, dict]:
+def ucz(
+    ziarno: int = ZIARNO,
+    urzadzenie: torch.device | None = None,
+    epoki_calosci: int = EPOKI_CALOSCI,
+    wersja: str = KATALOG.name,
+    nazwa: str = NAZWA,
+    opis_wersji: str = OPIS,
+) -> tuple[Model, dict]:
+    """Uczy sieć i zwraca model z opisem przebiegu.
+
+    `epoki_calosci=0` kończy uczenie po fazie samej głowicy (Wady płytek v1, sama głowica: `versions/v1_linear_probe`);
+    `wersja`, `nazwa` i `opis_wersji` trafiają wtedy do opisu zamiast danych `v1_transfer`.
+    """
     con = polacz()
     if not SCIEZKA_PODZIALU.exists():
         zapisz_podzial(con)
@@ -121,7 +133,7 @@ def ucz(ziarno: int = ZIARNO, urzadzenie: torch.device | None = None) -> tuple[M
 
     historia = []
     glowica = siec.get_classifier()
-    fazy = [("glowica", EPOKI_GLOWICY, LR_GLOWICY), ("cala_siec", EPOKI_CALOSCI, LR_CALOSCI)]
+    fazy = [("glowica", EPOKI_GLOWICY, LR_GLOWICY), ("cala_siec", epoki_calosci, LR_CALOSCI)]
     epoka = 0
     start = time.time()
     for faza, epoki, lr in fazy:
@@ -152,9 +164,9 @@ def ucz(ziarno: int = ZIARNO, urzadzenie: torch.device | None = None) -> tuple[M
             )
 
     opis = {
-        "wersja": KATALOG.name,
-        "nazwa": NAZWA,
-        "opis": OPIS,
+        "wersja": wersja,
+        "nazwa": nazwa,
+        "opis": opis_wersji,
         "architektura": ARCHITEKTURA,
         "wagi_startowe": f"timm/{ARCHITEKTURA} (ImageNet-1k, Hugging Face Hub)",
         "klasy": list(KLASY),
@@ -176,7 +188,11 @@ def ucz(ziarno: int = ZIARNO, urzadzenie: torch.device | None = None) -> tuple[M
             "strata": "entropia krzyżowa, bez wag klas",
             "fazy": [
                 {"faza": "glowica", "epoki": EPOKI_GLOWICY, "lr": LR_GLOWICY, "reszta_sieci": "zamrożona, tryb eval"},
-                {"faza": "cala_siec", "epoki": EPOKI_CALOSCI, "lr": LR_CALOSCI, "harmonogram_lr": "brak (stały)"},
+                *(
+                    [{"faza": "cala_siec", "epoki": epoki_calosci, "lr": LR_CALOSCI, "harmonogram_lr": "brak (stały)"}]
+                    if epoki_calosci
+                    else []
+                ),
             ],
             "zapisany_model": "po ostatniej epoce",
             "urzadzenie": str(urzadzenie),
