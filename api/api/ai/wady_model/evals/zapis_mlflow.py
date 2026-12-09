@@ -20,6 +20,7 @@ import argparse
 import hashlib
 import json
 import subprocess
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -97,6 +98,25 @@ def _z_porownania(wersja: str) -> tuple[dict[str, float], dict[str, str], list[P
     return metryki, tagi, pliki
 
 
+def _z_ziarna_1(wersja: str) -> tuple[dict[str, float], dict[str, str], list[Path]]:
+    """Jak `_z_porownania` dla drugiego przebiegu wersji (klucz `<wersja>_ziarno_1`), z przedrostkiem `ziarno_1/`."""
+    metryki, tagi, pliki = _z_porownania(f"{wersja}_ziarno_1")
+    return (
+        {f"ziarno_1/{k}": v for k, v in metryki.items()},
+        {k.replace("sprawdzian/", "sprawdzian/ziarno_1/", 1): v for k, v in tagi.items()},
+        pliki,
+    )
+
+
+def _z_ablacji() -> tuple[dict[str, str], list[Path]]:
+    """Werdykty i pliki ablacji v2 (`c3_ablacja.py`), gdy jest policzona."""
+    sciezka = KATALOG / "wyniki_c3_ablacja.json"
+    if not sciezka.exists():
+        return {}, []
+    tagi = {f"sprawdzian/ablacja/{k}": v["werdykt"] for k, v in _czytaj(sciezka)["sprawdziany"].items()}
+    return tagi, [sciezka, KATALOG / "tabele_c3_ablacja.md"]
+
+
 def _parametry(opis: dict) -> dict[str, object]:
     return {
         "architektura": opis["architektura"],
@@ -127,20 +147,24 @@ def zapis_v1_transfer() -> Zapis:
         metryki[f"walidacja/falszywe_alarmy/{nazwa}"] = w["falszywe_alarmy"]
         metryki[f"walidacja/krytyczne_uznane_za_ok/{nazwa}"] = w["krytyczne_uznane_za_ok"]
     metryki_testu, tagi_testu, pliki_testu = _z_porownania("v1_transfer")
+    metryki_z1, tagi_z1, pliki_z1 = _z_ziarna_1("v1_transfer")
+    tagi_ablacji, pliki_ablacji = _z_ablacji()
     return Zapis(
         nazwa_w_porownaniu=f"{opis['nazwa']} (`{opis['wersja']}`)",
         opis=opis["opis"],
         raport="docs/c3_v1_transfer.md, docs/c3_test_a.md, docs/c3_skrot.md",
         parametry=_parametry(opis),
-        metryki=metryki | metryki_testu,
+        metryki=metryki | metryki_testu | metryki_z1,
         metryki_epok=opis["historia"],
-        tagi=_werdykty(wyniki["sprawdziany"]) | tagi_testu,
+        tagi=_werdykty(wyniki["sprawdziany"]) | tagi_testu | tagi_z1 | tagi_ablacji,
         pliki=[
             KATALOG / "wyniki_c3_v1_transfer.json",
             KATALOG / "predykcje_v1_transfer_walidacja.csv",
             KATALOG / "podzial_walidacji.json",
             KATALOG_GLOWNY / "docs" / "img" / "c3_v1_krzywe.svg",
             *pliki_testu,
+            *pliki_z1,
+            *pliki_ablacji,
         ],
         model=[katalog / "artefakty.json", *sorted((katalog / "artefakty").glob("*.safetensors"))],
     )
@@ -167,6 +191,9 @@ def zapis_v2_augmentacja() -> Zapis:
     katalog = KATALOG_MODELU / "versions" / "v2_augmentacja"
     opis = _czytaj(katalog / "artefakty.json")
     metryki, tagi, pliki = _z_porownania("v2_augmentacja")
+    metryki_z1, tagi_z1, pliki_z1 = _z_ziarna_1("v2_augmentacja")
+    tagi_ablacji, pliki_ablacji = _z_ablacji()
+    metryki, tagi, pliki = metryki | metryki_z1, tagi | tagi_z1 | tagi_ablacji, pliki + pliki_z1 + pliki_ablacji
     sciezka_c3 = KATALOG / "wyniki_c3_v2_augmentacja.json"
     if sciezka_c3.exists():
         wyniki = _czytaj(sciezka_c3)
@@ -180,7 +207,7 @@ def zapis_v2_augmentacja() -> Zapis:
     return Zapis(
         nazwa_w_porownaniu=f"{opis['nazwa']} (`{opis['wersja']}`)",
         opis=opis["opis"],
-        raport="docs/c3_v2_augmentacja.md",
+        raport="docs/c3_v2_augmentacja.md, docs/c3_skrot.md",
         parametry=parametry,
         metryki=metryki,
         metryki_epok=opis["historia"],
@@ -190,10 +217,48 @@ def zapis_v2_augmentacja() -> Zapis:
     )
 
 
+def zapis_v2_ablacji(wersja: str) -> Callable[[], Zapis]:
+    """Wariant ablacji v2 (`versions/v2_ablacja_*`): metryki modelu z ziarnem 0 i (`ziarno_1/…`) z ziarnem 1."""
+
+    def zapis() -> Zapis:
+        katalog = KATALOG_MODELU / "versions" / wersja
+        opis = _czytaj(katalog / "artefakty.json")
+        metryki, tagi, pliki = _z_porownania(wersja)
+        metryki_z1, tagi_z1, pliki_z1 = _z_ziarna_1(wersja)
+        tagi_ablacji, pliki_ablacji = _z_ablacji()
+        parametry = _parametry(opis) | {
+            "normalizacja_koloru": opis["wejscie"]["normalizacja_koloru"],
+            "probkowanie": opis["probkowanie"]["metoda"],
+            **{f"konfiguracja/{k}": v for k, v in opis["konfiguracja"].items()},
+        }
+        return Zapis(
+            nazwa_w_porownaniu=f"{opis['nazwa']} (`{opis['wersja']}`)",
+            opis=opis["opis"],
+            raport="docs/c3_skrot.md",
+            parametry=parametry,
+            metryki=metryki | metryki_z1,
+            metryki_epok=opis["historia"],
+            tagi=tagi | tagi_z1 | tagi_ablacji,
+            pliki=[KATALOG / "podzial_walidacji.json", *pliki, *pliki_z1, *pliki_ablacji],
+            model=[
+                katalog / "artefakty.json",
+                *sorted((katalog / "artefakty").glob("*.safetensors")),
+                katalog / "artefakty" / "ziarno_1" / "artefakty.json",
+                *sorted((katalog / "artefakty" / "ziarno_1").glob("*.safetensors")),
+            ],
+        )
+
+    return zapis
+
+
 WERSJE = {
     "v1_transfer": zapis_v1_transfer,
     "v1_linear_probe": zapis_v1_linear_probe,
     "v2_augmentacja": zapis_v2_augmentacja,
+    **{
+        w: zapis_v2_ablacji(w)
+        for w in ("v2_ablacja_1_normalizacja", "v2_ablacja_2_tlo", "v2_ablacja_3_barwa", "v2_ablacja_4_balans")
+    },
 }
 
 

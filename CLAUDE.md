@@ -112,12 +112,17 @@ api/
                                Albumentations (augmentacja.py: losowa taśma przez maskę płytki, temperatura barwowa
                                i jasność poza odchylka_odcienia, odbicie lewo-prawo, perspektywa ±5°, szum) i
                                próbkowaniem z linią 1 w 50% każdej klasy; ocena: evals/c3_v2_augmentacja.py
-                               (docs/c3_v2_augmentacja.md)
+                               (docs/c3_v2_augmentacja.md); `trening.Konfiguracja` włącza i wyłącza elementy
+        versions/v2_ablacja_1_normalizacja/, v2_ablacja_2_tlo/, v2_ablacja_3_barwa/, v2_ablacja_4_balans/
+                               (wady_model) warianty ablacji v2: kolejne elementy v2 dokładane po jednym (uczenie
+                               `ucz` z v2 z inną `Konfiguracja`, ziarno 0 i `artefakty/ziarno_1/`); ocena na test_B:
+                               evals/c3_ablacja.py (docs/c3_skrot.md, ablacja)
         evals/porownanie.py    (wady_model) ocena wersji na zbiorach testowych, raz na wersję (`--zbior test_A`;
                                `--wersja` ogranicza ocenę do wskazanej wersji; próba kodu na walidacji: `--proba`),
                                wyniki w wyniki_porownanie.json, przewidywania w
                                evals/predykcje/, tabela evals/porownanie.md (accuracy, macro-F1, recall wad krytycznych,
-                               odsetek do kontrolera)
+                               odsetek do kontrolera); klucz `<wersja>_ziarno_1` to drugi przebieg wersji
+                               (`artefakty/ziarno_1/`), oceniany jak osobna wersja
     data_platform/             budowa glazurex.duckdb z data/ (budowa_bazy.py), wspólne zapytania i kontrole danych
     adapters/                  połączenia ze światem: baza DuckDB (db/polaczenie.py), MLflow (mlflow/sledzenie.py),
                                LLM (llm/openai_json.py: OpenAI przez endpoint UE, klucz z .env), Mailo

@@ -1,30 +1,32 @@
-# C3: Skrót „światło = wada”: kolory tła i karty, Wady płytek v1 na test_B i w podziale na linie, normalizacja do karty szarości
+# C3: Skrót „światło = wada”: dlaczego v1 gubi wady spod ciepłego światła, normalizacja kolorów i ablacja v2
 
-Data raportu: 2026-12-09 (uzupełniony tego samego dnia o normalizację kolorów) · Wersje: Wady płytek v1
+Data raportu: 2026-12-09 (uzupełniony tego samego dnia o normalizację kolorów i ablację v2) · Wersje: Wady płytek v1
 (`versions/v1_transfer`), test_B oceniony raz; sonda skrótu (regresja logistyczna na kolorach taśmy i karty, nie
-wersja modelu); normalizacja kolorów `api/api/ai/wady_model/kolor.py` (tylko trening) · Stan danych: eksport
-z 2026-09-30
+wersja modelu); normalizacja kolorów `api/api/ai/wady_model/kolor.py` (tylko trening); ablacja Wad płytek v2: cztery
+warianty `versions/v2_ablacja_*` i pełna v2, każdy z dwoma przebiegami uczenia, oceniane raz na test_B · Stan danych:
+eksport z 2026-09-30
 
 ## Wnioski
 
-Trening ma skrót: sam kolor taśmy i karty szarości, bez żadnego piksela płytki, odróżnia na walidacji wadę od dobrej
-płytki z AUC 0,784 (95%: 0,734–0,832), prawie tak samo jak reguła „linia 1 = wada” (0,798), a w obrębie jednego
-światła nie odróżnia niczego (S2 nie obalił; zaplanowany S1 obalił ten wniosek przez źle dobrany punkt odniesienia,
-poprawiony po fakcie S1b nie obalił). Na test_B (wrzesień 2026, tylko linie 2 i 3, oceniony raz) Wady płytek v1 ma
-macro-F1 0,501 wobec 0,772 na test_A (T2 obalił) i nazywa wadą 77 ze 120 pęknięć i odprysków (64,2% wobec 91,2%),
-żadnego z 60 wypaczeń i 2 z 60 odchyłek odcienia (macierz pomyłek: tabela 6), a spadek wynika ze światła, nie z linii
-ani z okresu (L1, L2 i T7 nie obaliły, T6 obalił). Po normalizacji do karty szarości (każdy kanał przeskalowany tak,
-żeby karta miała średnio 118, 118, 118) kolor karty wciąż przewiduje linię: piksele, z których liczę normalizację, są
-stałe, ale pozostałe piksele tej samej karty rozpoznają linię z AUC 1,000 przy krawędzi i 0,972 we wnętrzu (N2 i N2b
-obaliły), taśma tak samo (AUC 1,000), więc sonda skrótu „wada / ok” ma po normalizacji AUC 0,819 (N3 i N6 obaliły).
-Dla odchyłki odcienia normalizacja pomaga, ale nie wystarcza: mediana ΔE płytki od wzorca kolekcji spada w linii 1
-z 10,4 do 5,5 (w liniach 2-3 z 3,7 do 3,6), a ΔE zaczyna odróżniać odchyłkę od dobrej płytki (AUC w linii 1 z 0,535
-na 0,716, w liniach 2-3 z 0,674 na 0,862; N5 nie obalił), ale ta sama kolekcja pod dwoma światłami różni się nadal
-o ΔE 5,6–9,2, bo pod ciepłym światłem płytki wychodzą jaśniejsze, a białe Carrara i Mono Biały tracą 81% i 98%
-pikseli na przycięciu do bieli (N4 i N4b obaliły). Dla Glazurexu znaczy to, że v1 nie awansuje (`current.yaml` zostaje
-`null`), bo na liniach 2 i 3 (dwie trzecie płytek, docs/c3_zbiory.md, tabela 7a) przepuściłby jako dobre 191 z 300
-zdjęć wad, a następna wersja musi uczyć się na samej płytce wyciętej maską, normalizować kolor bez przycinania do 255
-i dobierać próg na walidacji, bo sama normalizacja do karty skrótu nie odetnie.
+v1 gubił wady spod ciepłego światła, bo zamiast wad nauczył się tła: w treningu 85% zdjęć wad pochodzi z linii 1, gdzie
+płytka leży na ciemnej taśmie pod zimną lampą, a dobre płytki głównie z linii 2 i 3 (beżowa taśma, ciepła lampa), więc
+sam kolor taśmy i karty szarości, bez patrzenia na płytkę, przewiduje wadę prawie tak trafnie jak znajomość linii (AUC
+0,784 wobec 0,798; S1b, S2 i S4 nie obaliły), a zamiana taśmy na taką o przeciwnej jasności zmienia decyzję v1 na 55%
+zdjęć (docs/c3_v2_augmentacja.md, A4). Skutek: na liniach 2 i 3 (test_B, wrzesień 2026) v1 nazywa wadą tylko 36-39%
+zdjęć wad i 64-69% pęknięć i odprysków (dwa przebiegi uczenia), a pod zimnym światłem linii 1 na test_A 82% wad (T6
+obalił „światło nie ma znaczenia”). Ablacja v2 (tabela 23, po dwa przebiegi na etap) pokazuje, co to naprawia: sama
+normalizacja kolorów kartą szarości nic nie daje (36,3% wad; E1 obalił), największy wkład ma zasłonięcie prawdziwej
+taśmy losowym tłem (+7,2 pp; E2 nie obalił w żadnym przebiegu), drugi odbicie, perspektywa i szum (+6,3 pp; E5 nie
+obalił), a zmiana barwy (+3,7 pp) i wyrównanie linii w losowaniu zdjęć (−0,2 pp) nie mają potwierdzonego wkładu (E3
+i E4 obaliły), przy czym żaden element nie pogorszył ogólnej jakości ani nie zwiększył odesłań do kontrolera ponad próg
+(J1-J5 i K1-K5 nie obaliły). Pełna v2 nazywa wadą 53% wad spod ciepłego światła i 86% pęknięć i odprysków, ale
+odchyłki odcienia i wypaczenia pod ciepłym światłem nie rozpoznaje ani v1, ani żaden etap v2 (czułość najwyżej 0,05
+i 0,10), a walidacja, w której 85% wad jest spod zimnego światła, źle wskazuje najlepszy wariant dla linii 2 i 3
+(najwyższe macro-F1 na walidacji ma etap 2, na test_B pełna v2). Dla wdrożenia znaczy to, że v1 nie może sprawdzać
+płytek z linii 2 i 3, bo przepuściłby prawie dwie z trzech wad, v2 też jeszcze nie, bo przepuszcza prawie połowę wad,
+w tym prawie każdą odchyłkę odcienia i wypaczenie, a przed następną wersją trzeba zdobyć zdjęcia wad z linii 2 i 3 do
+uczenia i walidacji, ujednolicić tło i lampy stacji na liniach (albo dalej zasłaniać tło w modelu) i ustalić
+z kierownikiem jakości próg odbioru dla wad krytycznych.
 
 ## Tabele
 
@@ -38,6 +40,9 @@ Liczby pochodzą z dwóch skryptów (ścieżki względem `api/api/ai/wady_model/
   `wyniki_c3_normalizacja.json`, pomiary każdego zdjęcia: `cechy_c3_normalizacja.csv`, tabele:
   `tabele_c3_normalizacja.md`, rysunek: `docs/img/c3_normalizacja.jpg`. Samą normalizację i ΔE liczy
   `api/api/ai/wady_model/kolor.py`.
+- `c3_ablacja.py`: ablacja v2 na test_B (tabele 23-26, sprawdziany E, J, K, Z). Wyniki: `wyniki_c3_ablacja.json`,
+  tabele: `tabele_c3_ablacja.md`; czyta przewidywania `predykcje/<model>_test_B.csv` i walidację
+  z `wyniki_porownanie.json`, zapisane przez `porownanie.py` przy jedynej ocenie każdego modelu.
 
 **Jak liczę.** **Maska płytki**: OpenCV oddziela piksele, których kolor odbiega od koloru ramki kadru (taśmy), bierze
 największy obszar i upraszcza jego obrys do czworokąta. **Kolor taśmy** to średnie R, G, B pikseli poza maską, co
@@ -61,9 +66,10 @@ Hipotezy, sprawdziany i progi S1-S5, L1, L2, T6 i T7 zapisałem w opisach `c3_sk
 test_B i przed pierwszym uruchomieniem sondy. Znałem wtedy wyniki walidacji i test_A w podziale na światło, ale nie
 na linię. S1b i S6 dopisałem po pierwszym uruchomieniu, czyli po wynikach, więc są słabsze. N1-N6 zapisałem w opisie
 `c3_normalizacja.py` przed jego pierwszym uruchomieniem, znając średnie kolory taśmy i karty (tabela 3), a N2b i N4b
-dopisałem po tym uruchomieniu. Werdykty liczy kod (klucze `sprawdziany_treningu` i `test.zbiory.*.sprawdzian`
-w `wyniki_c3_skrot.json`, `zbiory.test_B.sprawdziany` w `wyniki_porownanie.json`, `sprawdziany`
-w `wyniki_c3_normalizacja.json`).
+dopisałem po tym uruchomieniu. E1-E5, J1-J5, K1-K5 i Z0-Z5 (ablacja) zapisałem w opisie `c3_ablacja.py` przed
+uczeniem wariantów ablacji; znałem wtedy wynik v1 i pełnej v2 (ziarno 0) na test_B. Werdykty liczy kod (klucze
+`sprawdziany_treningu` i `test.zbiory.*.sprawdzian` w `wyniki_c3_skrot.json`, `zbiory.test_B.sprawdziany`
+w `wyniki_porownanie.json`, `sprawdziany` w `wyniki_c3_normalizacja.json` i w `wyniki_c3_ablacja.json`).
 
 | # | Hipoteza | Sprawdzian | Próg obalenia | Wynik | Werdykt |
 |---|---|---|---|---|---|
@@ -89,7 +95,15 @@ w `wyniki_c3_normalizacja.json`).
 | N4b | Jak N4, bez przycięcia do 255 (dopisany po N4) | jak N4 na zdjęciu przemnożonym bez zaokrąglenia i przycięcia (tabela 19) | ΔE > 3,0 w którejkolwiek kolekcji | Beton Loft 7,8; Carrara 11,6; Mono Biały 12,5 | obalił |
 | N5 | Po normalizacji ΔE od wzorca kolekcji odróżnia odchyłkę odcienia od dobrej płytki tak samo pod oboma światłami | AUC „odchyłka / ok” wyniku ΔE wśród zdjęć linii 1 i osobno linii 2-3 (tabela 20) | AUC < 0,70 w którymkolwiek świetle albo pod ciepłym o ponad 0,10 niższe niż pod zimnym | linia 1: 0,716; linie 2-3: 0,862 (przed: 0,535; 0,674) | nie obalił |
 | N6 | Po normalizacji sonda skrótu nie odróżnia wady od `ok` | regresja logistyczna „wada / ok” na kolorze taśmy i pierścienia karty po normalizacji, AUC na walidacji (tabela 16) | AUC > 0,60 | 0,819 (95%: 0,773–0,863); przed normalizacją 0,814 | obalił |
-| – | Recall wad krytycznych wystarcza do wdrożenia | brak: potrzebne koszty od kierownika jakości (`jakosc_bc/zalozenia.yaml` jest pusty) | – | test_B: 77 ze 120 (64,2%) | niesprawdzony |
+| E1 | Sama normalizacja kartą szarości zwiększa odsetek wad nazwanych wadą na test_B (wobec v1) | bootstrap par po zdjęciach test_B, osobno w parze przebiegów z ziarnem 0 i z ziarnem 1 (tabela 25) | w którejkolwiek parze w > 5% losowań brak wzrostu | ziarno 0: +1,7 pp (15,3% losowań bez wzrostu); ziarno 1: −4,3 pp (99,7%) | obalił |
+| E2 | Podmiana taśmy zwiększa odsetek wad nazwanych wadą | jak E1 (tabela 25) | jak E1 | +7,3 pp i +7,0 pp (0,0% i 0,0%) | nie obalił |
+| E3 | Zmiana barwy i jasności zwiększa odsetek wad nazwanych wadą | jak E1 (tabela 25) | jak E1 | +3,0 pp (5,7%) i +4,3 pp (0,6%) | obalił |
+| E4 | Balans linii w losowaniu zdjęć zwiększa odsetek wad nazwanych wadą | jak E1 (tabela 25) | jak E1 | +1,3 pp (27,1%) i −1,7 pp (89,8%) | obalił |
+| E5 | Odbicie, perspektywa i szum zwiększają odsetek wad nazwanych wadą | jak E1 (tabela 25) | jak E1 | +3,3 pp (2,8%) i +9,3 pp (0,0%) | nie obalił |
+| J1-J5 | Żaden element nie psuje ogólnej jakości | macro-F1 na test_B, średnia z dwóch przebiegów, etap wobec poprzedniego (tabela 23) | spadek > 0,05 | zmiany: −0,014; +0,060; +0,019; −0,002; +0,041 | nie obalił (wszystkie) |
+| K1-K5 | Żaden element nie odsyła więcej dobrych płytek do kontrolera | odsetek `ok` nazwanych wadą na test_B, średnia z dwóch przebiegów (tabela 23) | wzrost > 5 pp | zmiany: −0,5; +1,5; +1,7; −1,3; +1,2 pp | nie obalił (wszystkie) |
+| Z0-Z5 | Wynik etapu na test_B nie zależy od ziarna uczenia | macro-F1 przy ziarnie 0 i 1 (tabela 24) | różnica > 0,05 | największa różnica 0,035 (etap 1) | nie obalił (wszystkie) |
+| – | Recall wad krytycznych wystarcza do wdrożenia | brak: potrzebne koszty od kierownika jakości (`jakosc_bc/zalozenia.yaml` jest pusty) | – | test_B: v1 77 ze 120 (64,2%); pełna v2 102 i 104 ze 120 | niesprawdzony |
 
 **Dlaczego S1 obalił, a S1b nie.** Kolory tworzą dwa wyraźne skupiska (zimne i ciepłe światło, tabela 3). Sonda uczona
 na przetasowanych etykietach i tak wybiera oś „jasność taśmy i karty”, tylko z losowym znakiem. Na walidacji
@@ -457,6 +471,99 @@ zimnym, Mono Biały staje się jednolicie biały (znika pas odblasku), a taśma 
 
 ![Przed i po normalizacji do karty szarości](img/c3_normalizacja.jpg)
 
+
+### Ablacja v2 na test_B: co naprawia wady spod ciepłego światła
+
+**Dlaczego v1 gubił wady spod ciepłego światła.** Kamera na linii 1 widzi płytkę na ciemnej taśmie pod zimną lampą,
+a na liniach 2 i 3 na beżowej taśmie pod ciepłą lampą. W treningu 85% zdjęć wad pochodzi z linii 1, a dobre płytki
+głównie z linii 2 i 3 (docs/c3_zbiory.md, tabela 4a). v1 nauczył się więc prostszej reguły niż wada: „ciemne tło
+i zimne światło to wada”. Widać to na trzy sposoby. Sam kolor taśmy i karty, bez płytki, przewiduje wadę prawie tak
+trafnie jak znajomość linii (tabela 2). Zamiana taśmy na jasną albo ciemną zmienia decyzję v1 na 181 z 330 zdjęć
+walidacji (docs/c3_v2_augmentacja.md, tabela 11). Na liniach 2 i 3 v1 nazywa wadą 36-39% wad (tabela 23), a pod
+zimnym światłem linii 1 82% (tabela 8).
+
+**Jak liczę ablację.** Każdy etap dokłada do poprzedniego jeden element v2; schemat uczenia (EfficientNet-B0, 5 epok
+głowicy i 15 epok całej sieci) jest wszędzie ten sam. Każdy etap uczyłem dwa razy (ziarno 0 i 1), bo dwa przebiegi
+pełnej v2 różniły się na walidacji o 0,094 macro-F1. Każdy z 12 modeli oceniłem raz na test_B (600 zdjęć z linii 2 i 3,
+wrzesień 2026, 300 zdjęć wad). **Wady nazwane wadą**: odsetek zdjęć wad, którym model dał dowolną klasę wady, czyli
+płytka nie przeszłaby jako dobra. Wkład elementu uznaję za potwierdzony (sprawdzian E), gdy wzrost widać w obu parach
+przebiegów w co najmniej 95% z 1000 losowań zdjęć.
+
+### Tabela 23. Ablacja: wkład każdego elementu v2 na test_B
+
+Średnio z dwóch przebiegów uczenia, w nawiasie przebieg z ziarnem 0 i z ziarnem 1. Test_B ma tylko ciepłe światło
+linii 2 i 3.
+
+| Etap | Co dochodzi | Wady nazwane wadą | Zmiana wobec poprzedniego etapu (pp) | Pęknięcia i odpryski nazwane wadą | Dobre płytki do kontrolera | Macro-F1 | Czułość: odchyłka odcienia; wypaczenie | Wkład potwierdzony (E) |
+|---|---|---|---|---|---|---|---|---|
+| 0 | v1: bez normalizacji i bez augmentacji | 37,7% (36,3%; 39,0%) | – | 66,7% (64,2%; 69,2%) | 0,7% (0,7%; 0,7%) | 0,511 (0,501; 0,521) | 0,050; 0,000 | – |
+| 1 | sama normalizacja kartą szarości | 36,3% (38,0%; 34,7%) | −1,3 | 65,4% (70,0%; 60,8%) | 0,2% (0,0%; 0,3%) | 0,497 (0,515; 0,479) | 0,025; 0,000 | nie (E1 obalił) |
+| 2 | + podmiana taśmy wokół płytki | 43,5% (45,3%; 41,7%) | +7,2 | 71,7% (75,8%; 67,5%) | 1,7% (2,0%; 1,3%) | 0,557 (0,572; 0,543) | 0,008; 0,067 | tak (E2 nie obalił) |
+| 3 | + temperatura barwowa i jasność | 47,2% (48,3%; 46,0%) | +3,7 | 78,8% (80,8%; 76,7%) | 3,3% (1,3%; 5,3%) | 0,577 (0,593; 0,560) | 0,000; 0,100 | nie (E3 obalił) |
+| 4 | + balans linii w próbkowaniu | 47,0% (49,7%; 44,3%) | −0,2 | 76,2% (77,5%; 75,0%) | 2,0% (3,7%; 0,3%) | 0,574 (0,590; 0,558) | 0,008; 0,083 | nie (E4 obalił) |
+| 5 | + odbicie, perspektywa i szum (pełna v2) | 53,3% (53,0%; 53,7%) | +6,3 | 85,8% (85,0%; 86,7%) | 3,2% (3,3%; 3,0%) | 0,615 (0,619; 0,612) | 0,042; 0,092 | tak (E5 nie obalił) |
+
+Jak to czytać: od v1 do pełnej v2 odsetek wad wychwyconych na liniach 2 i 3 rośnie z 37,7% do 53,3%, a pęknięć
+i odprysków z 66,7% do 85,8%. Potwierdzony wkład mają dwa elementy: zasłonięcie prawdziwej taśmy oraz odbicie,
+perspektywa i szum. Moje wyjaśnienie, niesprawdzone osobno: po zasłonięciu taśmy model nie rozpozna już linii po tle,
+a odbicie, perspektywa i szum pokazują mu każdą płytkę na wiele sposobów, więc mniej zapamiętuje pojedyncze zdjęcia
+(na części uczącej v1 dochodzi do trafności 0,998, pełna v2 do 0,888; docs/c3_v2_augmentacja.md, tabela 13). Sama
+normalizacja kolorów nie pomaga; zgadza się to z tym, że po niej taśma i reszta karty nadal zdradzają linię (tabele 13
+i 14). Wyrównanie linii w losowaniu nic nie dokłada w tej kolejności, czyli gdy taśma jest już zasłonięta; czy
+pomogłoby bez podmiany taśmy, nie sprawdzałem. Zmiana barwy daje wzrost w obu przebiegach, ale w jednym za mały, żeby
+przejść próg. Odchyłki odcienia i wypaczenia pod ciepłym światłem nie rozpoznaje żaden etap; nie jest to skutek
+augmentacji, bo v1 też ich tu nie rozpoznaje.
+
+### Tabela 24. Każdy model osobno: test_B i walidacja
+
+Walidacja to 330 zdjęć z treningu, w tym 127 zdjęć wad spod zimnego i 23 spod ciepłego światła. Najwyższe macro-F1
+na walidacji ma etap 2 (0,837), a na test_B pełna v2: walidacja, zdominowana przez linię 1, źle wybiera wariant dla
+linii 2 i 3 (opis, bez osobnego sprawdzianu).
+
+| Etap | Ziarno | test_B: wady nazwane wadą | test_B: krytyczne nazwane wadą | test_B: ok do kontrolera | test_B: macro-F1 | test_B: AUC wada / ok | walidacja: macro-F1 | walidacja: wady nazwane wadą, zimne; ciepłe |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0 | 109 z 300 (36,3%) | 64,2% | 0,7% | 0,501 | 0,772 | 0,807 | 82,7%; 34,8% |
+| 0 | 1 | 117 z 300 (39,0%) | 69,2% | 0,7% | 0,521 | 0,780 | 0,767 | 74,8%; 39,1% |
+| 1 | 0 | 114 z 300 (38,0%) | 70,0% | 0,0% | 0,515 | 0,754 | 0,741 | 77,2%; 34,8% |
+| 1 | 1 | 104 z 300 (34,7%) | 60,8% | 0,3% | 0,479 | 0,763 | 0,775 | 75,6%; 34,8% |
+| 2 | 0 | 136 z 300 (45,3%) | 75,8% | 2,0% | 0,572 | 0,773 | 0,837 | 88,2%; 43,5% |
+| 2 | 1 | 125 z 300 (41,7%) | 67,5% | 1,3% | 0,543 | 0,776 | 0,818 | 79,5%; 47,8% |
+| 3 | 0 | 145 z 300 (48,3%) | 80,8% | 1,3% | 0,593 | 0,786 | 0,797 | 83,5%; 47,8% |
+| 3 | 1 | 138 z 300 (46,0%) | 76,7% | 5,3% | 0,560 | 0,778 | 0,805 | 78,7%; 39,1% |
+| 4 | 0 | 149 z 300 (49,7%) | 77,5% | 3,7% | 0,590 | 0,795 | 0,782 | 81,9%; 47,8% |
+| 4 | 1 | 133 z 300 (44,3%) | 75,0% | 0,3% | 0,558 | 0,786 | 0,784 | 79,5%; 43,5% |
+| 5 | 0 | 159 z 300 (53,0%) | 85,0% | 3,3% | 0,619 | 0,793 | 0,722 | 67,7%; 56,5% |
+| 5 | 1 | 161 z 300 (53,7%) | 86,7% | 3,0% | 0,612 | 0,803 | 0,816 | 77,2%; 60,9% |
+
+### Tabela 25. Zmiana odsetka wad nazwanych wadą wobec poprzedniego etapu (sprawdziany E1-E5)
+
+Bootstrap par: te same 1000 losowań zdjęć test_B (ze zwracaniem, ziarno 2026) dla obu modeli pary; przebieg z ziarnem
+0 porównuję z przebiegiem z ziarnem 0 poprzedniego etapu, a ziarno 1 z ziarnem 1.
+
+| Etap | Ziarno | Zmiana | Przedział 95% | Losowania bez wzrostu |
+|---|---|---|---|---|
+| 1 | 0 | +0,017 | −0,014 – 0,048 | 15,3% |
+| 1 | 1 | −0,043 | −0,077 – −0,010 | 99,7% |
+| 2 | 0 | +0,073 | 0,036 – 0,111 | 0,0% |
+| 2 | 1 | +0,070 | 0,029 – 0,115 | 0,0% |
+| 3 | 0 | +0,030 | −0,004 – 0,064 | 5,7% |
+| 3 | 1 | +0,043 | 0,010 – 0,078 | 0,6% |
+| 4 | 0 | +0,013 | −0,029 – 0,054 | 27,1% |
+| 4 | 1 | −0,017 | −0,048 – 0,012 | 89,8% |
+| 5 | 0 | +0,033 | 0,000 – 0,069 | 2,8% |
+| 5 | 1 | +0,093 | 0,054 – 0,134 | 0,0% |
+
+### Tabela 26. Czułość klas na test_B (średnio z dwóch przebiegów)
+
+| Etap | ok | pekniecie | odprysk | plama_szkliwa | odchylka_odcienia | wypaczenie |
+|---|---|---|---|---|---|---|
+| 0 | 0,993 | 0,592 | 0,700 | 0,500 | 0,050 | 0,000 |
+| 1 | 0,998 | 0,583 | 0,692 | 0,475 | 0,025 | 0,000 |
+| 2 | 0,983 | 0,658 | 0,750 | 0,650 | 0,008 | 0,067 |
+| 3 | 0,967 | 0,700 | 0,850 | 0,650 | 0,000 | 0,100 |
+| 4 | 0,980 | 0,708 | 0,775 | 0,708 | 0,008 | 0,083 |
+| 5 | 0,968 | 0,817 | 0,875 | 0,767 | 0,042 | 0,092 |
+
 ## SQL i kod
 
 Kolejność uruchomienia z katalogu głównego repozytorium (baza `glazurex.duckdb`, `v1_transfer` wytrenowany i oceniony
@@ -473,8 +580,24 @@ PYTHONPATH=api poetry run python -m api.ai.wady_model.evals.c3_skrot
 PYTHONPATH=api poetry run python -m api.ai.wady_model.evals.zapis_mlflow --wersja v1_transfer
 # 4. normalizacja kolorów, sprawdziany N1-N6 (tabele 1, 13-22, rysunek 2); tylko trening, ok. 45 s
 PYTHONPATH=api poetry run python -m api.ai.wady_model.evals.c3_normalizacja
+# 5. ablacja v2 (tabele 1, 23-26): uczenie wariantów 1-4 z ziarnem 0 i 1 (MPS, ok. 18 min każdy, gdy jeden naraz;
+#    v1 i pełna v2 mają już oba przebiegi), próba na walidacji i jedyna ocena na test_B każdego modelu, analiza
+for w in v2_ablacja_1_normalizacja v2_ablacja_2_tlo v2_ablacja_3_barwa v2_ablacja_4_balans; do
+  for z in 0 1; do PYTHONPATH=api poetry run python -m api.ai.wady_model.versions.$w.trening --ziarno $z; done
+  PYTHONPATH=api poetry run python -m api.ai.wady_model.evals.porownanie --proba --wersja $w --wersja ${w}_ziarno_1
+  PYTHONPATH=api poetry run python -m api.ai.wady_model.evals.porownanie --zbior test_B --wersja $w --wersja ${w}_ziarno_1
+done
+PYTHONPATH=api poetry run python -m api.ai.wady_model.evals.porownanie --proba --wersja v1_transfer_ziarno_1 \
+  --wersja v2_augmentacja_ziarno_1
+PYTHONPATH=api poetry run python -m api.ai.wady_model.evals.porownanie --zbior test_B --wersja v1_transfer_ziarno_1 \
+  --wersja v2_augmentacja_ziarno_1
+PYTHONPATH=api poetry run python -m api.ai.wady_model.evals.c3_ablacja
+for w in v2_ablacja_1_normalizacja v2_ablacja_2_tlo v2_ablacja_3_barwa v2_ablacja_4_balans v1_transfer v2_augmentacja; do
+  PYTHONPATH=api poetry run python -m api.ai.wady_model.evals.zapis_mlflow --wersja $w
+done
 # testy kodu
-poetry run pytest api/tests/test_wady_porownanie.py api/tests/test_wady_c3_skrot.py api/tests/test_wady_kolor.py
+poetry run pytest api/tests/test_wady_porownanie.py api/tests/test_wady_c3_skrot.py api/tests/test_wady_kolor.py \
+  api/tests/test_wady_v2_augmentacja.py api/tests/test_wady_c3_ablacja.py
 ```
 
 ### Zapytanie: zdjęcia zbioru (trening do sondy, test_B do oceny)
@@ -563,6 +686,22 @@ N6: c3_skrot.wynik_walidacji(cechy, taśma R G B + pierścień R G B po normaliz
 
 Zdjęcia treningu czyta to samo zapytanie co wyżej (`zbior = 'trening'`).
 
+### Kod: ablacja (tabele 23-26, sprawdziany E, J, K, Z)
+
+Warianty uczy `ucz` z `versions/v2_augmentacja/trening.py` z inną `Konfiguracja` (`versions/v2_ablacja_*/trening.py`);
+pełna v2 to `Konfiguracja()` i losuje dokładnie tak jak przed dodaniem konfiguracji (sprawdzone na 60 augmentacjach
+wobec wersji z gita). Analiza: `c3_ablacja.py` (`miary_modelu`, `bootstrap_wad`, `analiza`), w skrócie:
+
+```python
+Konfiguracja(tlo, barwa, balans, geometria)       # etap 1: wszystko False; 2: tlo; 3: + barwa; 4: + balans; 5: wszystko
+wady_nazwane_wada = (przewidziana != "ok")[etykieta != "ok"].mean()                # na test_B, każdy model osobno
+E_k: dla ziarna z w (0, 1): indeksy = porownanie.losowania(600, 2026, 1000)        # te same dla obu modeli pary
+     różnice = [wady(etap k, z)[i] − wady(etap k − 1, z)[i] for i in indeksy]
+     obalił, gdy w którymkolwiek z: odsetek różnic ≤ 0 > 5%
+J_k, K_k: średnia z dwóch ziaren macro-F1 i odsetka `ok` nazwanych wadą, etap k − etap k − 1
+Z_k: |macro-F1(ziarno 1) − macro-F1(ziarno 0)| > 0,05
+```
+
 ## Decyzje podjęte bez użytkownika
 
 - **AUC sondy liczę na walidacji i krzyżowo na treningu, a nie na testach.** Sonda nie jest wersją modelu, a zbiory
@@ -598,6 +737,18 @@ Zdjęcia treningu czyta to samo zapytanie co wyżej (`zbior = 'trening'`).
   także połowa kwadratu). Sprawdzenie samego kwadratu byłoby puste, bo jest on równy 118 z założenia.
 - **Sondy po normalizacji (N6) dostały wiersz w `evals/porownanie.md`** jako linia bazowa, tą samą miarą i na tej samej
   walidacji co sonda skrótu. Samej normalizacji nie wpisuję jako wersji, bo nie oceniałem z nią żadnego modelu.
+- **Ablacja z dwoma przebiegami na etap.** Dwa przebiegi pełnej v2 różniły się na walidacji o 0,094 macro-F1, więc
+  przy jednym przebiegu różnica między etapami mogłaby być przypadkiem. Dlatego każdy wariant uczyłem z ziarnem 0 i 1,
+  a na test_B oceniłem też przebiegi z ziarnem 1 v1 i pełnej v2 (dotąd ocenione tylko na walidacji). Każdy z 12
+  modeli trafił na test_B raz.
+- **Warianty ablacji to osobne wersje** (`versions/v2_ablacja_1_normalizacja` … `v2_ablacja_4_balans`, wiersze
+  w `evals/porownanie.md`, przebiegi w MLflow), a przebieg z ziarnem 1 to klucz `<wersja>_ziarno_1`
+  w `porownanie.py`. Kolejność etapów jest taka jak w zadaniu; wkład elementu zależy od tej kolejności (np. balans
+  linii oceniłem tylko po podmianie taśmy).
+- **Ablacja tylko na test_B**, jak w zadaniu: to zbiór, na którym v1 zawodził. Warianty ocenione najpierw na
+  walidacji (`--proba`, potem ta sama walidacja w ocenie test_B).
+- **Uczenie dwóch przebiegów naraz na MPS** (dwa procesy), żeby skrócić czas. Nie zmienia to wyników poza zwykłą
+  niepowtarzalnością MPS; czasy epok w `artefakty.json` są przez to dłuższe niż przy jednym uczeniu.
 
 ## Pytania
 
@@ -613,8 +764,9 @@ Zdjęcia treningu czyta to samo zapytanie co wyżej (`zbior = 'trening'`).
 - Do właściciela stacji wizyjnej: czy linie 1 i 2-3 mają inną taśmę (po normalizacji ciemnoszara wobec jasnobeżowej)
   i czy lampa linii 2-3 oświetla kartę słabiej niż środek kadru? Po normalizacji płytki spod ciepłego światła wychodzą
   jaśniejsze o 7,9-12,4 L\* niż te same kolekcje spod zimnego, a karta pod ciepłym światłem nie jest jednolita.
-- Do prowadzącego: którą drogę wybrać dla Wad płytek v2? (a) Uczyć na płytce wyciętej maską z tego raportu
-  i normalizować barwę do karty bez przycinania do 255 (np. na liczbach zmiennoprzecinkowych, przed normalizacją
-  ImageNet), (b) wyrównać udział linii w treningu (wagi albo losowanie) i przemalowywać światło w augmentacji,
-  (c) dobrać próg osobno dla każdego światła na walidacji. Proponuję (a) z (b): sama normalizacja nie usuwa ani
-  taśmy, ani różnicy jasności (N3, N4), a (c) dopiero z kosztami od kierownika jakości.
+- Do Grzegorza Lisa i właściciela stacji wizyjnej: czy da się ujednolicić tło (taśmę) i lampy stacji na liniach 1, 2
+  i 3? Ablacja pokazuje, że model gubi wady tam, gdzie tło i światło różnią się od tych, na których się uczył; wspólne
+  tło usunęłoby przyczynę, a nie tylko jej skutek w modelu.
+- Do prowadzącego: czy następna wersja ma zostawić podmianę taśmy oraz odbicie, perspektywę i szum, a zmianę barwy
+  i balans linii usunąć (nie mają potwierdzonego wkładu na test_B)? Odchyłkę odcienia i wypaczenie trzeba będzie
+  wtedy rozwiązać osobno (więcej zdjęć z linii 2 i 3 albo pomiar ΔE od wzorca kolekcji).

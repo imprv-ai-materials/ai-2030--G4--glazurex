@@ -141,8 +141,11 @@ class PochyleniePerspektywy(A.ImageOnlyTransform):
         return ("kat_max", "ogniskowa")
 
 
-def kompozycja(z_kolorem: bool, ziarno: int) -> A.Compose:
-    """Augmentacje Albumentations; `z_kolorem=False` (klasa `KLASA_BEZ_KOLORU`) pomija temperaturę i jasność."""
+def kompozycja(z_kolorem: bool, ziarno: int, geometria: bool = True) -> A.Compose:
+    """Augmentacje Albumentations; `z_kolorem=False` (klasa `KLASA_BEZ_KOLORU`) pomija temperaturę i jasność.
+
+    `geometria=False` pomija odbicie, perspektywę i szum (warianty ablacji `versions/v2_ablacja_*`).
+    """
     kolor = (
         [
             A.PlanckianJitter(mode="cied", temperature_limit=TEMPERATURA, p=P_TEMPERATURY),
@@ -151,30 +154,37 @@ def kompozycja(z_kolorem: bool, ziarno: int) -> A.Compose:
         if z_kolorem
         else []
     )
-    return A.Compose(
+    reszta = (
         [
-            *kolor,
             A.HorizontalFlip(p=P_ODBICIA),
             PochyleniePerspektywy(KAT_PERSPEKTYWY, OGNISKOWA, p=P_PERSPEKTYWY),
             A.GaussNoise(std_range=SZUM, p=P_SZUMU),
-        ],
-        seed=ziarno,
+        ]
+        if geometria
+        else []
     )
+    return A.Compose([*kolor, *reszta], seed=ziarno)
 
 
 class Augmentacja:
-    """Augmentacja jednego zdjęcia po normalizacji: taśma, potem Albumentations (z kolorem albo bez)."""
+    """Augmentacja jednego zdjęcia po normalizacji: taśma, potem Albumentations (z kolorem albo bez).
 
-    def __init__(self, ziarno: int) -> None:
+    Flagi wyłączają elementy w wariantach ablacji (`versions/v2_ablacja_*`): `tlo` (podmiana taśmy), `barwa`
+    (temperatura barwowa i jasność), `geometria` (odbicie, perspektywa, szum). Pełna v2 ma wszystkie trzy włączone
+    i przy tych samych ustawieniach losuje dokładnie tak jak przed dodaniem flag.
+    """
+
+    def __init__(self, ziarno: int, tlo: bool = True, barwa: bool = True, geometria: bool = True) -> None:
         self.rng = np.random.default_rng(ziarno)
-        self.z_kolorem = kompozycja(True, ziarno)
-        self.bez_koloru = kompozycja(False, ziarno + 1)
+        self.tlo = tlo
+        self.z_kolorem = kompozycja(barwa, ziarno, geometria)
+        self.bez_koloru = kompozycja(False, ziarno + 1, geometria)
 
     def __call__(self, obraz: np.ndarray, maska: np.ndarray, klasa: str) -> np.ndarray:
-        if self.rng.random() < P_TASMY:
+        if self.tlo and self.rng.random() < P_TASMY:
             obraz, _ = podmien_tasme(obraz, maska, self.rng)
         komp = self.bez_koloru if klasa == KLASA_BEZ_KOLORU else self.z_kolorem
-        return komp(image=obraz)["image"]
+        return komp(image=obraz)["image"] if komp.transforms else obraz
 
 
 # --------------------------------------------------------------------------------------------------------------------

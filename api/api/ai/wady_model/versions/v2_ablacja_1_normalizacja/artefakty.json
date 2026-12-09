@@ -1,0 +1,433 @@
+{
+ "wersja": "v2_ablacja_1_normalizacja",
+ "nazwa": "Wady płytek v2, ablacja 1: sama normalizacja",
+ "opis": "EfficientNet-B0, schemat uczenia v1 i wejście v2; normalizacja kartą szarości bez przycinania (jak v2), bez augmentacji, zwykłe tasowanie jak w v1.",
+ "konfiguracja": {
+  "tlo": false,
+  "barwa": false,
+  "balans": false,
+  "geometria": false
+ },
+ "architektura": "efficientnet_b0.ra_in1k",
+ "wagi_startowe": "timm/efficientnet_b0.ra_in1k (ImageNet-1k, Hugging Face Hub)",
+ "klasy": [
+  "ok",
+  "pekniecie",
+  "odprysk",
+  "plama_szkliwa",
+  "odchylka_odcienia",
+  "wypaczenie"
+ ],
+ "wejscie": {
+  "rozmiar": 320,
+  "normalizacja_koloru": "kolor.normalizuj_z_zapasem: karta szarości = 118.0 / 2.0, wejście sieci × 2.0 / 255 (skala karty 118, bez przycinania)",
+  "normalizacja": {
+   "srednia": [
+    0.485,
+    0.456,
+    0.406
+   ],
+   "odchylenie": [
+    0.229,
+    0.224,
+    0.225
+   ]
+  },
+  "augmentacja": "podmiana taśmy (p 0,8, jasna/ciemna), PlanckianJitter CIE D 5000-9000 K (p 0,5) i jasność ×0,8-1,25 (p 0,5) poza odchylka_odcienia, odbicie lewo-prawo (p 0,5), perspektywa ±5° (p 0,5), szum Gaussa 0,004-0,016 (p 0,5); bez obrotów o 90°"
+ },
+ "augmentacja_parametry": {
+  "p_tasmy": 0.8,
+  "poszerzenie_maski_px": 0,
+  "tasma_jasna": [
+   75.0,
+   120.0
+  ],
+  "tasma_ciemna": [
+   15.0,
+   50.0
+  ],
+  "odcien_tasmy": [
+   0.85,
+   1.15
+  ],
+  "temperatura_K": [
+   5000,
+   9000
+  ],
+  "p_temperatury": 0.5,
+  "jasnosc_alfa_minus_1": [
+   -0.2,
+   0.25
+  ],
+  "p_jasnosci": 0.5,
+  "p_odbicia": 0.5,
+  "kat_perspektywy": 5.0,
+  "ogniskowa_px": 320.0,
+  "p_perspektywy": 0.5,
+  "szum": [
+   0.004,
+   0.016
+  ],
+  "p_szumu": 0.5,
+  "klasa_bez_koloru": "odchylka_odcienia"
+ },
+ "probkowanie": {
+  "metoda": "tasowanie bez zwracania jak w v1 (bez balansu linii)",
+  "zdjecia_na_epoke": 1870,
+  "oczekiwany_udzial_linii_1": {
+   "odchylka_odcienia": 0.8470588235294116,
+   "odprysk": 0.8529411764705882,
+   "ok": 0.25,
+   "pekniecie": 0.8520710059171598,
+   "plama_szkliwa": 0.847953216374269,
+   "wypaczenie": 0.8529411764705882
+  },
+  "wylosowane": [
+   {
+    "klasa": "odchylka_odcienia",
+    "swiatlo": "ciepłe (linie 2, 3)",
+    "losowania": 520
+   },
+   {
+    "klasa": "odchylka_odcienia",
+    "swiatlo": "zimne (linia 1)",
+    "losowania": 2880
+   },
+   {
+    "klasa": "odprysk",
+    "swiatlo": "ciepłe (linie 2, 3)",
+    "losowania": 500
+   },
+   {
+    "klasa": "odprysk",
+    "swiatlo": "zimne (linia 1)",
+    "losowania": 2900
+   },
+   {
+    "klasa": "ok",
+    "swiatlo": "ciepłe (linie 2, 3)",
+    "losowania": 15300
+   },
+   {
+    "klasa": "ok",
+    "swiatlo": "zimne (linia 1)",
+    "losowania": 5100
+   },
+   {
+    "klasa": "pekniecie",
+    "swiatlo": "ciepłe (linie 2, 3)",
+    "losowania": 500
+   },
+   {
+    "klasa": "pekniecie",
+    "swiatlo": "zimne (linia 1)",
+    "losowania": 2880
+   },
+   {
+    "klasa": "plama_szkliwa",
+    "swiatlo": "ciepłe (linie 2, 3)",
+    "losowania": 520
+   },
+   {
+    "klasa": "plama_szkliwa",
+    "swiatlo": "zimne (linia 1)",
+    "losowania": 2900
+   },
+   {
+    "klasa": "wypaczenie",
+    "swiatlo": "ciepłe (linie 2, 3)",
+    "losowania": 500
+   },
+   {
+    "klasa": "wypaczenie",
+    "swiatlo": "zimne (linia 1)",
+    "losowania": 2900
+   }
+  ]
+ },
+ "podzial": {
+  "plik": "api/api/ai/wady_model/evals/podzial_walidacji.json",
+  "uczaca": 1870,
+  "walidacja": 330
+ },
+ "uczenie": {
+  "ziarno": 0,
+  "rozmiar_partii": 32,
+  "optymalizator": "AdamW",
+  "zanik_wag": 0.01,
+  "strata": "entropia krzyżowa, bez wag klas",
+  "fazy": [
+   {
+    "faza": "glowica",
+    "epoki": 5,
+    "lr": 0.001,
+    "reszta_sieci": "zamrożona, tryb eval"
+   },
+   {
+    "faza": "cala_siec",
+    "epoki": 15,
+    "lr": 0.0001,
+    "harmonogram_lr": "brak (stały)"
+   }
+  ],
+  "zapisany_model": "po ostatniej epoce",
+  "urzadzenie": "mps",
+  "sekundy": 2380.4
+ },
+ "biblioteki": {
+  "torch": "2.15.0",
+  "timm": "1.0.32",
+  "numpy": "2.5.5",
+  "scikit-learn": "1.9.1",
+  "safetensors": "0.8.0",
+  "albumentations": "2.0.8"
+ },
+ "historia": [
+  {
+   "epoka": 1,
+   "faza": "glowica",
+   "lr": 0.001,
+   "parametry_uczone": 7686,
+   "strata_uczaca": 2.2628643709070544,
+   "trafnosc_uczaca": 0.40855614973262033,
+   "strata_walidacji": 1.420671321406509,
+   "trafnosc_walidacji": 0.5242424242424243,
+   "macro_f1_walidacji": 0.2693026285622085,
+   "sekundy": 34.0
+  },
+  {
+   "epoka": 2,
+   "faza": "glowica",
+   "lr": 0.001,
+   "parametry_uczone": 7686,
+   "strata_uczaca": 1.2544918073689875,
+   "trafnosc_uczaca": 0.5727272727272728,
+   "strata_walidacji": 1.1567189101016884,
+   "trafnosc_walidacji": 0.6,
+   "macro_f1_walidacji": 0.36162462950220386,
+   "sekundy": 28.2
+  },
+  {
+   "epoka": 3,
+   "faza": "glowica",
+   "lr": 0.001,
+   "parametry_uczone": 7686,
+   "strata_uczaca": 1.066248288894082,
+   "trafnosc_uczaca": 0.6342245989304813,
+   "strata_walidacji": 1.058736922524192,
+   "trafnosc_walidacji": 0.6393939393939394,
+   "macro_f1_walidacji": 0.4355181473419782,
+   "sekundy": 31.0
+  },
+  {
+   "epoka": 4,
+   "faza": "glowica",
+   "lr": 0.001,
+   "parametry_uczone": 7686,
+   "strata_uczaca": 0.9757411481224917,
+   "trafnosc_uczaca": 0.660427807486631,
+   "strata_walidacji": 0.9910326408617425,
+   "trafnosc_walidacji": 0.6393939393939394,
+   "macro_f1_walidacji": 0.4453638542885227,
+   "sekundy": 29.3
+  },
+  {
+   "epoka": 5,
+   "faza": "glowica",
+   "lr": 0.001,
+   "parametry_uczone": 7686,
+   "strata_uczaca": 0.9143436913184304,
+   "trafnosc_uczaca": 0.6877005347593583,
+   "strata_walidacji": 0.9431644208503492,
+   "trafnosc_walidacji": 0.6757575757575758,
+   "macro_f1_walidacji": 0.5397895708753387,
+   "sekundy": 28.1
+  },
+  {
+   "epoka": 6,
+   "faza": "cala_siec",
+   "lr": 0.0001,
+   "parametry_uczone": 4015234,
+   "strata_uczaca": 1.8718700426785067,
+   "trafnosc_uczaca": 0.5454545454545454,
+   "strata_walidacji": 1.0658851334542938,
+   "trafnosc_walidacji": 0.6727272727272727,
+   "macro_f1_walidacji": 0.5393725278775999,
+   "sekundy": 124.6
+  },
+  {
+   "epoka": 7,
+   "faza": "cala_siec",
+   "lr": 0.0001,
+   "parametry_uczone": 4015234,
+   "strata_uczaca": 0.5371895163454474,
+   "trafnosc_uczaca": 0.8133689839572192,
+   "strata_walidacji": 0.8394813653194543,
+   "trafnosc_walidacji": 0.7606060606060606,
+   "macro_f1_walidacji": 0.6725852159045437,
+   "sekundy": 137.2
+  },
+  {
+   "epoka": 8,
+   "faza": "cala_siec",
+   "lr": 0.0001,
+   "parametry_uczone": 4015234,
+   "strata_uczaca": 0.27370726749858754,
+   "trafnosc_uczaca": 0.9122994652406418,
+   "strata_walidacji": 0.7838943741538308,
+   "trafnosc_walidacji": 0.7727272727272727,
+   "macro_f1_walidacji": 0.7059037398660041,
+   "sekundy": 259.3
+  },
+  {
+   "epoka": 9,
+   "faza": "cala_siec",
+   "lr": 0.0001,
+   "parametry_uczone": 4015234,
+   "strata_uczaca": 0.15881533702427053,
+   "trafnosc_uczaca": 0.9550802139037433,
+   "strata_walidacji": 0.7203402894915957,
+   "trafnosc_walidacji": 0.7787878787878788,
+   "macro_f1_walidacji": 0.7026099713409453,
+   "sekundy": 84.1
+  },
+  {
+   "epoka": 10,
+   "faza": "cala_siec",
+   "lr": 0.0001,
+   "parametry_uczone": 4015234,
+   "strata_uczaca": 0.08596046217941346,
+   "trafnosc_uczaca": 0.983957219251337,
+   "strata_walidacji": 0.6846076156153823,
+   "trafnosc_walidacji": 0.7909090909090909,
+   "macro_f1_walidacji": 0.7296714348655899,
+   "sekundy": 124.4
+  },
+  {
+   "epoka": 11,
+   "faza": "cala_siec",
+   "lr": 0.0001,
+   "parametry_uczone": 4015234,
+   "strata_uczaca": 0.07769888669730508,
+   "trafnosc_uczaca": 0.9828877005347594,
+   "strata_walidacji": 0.7012549631523364,
+   "trafnosc_walidacji": 0.7878787878787878,
+   "macro_f1_walidacji": 0.7140635777477883,
+   "sekundy": 110.3
+  },
+  {
+   "epoka": 12,
+   "faza": "cala_siec",
+   "lr": 0.0001,
+   "parametry_uczone": 4015234,
+   "strata_uczaca": 0.04251499431815377,
+   "trafnosc_uczaca": 0.9946524064171123,
+   "strata_walidacji": 0.7360658616730661,
+   "trafnosc_walidacji": 0.803030303030303,
+   "macro_f1_walidacji": 0.7361913059595366,
+   "sekundy": 114.0
+  },
+  {
+   "epoka": 13,
+   "faza": "cala_siec",
+   "lr": 0.0001,
+   "parametry_uczone": 4015234,
+   "strata_uczaca": 0.04297369137645405,
+   "trafnosc_uczaca": 0.9935828877005347,
+   "strata_walidacji": 0.7064320304177024,
+   "trafnosc_walidacji": 0.8151515151515152,
+   "macro_f1_walidacji": 0.7475129869038577,
+   "sekundy": 94.5
+  },
+  {
+   "epoka": 14,
+   "faza": "cala_siec",
+   "lr": 0.0001,
+   "parametry_uczone": 4015234,
+   "strata_uczaca": 0.032260924466153515,
+   "trafnosc_uczaca": 0.9946524064171123,
+   "strata_walidacji": 0.7557783242427941,
+   "trafnosc_walidacji": 0.803030303030303,
+   "macro_f1_walidacji": 0.7434813028382724,
+   "sekundy": 116.5
+  },
+  {
+   "epoka": 15,
+   "faza": "cala_siec",
+   "lr": 0.0001,
+   "parametry_uczone": 4015234,
+   "strata_uczaca": 0.02332078341175528,
+   "trafnosc_uczaca": 0.9957219251336898,
+   "strata_walidacji": 0.7106225505019679,
+   "trafnosc_walidacji": 0.806060606060606,
+   "macro_f1_walidacji": 0.7527873657043062,
+   "sekundy": 111.5
+  },
+  {
+   "epoka": 16,
+   "faza": "cala_siec",
+   "lr": 0.0001,
+   "parametry_uczone": 4015234,
+   "strata_uczaca": 0.01624924064499331,
+   "trafnosc_uczaca": 0.9978609625668449,
+   "strata_walidacji": 0.7210441199215976,
+   "trafnosc_walidacji": 0.8121212121212121,
+   "macro_f1_walidacji": 0.7403838567711069,
+   "sekundy": 111.2
+  },
+  {
+   "epoka": 17,
+   "faza": "cala_siec",
+   "lr": 0.0001,
+   "parametry_uczone": 4015234,
+   "strata_uczaca": 0.018215173861400327,
+   "trafnosc_uczaca": 0.9962566844919786,
+   "strata_walidacji": 0.7299892252141779,
+   "trafnosc_walidacji": 0.8242424242424242,
+   "macro_f1_walidacji": 0.7703719364499798,
+   "sekundy": 509.4
+  },
+  {
+   "epoka": 18,
+   "faza": "cala_siec",
+   "lr": 0.0001,
+   "parametry_uczone": 4015234,
+   "strata_uczaca": 0.018525672309538898,
+   "trafnosc_uczaca": 0.9967914438502674,
+   "strata_walidacji": 0.672076366886948,
+   "trafnosc_walidacji": 0.8272727272727273,
+   "macro_f1_walidacji": 0.7680653770480736,
+   "sekundy": 151.2
+  },
+  {
+   "epoka": 19,
+   "faza": "cala_siec",
+   "lr": 0.0001,
+   "parametry_uczone": 4015234,
+   "strata_uczaca": 0.013414636319054958,
+   "trafnosc_uczaca": 0.9989304812834224,
+   "strata_walidacji": 0.8253354101470023,
+   "trafnosc_walidacji": 0.793939393939394,
+   "macro_f1_walidacji": 0.729761260465736,
+   "sekundy": 83.9
+  },
+  {
+   "epoka": 20,
+   "faza": "cala_siec",
+   "lr": 0.0001,
+   "parametry_uczone": 4015234,
+   "strata_uczaca": 0.01642384747252426,
+   "trafnosc_uczaca": 0.9967914438502674,
+   "strata_walidacji": 0.751110519062389,
+   "trafnosc_walidacji": 0.8090909090909091,
+   "macro_f1_walidacji": 0.740685207164811,
+   "sekundy": 94.2
+  }
+ ],
+ "pliki": {
+  "model.safetensors": {
+   "bajty": 16262088,
+   "sha256": "370a70bc10f4872685d07a34a999322f608b6fea141930c2a912724f1c6ccbff"
+  }
+ }
+}

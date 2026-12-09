@@ -21,4 +21,14 @@ wszystkich produktów: `evals/porownanie.md` w katalogu głównym.
 | linia bazowa: zawsze `ok` | test_A (440 zdjęć) | 0,545 (0,498–0,593) | 0,118 (0,111–0,124) | 0 z 80: 0,0% (0,0%–0,0%) | 0 z 240: 0,0% (0,0%–0,0%) |
 | Wady płytek v1 (`v1_transfer`) | test_B (600 zdjęć) | 0,675 (0,638–0,712) | 0,501 (0,467–0,535) | 77 z 120: 64,2% (55,8%–72,9%) | 2 z 300: 0,7% (0,0%–1,7%) |
 | Wady płytek v2 (`v2_augmentacja`) | test_B (600 zdjęć) | 0,742 (0,708–0,777) | 0,619 (0,586–0,651) | 102 z 120: 85,0% (78,9%–91,3%) | 10 z 300: 3,3% (1,4%–5,5%) |
+| Wady płytek v1, ziarno 1 (`v1_transfer_ziarno_1`) | test_B (600 zdjęć) | 0,687 (0,650–0,723) | 0,521 (0,483–0,555) | 83 z 120: 69,2% (60,9%–77,1%) | 2 z 300: 0,7% (0,0%–1,8%) |
+| Wady płytek v2, ziarno 1 (`v2_augmentacja_ziarno_1`) | test_B (600 zdjęć) | 0,745 (0,708–0,780) | 0,612 (0,585–0,639) | 104 z 120: 86,7% (80,2%–92,9%) | 9 z 300: 3,0% (1,3%–5,0%) |
+| Wady płytek v2, ablacja 1: sama normalizacja (`v2_ablacja_1_normalizacja`) | test_B (600 zdjęć) | 0,690 (0,652–0,727) | 0,515 (0,483–0,546) | 84 z 120: 70,0% (62,1%–78,1%) | 0 z 300: 0,0% (0,0%–0,0%) |
+| Wady płytek v2, ablacja 1: sama normalizacja, ziarno 1 (`v2_ablacja_1_normalizacja_ziarno_1`) | test_B (600 zdjęć) | 0,663 (0,625–0,700) | 0,479 (0,442–0,517) | 73 z 120: 60,8% (52,4%–69,6%) | 1 z 300: 0,3% (0,0%–1,0%) |
+| Wady płytek v2, ablacja 2: normalizacja i podmiana taśmy (`v2_ablacja_2_tlo`) | test_B (600 zdjęć) | 0,712 (0,675–0,747) | 0,572 (0,536–0,606) | 91 z 120: 75,8% (68,6%–83,9%) | 6 z 300: 2,0% (0,6%–3,8%) |
+| Wady płytek v2, ablacja 2: normalizacja i podmiana taśmy, ziarno 1 (`v2_ablacja_2_tlo_ziarno_1`) | test_B (600 zdjęć) | 0,698 (0,662–0,733) | 0,543 (0,512–0,576) | 81 z 120: 67,5% (59,5%–76,0%) | 4 z 300: 1,3% (0,3%–2,7%) |
+| Wady płytek v2, ablacja 3: normalizacja, podmiana taśmy, barwa i jasność (`v2_ablacja_3_barwa`) | test_B (600 zdjęć) | 0,732 (0,695–0,767) | 0,593 (0,558–0,625) | 97 z 120: 80,8% (73,9%–87,7%) | 4 z 300: 1,3% (0,3%–2,7%) |
+| Wady płytek v2, ablacja 3: normalizacja, podmiana taśmy, barwa i jasność, ziarno 1 (`v2_ablacja_3_barwa_ziarno_1`) | test_B (600 zdjęć) | 0,695 (0,662–0,730) | 0,560 (0,531–0,592) | 92 z 120: 76,7% (69,8%–84,5%) | 16 z 300: 5,3% (3,0%–8,0%) |
+| Wady płytek v2, ablacja 4: normalizacja, podmiana taśmy, barwa i jasność, balans linii (`v2_ablacja_4_balans`) | test_B (600 zdjęć) | 0,720 (0,685–0,755) | 0,590 (0,555–0,622) | 93 z 120: 77,5% (70,2%–84,6%) | 11 z 300: 3,7% (1,6%–6,0%) |
+| Wady płytek v2, ablacja 4: normalizacja, podmiana taśmy, barwa i jasność, balans linii, ziarno 1 (`v2_ablacja_4_balans_ziarno_1`) | test_B (600 zdjęć) | 0,717 (0,682–0,752) | 0,558 (0,524–0,590) | 90 z 120: 75,0% (67,2%–83,2%) | 1 z 300: 0,3% (0,0%–1,0%) |
 | linia bazowa: zawsze `ok` | test_B (600 zdjęć) | 0,500 (0,460–0,538) | 0,111 (0,105–0,117) | 0 z 120: 0,0% (0,0%–0,0%) | 0 z 300: 0,0% (0,0%–0,0%) |

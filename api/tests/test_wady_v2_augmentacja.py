@@ -107,3 +107,26 @@ def test_model_v2_normalizuje_wejscie():
     p = model.prawdopodobienstwa([zimne, cieple])
     assert p.shape == (2, 6) and p.sum(axis=1) == pytest.approx([1, 1], abs=1e-5)
     assert p[0] == pytest.approx(p[1], abs=0.02)
+
+
+def test_flagi_ablacji_wylaczaja_elementy():
+    obraz, maska = _zdjecie()
+    nic = aug.Augmentacja(0, tlo=False, barwa=False, geometria=False)
+    assert all((nic(obraz, maska, k) == obraz).all() for k in ("ok", "pekniecie", aug.KLASA_BEZ_KOLORU))
+    tylko_tlo = aug.Augmentacja(0, tlo=True, barwa=False, geometria=False)
+    wyniki = [tylko_tlo(obraz, maska, "ok") for _ in range(20)]
+    assert all((w[62:218, 72:268] == obraz[62:218, 72:268]).all() for w in wyniki)  # wnętrze płytki nietknięte
+    assert any((w[:40] != obraz[:40]).any() for w in wyniki)  # taśma podmieniona (p 0,8)
+    barwa = aug.Augmentacja(0, tlo=False, barwa=True, geometria=False)
+    assert any(np.abs(barwa(obraz, maska, "ok").astype(int) - obraz).max() > 3 for _ in range(10))
+    assert all((barwa(obraz, maska, aug.KLASA_BEZ_KOLORU) == obraz).all() for _ in range(5))
+
+
+def test_konfiguracja_pelna_v2():
+    from api.ai.wady_model.versions.v2_ablacja_1_normalizacja.trening import KONFIGURACJA as k1
+    from api.ai.wady_model.versions.v2_ablacja_4_balans.trening import KONFIGURACJA as k4
+    from api.ai.wady_model.versions.v2_augmentacja.trening import PELNA
+
+    assert PELNA.tlo and PELNA.barwa and PELNA.balans and PELNA.geometria
+    assert not k1.augmentuje and not k1.balans
+    assert k4.tlo and k4.barwa and k4.balans and not k4.geometria

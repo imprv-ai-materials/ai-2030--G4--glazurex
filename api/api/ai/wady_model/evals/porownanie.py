@@ -65,6 +65,7 @@ import json
 import tempfile
 from collections.abc import Callable
 from pathlib import Path
+from types import ModuleType
 
 import numpy as np
 import pandas as pd
@@ -77,6 +78,10 @@ from api.ai.wady_model.base import KLASY, KRYTYCZNE, ModelWad
 from api.ai.wady_model.dane import metadane_zbioru, wczytaj_podzial
 from api.ai.wady_model.versions.v1_linear_probe import model as v1_linear_probe
 from api.ai.wady_model.versions.v1_transfer import model as v1_transfer
+from api.ai.wady_model.versions.v2_ablacja_1_normalizacja import model as v2_ablacja_1_normalizacja
+from api.ai.wady_model.versions.v2_ablacja_2_tlo import model as v2_ablacja_2_tlo
+from api.ai.wady_model.versions.v2_ablacja_3_barwa import model as v2_ablacja_3_barwa
+from api.ai.wady_model.versions.v2_ablacja_4_balans import model as v2_ablacja_4_balans
 from api.ai.wady_model.versions.v2_augmentacja import model as v2_augmentacja
 
 KATALOG = Path(__file__).resolve().parent
@@ -110,11 +115,33 @@ def _v2_augmentacja() -> ModelWad:
     return v2_augmentacja.Model.wczytaj(urzadzenie=CPU)
 
 
+def _wczytanie(modul: ModuleType, ziarno: int = 0) -> Callable[[], ModelWad]:
+    """Wczytanie modelu wersji na CPU; `ziarno` > 0: przebieg z `artefakty/ziarno_<n>/` (porównanie ziaren)."""
+    if ziarno == 0:
+        return lambda: modul.Model.wczytaj(urzadzenie=CPU)
+    katalog = modul.KATALOG_ARTEFAKTOW / f"ziarno_{ziarno}"
+    return lambda: modul.Model.wczytaj(katalog, katalog / "artefakty.json", urzadzenie=CPU)
+
+
+# Warianty ablacji v2 (docs/c3_skrot.md, `evals/c3_ablacja.py`) i drugie przebiegi (ziarno 1) v1 i v2. Klucz
+# `<wersja>_ziarno_1` to model z `versions/<wersja>/artefakty/ziarno_1/`: oceniany jak wersja, raz na zbiór.
+ABLACJA = {
+    "v2_ablacja_1_normalizacja": v2_ablacja_1_normalizacja,
+    "v2_ablacja_2_tlo": v2_ablacja_2_tlo,
+    "v2_ablacja_3_barwa": v2_ablacja_3_barwa,
+    "v2_ablacja_4_balans": v2_ablacja_4_balans,
+}
+
 # wersja (katalog z versions/) → (nazwa w porównaniu, wczytanie modelu na CPU)
 WERSJE: dict[str, tuple[str, Callable[[], ModelWad]]] = {
     "v1_transfer": (v1_transfer.NAZWA, _v1_transfer),
     "v1_linear_probe": (v1_linear_probe.NAZWA, _v1_linear_probe),
     "v2_augmentacja": (v2_augmentacja.NAZWA, _v2_augmentacja),
+    **{k: (m.NAZWA, _wczytanie(m)) for k, m in ABLACJA.items()},
+    **{
+        f"{k}_ziarno_1": (f"{m.NAZWA}, ziarno 1", _wczytanie(m, 1))
+        for k, m in {"v1_transfer": v1_transfer, "v2_augmentacja": v2_augmentacja, **ABLACJA}.items()
+    },
 }
 ZAWSZE_OK = "zawsze_ok"
 

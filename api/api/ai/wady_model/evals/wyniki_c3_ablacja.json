@@ -1,0 +1,740 @@
+{
+ "zbior": "test_B",
+ "etapy": [
+  {
+   "etap": 0,
+   "opis": "v1: bez normalizacji i bez augmentacji",
+   "wersja": "v1_transfer",
+   "ziarna": {
+    "0": {
+     "wady_nazwane_wada": 0.36333333333333334,
+     "krytyczne_nazwane_wada": 0.6416666666666667,
+     "ok_do_kontrolera": 0.006666666666666667,
+     "macro_f1": 0.500635258216866,
+     "trafnosc": 0.675,
+     "wady_nazwane_wada_liczby": {
+      "trafione": 109,
+      "zdjecia": 300,
+      "wartosc": 0.36333333333333334
+     },
+     "auc_wada_ok": 0.7723333333333333,
+     "czulosc": {
+      "ok": 0.9933333333333333,
+      "pekniecie": 0.55,
+      "odprysk": 0.7,
+      "plama_szkliwa": 0.5,
+      "odchylka_odcienia": 0.03333333333333333,
+      "wypaczenie": 0.0
+     },
+     "walidacja": {
+      "macro_f1": 0.8070920476461189,
+      "wady_nazwane_wada_zimne": 0.8267716535433071,
+      "wady_nazwane_wada_cieple": 0.34782608695652173
+     }
+    },
+    "1": {
+     "wady_nazwane_wada": 0.39,
+     "krytyczne_nazwane_wada": 0.6916666666666667,
+     "ok_do_kontrolera": 0.006666666666666667,
+     "macro_f1": 0.5206379207586838,
+     "trafnosc": 0.6866666666666666,
+     "wady_nazwane_wada_liczby": {
+      "trafione": 117,
+      "zdjecia": 300,
+      "wartosc": 0.39
+     },
+     "auc_wada_ok": 0.7803666666666667,
+     "czulosc": {
+      "ok": 0.9933333333333333,
+      "pekniecie": 0.6333333333333333,
+      "odprysk": 0.7,
+      "plama_szkliwa": 0.5,
+      "odchylka_odcienia": 0.06666666666666667,
+      "wypaczenie": 0.0
+     },
+     "walidacja": {
+      "macro_f1": 0.7668080829502357,
+      "wady_nazwane_wada_zimne": 0.7480314960629921,
+      "wady_nazwane_wada_cieple": 0.391304347826087
+     }
+    }
+   },
+   "srednio": {
+    "wady_nazwane_wada": 0.3766666666666667,
+    "krytyczne_nazwane_wada": 0.6666666666666667,
+    "ok_do_kontrolera": 0.006666666666666667,
+    "macro_f1": 0.5106365894877749,
+    "trafnosc": 0.6808333333333334,
+    "auc_wada_ok": 0.77635,
+    "czulosc": {
+     "ok": 0.9933333333333333,
+     "pekniecie": 0.5916666666666667,
+     "odprysk": 0.7,
+     "plama_szkliwa": 0.5,
+     "odchylka_odcienia": 0.05,
+     "wypaczenie": 0.0
+    }
+   }
+  },
+  {
+   "etap": 1,
+   "opis": "sama normalizacja kartą szarości",
+   "wersja": "v2_ablacja_1_normalizacja",
+   "ziarna": {
+    "0": {
+     "wady_nazwane_wada": 0.38,
+     "krytyczne_nazwane_wada": 0.7,
+     "ok_do_kontrolera": 0.0,
+     "macro_f1": 0.5148703879942705,
+     "trafnosc": 0.69,
+     "wady_nazwane_wada_liczby": {
+      "trafione": 114,
+      "zdjecia": 300,
+      "wartosc": 0.38
+     },
+     "auc_wada_ok": 0.7538111111111111,
+     "czulosc": {
+      "ok": 1.0,
+      "pekniecie": 0.6166666666666667,
+      "odprysk": 0.7833333333333333,
+      "plama_szkliwa": 0.48333333333333334,
+      "odchylka_odcienia": 0.016666666666666666,
+      "wypaczenie": 0.0
+     },
+     "walidacja": {
+      "macro_f1": 0.740685207164811,
+      "wady_nazwane_wada_zimne": 0.7716535433070866,
+      "wady_nazwane_wada_cieple": 0.34782608695652173
+     }
+    },
+    "1": {
+     "wady_nazwane_wada": 0.3466666666666667,
+     "krytyczne_nazwane_wada": 0.6083333333333333,
+     "ok_do_kontrolera": 0.0033333333333333335,
+     "macro_f1": 0.4793905401956636,
+     "trafnosc": 0.6633333333333333,
+     "wady_nazwane_wada_liczby": {
+      "trafione": 104,
+      "zdjecia": 300,
+      "wartosc": 0.3466666666666667
+     },
+     "auc_wada_ok": 0.7626,
+     "czulosc": {
+      "ok": 0.9966666666666667,
+      "pekniecie": 0.55,
+      "odprysk": 0.6,
+      "plama_szkliwa": 0.4666666666666667,
+      "odchylka_odcienia": 0.03333333333333333,
+      "wypaczenie": 0.0
+     },
+     "walidacja": {
+      "macro_f1": 0.7746991316517553,
+      "wady_nazwane_wada_zimne": 0.7559055118110236,
+      "wady_nazwane_wada_cieple": 0.34782608695652173
+     }
+    }
+   },
+   "srednio": {
+    "wady_nazwane_wada": 0.36333333333333334,
+    "krytyczne_nazwane_wada": 0.6541666666666666,
+    "ok_do_kontrolera": 0.0016666666666666668,
+    "macro_f1": 0.4971304640949671,
+    "trafnosc": 0.6766666666666666,
+    "auc_wada_ok": 0.7582055555555556,
+    "czulosc": {
+     "ok": 0.9983333333333333,
+     "pekniecie": 0.5833333333333334,
+     "odprysk": 0.6916666666666667,
+     "plama_szkliwa": 0.475,
+     "odchylka_odcienia": 0.025,
+     "wypaczenie": 0.0
+    }
+   },
+   "pary": {
+    "0": {
+     "roznica": 0.016666666666666663,
+     "przedzial_95": [
+      -0.013651877133105783,
+      0.04828424329501914
+     ],
+     "odsetek_losowan_bez_wzrostu": 0.153
+    },
+    "1": {
+     "roznica": -0.043333333333333335,
+     "przedzial_95": [
+      -0.07721176223014459,
+      -0.009800759013282754
+     ],
+     "odsetek_losowan_bez_wzrostu": 0.997
+    }
+   }
+  },
+  {
+   "etap": 2,
+   "opis": "+ podmiana taśmy wokół płytki",
+   "wersja": "v2_ablacja_2_tlo",
+   "ziarna": {
+    "0": {
+     "wady_nazwane_wada": 0.4533333333333333,
+     "krytyczne_nazwane_wada": 0.7583333333333333,
+     "ok_do_kontrolera": 0.02,
+     "macro_f1": 0.5718597944140648,
+     "trafnosc": 0.7116666666666667,
+     "wady_nazwane_wada_liczby": {
+      "trafione": 136,
+      "zdjecia": 300,
+      "wartosc": 0.4533333333333333
+     },
+     "auc_wada_ok": 0.7727166666666667,
+     "czulosc": {
+      "ok": 0.98,
+      "pekniecie": 0.6666666666666666,
+      "odprysk": 0.8,
+      "plama_szkliwa": 0.65,
+      "odchylka_odcienia": 0.016666666666666666,
+      "wypaczenie": 0.08333333333333333
+     },
+     "walidacja": {
+      "macro_f1": 0.8368428648119716,
+      "wady_nazwane_wada_zimne": 0.8818897637795275,
+      "wady_nazwane_wada_cieple": 0.43478260869565216
+     }
+    },
+    "1": {
+     "wady_nazwane_wada": 0.4166666666666667,
+     "krytyczne_nazwane_wada": 0.675,
+     "ok_do_kontrolera": 0.013333333333333334,
+     "macro_f1": 0.542778868028336,
+     "trafnosc": 0.6983333333333334,
+     "wady_nazwane_wada_liczby": {
+      "trafione": 125,
+      "zdjecia": 300,
+      "wartosc": 0.4166666666666667
+     },
+     "auc_wada_ok": 0.7761500000000001,
+     "czulosc": {
+      "ok": 0.9866666666666667,
+      "pekniecie": 0.65,
+      "odprysk": 0.7,
+      "plama_szkliwa": 0.65,
+      "odchylka_odcienia": 0.0,
+      "wypaczenie": 0.05
+     },
+     "walidacja": {
+      "macro_f1": 0.8182247563644273,
+      "wady_nazwane_wada_zimne": 0.7952755905511811,
+      "wady_nazwane_wada_cieple": 0.4782608695652174
+     }
+    }
+   },
+   "srednio": {
+    "wady_nazwane_wada": 0.435,
+    "krytyczne_nazwane_wada": 0.7166666666666667,
+    "ok_do_kontrolera": 0.016666666666666666,
+    "macro_f1": 0.5573193312212004,
+    "trafnosc": 0.7050000000000001,
+    "auc_wada_ok": 0.7744333333333334,
+    "czulosc": {
+     "ok": 0.9833333333333334,
+     "pekniecie": 0.6583333333333333,
+     "odprysk": 0.75,
+     "plama_szkliwa": 0.65,
+     "odchylka_odcienia": 0.008333333333333333,
+     "wypaczenie": 0.06666666666666667
+    }
+   },
+   "pary": {
+    "0": {
+     "roznica": 0.0733333333333333,
+     "przedzial_95": [
+      0.036386260906128474,
+      0.11112938596491226
+     ],
+     "odsetek_losowan_bez_wzrostu": 0.0
+    },
+    "1": {
+     "roznica": 0.07,
+     "przedzial_95": [
+      0.029311217229056653,
+      0.11502519046448757
+     ],
+     "odsetek_losowan_bez_wzrostu": 0.0
+    }
+   }
+  },
+  {
+   "etap": 3,
+   "opis": "+ temperatura barwowa i jasność",
+   "wersja": "v2_ablacja_3_barwa",
+   "ziarna": {
+    "0": {
+     "wady_nazwane_wada": 0.48333333333333334,
+     "krytyczne_nazwane_wada": 0.8083333333333333,
+     "ok_do_kontrolera": 0.013333333333333334,
+     "macro_f1": 0.5927224881792167,
+     "trafnosc": 0.7316666666666667,
+     "wady_nazwane_wada_liczby": {
+      "trafione": 145,
+      "zdjecia": 300,
+      "wartosc": 0.48333333333333334
+     },
+     "auc_wada_ok": 0.7862444444444444,
+     "czulosc": {
+      "ok": 0.9866666666666667,
+      "pekniecie": 0.7166666666666667,
+      "odprysk": 0.9,
+      "plama_szkliwa": 0.65,
+      "odchylka_odcienia": 0.0,
+      "wypaczenie": 0.11666666666666667
+     },
+     "walidacja": {
+      "macro_f1": 0.7968225674108028,
+      "wady_nazwane_wada_zimne": 0.8346456692913385,
+      "wady_nazwane_wada_cieple": 0.4782608695652174
+     }
+    },
+    "1": {
+     "wady_nazwane_wada": 0.46,
+     "krytyczne_nazwane_wada": 0.7666666666666667,
+     "ok_do_kontrolera": 0.05333333333333334,
+     "macro_f1": 0.5604275458304412,
+     "trafnosc": 0.695,
+     "wady_nazwane_wada_liczby": {
+      "trafione": 138,
+      "zdjecia": 300,
+      "wartosc": 0.46
+     },
+     "auc_wada_ok": 0.7781499999999999,
+     "czulosc": {
+      "ok": 0.9466666666666667,
+      "pekniecie": 0.6833333333333333,
+      "odprysk": 0.8,
+      "plama_szkliwa": 0.65,
+      "odchylka_odcienia": 0.0,
+      "wypaczenie": 0.08333333333333333
+     },
+     "walidacja": {
+      "macro_f1": 0.8054744290780906,
+      "wady_nazwane_wada_zimne": 0.7874015748031497,
+      "wady_nazwane_wada_cieple": 0.391304347826087
+     }
+    }
+   },
+   "srednio": {
+    "wady_nazwane_wada": 0.4716666666666667,
+    "krytyczne_nazwane_wada": 0.7875000000000001,
+    "ok_do_kontrolera": 0.03333333333333333,
+    "macro_f1": 0.5765750170048289,
+    "trafnosc": 0.7133333333333334,
+    "auc_wada_ok": 0.7821972222222222,
+    "czulosc": {
+     "ok": 0.9666666666666667,
+     "pekniecie": 0.7,
+     "odprysk": 0.8500000000000001,
+     "plama_szkliwa": 0.65,
+     "odchylka_odcienia": 0.0,
+     "wypaczenie": 0.1
+    }
+   },
+   "pary": {
+    "0": {
+     "roznica": 0.030000000000000027,
+     "przedzial_95": [
+      -0.003571202781729104,
+      0.06441965169206414
+     ],
+     "odsetek_losowan_bez_wzrostu": 0.057
+    },
+    "1": {
+     "roznica": 0.043333333333333335,
+     "przedzial_95": [
+      0.010065436241610725,
+      0.07849829351535836
+     ],
+     "odsetek_losowan_bez_wzrostu": 0.006
+    }
+   }
+  },
+  {
+   "etap": 4,
+   "opis": "+ balans linii w próbkowaniu",
+   "wersja": "v2_ablacja_4_balans",
+   "ziarna": {
+    "0": {
+     "wady_nazwane_wada": 0.49666666666666665,
+     "krytyczne_nazwane_wada": 0.775,
+     "ok_do_kontrolera": 0.03666666666666667,
+     "macro_f1": 0.5900462315644822,
+     "trafnosc": 0.72,
+     "wady_nazwane_wada_liczby": {
+      "trafione": 149,
+      "zdjecia": 300,
+      "wartosc": 0.49666666666666665
+     },
+     "auc_wada_ok": 0.7953499999999999,
+     "czulosc": {
+      "ok": 0.9633333333333334,
+      "pekniecie": 0.7166666666666667,
+      "odprysk": 0.7833333333333333,
+      "plama_szkliwa": 0.75,
+      "odchylka_odcienia": 0.016666666666666666,
+      "wypaczenie": 0.11666666666666667
+     },
+     "walidacja": {
+      "macro_f1": 0.7816736886725199,
+      "wady_nazwane_wada_zimne": 0.8188976377952756,
+      "wady_nazwane_wada_cieple": 0.4782608695652174
+     }
+    },
+    "1": {
+     "wady_nazwane_wada": 0.44333333333333336,
+     "krytyczne_nazwane_wada": 0.75,
+     "ok_do_kontrolera": 0.0033333333333333335,
+     "macro_f1": 0.5583277613300229,
+     "trafnosc": 0.7166666666666667,
+     "wady_nazwane_wada_liczby": {
+      "trafione": 133,
+      "zdjecia": 300,
+      "wartosc": 0.44333333333333336
+     },
+     "auc_wada_ok": 0.7858166666666666,
+     "czulosc": {
+      "ok": 0.9966666666666667,
+      "pekniecie": 0.7,
+      "odprysk": 0.7666666666666667,
+      "plama_szkliwa": 0.6666666666666666,
+      "odchylka_odcienia": 0.0,
+      "wypaczenie": 0.05
+     },
+     "walidacja": {
+      "macro_f1": 0.7836856093323533,
+      "wady_nazwane_wada_zimne": 0.7952755905511811,
+      "wady_nazwane_wada_cieple": 0.43478260869565216
+     }
+    }
+   },
+   "srednio": {
+    "wady_nazwane_wada": 0.47,
+    "krytyczne_nazwane_wada": 0.7625,
+    "ok_do_kontrolera": 0.02,
+    "macro_f1": 0.5741869964472526,
+    "trafnosc": 0.7183333333333333,
+    "auc_wada_ok": 0.7905833333333332,
+    "czulosc": {
+     "ok": 0.98,
+     "pekniecie": 0.7083333333333333,
+     "odprysk": 0.775,
+     "plama_szkliwa": 0.7083333333333333,
+     "odchylka_odcienia": 0.008333333333333333,
+     "wypaczenie": 0.08333333333333334
+    }
+   },
+   "pary": {
+    "0": {
+     "roznica": 0.013333333333333308,
+     "przedzial_95": [
+      -0.028941240535214234,
+      0.05405863490609253
+     ],
+     "odsetek_losowan_bez_wzrostu": 0.271
+    },
+    "1": {
+     "roznica": -0.016666666666666663,
+     "przedzial_95": [
+      -0.04823262002439291,
+      0.012034292356872936
+     ],
+     "odsetek_losowan_bez_wzrostu": 0.898
+    }
+   }
+  },
+  {
+   "etap": 5,
+   "opis": "+ odbicie, perspektywa i szum (pełna v2)",
+   "wersja": "v2_augmentacja",
+   "ziarna": {
+    "0": {
+     "wady_nazwane_wada": 0.53,
+     "krytyczne_nazwane_wada": 0.85,
+     "ok_do_kontrolera": 0.03333333333333333,
+     "macro_f1": 0.6187225272824184,
+     "trafnosc": 0.7416666666666667,
+     "wady_nazwane_wada_liczby": {
+      "trafione": 159,
+      "zdjecia": 300,
+      "wartosc": 0.53
+     },
+     "auc_wada_ok": 0.7933166666666667,
+     "czulosc": {
+      "ok": 0.9666666666666667,
+      "pekniecie": 0.8,
+      "odprysk": 0.8833333333333333,
+      "plama_szkliwa": 0.7333333333333333,
+      "odchylka_odcienia": 0.016666666666666666,
+      "wypaczenie": 0.15
+     },
+     "walidacja": {
+      "macro_f1": 0.7217321796890647,
+      "wady_nazwane_wada_zimne": 0.6771653543307087,
+      "wady_nazwane_wada_cieple": 0.5652173913043478
+     }
+    },
+    "1": {
+     "wady_nazwane_wada": 0.5366666666666666,
+     "krytyczne_nazwane_wada": 0.8666666666666667,
+     "ok_do_kontrolera": 0.03,
+     "macro_f1": 0.6121021470768111,
+     "trafnosc": 0.745,
+     "wady_nazwane_wada_liczby": {
+      "trafione": 161,
+      "zdjecia": 300,
+      "wartosc": 0.5366666666666666
+     },
+     "auc_wada_ok": 0.8028222222222221,
+     "czulosc": {
+      "ok": 0.97,
+      "pekniecie": 0.8333333333333334,
+      "odprysk": 0.8666666666666667,
+      "plama_szkliwa": 0.8,
+      "odchylka_odcienia": 0.06666666666666667,
+      "wypaczenie": 0.03333333333333333
+     },
+     "walidacja": {
+      "macro_f1": 0.815594724474809,
+      "wady_nazwane_wada_zimne": 0.7716535433070866,
+      "wady_nazwane_wada_cieple": 0.6086956521739131
+     }
+    }
+   },
+   "srednio": {
+    "wady_nazwane_wada": 0.5333333333333333,
+    "krytyczne_nazwane_wada": 0.8583333333333334,
+    "ok_do_kontrolera": 0.03166666666666666,
+    "macro_f1": 0.6154123371796147,
+    "trafnosc": 0.7433333333333334,
+    "auc_wada_ok": 0.7980694444444444,
+    "czulosc": {
+     "ok": 0.9683333333333333,
+     "pekniecie": 0.8166666666666667,
+     "odprysk": 0.875,
+     "plama_szkliwa": 0.7666666666666666,
+     "odchylka_odcienia": 0.041666666666666664,
+     "wypaczenie": 0.09166666666666666
+    }
+   },
+   "pary": {
+    "0": {
+     "roznica": 0.03333333333333338,
+     "przedzial_95": [
+      0.0,
+      0.06897093905877252
+     ],
+     "odsetek_losowan_bez_wzrostu": 0.028
+    },
+    "1": {
+     "roznica": 0.09333333333333327,
+     "przedzial_95": [
+      0.05431803408926768,
+      0.1339929595999474
+     ],
+     "odsetek_losowan_bez_wzrostu": 0.0
+    }
+   }
+  }
+ ],
+ "sprawdziany": {
+  "E1": {
+   "pary": {
+    "0": {
+     "roznica": 0.016666666666666663,
+     "przedzial_95": [
+      -0.013651877133105783,
+      0.04828424329501914
+     ],
+     "odsetek_losowan_bez_wzrostu": 0.153
+    },
+    "1": {
+     "roznica": -0.043333333333333335,
+     "przedzial_95": [
+      -0.07721176223014459,
+      -0.009800759013282754
+     ],
+     "odsetek_losowan_bez_wzrostu": 0.997
+    }
+   },
+   "werdykt": "obalił"
+  },
+  "J1": {
+   "zmiana_macro_f1": -0.013506125392807822,
+   "werdykt": "nie obalił"
+  },
+  "K1": {
+   "zmiana_pp": -0.5,
+   "werdykt": "nie obalił"
+  },
+  "E2": {
+   "pary": {
+    "0": {
+     "roznica": 0.0733333333333333,
+     "przedzial_95": [
+      0.036386260906128474,
+      0.11112938596491226
+     ],
+     "odsetek_losowan_bez_wzrostu": 0.0
+    },
+    "1": {
+     "roznica": 0.07,
+     "przedzial_95": [
+      0.029311217229056653,
+      0.11502519046448757
+     ],
+     "odsetek_losowan_bez_wzrostu": 0.0
+    }
+   },
+   "werdykt": "nie obalił"
+  },
+  "J2": {
+   "zmiana_macro_f1": 0.06018886712623328,
+   "werdykt": "nie obalił"
+  },
+  "K2": {
+   "zmiana_pp": 1.5,
+   "werdykt": "nie obalił"
+  },
+  "E3": {
+   "pary": {
+    "0": {
+     "roznica": 0.030000000000000027,
+     "przedzial_95": [
+      -0.003571202781729104,
+      0.06441965169206414
+     ],
+     "odsetek_losowan_bez_wzrostu": 0.057
+    },
+    "1": {
+     "roznica": 0.043333333333333335,
+     "przedzial_95": [
+      0.010065436241610725,
+      0.07849829351535836
+     ],
+     "odsetek_losowan_bez_wzrostu": 0.006
+    }
+   },
+   "werdykt": "obalił"
+  },
+  "J3": {
+   "zmiana_macro_f1": 0.019255685783628573,
+   "werdykt": "nie obalił"
+  },
+  "K3": {
+   "zmiana_pp": 1.6666666666666667,
+   "werdykt": "nie obalił"
+  },
+  "E4": {
+   "pary": {
+    "0": {
+     "roznica": 0.013333333333333308,
+     "przedzial_95": [
+      -0.028941240535214234,
+      0.05405863490609253
+     ],
+     "odsetek_losowan_bez_wzrostu": 0.271
+    },
+    "1": {
+     "roznica": -0.016666666666666663,
+     "przedzial_95": [
+      -0.04823262002439291,
+      0.012034292356872936
+     ],
+     "odsetek_losowan_bez_wzrostu": 0.898
+    }
+   },
+   "werdykt": "obalił"
+  },
+  "J4": {
+   "zmiana_macro_f1": -0.0023880205575763647,
+   "werdykt": "nie obalił"
+  },
+  "K4": {
+   "zmiana_pp": -1.3333333333333333,
+   "werdykt": "nie obalił"
+  },
+  "E5": {
+   "pary": {
+    "0": {
+     "roznica": 0.03333333333333338,
+     "przedzial_95": [
+      0.0,
+      0.06897093905877252
+     ],
+     "odsetek_losowan_bez_wzrostu": 0.028
+    },
+    "1": {
+     "roznica": 0.09333333333333327,
+     "przedzial_95": [
+      0.05431803408926768,
+      0.1339929595999474
+     ],
+     "odsetek_losowan_bez_wzrostu": 0.0
+    }
+   },
+   "werdykt": "nie obalił"
+  },
+  "J5": {
+   "zmiana_macro_f1": 0.04122534073236217,
+   "werdykt": "nie obalił"
+  },
+  "K5": {
+   "zmiana_pp": 1.1666666666666663,
+   "werdykt": "nie obalił"
+  },
+  "Z0": {
+   "macro_f1": [
+    0.500635258216866,
+    0.5206379207586838
+   ],
+   "roznica": 0.020002662541817706,
+   "werdykt": "nie obalił"
+  },
+  "Z1": {
+   "macro_f1": [
+    0.5148703879942705,
+    0.4793905401956636
+   ],
+   "roznica": -0.03547984779860697,
+   "werdykt": "nie obalił"
+  },
+  "Z2": {
+   "macro_f1": [
+    0.5718597944140648,
+    0.542778868028336
+   ],
+   "roznica": -0.02908092638572879,
+   "werdykt": "nie obalił"
+  },
+  "Z3": {
+   "macro_f1": [
+    0.5927224881792167,
+    0.5604275458304412
+   ],
+   "roznica": -0.0322949423487755,
+   "werdykt": "nie obalił"
+  },
+  "Z4": {
+   "macro_f1": [
+    0.5900462315644822,
+    0.5583277613300229
+   ],
+   "roznica": -0.031718470234459284,
+   "werdykt": "nie obalił"
+  },
+  "Z5": {
+   "macro_f1": [
+    0.6187225272824184,
+    0.6121021470768111
+   ],
+   "roznica": -0.00662038020560729,
+   "werdykt": "nie obalił"
+  }
+ }
+}
