@@ -81,6 +81,7 @@ from sklearn.preprocessing import StandardScaler
 
 from api.adapters.db.polaczenie import KATALOG_GLOWNY, polacz
 from api.adapters.pliki import zdjecia
+from api.ai.wady_model import kolor
 from api.ai.wady_model.base import KLASY, KRYTYCZNE
 from api.ai.wady_model.dane import wczytaj_podzial
 from api.ai.wady_model.evals import porownanie
@@ -99,7 +100,7 @@ ZBIORY_TESTOWE = ("test_A", "test_B")
 ROZMYCIE = 3.0
 RAMKA = 8
 STREFA_KARTY = (slice(284, 320), slice(0, 35))  # y, x: karta zajmuje x 5-29 i y 289-314 (profil jasności), +5 px
-KARTA_SZAROSCI = {"x": (10, 26), "y": (294, 310)}  # kwadrat wewnątrz karty, jak w c3_zbiory.py (sprawdzian K4)
+KARTA_SZAROSCI = kolor.KARTA_SZAROSCI  # kwadrat wewnątrz karty, jak w c3_zbiory.py (sprawdzian K4)
 OTWARCIE = 7
 ZAMKNIECIE = 11
 EPSILONY = (0.01, 0.02, 0.03, 0.04, 0.05)

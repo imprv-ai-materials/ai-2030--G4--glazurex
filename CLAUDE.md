@@ -97,6 +97,9 @@ api/
         dane.py                (wady_model) Dataset PyTorch ze zdjęć z metadane_zdjec (320 × 320, normalizacja
                                ImageNet, bez augmentacji) i podział treningu: 15% walidacji warstwami klasa × linia,
                                ziarno 2026, zapisany w evals/podzial_walidacji.json (wspólna walidacja wszystkich wersji)
+        kolor.py               (wady_model) normalizacja kolorów do karty szarości (każdy kanał R, G, B tak, żeby
+                               kwadrat karty miał średnio 118; wynik uint8, przycięty do 255), CIELAB i ΔE*ab
+                               (docs/c3_skrot.md); wersje mogą go używać, więc inna normalizacja to nowa funkcja
         versions/v1_transfer/  (wady_model) EfficientNet-B0 z timm: model.py (kontrakt base.py, wagi
                                artefakty/model.safetensors) i trening.py (5 epok głowicy + 15 epok całej sieci;
                                `--ziarno 1` zapisuje model do sprawdzianu stabilności w artefakty/ziarno_1/)

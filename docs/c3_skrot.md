@@ -1,24 +1,30 @@
-# C3: Skrót „światło = wada”: kolory tła i karty, Wady płytek v1 na test_B i w podziale na linie
+# C3: Skrót „światło = wada”: kolory tła i karty, Wady płytek v1 na test_B i w podziale na linie, normalizacja do karty szarości
 
-Data raportu: 2026-12-09 · Wersje: Wady płytek v1 (`versions/v1_transfer`), test_B oceniony raz; sonda skrótu
-(regresja logistyczna na kolorach taśmy i karty, nie wersja modelu) · Stan danych: eksport z 2026-09-30
+Data raportu: 2026-12-09 (uzupełniony tego samego dnia o normalizację kolorów) · Wersje: Wady płytek v1
+(`versions/v1_transfer`), test_B oceniony raz; sonda skrótu (regresja logistyczna na kolorach taśmy i karty, nie
+wersja modelu); normalizacja kolorów `api/api/ai/wady_model/kolor.py` (tylko trening) · Stan danych: eksport
+z 2026-09-30
 
 ## Wnioski
 
 Trening ma skrót: sam kolor taśmy i karty szarości, bez żadnego piksela płytki, odróżnia na walidacji wadę od dobrej
 płytki z AUC 0,784 (95%: 0,734–0,832), prawie tak samo jak reguła „linia 1 = wada” (0,798), a w obrębie jednego
-światła nie odróżnia niczego (AUC 0,499 pod zimnym i 0,517 pod ciepłym; S2 nie obalił), więc cała jego informacja to
-światło linii. Zaplanowany sprawdzian permutacyjny S1 formalnie ten wniosek obalił, ale przez źle dobrany punkt
-odniesienia, a poprawiony po fakcie S1b go nie obalił (0 z 1000 permutacji). Na test_B (wrzesień 2026, tylko linie 2
-i 3, oceniony raz) Wady płytek v1 ma macro-F1 0,501 wobec 0,772 na test_A i 0,807 na walidacji (T2 obalił) i nazywa
-wadą 77 ze 120 pęknięć i odprysków (64,2% wobec 91,2% na test_A), żadnego z 60 wypaczeń i 2 z 60 odchyłek odcienia,
-a do kontrolera odsyła 2 z 300 dobrych płytek (macierz pomyłek: tabela 6). Spadek wynika ze światła, a nie z linii ani
-z okresu: na test_A linia 1 ma 140 ze 170 wad nazwanych wadą, a linie 2 i 3 po 40% (L1 nie obalił), na test_B linie
-2 i 3 mają 38,3% i 34,6% (L2 nie obalił), a ciepłe światło test_B (36,3%) zgadza się z ciepłym światłem test_A (40,0%;
-T7 nie obalił) i odstaje od zimnego (82,4%; T6 obalił). Dla Glazurexu znaczy to, że v1 nie awansuje (`current.yaml`
-zostaje `null`), bo na liniach 2 i 3, czyli przy dwóch trzecich płytek na taśmie (docs/c3_zbiory.md, tabela 7a),
-przepuściłby jako dobre 191 z 300 zdjęć wad, choć porządkuje wady wyżej niż dobre płytki (AUC 0,772; S6, dopisany po
-wynikach, nie obalił), więc następna wersja musi odciąć światło i dobrać próg na walidacji, a nie na test_B.
+światła nie odróżnia niczego (S2 nie obalił; zaplanowany S1 obalił ten wniosek przez źle dobrany punkt odniesienia,
+poprawiony po fakcie S1b nie obalił). Na test_B (wrzesień 2026, tylko linie 2 i 3, oceniony raz) Wady płytek v1 ma
+macro-F1 0,501 wobec 0,772 na test_A (T2 obalił) i nazywa wadą 77 ze 120 pęknięć i odprysków (64,2% wobec 91,2%),
+żadnego z 60 wypaczeń i 2 z 60 odchyłek odcienia (macierz pomyłek: tabela 6), a spadek wynika ze światła, nie z linii
+ani z okresu (L1, L2 i T7 nie obaliły, T6 obalił). Po normalizacji do karty szarości (każdy kanał przeskalowany tak,
+żeby karta miała średnio 118, 118, 118) kolor karty wciąż przewiduje linię: piksele, z których liczę normalizację, są
+stałe, ale pozostałe piksele tej samej karty rozpoznają linię z AUC 1,000 przy krawędzi i 0,972 we wnętrzu (N2 i N2b
+obaliły), taśma tak samo (AUC 1,000), więc sonda skrótu „wada / ok” ma po normalizacji AUC 0,819 (N3 i N6 obaliły).
+Dla odchyłki odcienia normalizacja pomaga, ale nie wystarcza: mediana ΔE płytki od wzorca kolekcji spada w linii 1
+z 10,4 do 5,5 (w liniach 2-3 z 3,7 do 3,6), a ΔE zaczyna odróżniać odchyłkę od dobrej płytki (AUC w linii 1 z 0,535
+na 0,716, w liniach 2-3 z 0,674 na 0,862; N5 nie obalił), ale ta sama kolekcja pod dwoma światłami różni się nadal
+o ΔE 5,6–9,2, bo pod ciepłym światłem płytki wychodzą jaśniejsze, a białe Carrara i Mono Biały tracą 81% i 98%
+pikseli na przycięciu do bieli (N4 i N4b obaliły). Dla Glazurexu znaczy to, że v1 nie awansuje (`current.yaml` zostaje
+`null`), bo na liniach 2 i 3 (dwie trzecie płytek, docs/c3_zbiory.md, tabela 7a) przepuściłby jako dobre 191 z 300
+zdjęć wad, a następna wersja musi uczyć się na samej płytce wyciętej maską, normalizować kolor bez przycinania do 255
+i dobierać próg na walidacji, bo sama normalizacja do karty skrótu nie odetnie.
 
 ## Tabele
 
@@ -28,6 +34,10 @@ Liczby pochodzą z dwóch skryptów (ścieżki względem `api/api/ai/wady_model/
   nakładki masek: `docs/img/c3_skrot_maski.jpg`.
 - `porownanie.py`: ocena `v1_transfer` na test_B. Wyniki: `wyniki_porownanie.json`, przewidywania dla każdego
   zdjęcia: `predykcje/v1_transfer_test_B.csv`, tabele: `porownanie.md` i `tabele_porownanie.md`.
+- `c3_normalizacja.py`: normalizacja kolorów (tabele 13-22, rysunek 2), tylko trening. Wyniki:
+  `wyniki_c3_normalizacja.json`, pomiary każdego zdjęcia: `cechy_c3_normalizacja.csv`, tabele:
+  `tabele_c3_normalizacja.md`, rysunek: `docs/img/c3_normalizacja.jpg`. Samą normalizację i ΔE liczy
+  `api/api/ai/wady_model/kolor.py`.
 
 **Jak liczę.** **Maska płytki**: OpenCV oddziela piksele, których kolor odbiega od koloru ramki kadru (taśmy), bierze
 największy obszar i upraszcza jego obrys do czworokąta. **Kolor taśmy** to średnie R, G, B pikseli poza maską, co
@@ -49,9 +59,11 @@ przy jego jedynej ocenie. Na testach niczego nie stroiłem ani nie dobierałem p
 
 Hipotezy, sprawdziany i progi S1-S5, L1, L2, T6 i T7 zapisałem w opisach `c3_skrot.py` i `porownanie.py` przed oceną
 test_B i przed pierwszym uruchomieniem sondy. Znałem wtedy wyniki walidacji i test_A w podziale na światło, ale nie
-na linię. S1b i S6 dopisałem po pierwszym uruchomieniu, czyli po wynikach, więc są słabsze. Werdykty liczy kod
-(klucze `sprawdziany_treningu` i `test.zbiory.*.sprawdzian` w `wyniki_c3_skrot.json`, `zbiory.test_B.sprawdziany`
-w `wyniki_porownanie.json`).
+na linię. S1b i S6 dopisałem po pierwszym uruchomieniu, czyli po wynikach, więc są słabsze. N1-N6 zapisałem w opisie
+`c3_normalizacja.py` przed jego pierwszym uruchomieniem, znając średnie kolory taśmy i karty (tabela 3), a N2b i N4b
+dopisałem po tym uruchomieniu. Werdykty liczy kod (klucze `sprawdziany_treningu` i `test.zbiory.*.sprawdzian`
+w `wyniki_c3_skrot.json`, `zbiory.test_B.sprawdziany` w `wyniki_porownanie.json`, `sprawdziany`
+w `wyniki_c3_normalizacja.json`).
 
 | # | Hipoteza | Sprawdzian | Próg obalenia | Wynik | Werdykt |
 |---|---|---|---|---|---|
@@ -69,6 +81,14 @@ w `wyniki_porownanie.json`).
 | L1 | Na test_A linie 2 i 3 (to samo światło i kamera) dają ten sam wynik | wady nazwane wadą i ok do kontrolera, linia 2 wobec linii 3 (tabela 9) | wady różnią się o > 20 pp albo odesłania o > 10 pp | wady 40,0% i 40,0% (0 pp); do kontrolera 2,5% i 0,0% (2,5 pp) | nie obalił |
 | L2 | To samo na test_B | jak L1 (tabela 11) | jak L1 | wady 38,3% i 34,6% (3,7 pp); do kontrolera 1,4% i 0,0% (1,4 pp) | nie obalił |
 | S6 | `v1_transfer` porządkuje wady wyżej niż dobre płytki także pod ciepłym światłem (dopisany po wynikach) | AUC wada / ok (1 − p `ok`) na test_B (tabela 11) | AUC ≤ 0,70 | 0,772 (95%: 0,736–0,808) | nie obalił |
+| N1 | Normalizacja ustawia kartę na (118, 118, 118), a pierścień leży w karcie | po normalizacji średnia kwadratu karty; przed normalizacją odchylenie jasności pierścienia (tabela 13) | choć jedno zdjęcie z kanałem kwadratu dalej niż 1,0 od 118 albo z odchyleniem pierścienia > 6 | najdalej 0,49 od 118; odchylenie pierścienia najwyżej 3,4 | nie obalił |
+| N2 | Po normalizacji kolor karty szarości nie przewiduje linii | regresja logistyczna „linia 1 / linie 2-3” na kolorze pierścienia karty (piksele karty poza kwadratem, z którego liczę mnożniki), AUC z 5-krotnej walidacji krzyżowej po partiach (tabela 14) | AUC > 0,60 | AUC 1,000 (przed normalizacją też 1,000); reguła progu samej jasności 67,5% | obalił |
+| N2b | Wnętrze karty po normalizacji nie przewiduje linii (dopisany po N2) | mnożniki z lewej połowy kwadratu karty, kolor prawej połowy (co najmniej 5 px od krawędzi karty), jak N2 (tabela 14) | AUC > 0,60 | AUC 0,972; reguła progu samej jasności 90,0% | obalił |
+| N3 | Normalizacja usuwa informację o linii także z koloru taśmy | jak N2 na kolorze taśmy (tabela 14) | AUC > 0,60 | AUC 1,000; reguła progu jasności 100,0% | obalił |
+| N4 | Po normalizacji dobra płytka tej samej kolekcji ma ten sam kolor pod oboma światłami | ΔE między średnim kolorem dobrych płytek pod zimnym i pod ciepłym światłem w trzech kolekcjach z obu świateł (tabela 19) | ΔE > 3,0 w którejkolwiek kolekcji | Beton Loft 7,8; Carrara 9,2; Mono Biały 5,6 (przed: 14,4; 20,9; 21,8) | obalił |
+| N4b | Jak N4, bez przycięcia do 255 (dopisany po N4) | jak N4 na zdjęciu przemnożonym bez zaokrąglenia i przycięcia (tabela 19) | ΔE > 3,0 w którejkolwiek kolekcji | Beton Loft 7,8; Carrara 11,6; Mono Biały 12,5 | obalił |
+| N5 | Po normalizacji ΔE od wzorca kolekcji odróżnia odchyłkę odcienia od dobrej płytki tak samo pod oboma światłami | AUC „odchyłka / ok” wyniku ΔE wśród zdjęć linii 1 i osobno linii 2-3 (tabela 20) | AUC < 0,70 w którymkolwiek świetle albo pod ciepłym o ponad 0,10 niższe niż pod zimnym | linia 1: 0,716; linie 2-3: 0,862 (przed: 0,535; 0,674) | nie obalił |
+| N6 | Po normalizacji sonda skrótu nie odróżnia wady od `ok` | regresja logistyczna „wada / ok” na kolorze taśmy i pierścienia karty po normalizacji, AUC na walidacji (tabela 16) | AUC > 0,60 | 0,819 (95%: 0,773–0,863); przed normalizacją 0,814 | obalił |
 | – | Recall wad krytycznych wystarcza do wdrożenia | brak: potrzebne koszty od kierownika jakości (`jakosc_bc/zalozenia.yaml` jest pusty) | – | test_B: 77 ze 120 (64,2%) | niesprawdzony |
 
 **Dlaczego S1 obalił, a S1b nie.** Kolory tworzą dwa wyraźne skupiska (zimne i ciepłe światło, tabela 3). Sonda uczona
@@ -242,6 +262,201 @@ W nawiasie liczba zdjęć klasy w linii.
 | odchylka_odcienia | 0,000 (z 24) | 0,056 (z 36) |
 | wypaczenie | 0,000 (z 27) | 0,000 (z 33) |
 
+### Normalizacja kolorów do karty szarości
+
+**Jak liczę.** **Normalizacja** (`kolor.normalizuj`) mnoży każdy kanał R, G, B całego zdjęcia przez 118 / średnia
+tego kanału w kwadracie karty szarości (x 10-25, y 294-309), zaokrągla i przycina do 0-255. Pod zimnym światłem
+mnożniki wynoszą 0,990-1,020, pod ciepłym średnio 1,284 (R), 1,406 (G) i 1,626 (B) (kolumny `mnoznik_*`
+w `cechy_c3_normalizacja.csv`). **Pierścień karty** to piksele karty poza tym kwadratem (x 7-28, y 291-312, 228 px),
+czyli piksele tej samej karty, których normalizacja nie użyła. **Kolor płytki** to mediana L\*, a\*, b\* (CIELAB, biel
+D65) pikseli maski płytki zwężonej o 6 px. Mediana, bo przez płytkę biegnie jasny pas odblasku lampy. **ΔE** to
+odległość barw w CIELAB (ΔE\*ab, CIE 1976): im większa, tym bardziej różnią się barwy. Instrukcja wad nie podaje
+progu ΔE dla odchyłki odcienia, więc żadnego progu tu nie stosuję. **Wzorzec kolekcji** to średni kolor dobrych płytek tej kolekcji ze wszystkich linii, liczony osobno przed i po
+normalizacji. Dobra płytka jest mierzona od średniej pozostałych dobrych płytek kolekcji, bez siebie samej. Wszystko na
+2 200 zdjęciach treningu. ΔE pomija 63 zdjęcia z maską bez czworokąta (tabela 22).
+
+**Czy po normalizacji kolor karty szarości wciąż przewiduje linię? Tak.** Kwadrat, z którego liczę mnożniki, ma po
+normalizacji na każdym zdjęciu 118 ± 0,49 w każdym kanale i sam linii nie zdradza (AUC 0,559, reguła progu jasności
+57,8%; tabela 14). Każdy inny fragment tej samej karty nadal ją zdradza: pierścień przy krawędzi z AUC 1,000 (N2) i
+prawa połowa kwadratu przeskalowana mnożnikami z lewej z AUC 0,972, gdzie sama jasność wskazuje światło na 90,0%
+zdjęć (N2b). Pod zimnym światłem karta po normalizacji jest prawie jednolita (każdy kanał 117,0-120,6 w odległości
+1-12 px od krawędzi). Pod ciepłym ma kanał niebieski niższy
+o 4,9-13,2 w odległości 1-3 px od krawędzi i o 3,9-5,1 w środku karty (11-12 px), a wyższy o 0,4-1,1 w odległości
+5-7 px (tabela 15). To kilka jednostek na 255: dla oka mało, dla modelu wystarczy. Przyczyny nie ustaliłem. Możliwe
+są nierówne światło na karcie albo kompresja JPEG, która miesza barwę karty z barwą sąsiedniej taśmy (beżowej pod
+ciepłym światłem); to niesprawdzone.
+
+### Tabela 13. Kolor karty, pierścienia karty i taśmy przed i po normalizacji (średnie R; G; B)
+
+Kwadrat karty po normalizacji jest równy 118 z założenia. Taśma po normalizacji jest pod zimnym światłem ciemnoszara,
+a pod ciepłym jasnobeżowa: to dwie różne taśmy albo dwa różne tła, a nie jedno tło pod dwoma światłami.
+
+| Światło | Etap | Zdjęcia | Kwadrat karty | Pierścień karty | Taśma |
+|---|---|---|---|---|---|
+| zimne (linia 1) | przed | 1150 | 117,2; 117,8; 117,5 | 116,8; 117,5; 118,4 | 58,2; 59,4; 63,5 |
+| zimne (linia 1) | po | 1150 | 118,0; 118,0; 118,0 | 117,7; 117,6; 118,9 | 58,5; 59,5; 63,7 |
+| ciepłe (linie 2, 3) | przed | 1050 | 91,9; 83,9; 72,6 | 93,4; 83,9; 69,9 | 163,3; 140,7; 108,0 |
+| ciepłe (linie 2, 3) | po | 1050 | 118,0; 118,0; 118,0 | 119,9; 117,9; 113,6 | 209,7; 197,8; 175,5 |
+
+### Tabela 14. Czy kolor przewiduje linię 1 (zimne światło) wobec linii 2-3 (sprawdziany N2, N2b, N3)
+
+AUC z 5-krotnej walidacji krzyżowej po partiach na całym treningu (regresja logistyczna na R, G, B). Reguła progu
+jasności: próg w połowie między medianami jasności obu świateł, jak sprawdzian K4 w docs/c3_zbiory.md. Ostatnie dwie
+kolumny to jasność (0-255) minimum; mediana; maksimum.
+
+| Cechy | Etap | AUC krzyżowa | Reguła progu jasności: trafność | Jasność zimne | Jasność ciepłe |
+|---|---|---|---|---|---|
+| kwadrat karty (z niego mnożniki) | przed | 1,000 | 100,0% | 116,8; 117,6; 118,3 | 84,3; 85,0; 85,7 |
+| kwadrat karty (z niego mnożniki) | po | 0,559 | 57,8% | 117,5; 118,0; 118,5 | 117,9; 118,0; 118,1 |
+| pierścień karty (N2) | przed | 1,000 | 100,0% | 116,7; 117,4; 118,0 | 84,3; 85,1; 85,8 |
+| pierścień karty (N2) | po | 1,000 | 67,5% | 116,9; 117,7; 118,8 | 116,8; 118,0; 119,2 |
+| prawa połowa kwadratu, mnożniki z lewej (N2b) | przed | 1,000 | 100,0% | 116,9; 117,6; 118,6 | 84,6; 85,4; 86,3 |
+| prawa połowa kwadratu, mnożniki z lewej (N2b) | po | 0,972 | 90,0% | 116,8; 118,0; 119,4 | 117,8; 119,2; 121,1 |
+| taśma (N3) | przed | 1,000 | 100,0% | 59,3; 59,5; 61,9 | 141,6; 143,9; 147,0 |
+| taśma (N3) | po | 1,000 | 100,0% | 59,3; 59,6; 61,9 | 195,7; 198,9; 204,4 |
+
+### Tabela 15. Karta po normalizacji według odległości od krawędzi karty (średnie R; G; B)
+
+Odległość 0 to brzeg karty, gdzie piksele mieszają się z taśmą. Kwadrat, z którego liczę mnożniki, to odległości 5-12,
+więc jego średnia wynosi 118 z założenia, ale w jego środku (11-12 px) pod ciepłym światłem zostaje różnica.
+
+| Odległość od krawędzi (px) | Zimne | Ciepłe | Ciepłe − zimne (R; G; B) |
+|---|---|---|---|
+| 0 | 102,0; 102,0; 104,4 | 133,7; 128,2; 115,2 | 31,7; 26,2; 10,7 |
+| 1 | 119,1; 119,0; 120,6 | 122,3; 117,5; 107,5 | 3,2; -1,5; -13,2 |
+| 2 | 117,1; 117,0; 118,5 | 120,2; 117,9; 111,4 | 3,1; 0,9; -7,1 |
+| 3 | 118,1; 118,0; 119,3 | 118,6; 117,3; 114,4 | 0,6; -0,7; -4,9 |
+| 4 | 117,7; 117,7; 118,8 | 118,5; 118,5; 117,8 | 0,8; 0,8; -0,9 |
+| 5 | 118,1; 118,1; 118,3 | 117,4; 117,8; 118,7 | -0,7; -0,3; 0,4 |
+| 6 | 117,9; 118,0; 118,1 | 117,5; 118,5; 119,2 | -0,4; 0,5; 1,1 |
+| 7 | 118,0; 118,0; 118,0 | 117,9; 118,0; 118,8 | -0,1; 0,0; 0,8 |
+| 8 | 118,0; 118,0; 117,8 | 118,1; 118,0; 117,6 | 0,2; 0,0; -0,2 |
+| 9 | 118,1; 117,9; 117,2 | 118,7; 117,9; 116,6 | 0,6; -0,0; -0,6 |
+| 10 | 118,1; 117,9; 117,4 | 119,1; 117,8; 115,7 | 1,0; -0,2; -1,7 |
+| 11 | 118,3; 117,7; 118,6 | 119,7; 117,5; 114,7 | 1,4; -0,2; -3,9 |
+| 12 | 118,3; 117,7; 118,7 | 120,0; 117,3; 113,5 | 1,7; -0,4; -5,1 |
+
+### Tabela 16. Sonda „wada / ok” na walidacji przed i po normalizacji (sprawdzian N6)
+
+Ta sama miara i ta sama walidacja co sonda skrótu w tabeli 2. Kartę mierzę tu na pierścieniu, bo kwadrat po
+normalizacji jest stały. Normalizacja nie zmienia AUC sondy: skrót zostaje w taśmie i w pierścieniu karty.
+
+| Cechy | Etap | AUC na walidacji (95%) |
+|---|---|---|
+| taśma i pierścień karty | przed | 0,814 (0,770–0,859) |
+| taśma i pierścień karty | po | 0,819 (0,773–0,863) |
+| sam pierścień karty | przed | 0,813 (0,769–0,858) |
+| sam pierścień karty | po | 0,792 (0,740–0,842) |
+| sama taśma | przed | 0,795 (0,745–0,844) |
+| sama taśma | po | 0,775 (0,724–0,828) |
+
+### Tabela 17. ΔE płytki od wzorca kolekcji: odchyłka odcienia i dobre płytki według światła
+
+Mediana (25.–75. percentyl). Przed normalizacją w linii 1 odchyłka (10,4) ma takie samo ΔE jak dobra płytka (9,9):
+ΔE mierzy wtedy światło, a nie odcień, bo wzorzec kolekcji składa się głównie z dobrych płytek spod ciepłego światła.
+Po normalizacji odchyłka w linii 1 odstaje od dobrych płytek (5,5 wobec 4,2). W liniach 2-3 mediana ΔE odchyłki prawie
+się nie zmienia (3,7 i 3,6), a dobrych płytek rośnie (0,8 i 1,5). Kolumna „bez przycięcia” liczy kolor ze zdjęcia
+przemnożonego bez zaokrąglenia i przycięcia do 255 (sprawdzian N4b).
+
+| Klasa | Światło | Zdjęcia | ΔE przed | ΔE po | ΔE po, bez przycięcia do 255 | Średnia przed; po |
+|---|---|---|---|---|---|---|
+| odchylka_odcienia | linia 1 (zimne) | 170 | 10,4 (6,2–13,2) | 5,5 (4,0–7,3) | 6,9 (4,8–8,7) | 10,0; 5,8 |
+| odchylka_odcienia | linie 2-3 (ciepłe) | 28 | 3,7 (2,8–7,3) | 3,6 (3,3–5,2) | 5,0 (3,5–6,2) | 5,1; 4,1 |
+| ok | linia 1 (zimne) | 300 | 9,9 (8,4–13,0) | 4,2 (2,7–5,4) | 5,7 (4,2–7,4) | 9,1; 3,8 |
+| ok | linie 2-3 (ciepłe) | 848 | 0,8 (0,5–7,4) | 1,5 (0,9–2,9) | 1,5 (0,9–4,2) | 3,5; 1,9 |
+
+### Tabela 18. ΔE od wzorca kolekcji według kolekcji i światła
+
+Mediana (25.–75. percentyl). Kolekcje tylko z jednego światła (Grafit; Dąb Natura i Terra) zmieniają się po
+normalizacji mało, bo ich wzorzec pochodzi z tego samego światła. Duże zmiany mają kolekcje z obu świateł. Carrara
+i Mono Biały pod ciepłym światłem mają po normalizacji identyczne ΔE wszystkich płytek (np. 3,5 (3,5–3,5)), bo prawie
+cała płytka jest przycięta do bieli (tabela 21). Pod ciepłym światłem trening ma tylko 2-9 zdjęć odchyłki w kolekcji.
+
+| Klasa | Kolekcja | Światło | Zdjęcia | ΔE przed | ΔE po | ΔE po, bez przycięcia do 255 |
+|---|---|---|---|---|---|---|
+| odchylka_odcienia | Beton Loft | ciepłe (linie 2, 3) | 4 | 6,7 (5,9–7,3) | 6,7 (5,7–6,9) | 6,7 (5,8–6,9) |
+| odchylka_odcienia | Beton Loft | zimne (linia 1) | 51 | 9,1 (7,7–10,0) | 6,5 (4,9–7,8) | 6,4 (4,9–7,8) |
+| odchylka_odcienia | Carrara | ciepłe (linie 2, 3) | 5 | 9,0 (8,9–9,5) | 3,5 (3,5–3,5) | 6,6 (6,1–8,4) |
+| odchylka_odcienia | Carrara | zimne (linia 1) | 40 | 12,9 (11,1–14,4) | 7,2 (6,1–8,2) | 8,1 (7,2–9,3) |
+| odchylka_odcienia | Dąb Natura | ciepłe (linie 2, 3) | 8 | 3,1 (2,7–3,5) | 4,9 (4,2–5,2) | 4,9 (4,1–5,1) |
+| odchylka_odcienia | Grafit | zimne (linia 1) | 39 | 3,8 (2,9–5,1) | 3,8 (3,1–5,2) | 3,8 (3,0–5,1) |
+| odchylka_odcienia | Mono Biały | ciepłe (linie 2, 3) | 2 | 10,5 (9,6–11,4) | 2,3 (2,3–2,3) | 6,2 (5,9–6,6) |
+| odchylka_odcienia | Mono Biały | zimne (linia 1) | 40 | 13,8 (11,1–15,3) | 5,1 (3,6–6,2) | 8,4 (6,6–9,6) |
+| odchylka_odcienia | Terra | ciepłe (linie 2, 3) | 9 | 2,9 (2,5–3,1) | 3,7 (3,3–4,0) | 3,7 (3,3–3,9) |
+| ok | Beton Loft | ciepłe (linie 2, 3) | 132 | 5,6 (5,3–5,7) | 3,2 (2,9–3,6) | 3,2 (2,9–3,7) |
+| ok | Beton Loft | zimne (linia 1) | 82 | 8,9 (8,8–9,2) | 4,9 (4,7–5,2) | 4,9 (4,7–5,2) |
+| ok | Carrara | ciepłe (linie 2, 3) | 115 | 7,8 (7,6–8,3) | 3,5 (3,5–3,5) | 4,6 (4,2–5,0) |
+| ok | Carrara | zimne (linia 1) | 69 | 13,2 (12,8–13,7) | 5,9 (5,6–6,2) | 7,3 (7,1–7,6) |
+| ok | Dąb Natura | ciepłe (linie 2, 3) | 228 | 0,6 (0,5–0,7) | 1,0 (0,7–1,3) | 1,0 (0,7–1,3) |
+| ok | Grafit | zimne (linia 1) | 70 | 0,9 (0,7–1,1) | 0,9 (0,7–1,2) | 0,9 (0,6–1,1) |
+| ok | Mono Biały | ciepłe (linie 2, 3) | 113 | 9,1 (8,7–9,5) | 2,3 (2,3–2,3) | 5,4 (5,0–5,7) |
+| ok | Mono Biały | zimne (linia 1) | 79 | 13,0 (12,6–13,2) | 3,5 (3,2–3,8) | 7,5 (7,2–7,8) |
+| ok | Terra | ciepłe (linie 2, 3) | 260 | 0,5 (0,3–0,7) | 0,9 (0,6–1,2) | 0,9 (0,6–1,2) |
+
+### Tabela 19. Dobre płytki tej samej kolekcji pod zimnym i ciepłym światłem (sprawdziany N4, N4b)
+
+Średni kolor dobrych płytek (L\* jasność 0-100, a\* zielony–czerwony, b\* niebieski–żółty). Normalizacja usuwa żółte
+zabarwienie ciepłego światła (b\* Beton Loft z 11,4 na 1,6, tak jak pod zimnym 1,1), ale nie wyrównuje jasności:
+po normalizacji płytka spod ciepłego światła jest jaśniejsza o 7,9 (Beton Loft) do 12,4 (Mono Biały, bez przycięcia)
+jednostki L\*. Przy przycięciu do 255 Carrara i Mono Biały pod ciepłym światłem stają się czystą bielą (L\* 100).
+
+| Kolekcja | Etap | Zdjęcia (zimne; ciepłe) | L\*; a\*; b\* zimne | L\*; a\*; b\* ciepłe | ΔE zimne – ciepłe |
+|---|---|---|---|---|---|
+| Beton Loft | przed | 82; 132 | 60,6; -0,8; 1,2 | 50,6; 1,5; 11,4 | 14,4 |
+| Beton Loft | po | 82; 132 | 60,7; -0,4; 1,1 | 68,6; -0,3; 1,6 | 7,8 |
+| Beton Loft | po, bez przycięcia do 255 | 82; 132 | 60,7; -0,4; 1,1 | 68,6; -0,2; 1,6 | 7,8 |
+| Carrara | przed | 69; 115 | 90,6; -0,4; 1,6 | 76,6; 2,5; 16,9 | 20,9 |
+| Carrara | po | 69; 115 | 90,9; 0,1; 1,4 | 100,0; -0,0; 0,1 | 9,2 |
+| Carrara | po, bez przycięcia do 255 | 69; 115 | 90,8; 0,1; 1,4 | 102,4; 0,1; 2,4 | 11,6 |
+| Mono Biały | przed | 79; 113 | 94,2; -0,4; 0,5 | 79,8; 2,2; 16,8 | 21,8 |
+| Mono Biały | po | 79; 113 | 94,4; 0,2; 0,2 | 100,0; -0,0; 0,0 | 5,6 |
+| Mono Biały | po, bez przycięcia do 255 | 79; 113 | 94,4; 0,2; 0,2 | 106,8; -0,5; 1,7 | 12,5 |
+
+### Tabela 20. AUC „odchyłka odcienia / ok” wyniku ΔE w każdym świetle (sprawdzian N5)
+
+AUC to szansa, że losowa płytka z odchyłką ma większe ΔE niż losowa dobra płytka z tego samego światła. Pod ciepłym
+światłem jest tylko 28 zdjęć odchyłki, w tym 7 z kolekcji Carrara i Mono Biały, które po normalizacji są prawie całe
+białe, więc ten wynik jest niepewny.
+
+| Światło | Odchyłka; ok | AUC przed (95%) | AUC po (95%) | AUC po, bez przycięcia do 255 (95%) |
+|---|---|---|---|---|
+| linia 1 (zimne) | 170; 300 | 0,535 (0,476–0,588) | 0,716 (0,666–0,765) | 0,643 (0,587–0,693) |
+| linie 2-3 (ciepłe) | 28; 848 | 0,674 (0,608–0,737) | 0,862 (0,804–0,917) | 0,823 (0,763–0,882) |
+
+### Tabela 21. Piksele płytki przycięte do 255 (średnio; najwięcej na jednym zdjęciu)
+
+Przycięty piksel to piksel z wartością 255 w którymkolwiek kanale: jego prawdziwa barwa jest nieznana.
+
+| Światło | Kolekcja | Zdjęcia | Przed | Po |
+|---|---|---|---|---|
+| ciepłe (linie 2, 3) | Beton Loft | 160 | 0,0%; 0,0% | 0,0%; 0,0% |
+| ciepłe (linie 2, 3) | Carrara | 132 | 1,3%; 1,9% | 80,9%; 98,2% |
+| ciepłe (linie 2, 3) | Dąb Natura | 265 | 0,0%; 0,0% | 0,0%; 0,2% |
+| ciepłe (linie 2, 3) | Mono Biały | 128 | 1,7%; 2,0% | 98,4%; 100,0% |
+| ciepłe (linie 2, 3) | Terra | 302 | 0,0%; 0,0% | 0,0%; 0,1% |
+| zimne (linia 1) | Beton Loft | 330 | 0,0%; 0,0% | 0,0%; 0,0% |
+| zimne (linia 1) | Carrara | 279 | 2,9%; 5,0% | 3,5%; 7,5% |
+| zimne (linia 1) | Grafit | 281 | 0,0%; 0,0% | 0,0%; 0,0% |
+| zimne (linia 1) | Mono Biały | 260 | 3,7%; 7,2% | 4,6%; 17,5% |
+
+### Tabela 22. Zdjęcia pominięte w ΔE (maska bez czworokąta, tabela 4)
+
+| Światło | Klasa | Zdjęcia |
+|---|---|---|
+| ciepłe (linie 2, 3) | odchylka_odcienia | 2 |
+| ciepłe (linie 2, 3) | odprysk | 2 |
+| ciepłe (linie 2, 3) | ok | 52 |
+| ciepłe (linie 2, 3) | pekniecie | 3 |
+| ciepłe (linie 2, 3) | plama_szkliwa | 4 |
+
+**Rysunek 2.** Zdjęcia treningu przed i po normalizacji: dobra płytka trzech kolekcji z obu świateł i odchyłka
+odcienia Beton Loft (po jednym losowym zdjęciu, ziarno 2026; identyfikatory w `wyniki_c3_normalizacja.json`, klucz
+`rysunek`). Kolumny: linia 1 przed, linia 1 po, linia 2 albo 3 przed, linia 2 albo 3 po. Pod zimnym światłem
+normalizacja prawie nic nie zmienia. Pod ciepłym usuwa żółte zabarwienie, ale płytki wychodzą jaśniejsze niż pod
+zimnym, Mono Biały staje się jednolicie biały (znika pas odblasku), a taśma zostaje beżowa.
+
+![Przed i po normalizacji do karty szarości](img/c3_normalizacja.jpg)
+
 ## SQL i kod
 
 Kolejność uruchomienia z katalogu głównego repozytorium (baza `glazurex.duckdb`, `v1_transfer` wytrenowany i oceniony
@@ -256,8 +471,10 @@ PYTHONPATH=api poetry run python -m api.ai.wady_model.evals.porownanie --zbior t
 PYTHONPATH=api poetry run python -m api.ai.wady_model.evals.c3_skrot
 # 3. zapis w MLflow (serwer: poetry run pypyr start_mlflow); przebieg v1_transfer z metrykami test_B
 PYTHONPATH=api poetry run python -m api.ai.wady_model.evals.zapis_mlflow --wersja v1_transfer
+# 4. normalizacja kolorów, sprawdziany N1-N6 (tabele 1, 13-22, rysunek 2); tylko trening, ok. 45 s
+PYTHONPATH=api poetry run python -m api.ai.wady_model.evals.c3_normalizacja
 # testy kodu
-poetry run pytest api/tests/test_wady_porownanie.py api/tests/test_wady_c3_skrot.py
+poetry run pytest api/tests/test_wady_porownanie.py api/tests/test_wady_c3_skrot.py api/tests/test_wady_kolor.py
 ```
 
 ### Zapytanie: zdjęcia zbioru (trening do sondy, test_B do oceny)
@@ -319,6 +536,33 @@ for linia, g in pred.groupby("linia"):
 L1 / L2: |wady(linia 2) − wady(linia 3)| > 20 pp albo |ok(linia 2) − ok(linia 3)| > 10 pp → obalił
 ```
 
+### Kod: normalizacja, kolor płytki i ΔE (tabele 13-22, rysunek 2)
+
+`api/api/ai/wady_model/kolor.py` (wspólny moduł, mogą go używać wersje modelu) i `c3_normalizacja.py` (`pomiary`,
+`karta_i_tasma`, `delta_e`, `tabele_odcienia`, `sprawdziany`), w skrócie:
+
+```python
+mnozniki = 118 / obraz[294:310, 10:26].reshape(-1, 3).mean(axis=0)        # kwadrat karty, osobno R, G, B
+po = np.clip(np.rint(obraz * mnozniki), 0, 255).astype(np.uint8)           # kolor.normalizuj
+bez_przyciecia = obraz * mnozniki                                           # tylko do N4b
+
+pierscien = piksele x 7-28, y 291-312 bez kwadratu karty                    # N2
+polowa = prawa połowa kwadratu (x 18-25) * 118 / lewa połowa (x 10-17)      # N2b
+odleglosc_od_krawedzi = min(x − 5, 29 − x, y − 289, 314 − y) dla karty x 5-29, y 289-314   # tabela 15
+taśma = c3_skrot.maska_plytki(obraz)["tasma"]                               # maska ze zdjęcia przed normalizacją
+
+płytka = cv2.erode(maska płytki, 13 × 13) bez strefy karty                  # zwężenie o 6 px
+lab = mediana(kolor.na_lab(piksele płytki))                                 # sRGB → CIELAB, biel D65
+wzorzec[kolekcja] = średnia lab dobrych płytek kolekcji (czworokąt, wszystkie linie)
+ΔE wady = kolor.delta_e76(lab, wzorzec); ΔE dobrej = od średniej pozostałych dobrych płytek kolekcji
+N2, N2b, N3: auc_krzyzowa(cechy, R G B, cel = linia 1), StratifiedGroupKFold(5, ziarno 2026), grupy = id_partii
+N4: delta_e76(średni lab dobrych pod zimnym, średni lab dobrych pod ciepłym) w Beton Loft, Carrara, Mono Biały
+N5: roc_auc_score(odchyłka = 1 / ok = 0, ΔE) osobno w linii 1 i w liniach 2-3
+N6: c3_skrot.wynik_walidacji(cechy, taśma R G B + pierścień R G B po normalizacji), AUC na walidacji
+```
+
+Zdjęcia treningu czyta to samo zapytanie co wyżej (`zbior = 'trening'`).
+
 ## Decyzje podjęte bez użytkownika
 
 - **AUC sondy liczę na walidacji i krzyżowo na treningu, a nie na testach.** Sonda nie jest wersją modelu, a zbiory
@@ -340,6 +584,20 @@ L1 / L2: |wady(linia 2) − wady(linia 3)| > 20 pp albo |ok(linia 2) − ok(lini
   bo nie ma katalogu w `versions/`.
 - **OpenCV w wersji bez interfejsu okienkowego** (`opencv-python-headless`), bo kod tylko liczy maski i rysuje
   nakładki do pliku.
+- **Normalizacja jako wspólny moduł `ai/wady_model/kolor.py`**, a nie kod w raporcie, bo następna wersja modelu
+  będzie jej potrzebować. Zwraca zdjęcie uint8 (jak kontrakt `base.py`), więc przycina wartości ponad 255. Wersja
+  bez przycięcia jest w raporcie tylko jako sprawdzian (N4b).
+- **ΔE to ΔE\*ab (CIE 1976) z własnego przeliczenia sRGB → CIELAB** (biel D65; test zgodności z OpenCV: różnica
+  poniżej 0,5). Instrukcja wad nie podaje miary odcienia, a ΔE 2000 wymagałoby nowej biblioteki.
+- **Kolor płytki to mediana pikseli maski zwężonej o 6 px**, żeby pas odblasku lampy i krawędź z cieniem nie
+  przesuwały wyniku. **Wzorzec kolekcji liczę ze wszystkich linii**, tak jak w zadaniu („średnia płytek dobrych tej
+  samej kolekcji”). Dlatego przed normalizacją ΔE w kolekcjach z obu świateł mierzy głównie światło. Dobre płytki mierzę
+  bez nich samych we wzorcu.
+- **63 zdjęcia z maską bez czworokąta pomijam w ΔE** (tabela 22), bo maska obejmuje tam też fragment taśmy.
+- **Kolor karty po normalizacji sprawdzam na pikselach, których normalizacja nie użyła** (pierścień, a po wyniku N2
+  także połowa kwadratu). Sprawdzenie samego kwadratu byłoby puste, bo jest on równy 118 z założenia.
+- **Sondy po normalizacji (N6) dostały wiersz w `evals/porownanie.md`** jako linia bazowa, tą samą miarą i na tej samej
+  walidacji co sonda skrótu. Samej normalizacji nie wpisuję jako wersji, bo nie oceniałem z nią żadnego modelu.
 
 ## Pytania
 
@@ -349,7 +607,14 @@ L1 / L2: |wady(linia 2) − wady(linia 3)| > 20 pp albo |ok(linia 2) − ok(lini
 - Do właściciela zbiorów (pytanie z docs/c3_zbiory.md wciąż otwarte): czy z archiwum stacji są zdjęcia wad z linii 2
   i 3 z okresu treningu? Na test_B wypaczenia i odchyłki odcienia spod ciepłego światła model prawie całkiem przepuszcza
   (0 z 60 i 2 z 60), a w treningu jest po 30 takich zdjęć.
+- Do Grzegorza Lisa: jaką różnicę barwy od wzorca kolekcji kontroler uznaje za odchyłkę odcienia? Instrukcja podaje
+  tylko przykład („płytka Terra wyraźnie bardziej czerwona od wzorca”), a bez progu ΔE nie wiadomo, czy mediana 5,5
+  (odchyłka w linii 1 po normalizacji) to dużo.
+- Do właściciela stacji wizyjnej: czy linie 1 i 2-3 mają inną taśmę (po normalizacji ciemnoszara wobec jasnobeżowej)
+  i czy lampa linii 2-3 oświetla kartę słabiej niż środek kadru? Po normalizacji płytki spod ciepłego światła wychodzą
+  jaśniejsze o 7,9-12,4 L\* niż te same kolekcje spod zimnego, a karta pod ciepłym światłem nie jest jednolita.
 - Do prowadzącego: którą drogę wybrać dla Wad płytek v2? (a) Uczyć na płytce wyciętej maską z tego raportu
-  i wyrównać barwę do karty szarości, (b) wyrównać udział linii w treningu (wagi albo losowanie) i przemalowywać
-  światło w augmentacji, (c) dobrać próg osobno dla każdego światła na walidacji. Proponuję (a) z (b), a (c) dopiero
-  z kosztami od kierownika jakości.
+  i normalizować barwę do karty bez przycinania do 255 (np. na liczbach zmiennoprzecinkowych, przed normalizacją
+  ImageNet), (b) wyrównać udział linii w treningu (wagi albo losowanie) i przemalowywać światło w augmentacji,
+  (c) dobrać próg osobno dla każdego światła na walidacji. Proponuję (a) z (b): sama normalizacja nie usuwa ani
+  taśmy, ani różnicy jasności (N3, N4), a (c) dopiero z kosztami od kierownika jakości.
