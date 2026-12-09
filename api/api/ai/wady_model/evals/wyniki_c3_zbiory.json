@@ -1,0 +1,1942 @@
+{
+ "sprawdziany": {
+  "Z1": {
+   "niezgodnosci": 0,
+   "werdykt": "nie obalił"
+  },
+  "Z2": {
+   "inne_pliki": 0,
+   "werdykt": "nie obalił"
+  },
+  "Z3": {
+   "wyjatki": 0,
+   "werdykt": "nie obalił"
+  },
+  "Z4": {
+   "niezgodne": 0,
+   "werdykt": "nie obalił"
+  },
+  "Z5": {
+   "niezgodne_albo_bez_partii": 0,
+   "werdykt": "nie obalił"
+  },
+  "Z6": {
+   "linie_z_kilkoma_warunkami_albo_kamerami": 0,
+   "werdykt": "nie obalił"
+  },
+  "Z7": {
+   "pliki_z_kopia": 0,
+   "werdykt": "nie obalił"
+  },
+  "Z8": {
+   "test_A": {
+    "zdjecia_z_partii_treningu": 188,
+    "werdykt": "obalił"
+   },
+   "test_B": {
+    "zdjecia_z_partii_treningu": 0,
+    "werdykt": "nie obalił"
+   },
+   "test_nowa": {
+    "zdjecia_z_partii_treningu": 0,
+    "werdykt": "nie obalił"
+   },
+   "pula: tasma": {
+    "zdjecia_z_partii_treningu": 0,
+    "werdykt": "nie obalił"
+   },
+   "pula: pojemnik_do_decyzji": {
+    "zdjecia_z_partii_treningu": 0,
+    "werdykt": "nie obalił"
+   }
+  },
+  "K1": {
+   "linia": {
+    "v": 0.42319067903616014,
+    "p": 0.000999000999000999,
+    "werdykt": "obalił"
+   },
+   "warunki": {
+    "v": 0.5981337435350722,
+    "p": 0.000999000999000999,
+    "werdykt": "obalił"
+   },
+   "kamera": {
+    "v": 0.5981337435350722,
+    "p": 0.000999000999000999,
+    "werdykt": "obalił"
+   },
+   "zmiana": {
+    "v": 0.025792802891713096,
+    "p": 0.985014985014985,
+    "werdykt": "nie obalił"
+   },
+   "rodzina_kolekcji": {
+    "v": 0.19044053727843016,
+    "p": 0.000999000999000999,
+    "werdykt": "obalił"
+   },
+   "format": {
+    "v": 0.04652919547076881,
+    "p": 0.5354645354645354,
+    "werdykt": "nie obalił"
+   },
+   "zrodlo_etykiety": {
+    "v": 0.0536420194948842,
+    "p": 0.2987012987012987,
+    "werdykt": "nie obalił"
+   },
+   "kwartal": {
+    "v": 0.047938963161762986,
+    "p": 0.43156843156843155,
+    "werdykt": "nie obalił"
+   }
+  },
+  "K2": {
+   "pekniecie": {
+    "roznica_pp": 51.74728413677102,
+    "werdykt": "obalił"
+   },
+   "odprysk": {
+    "roznica_pp": 51.80871411272739,
+    "werdykt": "obalił"
+   },
+   "plama_szkliwa": {
+    "roznica_pp": 51.657394818929326,
+    "werdykt": "obalił"
+   },
+   "odchylka_odcienia": {
+    "roznica_pp": 51.64007467824797,
+    "werdykt": "obalił"
+   },
+   "wypaczenie": {
+    "roznica_pp": 51.676901727465584,
+    "werdykt": "obalił"
+   },
+   "wady razem": {
+    "roznica_pp": 51.71660562174283,
+    "werdykt": "obalił"
+   }
+  },
+  "K3": {
+   "linia 1": {
+    "v": 0.06791277854056317,
+    "p": 0.3546453546453546,
+    "werdykt": "nie obalił"
+   },
+   "linia 2": {
+    "v": 0.0973706529897868,
+    "p": 0.4435564435564436,
+    "werdykt": "nie obalił"
+   },
+   "linia 3": {
+    "v": 0.07557252591116202,
+    "p": 0.8841158841158842,
+    "werdykt": "nie obalił"
+   }
+  },
+  "K4": {
+   "prog_jasnosci": 101.3094111328125,
+   "trafnie_przypisane": 1.0,
+   "obalil": false,
+   "werdykt": "nie obalił"
+  }
+ },
+ "k4_prog_jasnosci": 101.3094111328125,
+ "2_zbiory": [
+  {
+   "zbior": "pula: pojemnik_do_decyzji",
+   "zdjecia": 3000,
+   "z_etykieta": 0,
+   "klasy": 0,
+   "od": "2026-07-01",
+   "do": "2026-09-30",
+   "linie": "1, 2, 3",
+   "kolekcje": 6,
+   "partie": 816
+  },
+  {
+   "zbior": "pula: tasma",
+   "zdjecia": 3000,
+   "z_etykieta": 0,
+   "klasy": 0,
+   "od": "2026-07-01",
+   "do": "2026-09-30",
+   "linie": "1, 2, 3",
+   "kolekcje": 6,
+   "partie": 812
+  },
+  {
+   "zbior": "test_A",
+   "zdjecia": 440,
+   "z_etykieta": 440,
+   "klasy": 6,
+   "od": "2025-03-03",
+   "do": "2026-06-29",
+   "linie": "1, 2, 3",
+   "kolekcje": 6,
+   "partie": 413
+  },
+  {
+   "zbior": "test_B",
+   "zdjecia": 600,
+   "z_etykieta": 600,
+   "klasy": 6,
+   "od": "2026-09-01",
+   "do": "2026-09-30",
+   "linie": "2, 3",
+   "kolekcje": 5,
+   "partie": 176
+  },
+  {
+   "zbior": "test_nowa",
+   "zdjecia": 60,
+   "z_etykieta": 60,
+   "klasy": 2,
+   "od": "2026-08-01",
+   "do": "2026-09-29",
+   "linie": "3",
+   "kolekcje": 4,
+   "partie": 51
+  },
+  {
+   "zbior": "trening",
+   "zdjecia": 2200,
+   "z_etykieta": 2200,
+   "klasy": 6,
+   "od": "2025-03-03",
+   "do": "2026-06-30",
+   "linie": "1, 2, 3",
+   "kolekcje": 6,
+   "partie": 1692
+  }
+ ],
+ "3_klasy": [
+  {
+   "zbior": "pula",
+   "klasa": "(bez etykiety)",
+   "zdjecia": 6000
+  },
+  {
+   "zbior": "test_A",
+   "klasa": "odchylka_odcienia",
+   "zdjecia": 40
+  },
+  {
+   "zbior": "test_A",
+   "klasa": "odprysk",
+   "zdjecia": 40
+  },
+  {
+   "zbior": "test_A",
+   "klasa": "ok",
+   "zdjecia": 240
+  },
+  {
+   "zbior": "test_A",
+   "klasa": "pekniecie",
+   "zdjecia": 40
+  },
+  {
+   "zbior": "test_A",
+   "klasa": "plama_szkliwa",
+   "zdjecia": 40
+  },
+  {
+   "zbior": "test_A",
+   "klasa": "wypaczenie",
+   "zdjecia": 40
+  },
+  {
+   "zbior": "test_B",
+   "klasa": "odchylka_odcienia",
+   "zdjecia": 60
+  },
+  {
+   "zbior": "test_B",
+   "klasa": "odprysk",
+   "zdjecia": 60
+  },
+  {
+   "zbior": "test_B",
+   "klasa": "ok",
+   "zdjecia": 300
+  },
+  {
+   "zbior": "test_B",
+   "klasa": "pekniecie",
+   "zdjecia": 60
+  },
+  {
+   "zbior": "test_B",
+   "klasa": "plama_szkliwa",
+   "zdjecia": 60
+  },
+  {
+   "zbior": "test_B",
+   "klasa": "wypaczenie",
+   "zdjecia": 60
+  },
+  {
+   "zbior": "test_nowa",
+   "klasa": "naklucie_szkliwa",
+   "zdjecia": 30
+  },
+  {
+   "zbior": "test_nowa",
+   "klasa": "ok",
+   "zdjecia": 30
+  },
+  {
+   "zbior": "trening",
+   "klasa": "odchylka_odcienia",
+   "zdjecia": 200
+  },
+  {
+   "zbior": "trening",
+   "klasa": "odprysk",
+   "zdjecia": 200
+  },
+  {
+   "zbior": "trening",
+   "klasa": "ok",
+   "zdjecia": 1200
+  },
+  {
+   "zbior": "trening",
+   "klasa": "pekniecie",
+   "zdjecia": 200
+  },
+  {
+   "zbior": "trening",
+   "klasa": "plama_szkliwa",
+   "zdjecia": 200
+  },
+  {
+   "zbior": "trening",
+   "klasa": "wypaczenie",
+   "zdjecia": 200
+  }
+ ],
+ "4a_trening_linia": [
+  {
+   "klasa": "odchylka_odcienia",
+   "wartosc": "linia 1 · L1_zimne · kamera A",
+   "zdjecia": 170
+  },
+  {
+   "klasa": "odchylka_odcienia",
+   "wartosc": "linia 2 · L23_cieple · kamera B",
+   "zdjecia": 14
+  },
+  {
+   "klasa": "odchylka_odcienia",
+   "wartosc": "linia 3 · L23_cieple · kamera B",
+   "zdjecia": 16
+  },
+  {
+   "klasa": "odprysk",
+   "wartosc": "linia 1 · L1_zimne · kamera A",
+   "zdjecia": 170
+  },
+  {
+   "klasa": "odprysk",
+   "wartosc": "linia 2 · L23_cieple · kamera B",
+   "zdjecia": 17
+  },
+  {
+   "klasa": "odprysk",
+   "wartosc": "linia 3 · L23_cieple · kamera B",
+   "zdjecia": 13
+  },
+  {
+   "klasa": "ok",
+   "wartosc": "linia 1 · L1_zimne · kamera A",
+   "zdjecia": 300
+  },
+  {
+   "klasa": "ok",
+   "wartosc": "linia 2 · L23_cieple · kamera B",
+   "zdjecia": 443
+  },
+  {
+   "klasa": "ok",
+   "wartosc": "linia 3 · L23_cieple · kamera B",
+   "zdjecia": 457
+  },
+  {
+   "klasa": "pekniecie",
+   "wartosc": "linia 1 · L1_zimne · kamera A",
+   "zdjecia": 170
+  },
+  {
+   "klasa": "pekniecie",
+   "wartosc": "linia 2 · L23_cieple · kamera B",
+   "zdjecia": 13
+  },
+  {
+   "klasa": "pekniecie",
+   "wartosc": "linia 3 · L23_cieple · kamera B",
+   "zdjecia": 17
+  },
+  {
+   "klasa": "plama_szkliwa",
+   "wartosc": "linia 1 · L1_zimne · kamera A",
+   "zdjecia": 170
+  },
+  {
+   "klasa": "plama_szkliwa",
+   "wartosc": "linia 2 · L23_cieple · kamera B",
+   "zdjecia": 16
+  },
+  {
+   "klasa": "plama_szkliwa",
+   "wartosc": "linia 3 · L23_cieple · kamera B",
+   "zdjecia": 14
+  },
+  {
+   "klasa": "wypaczenie",
+   "wartosc": "linia 1 · L1_zimne · kamera A",
+   "zdjecia": 170
+  },
+  {
+   "klasa": "wypaczenie",
+   "wartosc": "linia 2 · L23_cieple · kamera B",
+   "zdjecia": 18
+  },
+  {
+   "klasa": "wypaczenie",
+   "wartosc": "linia 3 · L23_cieple · kamera B",
+   "zdjecia": 12
+  }
+ ],
+ "4b_trening_warunki": [
+  {
+   "klasa": "odchylka_odcienia",
+   "wartosc": "L1_zimne",
+   "zdjecia": 170
+  },
+  {
+   "klasa": "odchylka_odcienia",
+   "wartosc": "L23_cieple",
+   "zdjecia": 30
+  },
+  {
+   "klasa": "odprysk",
+   "wartosc": "L1_zimne",
+   "zdjecia": 170
+  },
+  {
+   "klasa": "odprysk",
+   "wartosc": "L23_cieple",
+   "zdjecia": 30
+  },
+  {
+   "klasa": "ok",
+   "wartosc": "L1_zimne",
+   "zdjecia": 300
+  },
+  {
+   "klasa": "ok",
+   "wartosc": "L23_cieple",
+   "zdjecia": 900
+  },
+  {
+   "klasa": "pekniecie",
+   "wartosc": "L1_zimne",
+   "zdjecia": 170
+  },
+  {
+   "klasa": "pekniecie",
+   "wartosc": "L23_cieple",
+   "zdjecia": 30
+  },
+  {
+   "klasa": "plama_szkliwa",
+   "wartosc": "L1_zimne",
+   "zdjecia": 170
+  },
+  {
+   "klasa": "plama_szkliwa",
+   "wartosc": "L23_cieple",
+   "zdjecia": 30
+  },
+  {
+   "klasa": "wypaczenie",
+   "wartosc": "L1_zimne",
+   "zdjecia": 170
+  },
+  {
+   "klasa": "wypaczenie",
+   "wartosc": "L23_cieple",
+   "zdjecia": 30
+  }
+ ],
+ "5_trening_zmiana": [
+  {
+   "klasa": "odchylka_odcienia",
+   "wartosc": "A",
+   "zdjecia": 69
+  },
+  {
+   "klasa": "odchylka_odcienia",
+   "wartosc": "B",
+   "zdjecia": 68
+  },
+  {
+   "klasa": "odchylka_odcienia",
+   "wartosc": "C",
+   "zdjecia": 63
+  },
+  {
+   "klasa": "odprysk",
+   "wartosc": "A",
+   "zdjecia": 70
+  },
+  {
+   "klasa": "odprysk",
+   "wartosc": "B",
+   "zdjecia": 67
+  },
+  {
+   "klasa": "odprysk",
+   "wartosc": "C",
+   "zdjecia": 63
+  },
+  {
+   "klasa": "ok",
+   "wartosc": "A",
+   "zdjecia": 395
+  },
+  {
+   "klasa": "ok",
+   "wartosc": "B",
+   "zdjecia": 423
+  },
+  {
+   "klasa": "ok",
+   "wartosc": "C",
+   "zdjecia": 382
+  },
+  {
+   "klasa": "pekniecie",
+   "wartosc": "A",
+   "zdjecia": 67
+  },
+  {
+   "klasa": "pekniecie",
+   "wartosc": "B",
+   "zdjecia": 65
+  },
+  {
+   "klasa": "pekniecie",
+   "wartosc": "C",
+   "zdjecia": 68
+  },
+  {
+   "klasa": "plama_szkliwa",
+   "wartosc": "A",
+   "zdjecia": 62
+  },
+  {
+   "klasa": "plama_szkliwa",
+   "wartosc": "B",
+   "zdjecia": 69
+  },
+  {
+   "klasa": "plama_szkliwa",
+   "wartosc": "C",
+   "zdjecia": 69
+  },
+  {
+   "klasa": "wypaczenie",
+   "wartosc": "A",
+   "zdjecia": 62
+  },
+  {
+   "klasa": "wypaczenie",
+   "wartosc": "B",
+   "zdjecia": 66
+  },
+  {
+   "klasa": "wypaczenie",
+   "wartosc": "C",
+   "zdjecia": 72
+  }
+ ],
+ "6_trening_kolekcja": [
+  {
+   "klasa": "odchylka_odcienia",
+   "wartosc": "Beton Loft",
+   "zdjecia": 55
+  },
+  {
+   "klasa": "odchylka_odcienia",
+   "wartosc": "Carrara",
+   "zdjecia": 45
+  },
+  {
+   "klasa": "odchylka_odcienia",
+   "wartosc": "Dąb Natura",
+   "zdjecia": 10
+  },
+  {
+   "klasa": "odchylka_odcienia",
+   "wartosc": "Grafit",
+   "zdjecia": 39
+  },
+  {
+   "klasa": "odchylka_odcienia",
+   "wartosc": "Mono Biały",
+   "zdjecia": 42
+  },
+  {
+   "klasa": "odchylka_odcienia",
+   "wartosc": "Terra",
+   "zdjecia": 9
+  },
+  {
+   "klasa": "odprysk",
+   "wartosc": "Beton Loft",
+   "zdjecia": 64
+  },
+  {
+   "klasa": "odprysk",
+   "wartosc": "Carrara",
+   "zdjecia": 53
+  },
+  {
+   "klasa": "odprysk",
+   "wartosc": "Dąb Natura",
+   "zdjecia": 10
+  },
+  {
+   "klasa": "odprysk",
+   "wartosc": "Grafit",
+   "zdjecia": 38
+  },
+  {
+   "klasa": "odprysk",
+   "wartosc": "Mono Biały",
+   "zdjecia": 27
+  },
+  {
+   "klasa": "odprysk",
+   "wartosc": "Terra",
+   "zdjecia": 8
+  },
+  {
+   "klasa": "ok",
+   "wartosc": "Beton Loft",
+   "zdjecia": 228
+  },
+  {
+   "klasa": "ok",
+   "wartosc": "Carrara",
+   "zdjecia": 184
+  },
+  {
+   "klasa": "ok",
+   "wartosc": "Dąb Natura",
+   "zdjecia": 266
+  },
+  {
+   "klasa": "ok",
+   "wartosc": "Grafit",
+   "zdjecia": 70
+  },
+  {
+   "klasa": "ok",
+   "wartosc": "Mono Biały",
+   "zdjecia": 192
+  },
+  {
+   "klasa": "ok",
+   "wartosc": "Terra",
+   "zdjecia": 260
+  },
+  {
+   "klasa": "pekniecie",
+   "wartosc": "Beton Loft",
+   "zdjecia": 53
+  },
+  {
+   "klasa": "pekniecie",
+   "wartosc": "Carrara",
+   "zdjecia": 40
+  },
+  {
+   "klasa": "pekniecie",
+   "wartosc": "Dąb Natura",
+   "zdjecia": 11
+  },
+  {
+   "klasa": "pekniecie",
+   "wartosc": "Grafit",
+   "zdjecia": 47
+  },
+  {
+   "klasa": "pekniecie",
+   "wartosc": "Mono Biały",
+   "zdjecia": 44
+  },
+  {
+   "klasa": "pekniecie",
+   "wartosc": "Terra",
+   "zdjecia": 5
+  },
+  {
+   "klasa": "plama_szkliwa",
+   "wartosc": "Beton Loft",
+   "zdjecia": 44
+  },
+  {
+   "klasa": "plama_szkliwa",
+   "wartosc": "Carrara",
+   "zdjecia": 42
+  },
+  {
+   "klasa": "plama_szkliwa",
+   "wartosc": "Dąb Natura",
+   "zdjecia": 10
+  },
+  {
+   "klasa": "plama_szkliwa",
+   "wartosc": "Grafit",
+   "zdjecia": 44
+  },
+  {
+   "klasa": "plama_szkliwa",
+   "wartosc": "Mono Biały",
+   "zdjecia": 50
+  },
+  {
+   "klasa": "plama_szkliwa",
+   "wartosc": "Terra",
+   "zdjecia": 10
+  },
+  {
+   "klasa": "wypaczenie",
+   "wartosc": "Beton Loft",
+   "zdjecia": 62
+  },
+  {
+   "klasa": "wypaczenie",
+   "wartosc": "Carrara",
+   "zdjecia": 47
+  },
+  {
+   "klasa": "wypaczenie",
+   "wartosc": "Dąb Natura",
+   "zdjecia": 5
+  },
+  {
+   "klasa": "wypaczenie",
+   "wartosc": "Grafit",
+   "zdjecia": 43
+  },
+  {
+   "klasa": "wypaczenie",
+   "wartosc": "Mono Biały",
+   "zdjecia": 33
+  },
+  {
+   "klasa": "wypaczenie",
+   "wartosc": "Terra",
+   "zdjecia": 10
+  }
+ ],
+ "6b_kolekcja_linie": [
+  {
+   "rodzina_kolekcji": "Beton Loft",
+   "linie": "1, 2"
+  },
+  {
+   "rodzina_kolekcji": "Carrara",
+   "linie": "1, 3"
+  },
+  {
+   "rodzina_kolekcji": "Dąb Natura",
+   "linie": "2, 3"
+  },
+  {
+   "rodzina_kolekcji": "Grafit",
+   "linie": "1"
+  },
+  {
+   "rodzina_kolekcji": "Mono Biały",
+   "linie": "1, 3"
+  },
+  {
+   "rodzina_kolekcji": "Terra",
+   "linie": "2, 3"
+  }
+ ],
+ "7a_zbiory_linia": [
+  {
+   "zbior": "pula: pojemnik_do_decyzji",
+   "wartosc": "linia 1 · L1_zimne · kamera A",
+   "zdjecia": 970
+  },
+  {
+   "zbior": "pula: pojemnik_do_decyzji",
+   "wartosc": "linia 2 · L23_cieple · kamera B",
+   "zdjecia": 961
+  },
+  {
+   "zbior": "pula: pojemnik_do_decyzji",
+   "wartosc": "linia 3 · L23_cieple · kamera B",
+   "zdjecia": 1069
+  },
+  {
+   "zbior": "pula: tasma",
+   "wartosc": "linia 1 · L1_zimne · kamera A",
+   "zdjecia": 1002
+  },
+  {
+   "zbior": "pula: tasma",
+   "wartosc": "linia 2 · L23_cieple · kamera B",
+   "zdjecia": 999
+  },
+  {
+   "zbior": "pula: tasma",
+   "wartosc": "linia 3 · L23_cieple · kamera B",
+   "zdjecia": 999
+  },
+  {
+   "zbior": "test_A",
+   "wartosc": "linia 1 · L1_zimne · kamera A",
+   "zdjecia": 230
+  },
+  {
+   "zbior": "test_A",
+   "wartosc": "linia 2 · L23_cieple · kamera B",
+   "zdjecia": 99
+  },
+  {
+   "zbior": "test_A",
+   "wartosc": "linia 3 · L23_cieple · kamera B",
+   "zdjecia": 111
+  },
+  {
+   "zbior": "test_B",
+   "wartosc": "linia 2 · L23_cieple · kamera B",
+   "zdjecia": 286
+  },
+  {
+   "zbior": "test_B",
+   "wartosc": "linia 3 · L23_cieple · kamera B",
+   "zdjecia": 314
+  },
+  {
+   "zbior": "test_nowa",
+   "wartosc": "linia 3 · L23_cieple · kamera B",
+   "zdjecia": 60
+  },
+  {
+   "zbior": "trening",
+   "wartosc": "linia 1 · L1_zimne · kamera A",
+   "zdjecia": 1150
+  },
+  {
+   "zbior": "trening",
+   "wartosc": "linia 2 · L23_cieple · kamera B",
+   "zdjecia": 521
+  },
+  {
+   "zbior": "trening",
+   "wartosc": "linia 3 · L23_cieple · kamera B",
+   "zdjecia": 529
+  }
+ ],
+ "7b_zbiory_zmiana": [
+  {
+   "zbior": "pula: pojemnik_do_decyzji",
+   "wartosc": "A",
+   "zdjecia": 987
+  },
+  {
+   "zbior": "pula: pojemnik_do_decyzji",
+   "wartosc": "B",
+   "zdjecia": 1004
+  },
+  {
+   "zbior": "pula: pojemnik_do_decyzji",
+   "wartosc": "C",
+   "zdjecia": 1009
+  },
+  {
+   "zbior": "pula: tasma",
+   "wartosc": "A",
+   "zdjecia": 966
+  },
+  {
+   "zbior": "pula: tasma",
+   "wartosc": "B",
+   "zdjecia": 1028
+  },
+  {
+   "zbior": "pula: tasma",
+   "wartosc": "C",
+   "zdjecia": 1006
+  },
+  {
+   "zbior": "test_A",
+   "wartosc": "A",
+   "zdjecia": 155
+  },
+  {
+   "zbior": "test_A",
+   "wartosc": "B",
+   "zdjecia": 134
+  },
+  {
+   "zbior": "test_A",
+   "wartosc": "C",
+   "zdjecia": 151
+  },
+  {
+   "zbior": "test_B",
+   "wartosc": "A",
+   "zdjecia": 184
+  },
+  {
+   "zbior": "test_B",
+   "wartosc": "B",
+   "zdjecia": 210
+  },
+  {
+   "zbior": "test_B",
+   "wartosc": "C",
+   "zdjecia": 206
+  },
+  {
+   "zbior": "test_nowa",
+   "wartosc": "A",
+   "zdjecia": 21
+  },
+  {
+   "zbior": "test_nowa",
+   "wartosc": "B",
+   "zdjecia": 23
+  },
+  {
+   "zbior": "test_nowa",
+   "wartosc": "C",
+   "zdjecia": 16
+  },
+  {
+   "zbior": "trening",
+   "wartosc": "A",
+   "zdjecia": 725
+  },
+  {
+   "zbior": "trening",
+   "wartosc": "B",
+   "zdjecia": 758
+  },
+  {
+   "zbior": "trening",
+   "wartosc": "C",
+   "zdjecia": 717
+  }
+ ],
+ "7c_zbiory_kolekcja": [
+  {
+   "zbior": "pula: pojemnik_do_decyzji",
+   "wartosc": "Beton Loft",
+   "zdjecia": 579
+  },
+  {
+   "zbior": "pula: pojemnik_do_decyzji",
+   "wartosc": "Carrara",
+   "zdjecia": 473
+  },
+  {
+   "zbior": "pula: pojemnik_do_decyzji",
+   "wartosc": "Dąb Natura",
+   "zdjecia": 500
+  },
+  {
+   "zbior": "pula: pojemnik_do_decyzji",
+   "wartosc": "Grafit",
+   "zdjecia": 267
+  },
+  {
+   "zbior": "pula: pojemnik_do_decyzji",
+   "wartosc": "Mono Biały",
+   "zdjecia": 529
+  },
+  {
+   "zbior": "pula: pojemnik_do_decyzji",
+   "wartosc": "Terra",
+   "zdjecia": 652
+  },
+  {
+   "zbior": "pula: tasma",
+   "wartosc": "Beton Loft",
+   "zdjecia": 592
+  },
+  {
+   "zbior": "pula: tasma",
+   "wartosc": "Carrara",
+   "zdjecia": 486
+  },
+  {
+   "zbior": "pula: tasma",
+   "wartosc": "Dąb Natura",
+   "zdjecia": 526
+  },
+  {
+   "zbior": "pula: tasma",
+   "wartosc": "Grafit",
+   "zdjecia": 261
+  },
+  {
+   "zbior": "pula: tasma",
+   "wartosc": "Mono Biały",
+   "zdjecia": 497
+  },
+  {
+   "zbior": "pula: tasma",
+   "wartosc": "Terra",
+   "zdjecia": 638
+  },
+  {
+   "zbior": "test_A",
+   "wartosc": "Beton Loft",
+   "zdjecia": 87
+  },
+  {
+   "zbior": "test_A",
+   "wartosc": "Carrara",
+   "zdjecia": 83
+  },
+  {
+   "zbior": "test_A",
+   "wartosc": "Dąb Natura",
+   "zdjecia": 64
+  },
+  {
+   "zbior": "test_A",
+   "wartosc": "Grafit",
+   "zdjecia": 65
+  },
+  {
+   "zbior": "test_A",
+   "wartosc": "Mono Biały",
+   "zdjecia": 88
+  },
+  {
+   "zbior": "test_A",
+   "wartosc": "Terra",
+   "zdjecia": 53
+  },
+  {
+   "zbior": "test_B",
+   "wartosc": "Beton Loft",
+   "zdjecia": 105
+  },
+  {
+   "zbior": "test_B",
+   "wartosc": "Carrara",
+   "zdjecia": 85
+  },
+  {
+   "zbior": "test_B",
+   "wartosc": "Dąb Natura",
+   "zdjecia": 157
+  },
+  {
+   "zbior": "test_B",
+   "wartosc": "Mono Biały",
+   "zdjecia": 95
+  },
+  {
+   "zbior": "test_B",
+   "wartosc": "Terra",
+   "zdjecia": 158
+  },
+  {
+   "zbior": "test_nowa",
+   "wartosc": "Carrara",
+   "zdjecia": 18
+  },
+  {
+   "zbior": "test_nowa",
+   "wartosc": "Dąb Natura",
+   "zdjecia": 9
+  },
+  {
+   "zbior": "test_nowa",
+   "wartosc": "Mono Biały",
+   "zdjecia": 19
+  },
+  {
+   "zbior": "test_nowa",
+   "wartosc": "Terra",
+   "zdjecia": 14
+  },
+  {
+   "zbior": "trening",
+   "wartosc": "Beton Loft",
+   "zdjecia": 506
+  },
+  {
+   "zbior": "trening",
+   "wartosc": "Carrara",
+   "zdjecia": 411
+  },
+  {
+   "zbior": "trening",
+   "wartosc": "Dąb Natura",
+   "zdjecia": 312
+  },
+  {
+   "zbior": "trening",
+   "wartosc": "Grafit",
+   "zdjecia": 281
+  },
+  {
+   "zbior": "trening",
+   "wartosc": "Mono Biały",
+   "zdjecia": 388
+  },
+  {
+   "zbior": "trening",
+   "wartosc": "Terra",
+   "zdjecia": 302
+  }
+ ],
+ "9_mes_linie": [
+  {
+   "linia": "1",
+   "klasa": "odchylka_odcienia",
+   "odrzuty": 100779.0,
+   "plytki": 16937890.0,
+   "od": "2025-03-03",
+   "do": "2026-06-30"
+  },
+  {
+   "linia": "2",
+   "klasa": "odchylka_odcienia",
+   "odrzuty": 100594.0,
+   "plytki": 16936093.0,
+   "od": "2025-03-03",
+   "do": "2026-06-30"
+  },
+  {
+   "linia": "3",
+   "klasa": "odchylka_odcienia",
+   "odrzuty": 100723.0,
+   "plytki": 16936485.0,
+   "od": "2025-03-03",
+   "do": "2026-06-30"
+  },
+  {
+   "linia": "1",
+   "klasa": "odprysk",
+   "odrzuty": 149934.0,
+   "plytki": 16937890.0,
+   "od": "2025-03-03",
+   "do": "2026-06-30"
+  },
+  {
+   "linia": "2",
+   "klasa": "odprysk",
+   "odrzuty": 151056.0,
+   "plytki": 16936093.0,
+   "od": "2025-03-03",
+   "do": "2026-06-30"
+  },
+  {
+   "linia": "3",
+   "klasa": "odprysk",
+   "odrzuty": 150737.0,
+   "plytki": 16936485.0,
+   "od": "2025-03-03",
+   "do": "2026-06-30"
+  },
+  {
+   "linia": "1",
+   "klasa": "pekniecie",
+   "odrzuty": 133642.0,
+   "plytki": 16937890.0,
+   "od": "2025-03-03",
+   "do": "2026-06-30"
+  },
+  {
+   "linia": "2",
+   "klasa": "pekniecie",
+   "odrzuty": 133961.0,
+   "plytki": 16936093.0,
+   "od": "2025-03-03",
+   "do": "2026-06-30"
+  },
+  {
+   "linia": "3",
+   "klasa": "pekniecie",
+   "odrzuty": 134295.0,
+   "plytki": 16936485.0,
+   "od": "2025-03-03",
+   "do": "2026-06-30"
+  },
+  {
+   "linia": "1",
+   "klasa": "plama_szkliwa",
+   "odrzuty": 117473.0,
+   "plytki": 16937890.0,
+   "od": "2025-03-03",
+   "do": "2026-06-30"
+  },
+  {
+   "linia": "2",
+   "klasa": "plama_szkliwa",
+   "odrzuty": 117290.0,
+   "plytki": 16936093.0,
+   "od": "2025-03-03",
+   "do": "2026-06-30"
+  },
+  {
+   "linia": "3",
+   "klasa": "plama_szkliwa",
+   "odrzuty": 117558.0,
+   "plytki": 16936485.0,
+   "od": "2025-03-03",
+   "do": "2026-06-30"
+  },
+  {
+   "linia": "1",
+   "klasa": "wypaczenie",
+   "odrzuty": 83565.0,
+   "plytki": 16937890.0,
+   "od": "2025-03-03",
+   "do": "2026-06-30"
+  },
+  {
+   "linia": "2",
+   "klasa": "wypaczenie",
+   "odrzuty": 83378.0,
+   "plytki": 16936093.0,
+   "od": "2025-03-03",
+   "do": "2026-06-30"
+  },
+  {
+   "linia": "3",
+   "klasa": "wypaczenie",
+   "odrzuty": 83829.0,
+   "plytki": 16936485.0,
+   "od": "2025-03-03",
+   "do": "2026-06-30"
+  }
+ ],
+ "13a_etykiety_w_zbiorach": [
+  {
+   "zbior": "pula",
+   "zdjecia": 6000,
+   "z_etykieta": 0,
+   "ze_strumieniem": 6000,
+   "ze_zrodlem_etykiety": 0,
+   "z_polem_krytyczna": 0
+  },
+  {
+   "zbior": "test_A",
+   "zdjecia": 440,
+   "z_etykieta": 440,
+   "ze_strumieniem": 0,
+   "ze_zrodlem_etykiety": 440,
+   "z_polem_krytyczna": 440
+  },
+  {
+   "zbior": "test_B",
+   "zdjecia": 600,
+   "z_etykieta": 600,
+   "ze_strumieniem": 0,
+   "ze_zrodlem_etykiety": 600,
+   "z_polem_krytyczna": 600
+  },
+  {
+   "zbior": "test_nowa",
+   "zdjecia": 60,
+   "z_etykieta": 60,
+   "ze_strumieniem": 0,
+   "ze_zrodlem_etykiety": 60,
+   "z_polem_krytyczna": 60
+  },
+  {
+   "zbior": "trening",
+   "zdjecia": 2200,
+   "z_etykieta": 2200,
+   "ze_strumieniem": 0,
+   "ze_zrodlem_etykiety": 2200,
+   "z_polem_krytyczna": 2200
+  }
+ ],
+ "13b_krytyczna": [
+  {
+   "klasa": "naklucie_szkliwa",
+   "krytyczna": false,
+   "zdjecia": 30
+  },
+  {
+   "klasa": "odchylka_odcienia",
+   "krytyczna": false,
+   "zdjecia": 300
+  },
+  {
+   "klasa": "odprysk",
+   "krytyczna": true,
+   "zdjecia": 300
+  },
+  {
+   "klasa": "ok",
+   "krytyczna": false,
+   "zdjecia": 1770
+  },
+  {
+   "klasa": "pekniecie",
+   "krytyczna": true,
+   "zdjecia": 300
+  },
+  {
+   "klasa": "plama_szkliwa",
+   "krytyczna": false,
+   "zdjecia": 300
+  },
+  {
+   "klasa": "wypaczenie",
+   "krytyczna": false,
+   "zdjecia": 300
+  }
+ ],
+ "13c_partie": [
+  {
+   "zdjecia": 9300,
+   "z_partia_w_erp": 9300,
+   "niezgodne_z_erp": 0,
+   "z_godzina_w_mes": 9300,
+   "niezgodne_z_mes": 0
+  }
+ ],
+ "13d_linia_warunki": [
+  {
+   "linia": 1,
+   "rozne_warunki": 1,
+   "warunki": "L1_zimne",
+   "rozne_kamery": 1,
+   "kamera": "A",
+   "zdjecia": 3352
+  },
+  {
+   "linia": 2,
+   "rozne_warunki": 1,
+   "warunki": "L23_cieple",
+   "rozne_kamery": 1,
+   "kamera": "B",
+   "zdjecia": 2866
+  },
+  {
+   "linia": 3,
+   "rozne_warunki": 1,
+   "warunki": "L23_cieple",
+   "rozne_kamery": 1,
+   "kamera": "B",
+   "zdjecia": 3082
+  }
+ ],
+ "14_partie_wspolne": [
+  {
+   "zbior": "pula: pojemnik_do_decyzji",
+   "zdjecia": 3000,
+   "z_partii_treningu": 0,
+   "partie": 816,
+   "partie_wspolne": 0
+  },
+  {
+   "zbior": "pula: tasma",
+   "zdjecia": 3000,
+   "z_partii_treningu": 0,
+   "partie": 812,
+   "partie_wspolne": 0
+  },
+  {
+   "zbior": "test_A",
+   "zdjecia": 440,
+   "z_partii_treningu": 188,
+   "partie": 413,
+   "partie_wspolne": 174
+  },
+  {
+   "zbior": "test_B",
+   "zdjecia": 600,
+   "z_partii_treningu": 0,
+   "partie": 176,
+   "partie_wspolne": 0
+  },
+  {
+   "zbior": "test_nowa",
+   "zdjecia": 60,
+   "z_partii_treningu": 0,
+   "partie": 51,
+   "partie_wspolne": 0
+  }
+ ],
+ "k1": [
+  {
+   "kolumna": "linia",
+   "wartosci": 3,
+   "v": 0.423190679,
+   "v_permutacje_mediana": 0.0465695781,
+   "v_permutacje_p99": 0.0720290581,
+   "permutacje_z_v_nie_mniejszym": 0,
+   "p": 0.000999001,
+   "obalil": true
+  },
+  {
+   "kolumna": "warunki",
+   "wartosci": 2,
+   "v": 0.5981337435,
+   "v_permutacje_mediana": 0.0455387131,
+   "v_permutacje_p99": 0.0829590722,
+   "permutacje_z_v_nie_mniejszym": 0,
+   "p": 0.000999001,
+   "obalil": true
+  },
+  {
+   "kolumna": "kamera",
+   "wartosci": 2,
+   "v": 0.5981337435,
+   "v_permutacje_mediana": 0.0455387131,
+   "v_permutacje_p99": 0.0829590722,
+   "permutacje_z_v_nie_mniejszym": 0,
+   "p": 0.000999001,
+   "obalil": true
+  },
+  {
+   "kolumna": "zmiana",
+   "wartosci": 3,
+   "v": 0.0257928029,
+   "v_permutacje_mediana": 0.0457115851,
+   "v_permutacje_p99": 0.0739437375,
+   "permutacje_z_v_nie_mniejszym": 985,
+   "p": 0.985014985,
+   "obalil": false
+  },
+  {
+   "kolumna": "rodzina_kolekcji",
+   "wartosci": 6,
+   "v": 0.1904405373,
+   "v_permutacje_mediana": 0.0468926227,
+   "v_permutacje_p99": 0.0643315775,
+   "permutacje_z_v_nie_mniejszym": 0,
+   "p": 0.000999001,
+   "obalil": true
+  },
+  {
+   "kolumna": "format",
+   "wartosci": 4,
+   "v": 0.0465291955,
+   "v_permutacje_mediana": 0.047457809,
+   "v_permutacje_p99": 0.0682925278,
+   "permutacje_z_v_nie_mniejszym": 535,
+   "p": 0.5354645355,
+   "obalil": false
+  },
+  {
+   "kolumna": "zrodlo_etykiety",
+   "wartosci": 2,
+   "v": 0.0536420195,
+   "v_permutacje_mediana": 0.045149503,
+   "v_permutacje_p99": 0.0838103351,
+   "permutacje_z_v_nie_mniejszym": 298,
+   "p": 0.2987012987,
+   "obalil": false
+  },
+  {
+   "kolumna": "kwartal",
+   "wartosci": 6,
+   "v": 0.0479389632,
+   "v_permutacje_mediana": 0.046935286,
+   "v_permutacje_p99": 0.0618234654,
+   "permutacje_z_v_nie_mniejszym": 431,
+   "p": 0.4315684316,
+   "obalil": false
+  }
+ ],
+ "k2": [
+  {
+   "klasa": "pekniecie",
+   "odrzuty_mes": 401898,
+   "mes_linia_1": 0.3325271586,
+   "mes_linia_2": 0.3333208924,
+   "mes_linia_3": 0.334151949,
+   "zdjecia": 200,
+   "zdjecia_linia_1": 0.85,
+   "zdjecia_linia_2": 0.065,
+   "zdjecia_linia_3": 0.085,
+   "roznica_pp": 51.7472841368,
+   "obalil": true
+  },
+  {
+   "klasa": "odprysk",
+   "odrzuty_mes": 451727,
+   "mes_linia_1": 0.3319128589,
+   "mes_linia_2": 0.3343966599,
+   "mes_linia_3": 0.3336904812,
+   "zdjecia": 200,
+   "zdjecia_linia_1": 0.85,
+   "zdjecia_linia_2": 0.085,
+   "zdjecia_linia_3": 0.065,
+   "roznica_pp": 51.8087141127,
+   "obalil": true
+  },
+  {
+   "klasa": "plama_szkliwa",
+   "odrzuty_mes": 352321,
+   "mes_linia_1": 0.3334260518,
+   "mes_linia_2": 0.3329066391,
+   "mes_linia_3": 0.3336673091,
+   "zdjecia": 200,
+   "zdjecia_linia_1": 0.85,
+   "zdjecia_linia_2": 0.08,
+   "zdjecia_linia_3": 0.07,
+   "roznica_pp": 51.6573948189,
+   "obalil": true
+  },
+  {
+   "klasa": "odchylka_odcienia",
+   "odrzuty_mes": 302096,
+   "mes_linia_1": 0.3335992532,
+   "mes_linia_2": 0.3329868651,
+   "mes_linia_3": 0.3334138817,
+   "zdjecia": 200,
+   "zdjecia_linia_1": 0.85,
+   "zdjecia_linia_2": 0.07,
+   "zdjecia_linia_3": 0.08,
+   "roznica_pp": 51.6400746782,
+   "obalil": true
+  },
+  {
+   "klasa": "wypaczenie",
+   "odrzuty_mes": 250772,
+   "mes_linia_1": 0.3332309827,
+   "mes_linia_2": 0.3324852854,
+   "mes_linia_3": 0.3342837318,
+   "zdjecia": 200,
+   "zdjecia_linia_1": 0.85,
+   "zdjecia_linia_2": 0.09,
+   "zdjecia_linia_3": 0.06,
+   "roznica_pp": 51.6769017275,
+   "obalil": true
+  },
+  {
+   "klasa": "wady razem",
+   "odrzuty_mes": 1758814,
+   "mes_linia_1": 0.3328339438,
+   "mes_linia_2": 0.3333376923,
+   "mes_linia_3": 0.3338283639,
+   "zdjecia": 1000,
+   "zdjecia_linia_1": 0.85,
+   "zdjecia_linia_2": 0.078,
+   "zdjecia_linia_3": 0.072,
+   "roznica_pp": 51.7166056217,
+   "obalil": true
+  }
+ ],
+ "k3": [
+  {
+   "linia": "1",
+   "zdjecia": 1150,
+   "zdjecia_wad": 850,
+   "kolekcje": "Beton Loft, Carrara, Grafit, Mono Biały",
+   "v": 0.0679127785,
+   "v_permutacje_mediana": 0.0638020774,
+   "v_permutacje_p99": 0.0935876257,
+   "permutacje_z_v_nie_mniejszym": 354,
+   "p": 0.3546453546,
+   "obalil": false
+  },
+  {
+   "linia": "2",
+   "zdjecia": 521,
+   "zdjecia_wad": 78,
+   "kolekcje": "Beton Loft, Dąb Natura, Terra",
+   "v": 0.097370653,
+   "v_permutacje_mediana": 0.0942226307,
+   "v_permutacje_p99": 0.1442442857,
+   "permutacje_z_v_nie_mniejszym": 443,
+   "p": 0.4435564436,
+   "obalil": false
+  },
+  {
+   "linia": "3",
+   "zdjecia": 529,
+   "zdjecia_wad": 72,
+   "kolekcje": "Carrara, Dąb Natura, Mono Biały, Terra",
+   "v": 0.0755725259,
+   "v_permutacje_mediana": 0.095623683,
+   "v_permutacje_p99": 0.137219657,
+   "permutacje_z_v_nie_mniejszym": 884,
+   "p": 0.8841158841,
+   "obalil": false
+  }
+ ],
+ "k4": [
+  {
+   "warunki": "L1_zimne",
+   "zdjecia": 1150,
+   "jasnosc_min": 116.782390625,
+   "jasnosc_mediana": 117.5980332031,
+   "jasnosc_max": 118.2685,
+   "r": 117.166341712,
+   "g": 117.8414639946,
+   "b": 117.4578192935,
+   "odchylenie_w_kwadracie_mediana": 1.3072309758,
+   "odchylenie_w_kwadracie_max": 2.2523184687,
+   "trafnie_przypisane": 1.0
+  },
+  {
+   "warunki": "L23_cieple",
+   "zdjecia": 1050,
+   "jasnosc_min": 84.2563789063,
+   "jasnosc_mediana": 85.0207890625,
+   "jasnosc_max": 85.7411484375,
+   "r": 91.8972879464,
+   "g": 83.9159077381,
+   "b": 72.577109375,
+   "odchylenie_w_kwadracie_mediana": 1.516705385,
+   "odchylenie_w_kwadracie_max": 2.6138123979,
+   "trafnie_przypisane": 1.0
+  }
+ ],
+ "odrzuty_mes_w_liniach": [
+  {
+   "linia": "1",
+   "plytki_mes": 16937890.0,
+   "odrzuty_mes": 585393.0,
+   "zdjecia": 1150,
+   "zdjecia_wad": 850,
+   "odsetek_odrzutow_mes": 0.0345611525,
+   "odsetek_wad_na_zdjeciach": 0.7391304348
+  },
+  {
+   "linia": "2",
+   "plytki_mes": 16936093.0,
+   "odrzuty_mes": 586279.0,
+   "zdjecia": 521,
+   "zdjecia_wad": 78,
+   "odsetek_odrzutow_mes": 0.034617134,
+   "odsetek_wad_na_zdjeciach": 0.1497120921
+  },
+  {
+   "linia": "3",
+   "plytki_mes": 16936485.0,
+   "odrzuty_mes": 587142.0,
+   "zdjecia": 529,
+   "zdjecia_wad": 72,
+   "odsetek_odrzutow_mes": 0.0346672878,
+   "odsetek_wad_na_zdjeciach": 0.1361058601
+  },
+  {
+   "linia": "razem",
+   "plytki_mes": 50810468.0,
+   "odrzuty_mes": 1758814.0,
+   "zdjecia": 2200,
+   "zdjecia_wad": 1000,
+   "odsetek_odrzutow_mes": 0.0346151899,
+   "odsetek_wad_na_zdjeciach": 0.4545454545
+  }
+ ],
+ "pliki": [
+  {
+   "zbior": "trening",
+   "wiersze_metadanych": 2200,
+   "powtorzone_id": 0,
+   "pliki_w_katalogu": 2200,
+   "wiersze_bez_pliku": 0,
+   "wiersze_w_innym_katalogu": 0,
+   "pliki_bez_wiersza": 0,
+   "inne_niz_jpeg_320_rgb": 0,
+   "pliki_z_kopia_w_zbiorze": 0,
+   "pliki_z_kopia_w_innym_zbiorze": 0
+  },
+  {
+   "zbior": "test_A",
+   "wiersze_metadanych": 440,
+   "powtorzone_id": 0,
+   "pliki_w_katalogu": 440,
+   "wiersze_bez_pliku": 0,
+   "wiersze_w_innym_katalogu": 0,
+   "pliki_bez_wiersza": 0,
+   "inne_niz_jpeg_320_rgb": 0,
+   "pliki_z_kopia_w_zbiorze": 0,
+   "pliki_z_kopia_w_innym_zbiorze": 0
+  },
+  {
+   "zbior": "test_B",
+   "wiersze_metadanych": 600,
+   "powtorzone_id": 0,
+   "pliki_w_katalogu": 600,
+   "wiersze_bez_pliku": 0,
+   "wiersze_w_innym_katalogu": 0,
+   "pliki_bez_wiersza": 0,
+   "inne_niz_jpeg_320_rgb": 0,
+   "pliki_z_kopia_w_zbiorze": 0,
+   "pliki_z_kopia_w_innym_zbiorze": 0
+  },
+  {
+   "zbior": "pula",
+   "wiersze_metadanych": 6000,
+   "powtorzone_id": 0,
+   "pliki_w_katalogu": 6000,
+   "wiersze_bez_pliku": 0,
+   "wiersze_w_innym_katalogu": 0,
+   "pliki_bez_wiersza": 0,
+   "inne_niz_jpeg_320_rgb": 0,
+   "pliki_z_kopia_w_zbiorze": 0,
+   "pliki_z_kopia_w_innym_zbiorze": 0
+  },
+  {
+   "zbior": "test_nowa",
+   "wiersze_metadanych": 60,
+   "powtorzone_id": 0,
+   "pliki_w_katalogu": 60,
+   "wiersze_bez_pliku": 0,
+   "wiersze_w_innym_katalogu": 0,
+   "pliki_bez_wiersza": 0,
+   "inne_niz_jpeg_320_rgb": 0,
+   "pliki_z_kopia_w_zbiorze": 0,
+   "pliki_z_kopia_w_innym_zbiorze": 0
+  },
+  {
+   "zbior": "razem",
+   "wiersze_metadanych": 9300,
+   "powtorzone_id": 0,
+   "pliki_w_katalogu": 9300,
+   "wiersze_bez_pliku": 0,
+   "wiersze_w_innym_katalogu": 0,
+   "pliki_bez_wiersza": 0,
+   "inne_niz_jpeg_320_rgb": 0,
+   "pliki_z_kopia_w_zbiorze": 0,
+   "pliki_z_kopia_w_innym_zbiorze": 0
+  }
+ ],
+ "przyklady": [
+  {
+   "id_zdjecia": "IMG-007863",
+   "klasa": "ok",
+   "linia": "1",
+   "warunki": "L1_zimne",
+   "kamera": "A",
+   "zmiana": "B",
+   "rodzina_kolekcji": "Carrara",
+   "format": "60x60",
+   "zrodlo_etykiety": "kontroler",
+   "kwartal": "2025-Q2"
+  },
+  {
+   "id_zdjecia": "IMG-001720",
+   "klasa": "ok",
+   "linia": "2",
+   "warunki": "L23_cieple",
+   "kamera": "B",
+   "zmiana": "C",
+   "rodzina_kolekcji": "Beton Loft",
+   "format": "20x120",
+   "zrodlo_etykiety": "kontroler",
+   "kwartal": "2026-Q1"
+  },
+  {
+   "id_zdjecia": "IMG-000166",
+   "klasa": "ok",
+   "linia": "3",
+   "warunki": "L23_cieple",
+   "kamera": "B",
+   "zmiana": "A",
+   "rodzina_kolekcji": "Terra",
+   "format": "60x120",
+   "zrodlo_etykiety": "kontroler",
+   "kwartal": "2025-Q2"
+  },
+  {
+   "id_zdjecia": "IMG-005811",
+   "klasa": "pekniecie",
+   "linia": "1",
+   "warunki": "L1_zimne",
+   "kamera": "A",
+   "zmiana": "A",
+   "rodzina_kolekcji": "Beton Loft",
+   "format": "30x60",
+   "zrodlo_etykiety": "kontroler",
+   "kwartal": "2025-Q1"
+  },
+  {
+   "id_zdjecia": "IMG-002348",
+   "klasa": "pekniecie",
+   "linia": "2",
+   "warunki": "L23_cieple",
+   "kamera": "B",
+   "zmiana": "C",
+   "rodzina_kolekcji": "Beton Loft",
+   "format": "60x120",
+   "zrodlo_etykiety": "kontroler",
+   "kwartal": "2026-Q2"
+  },
+  {
+   "id_zdjecia": "IMG-004221",
+   "klasa": "pekniecie",
+   "linia": "3",
+   "warunki": "L23_cieple",
+   "kamera": "B",
+   "zmiana": "C",
+   "rodzina_kolekcji": "Terra",
+   "format": "30x60",
+   "zrodlo_etykiety": "kontroler",
+   "kwartal": "2025-Q3"
+  },
+  {
+   "id_zdjecia": "IMG-000620",
+   "klasa": "odprysk",
+   "linia": "1",
+   "warunki": "L1_zimne",
+   "kamera": "A",
+   "zmiana": "C",
+   "rodzina_kolekcji": "Beton Loft",
+   "format": "60x120",
+   "zrodlo_etykiety": "kontroler",
+   "kwartal": "2026-Q2"
+  },
+  {
+   "id_zdjecia": "IMG-004144",
+   "klasa": "odprysk",
+   "linia": "2",
+   "warunki": "L23_cieple",
+   "kamera": "B",
+   "zmiana": "C",
+   "rodzina_kolekcji": "Beton Loft",
+   "format": "30x60",
+   "zrodlo_etykiety": "kontroler",
+   "kwartal": "2025-Q4"
+  },
+  {
+   "id_zdjecia": "IMG-004243",
+   "klasa": "odprysk",
+   "linia": "3",
+   "warunki": "L23_cieple",
+   "kamera": "B",
+   "zmiana": "C",
+   "rodzina_kolekcji": "Carrara",
+   "format": "20x120",
+   "zrodlo_etykiety": "kontroler",
+   "kwartal": "2025-Q4"
+  },
+  {
+   "id_zdjecia": "IMG-003651",
+   "klasa": "plama_szkliwa",
+   "linia": "1",
+   "warunki": "L1_zimne",
+   "kamera": "A",
+   "zmiana": "B",
+   "rodzina_kolekcji": "Mono Biały",
+   "format": "30x60",
+   "zrodlo_etykiety": "kontroler",
+   "kwartal": "2026-Q2"
+  },
+  {
+   "id_zdjecia": "IMG-007796",
+   "klasa": "plama_szkliwa",
+   "linia": "2",
+   "warunki": "L23_cieple",
+   "kamera": "B",
+   "zmiana": "B",
+   "rodzina_kolekcji": "Terra",
+   "format": "60x60",
+   "zrodlo_etykiety": "kontroler",
+   "kwartal": "2026-Q2"
+  },
+  {
+   "id_zdjecia": "IMG-008809",
+   "klasa": "plama_szkliwa",
+   "linia": "3",
+   "warunki": "L23_cieple",
+   "kamera": "B",
+   "zmiana": "A",
+   "rodzina_kolekcji": "Terra",
+   "format": "30x60",
+   "zrodlo_etykiety": "kontroler",
+   "kwartal": "2025-Q4"
+  },
+  {
+   "id_zdjecia": "IMG-006655",
+   "klasa": "odchylka_odcienia",
+   "linia": "1",
+   "warunki": "L1_zimne",
+   "kamera": "A",
+   "zmiana": "C",
+   "rodzina_kolekcji": "Beton Loft",
+   "format": "30x60",
+   "zrodlo_etykiety": "kontroler",
+   "kwartal": "2026-Q1"
+  },
+  {
+   "id_zdjecia": "IMG-006277",
+   "klasa": "odchylka_odcienia",
+   "linia": "2",
+   "warunki": "L23_cieple",
+   "kamera": "B",
+   "zmiana": "C",
+   "rodzina_kolekcji": "Beton Loft",
+   "format": "30x60",
+   "zrodlo_etykiety": "kontroler",
+   "kwartal": "2026-Q1"
+  },
+  {
+   "id_zdjecia": "IMG-007145",
+   "klasa": "odchylka_odcienia",
+   "linia": "3",
+   "warunki": "L23_cieple",
+   "kamera": "B",
+   "zmiana": "A",
+   "rodzina_kolekcji": "Terra",
+   "format": "30x60",
+   "zrodlo_etykiety": "laboratorium",
+   "kwartal": "2026-Q2"
+  },
+  {
+   "id_zdjecia": "IMG-001755",
+   "klasa": "wypaczenie",
+   "linia": "1",
+   "warunki": "L1_zimne",
+   "kamera": "A",
+   "zmiana": "C",
+   "rodzina_kolekcji": "Grafit",
+   "format": "30x60",
+   "zrodlo_etykiety": "kontroler",
+   "kwartal": "2025-Q2"
+  },
+  {
+   "id_zdjecia": "IMG-008027",
+   "klasa": "wypaczenie",
+   "linia": "2",
+   "warunki": "L23_cieple",
+   "kamera": "B",
+   "zmiana": "C",
+   "rodzina_kolekcji": "Beton Loft",
+   "format": "60x60",
+   "zrodlo_etykiety": "kontroler",
+   "kwartal": "2026-Q2"
+  },
+  {
+   "id_zdjecia": "IMG-007543",
+   "klasa": "wypaczenie",
+   "linia": "3",
+   "warunki": "L23_cieple",
+   "kamera": "B",
+   "zmiana": "B",
+   "rodzina_kolekcji": "Mono Biały",
+   "format": "60x120",
+   "zrodlo_etykiety": "laboratorium",
+   "kwartal": "2026-Q1"
+  }
+ ]
+}

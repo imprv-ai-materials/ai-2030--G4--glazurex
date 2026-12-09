@@ -99,7 +99,8 @@ api/
                                LLM (llm/openai_json.py: OpenAI przez endpoint UE, klucz z .env), Mailo
                                (mailo/lista_segmentow.py: CSV importu list), strumień (strumien/kafka.py: Redpanda przez
                                API Kafki, GLAZUREX_KAFKA; strumien/redis_cechy.py: Redis z cechami, GLAZUREX_REDIS),
-                               pliki, API modeli, systemy firmy
+                               pliki (pliki/zdjecia.py: zdjęcia płytek z data/obrazy/, tylko odczyt), API modeli,
+                               systemy firmy
     main.py                    API FastAPI (`pypyr start_api`, port 8101): endpointy, np. GET /segment/{id_czlonka},
                                POST /score (decyzja o zdarzeniu ryzyka), GET /kolejka i POST /kolejka/{id}/decyzja
                                (kolejka analityka), i funkcje Inngest pod /api/inngest
