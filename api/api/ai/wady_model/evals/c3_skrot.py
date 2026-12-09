@@ -86,6 +86,16 @@ from api.ai.wady_model.base import KLASY, KRYTYCZNE
 from api.ai.wady_model.dane import wczytaj_podzial
 from api.ai.wady_model.evals import porownanie
 from api.ai.wady_model.evals.porownanie import _l, _proc, _ulamek, tabela_md
+from api.ai.wady_model.maska import (  # noqa: F401  (nazwy używane też przez c3_normalizacja.py)
+    EPSILONY,
+    MARGINES_TASMY,
+    OTWARCIE,
+    RAMKA,
+    ROZMYCIE,
+    STREFA_KARTY,
+    ZAMKNIECIE,
+    maska_plytki,
+)
 
 KATALOG = Path(__file__).resolve().parent
 SCIEZKA_WYNIKOW = KATALOG / "wyniki_c3_skrot.json"
@@ -96,15 +106,8 @@ SCIEZKA_PREDYKCJI = KATALOG / "predykcje"
 WERSJA = "v1_transfer"
 ZBIORY_TESTOWE = ("test_A", "test_B")
 
-# Maska płytki
-ROZMYCIE = 3.0
-RAMKA = 8
-STREFA_KARTY = (slice(284, 320), slice(0, 35))  # y, x: karta zajmuje x 5-29 i y 289-314 (profil jasności), +5 px
+# Maska płytki: api/api/ai/wady_model/maska.py (przeniesiona tam bez zmian, nazwy zostają też tutaj)
 KARTA_SZAROSCI = kolor.KARTA_SZAROSCI  # kwadrat wewnątrz karty, jak w c3_zbiory.py (sprawdzian K4)
-OTWARCIE = 7
-ZAMKNIECIE = 11
-EPSILONY = (0.01, 0.02, 0.03, 0.04, 0.05)
-MARGINES_TASMY = 7
 WAGI_JASNOSCI = np.array([0.299, 0.587, 0.114])
 
 # Sonda i sprawdziany
@@ -147,43 +150,6 @@ def _swiatlo(linia: int) -> str:
 # --------------------------------------------------------------------------------------------------------------------
 # Maska płytki i kolory
 # --------------------------------------------------------------------------------------------------------------------
-
-
-def maska_plytki(obraz: np.ndarray) -> dict:
-    """Maska płytki (największy czworokąt), piksele „inne niż taśma” i piksele taśmy dla zdjęcia RGB uint8."""
-    wys, szer = obraz.shape[:2]
-    lab = cv2.cvtColor(cv2.GaussianBlur(obraz.astype(np.float32) / 255.0, (0, 0), ROZMYCIE), cv2.COLOR_RGB2LAB)
-    ramka = np.zeros((wys, szer), bool)
-    ramka[:RAMKA, :] = ramka[-RAMKA:, :] = ramka[:, :RAMKA] = ramka[:, -RAMKA:] = True
-    ramka[STREFA_KARTY] = False
-    odleglosc = np.linalg.norm(lab - np.median(lab[ramka], axis=0), axis=2)
-    skala = np.log1p(100.0)
-    log8 = np.clip(np.log1p(odleglosc) / skala * 255, 0, 255).astype(np.uint8)
-    prog, inne = cv2.threshold(log8, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
-    inne[STREFA_KARTY] = 0
-    inne = cv2.morphologyEx(inne, cv2.MORPH_OPEN, np.ones((OTWARCIE, OTWARCIE), np.uint8))
-    inne = cv2.morphologyEx(inne, cv2.MORPH_CLOSE, np.ones((ZAMKNIECIE, ZAMKNIECIE), np.uint8))
-    kontury, _ = cv2.findContours(inne, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-    maska = np.zeros((wys, szer), np.uint8)
-    wielokat = np.zeros((0, 1, 2), np.int32)
-    if kontury:
-        kontur = max(kontury, key=cv2.contourArea)
-        obwod = cv2.arcLength(kontur, True)
-        for eps in EPSILONY:
-            wielokat = cv2.approxPolyDP(kontur, eps * obwod, True)
-            if len(wielokat) <= 4:
-                break
-        cv2.fillPoly(maska, [wielokat], 1)
-    zajete = np.maximum(maska, (inne > 0).astype(np.uint8))
-    bok = 2 * MARGINES_TASMY + 1
-    tasma = cv2.dilate(zajete, np.ones((bok, bok), np.uint8)) == 0
-    tasma[STREFA_KARTY] = False
-    return {
-        "maska": maska.astype(bool),
-        "wielokat": wielokat,
-        "tasma": tasma,
-        "prog_odleglosci": float(np.expm1(prog / 255 * skala)),
-    }
 
 
 def cechy_zdjecia(obraz: np.ndarray) -> dict:

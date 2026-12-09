@@ -163,7 +163,38 @@ def zapis_v1_linear_probe() -> Zapis:
     )
 
 
-WERSJE = {"v1_transfer": zapis_v1_transfer, "v1_linear_probe": zapis_v1_linear_probe}
+def zapis_v2_augmentacja() -> Zapis:
+    katalog = KATALOG_MODELU / "versions" / "v2_augmentacja"
+    opis = _czytaj(katalog / "artefakty.json")
+    metryki, tagi, pliki = _z_porownania("v2_augmentacja")
+    sciezka_c3 = KATALOG / "wyniki_c3_v2_augmentacja.json"
+    if sciezka_c3.exists():
+        wyniki = _czytaj(sciezka_c3)
+        tagi |= _werdykty(wyniki["sprawdziany"])
+        pliki += [sciezka_c3, KATALOG / "tabele_c3_v2_augmentacja.md"]
+    parametry = _parametry(opis) | {
+        "normalizacja_koloru": opis["wejscie"]["normalizacja_koloru"],
+        "probkowanie": opis["probkowanie"]["metoda"],
+        **{f"augmentacja/{k}": str(v) for k, v in opis["augmentacja_parametry"].items()},
+    }
+    return Zapis(
+        nazwa_w_porownaniu=f"{opis['nazwa']} (`{opis['wersja']}`)",
+        opis=opis["opis"],
+        raport="docs/c3_v2_augmentacja.md",
+        parametry=parametry,
+        metryki=metryki,
+        metryki_epok=opis["historia"],
+        tagi=tagi,
+        pliki=[KATALOG / "podzial_walidacji.json", *pliki],
+        model=[katalog / "artefakty.json", *sorted((katalog / "artefakty").glob("*.safetensors"))],
+    )
+
+
+WERSJE = {
+    "v1_transfer": zapis_v1_transfer,
+    "v1_linear_probe": zapis_v1_linear_probe,
+    "v2_augmentacja": zapis_v2_augmentacja,
+}
 
 
 def zapisz(wersja: str, adres: str | None = None, katalog_artefaktow: Path | None = None) -> tuple[str, bool]:

@@ -77,6 +77,7 @@ from api.ai.wady_model.base import KLASY, KRYTYCZNE, ModelWad
 from api.ai.wady_model.dane import metadane_zbioru, wczytaj_podzial
 from api.ai.wady_model.versions.v1_linear_probe import model as v1_linear_probe
 from api.ai.wady_model.versions.v1_transfer import model as v1_transfer
+from api.ai.wady_model.versions.v2_augmentacja import model as v2_augmentacja
 
 KATALOG = Path(__file__).resolve().parent
 ZBIORY_TESTOWE = ("test_A", "test_B")
@@ -105,10 +106,15 @@ def _v1_linear_probe() -> ModelWad:
     return v1_linear_probe.Model.wczytaj(urzadzenie=CPU)
 
 
+def _v2_augmentacja() -> ModelWad:
+    return v2_augmentacja.Model.wczytaj(urzadzenie=CPU)
+
+
 # wersja (katalog z versions/) → (nazwa w porównaniu, wczytanie modelu na CPU)
 WERSJE: dict[str, tuple[str, Callable[[], ModelWad]]] = {
     "v1_transfer": (v1_transfer.NAZWA, _v1_transfer),
     "v1_linear_probe": (v1_linear_probe.NAZWA, _v1_linear_probe),
+    "v2_augmentacja": (v2_augmentacja.NAZWA, _v2_augmentacja),
 }
 ZAWSZE_OK = "zawsze_ok"
 
@@ -493,8 +499,8 @@ przedział 95% z bootstrapu po zdjęciach (1000 losowań, ziarno 2026).
 - **Odsetek do kontrolera**: ile płytek dobrych (`ok`) model oznaczył jako wadę, czyli odesłał do kontrolera bez
   potrzeby. Na taśmie dobre płytki to zdecydowana większość, więc ta liczba wyznacza obciążenie kontrolera.
 
-Raporty: `docs/c3_test_a.md` (test_A), `docs/c3_skrot.md` (test_B). Wiersze wszystkich produktów: `evals/porownanie.md`
-w katalogu głównym.
+Raporty: `docs/c3_test_a.md` (v1, test_A), `docs/c3_skrot.md` (v1, test_B), `docs/c3_v2_augmentacja.md` (v2). Wiersze
+wszystkich produktów: `evals/porownanie.md` w katalogu głównym.
 """
 
 

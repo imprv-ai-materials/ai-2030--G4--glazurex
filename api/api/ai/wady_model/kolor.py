@@ -43,6 +43,20 @@ def normalizuj(obraz: np.ndarray) -> np.ndarray:
     return np.clip(np.rint(obraz.astype(float) * mnozniki(obraz)), 0, 255).astype(np.uint8)
 
 
+ZAPAS = 2.0
+
+
+def normalizuj_z_zapasem(obraz: np.ndarray, zapas: float = ZAPAS) -> np.ndarray:
+    """Zdjęcie uint8 przeskalowane do karty szarości w skali 1 / `zapas`: karta ma średnio `CEL_KARTY` / `zapas`.
+
+    `normalizuj` przycina jasne płytki pod ciepłym światłem do 255 (Carrara i Mono Biały: 81% i 98% pikseli płytki,
+    docs/c3_skrot.md, tabela 21). Tu wartości do 255 · `zapas` w skali karty 118 mieszczą się bez przycięcia (pod
+    ciepłym światłem mnożniki sięgają 1,664, więc wystarcza zapas 2), kosztem rozdzielczości: jeden poziom uint8 to
+    `zapas` poziomów skali 118. Model odtwarza skalę 118, mnożąc wartości przez `zapas` (wtedy przekraczają 255).
+    """
+    return np.clip(np.rint(obraz.astype(float) * mnozniki(obraz) / zapas), 0, 255).astype(np.uint8)
+
+
 def na_lab(rgb: np.ndarray) -> np.ndarray:
     """Kolor sRGB 0-255 (tablica (..., 3)) w CIELAB (L*, a*, b*), biel D65."""
     c = np.asarray(rgb, dtype=float) / 255.0

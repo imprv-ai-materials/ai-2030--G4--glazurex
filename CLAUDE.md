@@ -98,13 +98,21 @@ api/
                                ImageNet, bez augmentacji) i podział treningu: 15% walidacji warstwami klasa × linia,
                                ziarno 2026, zapisany w evals/podzial_walidacji.json (wspólna walidacja wszystkich wersji)
         kolor.py               (wady_model) normalizacja kolorów do karty szarości (każdy kanał R, G, B tak, żeby
-                               kwadrat karty miał średnio 118; wynik uint8, przycięty do 255), CIELAB i ΔE*ab
-                               (docs/c3_skrot.md); wersje mogą go używać, więc inna normalizacja to nowa funkcja
+                               kwadrat karty miał średnio 118; wynik uint8, przycięty do 255; `normalizuj_z_zapasem`:
+                               karta = 59, bez przycinania jasnych płytek), CIELAB i ΔE*ab (docs/c3_skrot.md);
+                               wersje mogą go używać, więc inna normalizacja to nowa funkcja
+        maska.py               (wady_model) maska płytki OpenCV (największy czworokąt), taśma i strefa karty
+                               (docs/c3_skrot.md, S3); używają jej evals/c3_*.py i versions/v2_augmentacja
         versions/v1_transfer/  (wady_model) EfficientNet-B0 z timm: model.py (kontrakt base.py, wagi
                                artefakty/model.safetensors) i trening.py (5 epok głowicy + 15 epok całej sieci;
                                `--ziarno 1` zapisuje model do sprawdzianu stabilności w artefakty/ziarno_1/)
         versions/v1_linear_probe/  (wady_model) sama głowica na zamrożonej sieci: faza głowicy v1_transfer jako osobny
                                model (trening.py woła `ucz` z v1_transfer z `epoki_calosci=0`)
+        versions/v2_augmentacja/  (wady_model) schemat uczenia v1 na zdjęciach po `normalizuj_z_zapasem`, z augmentacją
+                               Albumentations (augmentacja.py: losowa taśma przez maskę płytki, temperatura barwowa
+                               i jasność poza odchylka_odcienia, odbicie lewo-prawo, perspektywa ±5°, szum) i
+                               próbkowaniem z linią 1 w 50% każdej klasy; ocena: evals/c3_v2_augmentacja.py
+                               (docs/c3_v2_augmentacja.md)
         evals/porownanie.py    (wady_model) ocena wersji na zbiorach testowych, raz na wersję (`--zbior test_A`;
                                `--wersja` ogranicza ocenę do wskazanej wersji; próba kodu na walidacji: `--proba`),
                                wyniki w wyniki_porownanie.json, przewidywania w
