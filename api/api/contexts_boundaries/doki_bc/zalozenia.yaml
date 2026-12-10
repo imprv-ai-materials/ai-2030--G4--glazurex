@@ -1,0 +1,52 @@
+# Wartości od właścicieli kontekstu doki_bc (CLAUDE.md, zasada 2). Każda ma podane, kto ją dała i kiedy.
+# Tych wartości nie wymyślamy: gdy brakuje potrzebnej, pytamy właściciela (kierownik centrum
+# dystrybucyjnego), a w raporcie piszemy, że jej nie ma.
+#
+# Sekcja `progi_detektora` nie zawiera wartości od właściciela. Progi wyliczył z danych
+# api/api/ai/detektor_dok/evals/c4_progi.py (docs/c4_detektor_v2d.md) na walidacji podziału grupowego,
+# pod błąd liczby obiektów na klatkę (nie pod mAP). Skrypt nadpisuje tę sekcję przy każdym uruchomieniu;
+# czeka na decyzję właściciela doków. Kontekst doki_bc jeszcze ich nie używa, a
+# ai/detektor_dok/current.yaml zostaje `null`.
+progi_detektora:
+  v2c_grupowy:
+    model: api/api/ai/detektor_dok/versions/v2c_grupowy/artefakty/best.pt
+    tryb: NMS
+    iou_nms: 0.8
+    prog_pewnosci:
+      paleta: 0.4
+      karton: 0.45
+      wozek_widlowy: 0.85
+      osoba: 0.6
+    rozmiar_obrazu: 640
+    kryterium: najmniejsza suma MAE liczby ramek klas na klatkę, walidacja podziału
+      grupowego (90 klatek)
+    mae_walidacji: 0.1222
+    mae_testu_grupowego: 0.2556
+    mae_test_noc: 0.3
+    podal: wyliczone z danych 2026-12-10 (c4_progi.py), nie przez właściciela
+    data: '2026-12-10'
+    zatwierdzil: null
+    stan: 'Niezatwierdzone. Sprawdziany: P1 (lepiej niż domyślne 0,25 / NMS 0,5 na
+      teście grupowym): obalił; P2 (to samo na test_noc): nie obalił; P3 (stabilność
+      wyboru na walidacji): obalił; P4 (lepiej niż stała): nie obalił (docs/c4_detektor_v2d.md)'
+  v2d_augmentacja:
+    model: api/api/ai/detektor_dok/versions/v2d_augmentacja/artefakty/best.pt
+    tryb: NMS
+    iou_nms: 0.6
+    prog_pewnosci:
+      paleta: 0.5
+      karton: 0.15
+      wozek_widlowy: 0.8
+      osoba: 0.6
+    rozmiar_obrazu: 640
+    kryterium: najmniejsza suma MAE liczby ramek klas na klatkę, walidacja podziału
+      grupowego (90 klatek)
+    mae_walidacji: 0.1667
+    mae_testu_grupowego: 0.2333
+    mae_test_noc: 0.4
+    podal: wyliczone z danych 2026-12-10 (c4_progi.py), nie przez właściciela
+    data: '2026-12-10'
+    zatwierdzil: null
+    stan: 'Niezatwierdzone. Sprawdziany: P1 (lepiej niż domyślne 0,25 / NMS 0,5 na
+      teście grupowym): obalił; P2 (to samo na test_noc): nie obalił; P3 (stabilność
+      wyboru na walidacji): obalił; P4 (lepiej niż stała): nie obalił (docs/c4_detektor_v2d.md)'

@@ -16,7 +16,13 @@ Zbiory oceny (te same klatki tylko dla tej samej części tego samego podziału)
   v2a i v2c; tak ma wyglądać praca przy doku: nagrania, których model nie widział);
 - `test_grupowy_zespol`: te same klatki z ramkami zespołu (instrukcja v1), osobna linia bazowa;
 - `test_losowy_v2`: 90 klatek testu podziału losowego (v2b), ramki v2; inne klatki, więc nie porównuję z powyższymi;
-- `walidacja_grupowa_v2`: walidacja podziału grupowego (tylko do sprawdzianu D5).
+- `walidacja_grupowa_v2`: walidacja podziału grupowego (tylko do sprawdzianu D5);
+- `test_noc`: 60 klatek nocnych z 12 nagrań `data/wideo/test_noc` z dokładnymi ramkami (prawda do oceny końcowej,
+  `zbiory_yolo.zbuduj_test_noc`); test grupowy dzielę dodatkowo według oświetlenia nagrania (z tych samych wyników
+  zdjęć, bez ponownej oceny).
+
+Ocenę już zapisaną (wynik w `wyniki_porownanie.json` i wyniki zdjęć w `data_work/ultralytics/ocena/`) skrypt bierze
+z plików zamiast oceniać model drugi raz na tym samym zbiorze (`--od-nowa` wymusza ocenę wszystkiego).
 
 Sprawdziany (hipoteza, sprawdzian, próg obalenia), zapisane przed pierwszą oceną na teście. Bootstrap: 2 000 losowań
 nagrań ze zwracaniem (ziarno 2026); każde losowanie bierze wszystkie klatki wylosowanych nagrań, a przedział to
@@ -36,6 +42,14 @@ percentyle 2,5 i 97,5.
   w treningu (część walidacji i testu podziału grupowego), mAP50-95 v2b − v2c, bootstrap parami po nagraniach.
   Próg obalenia: (i) ponad 50% albo (ii) dolna granica przedziału różnicy > 0 (v2b lepszy na tych samych klatkach,
   bo widział ich nagrania).
+
+Sprawdziany v2d (augmentacja oświetlenia), zapisane przed pierwszą oceną v2c i v2d na `test_noc`:
+- D6. v2d lepiej niż v2c wykrywa obiekty nocą. Sprawdzian: mAP50-95 na `test_noc`, różnica v2d − v2c, bootstrap
+  parami po 12 nagraniach. Próg obalenia: dolna granica przedziału ≤ 0.
+- D7. Augmentacja nie psuje wyniku w dzień. Sprawdzian: mAP50-95 na klatkach `dzien` testu grupowego (ramki v2),
+  v2d − v2c, bootstrap parami po nagraniach. Próg obalenia: górna granica przedziału < 0.
+- D8. Wynik D6 nie zależy od ziarna uczenia. Sprawdzian: ta sama różnica dla modeli z ziarnem 1. Próg obalenia:
+  różnica mAP50-95 v2d − v2c na `test_noc` przy ziarnie 1 ≤ 0.
 """
 
 import argparse
@@ -67,12 +81,14 @@ ZBIORY_OCENY = {
     "test_grupowy_zespol": ("a_zespol_grupowy", "test"),
     "test_losowy_v2": ("b_v2_losowy", "test"),
     "walidacja_grupowa_v2": ("c_v2_grupowy", "walidacja"),
+    "test_noc": ("test_noc", "test"),
 }
 OPISY_ZBIOROW = {
     "test_grupowy_v2": "test podziału grupowego (90 klatek, 18 nagrań), ramki v2",
     "test_grupowy_zespol": "test podziału grupowego (90 klatek, 18 nagrań), ramki zespołu (v1)",
     "test_losowy_v2": "test podziału losowego (90 klatek z 63 nagrań), ramki v2",
     "walidacja_grupowa_v2": "walidacja podziału grupowego (90 klatek, 18 nagrań), ramki v2",
+    "test_noc": "test nocny `data/wideo/test_noc` (60 klatek, 12 nagrań), dokładne ramki",
 }
 # (wersja, ziarno, zbiór oceny)
 OCENY = [
@@ -84,12 +100,20 @@ OCENY = [
     ("v2c_grupowy", 0, "walidacja_grupowa_v2"),
     ("v2a_zespol", 1, "test_grupowy_v2"),
     ("v2c_grupowy", 1, "test_grupowy_v2"),
+    ("v2c_grupowy", 0, "test_noc"),
+    ("v2c_grupowy", 1, "test_noc"),
+    ("v2d_augmentacja", 0, "test_grupowy_v2"),
+    ("v2d_augmentacja", 0, "test_noc"),
+    ("v2d_augmentacja", 1, "test_grupowy_v2"),
+    ("v2d_augmentacja", 1, "test_noc"),
 ]
 NAZWY_WERSJI = {
     "v2a_zespol": "Liczenie palet v2a",
     "v2b_losowy": "Liczenie palet v2b",
     "v2c_grupowy": "Liczenie palet v2c",
+    "v2d_augmentacja": "Liczenie palet v2d",
 }
+OSWIETLENIA = ["dzien", "noc", "pod_slonce", "mokra_posadzka"]
 
 
 def klucz(wersja: str, ziarno: int, zbior_oceny: str) -> str:
@@ -315,9 +339,38 @@ def przeciek(zbior: str, prog_iou: float = 0.9) -> dict:
 # --------------------------------------------------------------------------------------------------------------------
 
 
-def sprawdziany(oceny: dict[str, dict]) -> dict:
+def _nagrania() -> dict[str, str]:
+    """Klatka → nagranie dla wszystkich klatek ocen (klatki_anotacja i test_noc)."""
+    nagranie = {}
+    for zbior in ("c_v2_grupowy", "test_noc"):
+        podzial = zbiory_yolo.wczytaj_podzial(zbior)
+        nagranie |= dict(zip(podzial["klatka"], podzial["nagranie"]))
+    return nagranie
+
+
+def oceny_oswietlen(oceny: dict[str, dict]) -> dict[str, dict]:
+    """Miary na klatkach testu grupowego (ramki v2) w każdym oświetleniu nagrania, z zapisanych wyników zdjęć."""
     podzial = zbiory_yolo.wczytaj_podzial("c_v2_grupowy")
-    nagranie = dict(zip(podzial["klatka"], podzial["nagranie"]))
+    oswietlenie = dict(zip(podzial["klatka"], podzial["oswietlenie"]))
+    wynik = {}
+    for k in oceny:
+        if not k.endswith("/test_grupowy_v2"):
+            continue
+        zdjecia = wyniki_zdjec(*_rozbierz(k))
+        wynik[k] = {}
+        for osw in OSWIETLENIA:
+            wybrane = [z for z in zdjecia if oswietlenie[z["klatka"]] == osw]
+            m = miary(wybrane)
+            wynik[k][osw] = {
+                **m,
+                "zdjecia": len(wybrane),
+                "nagrania": len({_nagrania()[z["klatka"]] for z in wybrane}),
+            }
+    return wynik
+
+
+def sprawdziany(oceny: dict[str, dict]) -> dict:
+    nagranie = _nagrania()
     klasy_miar = [f"{k}/ap50_95" for k in KLASY] + ["map50", "map50_95"]
     a = wyniki_zdjec("v2a_zespol", 0, "test_grupowy_v2")
     c = wyniki_zdjec("v2c_grupowy", 0, "test_grupowy_v2")
@@ -377,6 +430,33 @@ def sprawdziany(oceny: dict[str, dict]) -> dict:
         "werdykt": _werdykt(udzial > PROG_D5_PRZECIEK or para["map50_95"]["od"] > 0),
     }
     wynik["przeciek"] = {"b_v2_losowy": p_b, "c_v2_grupowy": p_c}
+
+    if klucz("v2d_augmentacja", 0, "test_noc") in oceny and klucz("v2c_grupowy", 0, "test_noc") in oceny:
+        noc = bootstrap_par(
+            wyniki_zdjec("v2c_grupowy", 0, "test_noc"),
+            wyniki_zdjec("v2d_augmentacja", 0, "test_noc"),
+            nagranie,
+            klasy_miar,
+        )
+        wynik["D6"] = {**noc["map50_95"], "klasy": noc, "werdykt": _werdykt(noc["map50_95"]["od"] <= 0)}
+        podzial = zbiory_yolo.wczytaj_podzial("c_v2_grupowy")
+        dzien = set(podzial.loc[podzial["oswietlenie"] == "dzien", "klatka"])
+        c_d = [z for z in wyniki_zdjec("v2c_grupowy", 0, "test_grupowy_v2") if z["klatka"] in dzien]
+        d_d = [z for z in wyniki_zdjec("v2d_augmentacja", 0, "test_grupowy_v2") if z["klatka"] in dzien]
+        dz = bootstrap_par(c_d, d_d, nagranie, klasy_miar)
+        wynik["D7"] = {**dz["map50_95"], "klasy": dz, "werdykt": _werdykt(dz["map50_95"]["do"] < 0)}
+        k_c1, k_d1 = klucz("v2c_grupowy", 1, "test_noc"), klucz("v2d_augmentacja", 1, "test_noc")
+        if k_c1 in oceny and k_d1 in oceny:
+            r = oceny[k_d1]["map50_95"] - oceny[k_c1]["map50_95"]
+            wynik["D8"] = {
+                "v2c": oceny[k_c1]["map50_95"],
+                "v2d": oceny[k_d1]["map50_95"],
+                "roznica": r,
+                "werdykt": _werdykt(r <= 0),
+            }
+        else:
+            wynik["D8"] = {"werdykt": "nie policzono: brak modeli z ziarnem 1"}
+    wynik["oswietlenie"] = oceny_oswietlen(oceny)
     wynik["przedzialy_95"] = {
         k: bootstrap_par([], wyniki_zdjec(*_rozbierz(k)), nagranie, klasy_miar) for k in oceny if "walidacja" not in k
     }
@@ -421,6 +501,26 @@ def tabela_wynikow(oceny: dict[str, dict], przedzialy: dict, zbiory: tuple[str, 
     return pd.DataFrame(wiersze)
 
 
+def tabela_oswietlen(oswietlenie: dict[str, dict]) -> pd.DataFrame:
+    wiersze = []
+    for k, po_osw in oswietlenie.items():
+        wersja, ziarno, _ = _rozbierz(k)
+        for osw, m in po_osw.items():
+            wiersz = {
+                "Wersja": f"{NAZWY_WERSJI[wersja]} (`{wersja}`{', ziarno 1' if ziarno else ''})",
+                "Oświetlenie": osw,
+                "Klatki": m["zdjecia"],
+                "Nagrania": m["nagrania"],
+                "mAP50": _l(m["map50"]),
+                "mAP50-95": _l(m["map50_95"]),
+            }
+            for kl in KLASY:
+                d = m["klasy"].get(kl)
+                wiersz[f"AP50-95 {kl}"] = _l(d["ap50_95"]) if d else "–"
+            wiersze.append(wiersz)
+    return pd.DataFrame(wiersze)
+
+
 def tabela_md_wynikow(oceny: dict, spr: dict) -> str:
     czesci = [
         "# Porównanie wersji detektora przy doku (Liczenie palet v2)",
@@ -430,9 +530,11 @@ def tabela_md_wynikow(oceny: dict, spr: dict) -> str:
         "tego samego zbioru oceny.",
         "",
     ]
-    for zbior in ("test_grupowy_v2", "test_grupowy_zespol", "test_losowy_v2"):
+    for zbior in ("test_grupowy_v2", "test_grupowy_zespol", "test_losowy_v2", "test_noc"):
         czesci += [f"## {zbior}: {OPISY_ZBIOROW[zbior]}", ""]
         czesci += [tabela_md(tabela_wynikow(oceny, spr["przedzialy_95"], (zbior,))), ""]
+    czesci += ["## test_grupowy_v2 według oświetlenia nagrania (te same wyniki zdjęć)", ""]
+    czesci += [tabela_md(tabela_oswietlen(spr["oswietlenie"])), ""]
     czesci += [
         "## Sprawdziany",
         "",
@@ -444,7 +546,8 @@ def tabela_md_wynikow(oceny: dict, spr: dict) -> str:
                     k: v for k, v in spr["D5"].items() if k in ("udzial_klatek_testu_z_nagraniem_w_treningu", "werdykt")
                 }
                 | {"para_map50_95": spr["D5"]["para_v2b_minus_v2c"]["map50_95"]}
-            },
+            }
+            | {k: {m: v for m, v in spr[k].items() if m != "klasy"} for k in ("D6", "D7", "D8") if k in spr},
             ensure_ascii=False,
             indent=1,
             default=str,
@@ -458,16 +561,26 @@ def tabela_md_wynikow(oceny: dict, spr: dict) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Ocena wersji detektora przy doku na zbiorach testowych.")
     parser.add_argument("--tylko-tabele", action="store_true", help="bez oceny: tabele z zapisanych wyników")
+    parser.add_argument("--od-nowa", action="store_true", help="oceń wszystko od nowa, bez zapisanych ocen")
     args = parser.parse_args()
+    zapisane = {}
+    if SCIEZKA_WYNIKOW.exists() and not args.od_nowa:
+        zapisane = json.loads(SCIEZKA_WYNIKOW.read_text(encoding="utf-8"))["oceny"]
     if args.tylko_tabele:
-        oceny = json.loads(SCIEZKA_WYNIKOW.read_text(encoding="utf-8"))["oceny"]
+        oceny = zapisane
     else:
         oceny = {}
         for wersja, ziarno, zbior_oceny in OCENY:
-            if not sciezka_modelu(wersja, ziarno).exists():
-                print(f"pomijam {klucz(wersja, ziarno, zbior_oceny)}: brak modelu")
+            k = klucz(wersja, ziarno, zbior_oceny)
+            plik = KATALOG_OCENY / f"{k.replace('/', '__')}.pkl"
+            if k in zapisane and plik.exists():
+                oceny[k] = zapisane[k]
                 continue
-            oceny[klucz(wersja, ziarno, zbior_oceny)] = ocen(wersja, ziarno, zbior_oceny)
+            if not sciezka_modelu(wersja, ziarno).exists():
+                print(f"pomijam {k}: brak modelu")
+                continue
+            print(f"oceniam {k}")
+            oceny[k] = ocen(wersja, ziarno, zbior_oceny)
     spr = sprawdziany(oceny)
     wyniki = {
         "oceny": oceny,
@@ -479,8 +592,9 @@ def main() -> None:
     }
     SCIEZKA_WYNIKOW.write_text(json.dumps(wyniki, ensure_ascii=False, indent=1, default=float) + "\n", encoding="utf-8")
     SCIEZKA_TABELI.write_text(tabela_md_wynikow(oceny, spr), encoding="utf-8")
-    for nazwa in ("D1", "D2", "D3", "D4", "D5"):
-        print(nazwa, spr[nazwa]["werdykt"])
+    for nazwa in ("D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8"):
+        if nazwa in spr:
+            print(nazwa, spr[nazwa]["werdykt"])
 
 
 if __name__ == "__main__":

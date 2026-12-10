@@ -120,6 +120,49 @@ def zbuduj(zbior: str, klatki: pd.DataFrame) -> pd.DataFrame:
     return opis
 
 
+def zbuduj_test_noc() -> pd.DataFrame:
+    """Zbiór oceny `test_noc` (60 klatek nocnych z 12 nagrań, dokładne ramki) w `data_work/yolo/zbiory/test_noc/`.
+
+    Tylko do oceny końcowej wersji (CLAUDE.md, zasada 1): `dataset.yaml` wskazuje te same klatki we wszystkich
+    częściach,
+    bo Ultralytics wymaga kluczy `train` i `val`; tego zbioru nie wolno podać do uczenia. Etykiety to kopie plików YOLO
+    z `data/wideo/test_noc/labels/` (Ultralytics zapisuje `.cache` obok etykiet, a w `data/` nic nie zapisujemy).
+    """
+    prawda = wideo.prawda_test_noc_do_oceny_koncowej(ocena_koncowa=True)
+    katalog = KATALOG_ZBIOROW / "test_noc"
+    v2._czysc_katalog(katalog)
+    (katalog / "images" / "test").mkdir(parents=True)
+    (katalog / "labels" / "test").mkdir(parents=True)
+    wiersze = []
+    for opis in sorted(prawda["obrazy"], key=lambda o: o["file_name"]):
+        klatka = opis["file_name"]
+        (katalog / "labels" / "test" / f"{klatka.removesuffix('.jpg')}.txt").write_bytes(prawda["etykiety"][klatka])
+        zrodlo = wideo.KATALOG_GLOWNY / "data" / "wideo" / "test_noc" / "images" / klatka
+        dowiazanie = katalog / "images" / "test" / klatka
+        os.symlink(os.path.relpath(zrodlo, dowiazanie.parent), dowiazanie)
+        wiersze.append(
+            {
+                "klatka": klatka,
+                "nagranie": opis["id_klipu"],
+                "oswietlenie": opis["oswietlenie"],
+                "anotator": "dokladne",
+                "podzial_grupowy": "test_noc",
+                "czesc": "test",
+            }
+        )
+    naglowek = [
+        "# Zbiór oceny `test_noc` (docs/c4_detektor_v2d.md): TYLKO do oceny końcowej, nie do uczenia ani strojenia.",
+        "# Wygenerowany przez: PYTHONPATH=api poetry run python -m api.ai.detektor_dok.zbiory_yolo (nie edytować).",
+        "# train i val wskazują te same klatki tylko dlatego, że Ultralytics wymaga tych kluczy.",
+        "",
+    ]
+    dane = {"train": "images/test", "val": "images/test", "test": "images/test", "names": dict(enumerate(v2.KLASY))}
+    (katalog / "dataset.yaml").write_text("\n".join(naglowek) + yaml.safe_dump(dane, sort_keys=False), encoding="utf-8")
+    opis = pd.DataFrame(wiersze)
+    opis.to_csv(katalog / "podzial.csv", index=False)
+    return opis
+
+
 def wczytaj_podzial(zbior: str) -> pd.DataFrame:
     return pd.read_csv(KATALOG_ZBIOROW / zbior / "podzial.csv")
 
@@ -132,6 +175,8 @@ def main() -> None:
         opis = zbuduj(zbior, klatki)
         licz = opis.groupby("czesc").agg(nagrania=("nagranie", "nunique"), klatki=("klatka", "size"))
         print(zbior, licz.reindex(list(CZESCI)).to_dict("index"))
+    noc = zbuduj_test_noc()
+    print("test_noc", {"nagrania": noc["nagranie"].nunique(), "klatki": len(noc)})
     shutil.rmtree(KATALOG_ZBIOROW / "__pycache__", ignore_errors=True)
 
 

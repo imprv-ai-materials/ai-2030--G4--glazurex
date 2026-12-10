@@ -123,12 +123,21 @@ def historia(results_csv: Path) -> list[dict]:
 
 
 def ucz(
-    wersja: str, zbior: str, nazwa: str, opis: str, epoki: int | None = None, proba: bool = False, ziarno: int = 0
+    wersja: str,
+    zbior: str,
+    nazwa: str,
+    opis: str,
+    epoki: int | None = None,
+    proba: bool = False,
+    ziarno: int = 0,
+    augmentacje: list | None = None,
+    opis_augmentacji: list | None = None,
 ) -> dict:
     """Uczy YOLO26n na zbiorze `zbior` i zapisuje artefakty wersji (przy `proba` tylko mierzy czas, bez zapisu).
 
     `ziarno` różne od 0 to drugi przebieg tej samej wersji do sprawdzianu stabilności (artefakty w
-    `artefakty/ziarno_<n>/`).
+    `artefakty/ziarno_<n>/`). `augmentacje` to lista przekształceń Albumentations dla argumentu `augmentations`
+    Ultralytics (zastępuje jego domyślny zestaw); `None` zostawia domyślny zestaw, jak w v2a-v2c.
     """
     if not WAGI_STARTOWE.exists():
         WAGI_STARTOWE.parent.mkdir(parents=True, exist_ok=True)
@@ -144,6 +153,7 @@ def ucz(
         exist_ok=True,
         verbose=False,
         **przepis,
+        **({"augmentations": augmentacje} if augmentacje else {}),
     )
     sekundy = time.perf_counter() - start
     przebieg = KATALOG_PRZEBIEGOW / nazwa_przebiegu
@@ -187,6 +197,7 @@ def ucz(
             "optymalizator": "auto (Ultralytics)",
             "augmentacja": "domyślna Ultralytics (mozaika wyłączana w 10 ostatnich epokach, HSV, przesunięcie, skala, "
             "odbicie lewo-prawo)",
+            "albumentations": opis_augmentacji or "domyślne Ultralytics (Blur, MedianBlur, ToGray, CLAHE, p = 0,01)",
             "wybor_modelu": "best.pt: najwyższe mAP50-95 na walidacji zbioru wersji",
             "najlepsza_epoka": int(najlepsza["epoka"]),
             "map50_95_walidacji_najlepszej": float(najlepsza["map50_95_walidacji"]),

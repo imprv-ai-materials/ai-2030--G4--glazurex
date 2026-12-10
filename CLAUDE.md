@@ -93,6 +93,7 @@ api/
                                ≥ 0,97) i niezatwierdzony próg P(ok) do kontrolera dla v3_al (wylicza i sprawdza go
                                ai/wady_model/evals/c3_prog.py, docs/c3_prog.md; nie wdrażać: na test_B nie spełnia wymogu)
       doki_bc/                 operacje PZ/WZ, spory z przewoźnikami          → model ai/detektor_dok
+                               zalozenia.yaml: `progi_detektora` (wyliczone przez evals/c4_progi.py, niezatwierdzone)
         zalozenia.yaml         (w każdym _bc) wartości od właściciela kontekstu, na start pusty
     ai/                        modele, jeden katalog na model
       segmentacja/  fraud_model/  wady_model/  detektor_dok/
@@ -194,10 +195,17 @@ api/
                                (detektor_dok) YOLO26n na zbiorach a, b, c: model.py (`wczytaj()`), trening.py
                                (`--ziarno 1`: drugi przebieg w artefakty/ziarno_1/); artefakty/best.pt, results.csv,
                                args.yaml; v2b tylko do pokazania przecieku, nie wdrażać
+        versions/v2d_augmentacja/  (detektor_dok) v2c (zbiór c, ten sam przepis) z augmentacją oświetlenia Albumentations
+                               (augmentacja.py: jasność i kontrast, gamma, cienie, prześwietlenie, `OdbiciePosadzki`
+                               dla mokrej posadzki; obok domyślnego zestawu Ultralytics); docs/c4_detektor_v2d.md
         evals/porownanie.py    (detektor_dok) ocena wersji na test_grupowy_v2, test_grupowy_zespol i test_losowy_v2
                                walidatorem Ultralytics z zachowaniem wyników zdjęć (bootstrap po nagraniach, sprawdziany
                                D1-D5); wyniki_porownanie.json i porownanie.md obok; zapis_mlflow.py: eksperyment
-                               detektor_dok; c4_detektor_v2.py: rysunki i tabela uczenia do docs/c4_detektor_v2.md
+                               detektor_dok; c4_detektor_v2.py: rysunki i tabela uczenia do docs/c4_detektor_v2.md;
+                               test_noc tylko przez `wideo.prawda_test_noc_do_oceny_koncowej(ocena_koncowa=True)`
+        evals/c4_progi.py      (detektor_dok) progi pewności klas i tryb NMS (IoU 0,3-0,9 albo bez NMS) wybrane na
+                               walidacji pod błąd liczby obiektów na klatkę (nie pod mAP), sprawdziany P1-P4 na teście;
+                               zapisuje sekcję `progi_detektora` w contexts_boundaries/doki_bc/zalozenia.yaml
     data_platform/             budowa glazurex.duckdb z data/ (budowa_bazy.py), wspólne zapytania i kontrole danych
     adapters/                  połączenia ze światem: baza DuckDB (db/polaczenie.py), MLflow (mlflow/sledzenie.py),
                                LLM (llm/openai_json.py: OpenAI przez endpoint UE, klucz z .env; tekst albo tekst
@@ -255,7 +263,8 @@ data_work/                     robocze wyniki na danych, poza data/ i poza gitem
                                ramek YOLO Grounding DINO dla zespołu anotacji (labels/, ramki.csv, czasy.csv, podglad/);
                                labels_v2/: zbiór YOLO według instrukcji v2 (images/<część>/ to dowiązania do klatek
                                z data/, labels/<część>/, dataset.yaml bez `path`, zespol_coco_v2.json, zmiany.csv);
-                               yolo/zbiory/: zbiory a, b, c detektora (zbiory_yolo.py); ultralytics/: ustawienia
+                               yolo/zbiory/: zbiory a, b, c i test_noc (tylko ocena) detektora (zbiory_yolo.py);
+                               ultralytics/: ustawienia
                                Ultralytics (YOLO_CONFIG_DIR), wagi startowe, przebiegi uczenia, wyniki zdjęć z oceny
 eksport/mailo/                 listy segmentów dla Mailo (segmenty_RRRR-MM.csv); lokalnie, poza gitem
 glazurex.duckdb                tabela na każdy Parquet z data/ (schematy main i zamkniete) i tabele pochodne (np. cechy,

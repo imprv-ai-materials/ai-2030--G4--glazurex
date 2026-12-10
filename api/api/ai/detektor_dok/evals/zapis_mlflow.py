@@ -32,12 +32,38 @@ WERSJE = {
     "v2a_zespol": "Liczenie palet v2a",
     "v2b_losowy": "Liczenie palet v2b",
     "v2c_grupowy": "Liczenie palet v2c",
+    "v2d_augmentacja": "Liczenie palet v2d",
 }
 SPRAWDZIANY_WERSJI = {
     "v2a_zespol": ("D1", "D2", "D3", "D4"),
     "v2b_losowy": ("D4", "D5"),
-    "v2c_grupowy": ("D1", "D2", "D3", "D4", "D5"),
+    "v2c_grupowy": ("D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8"),
+    "v2d_augmentacja": ("D4", "D6", "D7", "D8"),
 }
+WYNIKI_PROGOW = KATALOG / "wyniki_c4_progi.json"
+
+
+def z_progow(wersja: str) -> tuple[dict[str, float], dict[str, str], dict[str, object], list[Path]]:
+    """Wybrane progi (parametry), błąd liczby obiektów (metryki) i sprawdziany P1-P4 z `wyniki_c4_progi.json`."""
+    if not WYNIKI_PROGOW.exists():
+        return {}, {}, {}, []
+    wyniki = _czytaj(WYNIKI_PROGOW)
+    if wersja not in wyniki:
+        return {}, {}, {}, []
+    w = wyniki[wersja]
+    parametry = {
+        "progi/tryb": w["wybor"]["tryb"],
+        "progi/iou_nms": w["wybor"]["iou"],
+        **{f"progi/pewnosc/{kl}": v for kl, v in w["wybor"]["progi"].items()},
+    }
+    metryki = {}
+    for zbior in ("walidacja", "test_grupowy_v2", "test_noc"):
+        for ustawienia in ("wybrane", "domyslne", "stala"):
+            if zbior in w:
+                for miara, v in w[zbior][ustawienia].items():
+                    metryki[f"liczenie/{zbior}/{ustawienia}/mae_{miara}"] = v
+    tagi = {f"sprawdzian/{s}": w[s]["werdykt"] for s in ("P1", "P2", "P3", "P4") if s in w}
+    return metryki, tagi, parametry, [WYNIKI_PROGOW, KATALOG / "tabele_c4_progi.md"]
 
 
 def _czytaj(sciezka: Path) -> dict:
@@ -72,7 +98,9 @@ def zapis_wersji(wersja: str) -> dict:
             metryki |= metryki_oceny(zbior_oceny, o, wyniki["sprawdziany"]["przedzialy_95"].get(k))
         elif nazwa_wersji == f"{wersja}_ziarno_1":
             metryki |= metryki_oceny(f"ziarno_1/{zbior_oceny}", o, wyniki["sprawdziany"]["przedzialy_95"].get(k))
-    tagi = {
+    metryki_progow, tagi_progow, parametry_progow, pliki_progow = z_progow(wersja)
+    metryki |= metryki_progow
+    tagi = tagi_progow | {
         f"sprawdzian/{s}": wyniki["sprawdziany"][s]["werdykt"]
         for s in SPRAWDZIANY_WERSJI[wersja]
         if s in wyniki["sprawdziany"]
@@ -86,8 +114,14 @@ def zapis_wersji(wersja: str) -> dict:
         "podzial": opis["zbior"]["podzial"],
         **{f"zbior/klatki/{c}": n for c, n in opis["zbior"]["klatki"].items()},
         **{f"zbior/nagrania/{c}": n for c, n in opis["zbior"]["nagrania"].items()},
-        **{f"uczenie/{k}": v for k, v in opis["uczenie"].items() if k not in ("sekundy",) and not k.startswith("map")},
+        **{
+            f"uczenie/{k}": v
+            for k, v in opis["uczenie"].items()
+            if k not in ("sekundy", "albumentations") and not k.startswith("map")
+        },
+        "uczenie/albumentations": _albumentations(opis["uczenie"].get("albumentations")),
         **{f"biblioteki/{k}": v for k, v in opis["biblioteki"].items()},
+        **parametry_progow,
     }
     artefakty = katalog / "artefakty"
     model = [katalog / "artefakty.json", *(artefakty / p for p in ("best.pt", "results.csv", "args.yaml"))]
@@ -101,9 +135,16 @@ def zapis_wersji(wersja: str) -> dict:
         "metryki": metryki,
         "historia": opis["historia"],
         "tagi": tagi,
-        "pliki": [WYNIKI_POROWNANIA, KATALOG / "porownanie.md"],
+        "pliki": [WYNIKI_POROWNANIA, KATALOG / "porownanie.md", *pliki_progow],
         "model": model,
     }
+
+
+def _albumentations(opis: object) -> str:
+    """Nazwy przekształceń Albumentations z `artefakty.json` (pełny opis jest w artefakcie wersji)."""
+    if isinstance(opis, list):
+        return ", ".join(t["__class_fullname__"].rsplit(".", 1)[-1] for t in opis)
+    return str(opis or "domyślne Ultralytics")
 
 
 def _skrot(pliki: list[Path]) -> str:

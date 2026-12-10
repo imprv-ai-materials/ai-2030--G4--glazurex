@@ -210,3 +210,19 @@ def coco_zespolu(
     numery = {opis["id"] for opis in obrazy}
     ramki = [a for a in coco["annotations"] if a["image_id"] in numery]
     return {"images": obrazy, "annotations": ramki, "categories": coco["categories"]}
+
+
+def prawda_test_noc_do_oceny_koncowej(*, ocena_koncowa: bool = False, katalog_glowny: Path = KATALOG_GLOWNY) -> dict:
+    """Anotacje klatek nocnych `test_noc` (pliki YOLO i opisy klatek z `coco.json`) do oceny końcowej wersji detektora.
+
+    Wolno ich użyć tylko do oceny wersji wpisywanej do `evals/porownanie.md` (CLAUDE.md, zasada 1), nigdy do uczenia ani
+    strojenia progów, dlatego funkcja wymaga jawnego `ocena_koncowa=True`. Zwraca `{"etykiety": {klatka: bajty pliku
+    YOLO}, "obrazy": [opis klatki z coco.json]}`; ramek z `coco.json` nie zwraca (te same ramki są w plikach YOLO).
+    """
+    if not ocena_koncowa:
+        raise ValueError("Anotacje test_noc służą tylko do oceny końcowej: podaj jawnie ocena_koncowa=True")
+    katalog = _katalog_wideo(katalog_glowny) / "test_noc"
+    etykiety = {p.stem + ".jpg": p.read_bytes() for p in sorted((katalog / "labels").glob("*.txt"))}
+    with (katalog / "coco.json").open(encoding="utf-8") as plik:
+        obrazy = json.load(plik)["images"]
+    return {"etykiety": etykiety, "obrazy": obrazy}
