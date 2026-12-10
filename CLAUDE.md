@@ -68,6 +68,15 @@ api/
                                migawkę cech grafu, rozruch.py wpisuje historię sprzed początku strumienia, zgodnosc.py
                                porównuje cechy online z `cechy_zdarzen` i `cechy_grafu`; całość: odtworzenie.py
       jakosc_bc/               wady płytek, partie, MES, reklamacje           → model ai/wady_model
+        stanowisko_oceny.py    projekt „Wady płytek” w Label Studio: 6 klas + `inna_wada` + `nie_wiem` (kody jako
+                               `alias`), zadania z podglądem predykcji modelu (klasa, p trzech klas, entropia), odczyt
+                               ocen, konto Haliny Mazur; zakłada brakujące (`pypyr start_label_studio`)
+        aktywne_uczenie.py     active learning (docs/c3_aktywne_uczenie.md): model rundy ocenia pulę 6 000 zdjęć, 100
+                               o najwyższej entropii (kontrola: 100 losowych) spośród zdjęć spoza partii test_B trafia
+                               do Label Studio, oceny wracają z Label Studio, douczanie versions/v3_* w osobnym procesie;
+                               3 rundy, przebiegi strategia × ziarno; każdy krok wznawialny; stan w jakosc_operacje.duckdb
+        symulacja_haliny.py    Halina ocenia zadania rundy w Label Studio odpowiedziami z zamkniete.oceny_haliny_pula
+                               (tylko zdjęcia rundy, filtr po id w zapytaniu; `--symulacja-haliny` w pętli)
       doki_bc/                 operacje PZ/WZ, spory z przewoźnikami          → model ai/detektor_dok
         zalozenia.yaml         (w każdym _bc) wartości od właściciela kontekstu, na start pusty
     ai/                        modele, jeden katalog na model
@@ -103,6 +112,8 @@ api/
                                wersje mogą go używać, więc inna normalizacja to nowa funkcja
         maska.py               (wady_model) maska płytki OpenCV (największy czworokąt), taśma i strefa karty
                                (docs/c3_skrot.md, S3); używają jej evals/c3_*.py i versions/v2_augmentacja
+        wczytanie.py           (wady_model) model dowolnej wersji, ziarna i rundy douczania jako `ModelWad` z base.py
+                               (dla pętli active learningu, która ocenia pulę modelem poprzedniej rundy)
         versions/v1_transfer/  (wady_model) EfficientNet-B0 z timm: model.py (kontrakt base.py, wagi
                                artefakty/model.safetensors) i trening.py (5 epok głowicy + 15 epok całej sieci;
                                `--ziarno 1` zapisuje model do sprawdzianu stabilności w artefakty/ziarno_1/)
@@ -117,6 +128,12 @@ api/
                                (wady_model) warianty ablacji v2: kolejne elementy v2 dokładane po jednym (uczenie
                                `ucz` z v2 z inną `Konfiguracja`, ziarno 0 i `artefakty/ziarno_1/`); ocena na test_B:
                                evals/c3_ablacja.py (docs/c3_skrot.md, ablacja)
+        versions/v3_aktywne_uczenie/, v3_kontrola_losowa/
+                               (wady_model) v2 douczona w 3 rundach active learningu (wybór po entropii) i wersja
+                               kontrolna (wybór losowy); model.py = model v2, trening.py (wspólny, w v3_aktywne_uczenie):
+                               runda r startuje od modelu rundy r − 1 (runda 1: v2 z tym samym ziarnem), 3 epoki całej
+                               sieci na części uczącej i ocenionych zdjęciach puli; artefakty/[ziarno_1/]runda_<r>/;
+                               ocena: evals/c3_aktywne_uczenie.py (docs/c3_aktywne_uczenie.md)
         evals/porownanie.py    (wady_model) ocena wersji na zbiorach testowych, raz na wersję (`--zbior test_A`;
                                `--wersja` ogranicza ocenę do wskazanej wersji; próba kodu na walidacji: `--proba`),
                                wyniki w wyniki_porownanie.json, przewidywania w
@@ -128,8 +145,9 @@ api/
                                LLM (llm/openai_json.py: OpenAI przez endpoint UE, klucz z .env), Mailo
                                (mailo/lista_segmentow.py: CSV importu list), strumień (strumien/kafka.py: Redpanda przez
                                API Kafki, GLAZUREX_KAFKA; strumien/redis_cechy.py: Redis z cechami, GLAZUREX_REDIS),
-                               pliki (pliki/zdjecia.py: zdjęcia płytek z data/obrazy/, tylko odczyt), API modeli,
-                               systemy firmy
+                               pliki (pliki/zdjecia.py: zdjęcia płytek z data/obrazy/, tylko odczyt), Label Studio
+                               (label_studio/klient.py: REST przez urllib, GLAZUREX_LABEL_STUDIO, token LABEL_STUDIO_TOKEN
+                               z .env), API modeli, systemy firmy
     main.py                    API FastAPI (`pypyr start_api`, port 8101): endpointy, np. GET /segment/{id_czlonka},
                                POST /score (decyzja o zdarzeniu ryzyka), GET /kolejka i POST /kolejka/{id}/decyzja
                                (kolejka analityka), i funkcje Inngest pod /api/inngest
@@ -146,11 +164,13 @@ ui/                            panel Next.js (pnpm, `ui/package.json`, port 3100
                                app/kolejka/decyzja/ przekazuje decyzję analityka do API
   components/  lib/  tests/    komponenty, typy odpowiedzi API i formatowanie po polsku, testy vitest
 dev/                           pipeline'y pypyr (install, format, lint, test, precommit, start_mlflow, start_api,
-                               start_strumien, stop_strumien)
+                               start_strumien, stop_strumien, start_label_studio, stop_label_studio)
   mlflow/                      baza przebiegów i artefakty MLflow (`pypyr start_mlflow`); lokalnie, poza gitem
   strumien/compose.yaml        Redpanda (localhost:19092) i Redis (localhost:16379) w Docker Compose
                                (`pypyr start_strumien`); bez trwałych wolumenów
   obciazenie/locustfile.py     locust dla POST /score; obciazenie/dane/ (zapytania i czasy) lokalnie, poza gitem
+  label_studio/compose.yaml    Label Studio 1.23.0 (localhost:8103) w Docker Compose (`pypyr start_label_studio`);
+                               zdjęcia puli podpięte tylko do odczytu; baza Label Studio w label_studio/dane/, poza gitem
 docs/                          raporty (zasada 5)
   img/                         wykresy do raportów (np. mapa segmentów w HTML z Plotly)
 evals/porownanie.md            porównanie wszystkich wersji wszystkich modeli (zasada 4)
@@ -162,6 +182,9 @@ glazurex.duckdb                tabela na każdy Parquet z data/ (schematy main i
 ryzyko_operacje.duckdb         dane pracy zespołu ryzyka, których nie da się odtworzyć z data/: kolejka_analityka,
                                decyzje_analitykow (etykiety do retreningu), dojrzalosc_*; poza gitem, budowa
                                glazurex.duckdb go nie rusza (`polacz_operacje`, inny plik: GLAZUREX_OPERACJE)
+jakosc_operacje.duckdb         dane pracy działu jakości: oceny puli w rundach active learningu (al_oceny_puli), zdjęcia
+                               wysłane do Label Studio (al_wybrane), oceny odczytane z Label Studio (al_anotacje) i
+                               douczanie (al_rundy); poza gitem (`polacz_jakosc`, inny plik: GLAZUREX_JAKOSC_OPERACJE)
 ```
 
 - Kontekst zależy od kontraktu `ai/<model>/base.py`, a nie od konkretnej wersji. Wersję wybiera `current.yaml`,
@@ -343,5 +366,12 @@ z uzasadnieniem.
   nadużyć i parametry decyzji z glazurex.duckdb (`GLAZUREX_SCORE_ROZGRZEJ=0` wyłącza). Test obciążenia:
   `PYTHONPATH=api poetry run python -m api.contexts_boundaries.ryzyko_bc.obciazenie przygotuj`, potem `uruchom`
   (API na porcie 8111, locust 50 zapytań na sekundę przez 2 min; `przygotuj` usuwa klucze `ryzyko:*` w Redis).
+- Label Studio (stanowisko oceny zdjęć płytek): `poetry run pypyr start_label_studio` stawia kontener
+  (http://localhost:8103, port hosta niedomyślny) i zakłada projekt „Wady płytek”; zatrzymanie `pypyr stop_label_studio`.
+  Konto i token są w `.env` (`LABEL_STUDIO_USERNAME`, `LABEL_STUDIO_PASSWORD`, `LABEL_STUDIO_TOKEN`). Label Studio 1.23
+  domyślnie wyłącza stałe tokeny API; compose włącza je zmienną, która działa tylko przy zakładaniu organizacji, więc
+  zmiana tokenu w `.env` wymaga pustego `dev/label_studio/dane/` (traci zadania i oceny). Pętla active learningu
+  (z katalogu głównego): `PYTHONPATH=api poetry run python -m api.contexts_boundaries.jakosc_bc.aktywne_uczenie
+  --wszystkie --symulacja-haliny` (bez `--symulacja-haliny` czeka na oceny ludzi w Label Studio; `--stan` pokazuje rundy).
 - Klucze API trzymasz tylko w `.env`, który jest w `.gitignore`.
 - Dane leżą w Git LFS. Jeśli Parquet to 3 linie tekstu zamiast danych, brakuje `git lfs pull`.

@@ -251,6 +251,58 @@ def zapis_v2_ablacji(wersja: str) -> Callable[[], Zapis]:
     return zapis
 
 
+def zapis_v3(wersja: str) -> Callable[[], Zapis]:
+    """Wersja active learningu (`versions/v3_*`): model po ostatniej rundzie z ziarnem 0 i (`ziarno_1/…`) z ziarnem 1.
+
+    Epoki wszystkich rund idą jednym ciągiem kroków: krok = (runda − 1) × (epoki + 1) + epoka, gdzie epoka 0 to model
+    przed douczaniem w tej rundzie (walidacja modelu startowego rundy).
+    """
+
+    def zapis() -> Zapis:
+        katalog = KATALOG_MODELU / "versions" / wersja
+        opis = _czytaj(katalog / "artefakty.json")
+        metryki, tagi, pliki = _z_porownania(wersja)
+        metryki_z1, tagi_z1, pliki_z1 = _z_ziarna_1(wersja)
+        sciezka_al = KATALOG / "wyniki_c3_aktywne_uczenie.json"
+        if sciezka_al.exists():
+            tagi |= {
+                f"sprawdzian/aktywne_uczenie/{k}": v["werdykt"] for k, v in _czytaj(sciezka_al)["sprawdziany"].items()
+            }
+            pliki += [sciezka_al, KATALOG / "tabele_c3_aktywne_uczenie.md"]
+        na_runde = opis["uczenie"]["epoki"] + 1
+        epoki = [
+            {**e, "runda": r["runda"], "epoka": (r["runda"] - 1) * na_runde + e["epoka"]}
+            for r in opis["przebieg_rund"]
+            for e in r["historia"]
+        ]
+        parametry = {
+            "strategia": opis["strategia"],
+            "rundy": opis["rundy"],
+            "model_startowy_rundy_1": "v2_augmentacja",
+            "zdjecia_puli_z_klasa": opis["dane"]["pula"],
+            **{f"uczenie/{k}": v for k, v in opis["uczenie"].items()},
+        }
+        z1 = katalog / "artefakty" / "ziarno_1"
+        return Zapis(
+            nazwa_w_porownaniu=f"{opis['nazwa']} (`{opis['wersja']}`)",
+            opis=opis["opis"],
+            raport="docs/c3_aktywne_uczenie.md",
+            parametry=parametry,
+            metryki=metryki | metryki_z1,
+            metryki_epok=epoki,
+            tagi=tagi | tagi_z1,
+            pliki=[KATALOG / "podzial_walidacji.json", *pliki, *pliki_z1],
+            model=[
+                katalog / "artefakty.json",
+                *sorted((katalog / "artefakty").glob("*.safetensors")),
+                z1 / "artefakty.json",
+                *sorted(z1.glob("*.safetensors")),
+            ],
+        )
+
+    return zapis
+
+
 WERSJE = {
     "v1_transfer": zapis_v1_transfer,
     "v1_linear_probe": zapis_v1_linear_probe,
@@ -259,6 +311,7 @@ WERSJE = {
         w: zapis_v2_ablacji(w)
         for w in ("v2_ablacja_1_normalizacja", "v2_ablacja_2_tlo", "v2_ablacja_3_barwa", "v2_ablacja_4_balans")
     },
+    **{w: zapis_v3(w) for w in ("v3_aktywne_uczenie", "v3_kontrola_losowa")},
 }
 
 

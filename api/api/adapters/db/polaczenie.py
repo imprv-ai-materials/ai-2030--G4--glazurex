@@ -6,6 +6,10 @@
   Osobny plik, bo budowa `glazurex.duckdb` od zera nie może ich skasować, a zapis z API nie może blokować bazy
   analitycznej. Plik powstaje przy pierwszym połączeniu; jest poza gitem. `GLAZUREX_OPERACJE` wskazuje inny plik
   (np. kopię do próby panelu, żeby próbne decyzje nie trafiły do etykiet).
+- `jakosc_operacje.duckdb` (`polacz_jakosc`): dane pracy działu jakości, których nie da się odtworzyć z `data/`:
+  oceny puli zdjęć w kolejnych rundach active learningu, zdjęcia wysłane do oceny w Label Studio i oceny odczytane
+  z Label Studio (etykiety do douczania modelu wad). Ten sam powód osobnego pliku co wyżej; `GLAZUREX_JAKOSC_OPERACJE`
+  wskazuje inny plik (np. do testów).
 """
 
 import os
@@ -17,6 +21,7 @@ KATALOG_GLOWNY = Path(__file__).resolve().parents[4]
 KATALOG_DANYCH = KATALOG_GLOWNY / "data"
 SCIEZKA_BAZY = KATALOG_GLOWNY / "glazurex.duckdb"
 SCIEZKA_OPERACJI = Path(os.environ.get("GLAZUREX_OPERACJE") or KATALOG_GLOWNY / "ryzyko_operacje.duckdb")
+SCIEZKA_JAKOSCI = Path(os.environ.get("GLAZUREX_JAKOSC_OPERACJE") or KATALOG_GLOWNY / "jakosc_operacje.duckdb")
 
 
 def polacz(sciezka_bazy: Path = SCIEZKA_BAZY, tylko_odczyt: bool = True) -> duckdb.DuckDBPyConnection:
@@ -37,4 +42,16 @@ def polacz_operacje(sciezka: Path = SCIEZKA_OPERACJI, tylko_odczyt: bool = False
     """
     if tylko_odczyt:
         return duckdb.connect(str(sciezka), read_only=True) if Path(sciezka).exists() else None
+    return duckdb.connect(str(sciezka), read_only=False)
+
+
+def polacz_jakosc(sciezka: Path | None = None, tylko_odczyt: bool = False) -> duckdb.DuckDBPyConnection | None:
+    """Baza operacyjna działu jakości, domyślnie do zapisu; `tylko_odczyt=True` jak w `polacz_operacje`.
+
+    Ścieżkę czytamy przy każdym wywołaniu (`GLAZUREX_JAKOSC_OPERACJE`), żeby proces potomny (douczanie) i testy
+    mogły wskazać inny plik.
+    """
+    sciezka = Path(sciezka or os.environ.get("GLAZUREX_JAKOSC_OPERACJE") or SCIEZKA_JAKOSCI)
+    if tylko_odczyt:
+        return duckdb.connect(str(sciezka), read_only=True) if sciezka.exists() else None
     return duckdb.connect(str(sciezka), read_only=False)

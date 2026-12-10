@@ -74,3 +74,5 @@ start_mlflow = { pipeline_name = "dev/start_mlflow" }
 start_api = { pipeline_name = "dev/start_api" }
 start_strumien = { pipeline_name = "dev/start_strumien" }
 stop_strumien = { pipeline_name = "dev/stop_strumien" }
+start_label_studio = { pipeline_name = "dev/start_label_studio" }
+stop_label_studio = { pipeline_name = "dev/stop_label_studio" }

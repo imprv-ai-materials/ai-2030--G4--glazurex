@@ -1,0 +1,847 @@
+{
+ "wersja": "v3_aktywne_uczenie",
+ "nazwa": "Wady płytek v3",
+ "opis": "v2 douczona w 3 rundach active learningu: w każdej rundzie 100 zdjęć puli o najwyższej entropii p (spoza partii test_B) ocenia Halina Mazur w Label Studio, potem 3 epoki całej sieci (lr 0,0001) na części uczącej treningu i wszystkich ocenionych zdjęciach puli z klasą z instrukcji, z augmentacją i próbkowaniem v2.",
+ "strategia": "entropia",
+ "ziarno": 0,
+ "runda": 3,
+ "rundy": 3,
+ "model_startowy": {
+  "wersja": "v3_aktywne_uczenie",
+  "ziarno": 0,
+  "runda": 2,
+  "sha256": "b161dd60deccb19e4b7970497b23fe59aaca3860d60d2c5b7622cb6ddaaf6103"
+ },
+ "zdjecia_puli": [
+  "IMG-000153",
+  "IMG-000174",
+  "IMG-000207",
+  "IMG-000216",
+  "IMG-000257",
+  "IMG-000293",
+  "IMG-000357",
+  "IMG-000363",
+  "IMG-000366",
+  "IMG-000427",
+  "IMG-000464",
+  "IMG-000556",
+  "IMG-000576",
+  "IMG-000679",
+  "IMG-000750",
+  "IMG-000793",
+  "IMG-000807",
+  "IMG-000875",
+  "IMG-000877",
+  "IMG-000957",
+  "IMG-000969",
+  "IMG-001023",
+  "IMG-001065",
+  "IMG-001075",
+  "IMG-001090",
+  "IMG-001092",
+  "IMG-001101",
+  "IMG-001151",
+  "IMG-001199",
+  "IMG-001229",
+  "IMG-001263",
+  "IMG-001288",
+  "IMG-001290",
+  "IMG-001339",
+  "IMG-001389",
+  "IMG-001447",
+  "IMG-001448",
+  "IMG-001451",
+  "IMG-001452",
+  "IMG-001454",
+  "IMG-001462",
+  "IMG-001468",
+  "IMG-001542",
+  "IMG-001563",
+  "IMG-001625",
+  "IMG-001732",
+  "IMG-001740",
+  "IMG-001798",
+  "IMG-001825",
+  "IMG-001908",
+  "IMG-001914",
+  "IMG-001950",
+  "IMG-001987",
+  "IMG-002004",
+  "IMG-002008",
+  "IMG-002054",
+  "IMG-002073",
+  "IMG-002127",
+  "IMG-002132",
+  "IMG-002167",
+  "IMG-002240",
+  "IMG-002330",
+  "IMG-002376",
+  "IMG-002404",
+  "IMG-002428",
+  "IMG-002473",
+  "IMG-002487",
+  "IMG-002606",
+  "IMG-002623",
+  "IMG-002702",
+  "IMG-002728",
+  "IMG-002743",
+  "IMG-002744",
+  "IMG-002751",
+  "IMG-002778",
+  "IMG-002781",
+  "IMG-002784",
+  "IMG-002790",
+  "IMG-002825",
+  "IMG-002850",
+  "IMG-002862",
+  "IMG-002951",
+  "IMG-002955",
+  "IMG-003023",
+  "IMG-003050",
+  "IMG-003075",
+  "IMG-003091",
+  "IMG-003101",
+  "IMG-003149",
+  "IMG-003199",
+  "IMG-003201",
+  "IMG-003231",
+  "IMG-003238",
+  "IMG-003313",
+  "IMG-003321",
+  "IMG-003332",
+  "IMG-003352",
+  "IMG-003410",
+  "IMG-003421",
+  "IMG-003476",
+  "IMG-003485",
+  "IMG-003486",
+  "IMG-003549",
+  "IMG-003557",
+  "IMG-003561",
+  "IMG-003581",
+  "IMG-003634",
+  "IMG-003683",
+  "IMG-003703",
+  "IMG-003730",
+  "IMG-003788",
+  "IMG-003823",
+  "IMG-003845",
+  "IMG-003847",
+  "IMG-003886",
+  "IMG-003892",
+  "IMG-003950",
+  "IMG-003954",
+  "IMG-003980",
+  "IMG-004008",
+  "IMG-004059",
+  "IMG-004067",
+  "IMG-004099",
+  "IMG-004238",
+  "IMG-004239",
+  "IMG-004284",
+  "IMG-004289",
+  "IMG-004347",
+  "IMG-004428",
+  "IMG-004435",
+  "IMG-004472",
+  "IMG-004530",
+  "IMG-004556",
+  "IMG-004563",
+  "IMG-004594",
+  "IMG-004655",
+  "IMG-004732",
+  "IMG-004867",
+  "IMG-004877",
+  "IMG-004902",
+  "IMG-004928",
+  "IMG-004990",
+  "IMG-005015",
+  "IMG-005023",
+  "IMG-005091",
+  "IMG-005107",
+  "IMG-005127",
+  "IMG-005232",
+  "IMG-005241",
+  "IMG-005247",
+  "IMG-005279",
+  "IMG-005283",
+  "IMG-005290",
+  "IMG-005313",
+  "IMG-005320",
+  "IMG-005347",
+  "IMG-005364",
+  "IMG-005369",
+  "IMG-005382",
+  "IMG-005405",
+  "IMG-005448",
+  "IMG-005451",
+  "IMG-005474",
+  "IMG-005494",
+  "IMG-005565",
+  "IMG-005580",
+  "IMG-005591",
+  "IMG-005599",
+  "IMG-005607",
+  "IMG-005621",
+  "IMG-005630",
+  "IMG-005678",
+  "IMG-005698",
+  "IMG-005710",
+  "IMG-005720",
+  "IMG-005753",
+  "IMG-005775",
+  "IMG-005816",
+  "IMG-005906",
+  "IMG-005976",
+  "IMG-006018",
+  "IMG-006066",
+  "IMG-006095",
+  "IMG-006112",
+  "IMG-006135",
+  "IMG-006158",
+  "IMG-006160",
+  "IMG-006190",
+  "IMG-006240",
+  "IMG-006281",
+  "IMG-006283",
+  "IMG-006301",
+  "IMG-006343",
+  "IMG-006387",
+  "IMG-006394",
+  "IMG-006406",
+  "IMG-006479",
+  "IMG-006524",
+  "IMG-006612",
+  "IMG-006645",
+  "IMG-006656",
+  "IMG-006717",
+  "IMG-006730",
+  "IMG-006770",
+  "IMG-006779",
+  "IMG-006838",
+  "IMG-006856",
+  "IMG-006876",
+  "IMG-006908",
+  "IMG-006917",
+  "IMG-006966",
+  "IMG-006980",
+  "IMG-007014",
+  "IMG-007019",
+  "IMG-007024",
+  "IMG-007047",
+  "IMG-007093",
+  "IMG-007128",
+  "IMG-007152",
+  "IMG-007161",
+  "IMG-007219",
+  "IMG-007246",
+  "IMG-007286",
+  "IMG-007290",
+  "IMG-007329",
+  "IMG-007336",
+  "IMG-007380",
+  "IMG-007401",
+  "IMG-007418",
+  "IMG-007431",
+  "IMG-007465",
+  "IMG-007500",
+  "IMG-007507",
+  "IMG-007574",
+  "IMG-007597",
+  "IMG-007614",
+  "IMG-007627",
+  "IMG-007629",
+  "IMG-007676",
+  "IMG-007687",
+  "IMG-007688",
+  "IMG-007741",
+  "IMG-007744",
+  "IMG-007748",
+  "IMG-007759",
+  "IMG-007767",
+  "IMG-007808",
+  "IMG-007826",
+  "IMG-007830",
+  "IMG-007895",
+  "IMG-007999",
+  "IMG-008021",
+  "IMG-008067",
+  "IMG-008117",
+  "IMG-008268",
+  "IMG-008277",
+  "IMG-008306",
+  "IMG-008348",
+  "IMG-008371",
+  "IMG-008394",
+  "IMG-008425",
+  "IMG-008438",
+  "IMG-008458",
+  "IMG-008474",
+  "IMG-008493",
+  "IMG-008494",
+  "IMG-008509",
+  "IMG-008530",
+  "IMG-008548",
+  "IMG-008581",
+  "IMG-008608",
+  "IMG-008784",
+  "IMG-008792",
+  "IMG-008801",
+  "IMG-008808",
+  "IMG-008844",
+  "IMG-008860",
+  "IMG-008893",
+  "IMG-008914",
+  "IMG-008939",
+  "IMG-008958",
+  "IMG-008965",
+  "IMG-008966",
+  "IMG-009038",
+  "IMG-009044",
+  "IMG-009069",
+  "IMG-009098"
+ ],
+ "podzial": {
+  "plik": "api/api/ai/wady_model/evals/podzial_walidacji.json"
+ },
+ "dane": {
+  "trening_czesc_uczaca": 1870,
+  "pula": 287,
+  "pula_wg_klasy": {
+   "odchylka_odcienia": 4,
+   "ok": 273,
+   "pekniecie": 5,
+   "wypaczenie": 5
+  },
+  "pula_wg_swiatla": {
+   "ciepłe (linie 2, 3)": 84,
+   "zimne (linia 1)": 203
+  },
+  "pula_wg_rundy": {
+   "1": 96,
+   "2": 95,
+   "3": 96
+  },
+  "oczekiwany_udzial_puli_w_losowaniu": 0.16856845580510127,
+  "wylosowane": [
+   {
+    "klasa": "odchylka_odcienia",
+    "swiatlo": "ciepłe (linie 2, 3)",
+    "losowania": 268
+   },
+   {
+    "klasa": "odchylka_odcienia",
+    "swiatlo": "zimne (linia 1)",
+    "losowania": 271
+   },
+   {
+    "klasa": "odprysk",
+    "swiatlo": "ciepłe (linie 2, 3)",
+    "losowania": 238
+   },
+   {
+    "klasa": "odprysk",
+    "swiatlo": "zimne (linia 1)",
+    "losowania": 252
+   },
+   {
+    "klasa": "ok",
+    "swiatlo": "ciepłe (linie 2, 3)",
+    "losowania": 1976
+   },
+   {
+    "klasa": "ok",
+    "swiatlo": "zimne (linia 1)",
+    "losowania": 1949
+   },
+   {
+    "klasa": "pekniecie",
+    "swiatlo": "ciepłe (linie 2, 3)",
+    "losowania": 278
+   },
+   {
+    "klasa": "pekniecie",
+    "swiatlo": "zimne (linia 1)",
+    "losowania": 248
+   },
+   {
+    "klasa": "plama_szkliwa",
+    "swiatlo": "ciepłe (linie 2, 3)",
+    "losowania": 251
+   },
+   {
+    "klasa": "plama_szkliwa",
+    "swiatlo": "zimne (linia 1)",
+    "losowania": 234
+   },
+   {
+    "klasa": "wypaczenie",
+    "swiatlo": "ciepłe (linie 2, 3)",
+    "losowania": 258
+   },
+   {
+    "klasa": "wypaczenie",
+    "swiatlo": "zimne (linia 1)",
+    "losowania": 248
+   }
+  ]
+ },
+ "uczenie": {
+  "epoki": 3,
+  "lr": 0.0001,
+  "optymalizator": "AdamW",
+  "zanik_wag": 0.01,
+  "rozmiar_partii": 32,
+  "strata": "entropia krzyżowa, bez wag klas",
+  "probkowanie": "WeightedRandomSampler ze zwracaniem, augmentacja.wagi_probkowania na treningu i puli",
+  "augmentacja": "jak v2 (Konfiguracja PELNA)",
+  "ziarno_uczenia": 3,
+  "zapisany_model": "po ostatniej epoce",
+  "urzadzenie": "mps",
+  "sekundy": 211.3
+ },
+ "historia": [
+  {
+   "epoka": 0,
+   "opis": "model startowy, przed douczaniem",
+   "strata_walidacji": 0.5707062804337704,
+   "trafnosc_walidacji": 0.8575757575757575,
+   "macro_f1_walidacji": 0.8053119323740688
+  },
+  {
+   "epoka": 1,
+   "lr": 0.0001,
+   "strata_uczaca": 0.23368509774911056,
+   "trafnosc_uczaca": 0.9295317570700047,
+   "strata_walidacji": 0.5208499771175963,
+   "trafnosc_walidacji": 0.8696969696969697,
+   "macro_f1_walidacji": 0.8055024213491033,
+   "sekundy": 66.3
+  },
+  {
+   "epoka": 2,
+   "lr": 0.0001,
+   "strata_uczaca": 0.2203826216819334,
+   "trafnosc_uczaca": 0.9248956884561892,
+   "strata_walidacji": 0.5449718648737127,
+   "trafnosc_walidacji": 0.8787878787878788,
+   "macro_f1_walidacji": 0.8344884454998889,
+   "sekundy": 67.5
+  },
+  {
+   "epoka": 3,
+   "lr": 0.0001,
+   "strata_uczaca": 0.14362463595472555,
+   "trafnosc_uczaca": 0.9513212795549374,
+   "strata_walidacji": 0.5823740648500847,
+   "trafnosc_walidacji": 0.8575757575757575,
+   "macro_f1_walidacji": 0.8116756193542874,
+   "sekundy": 66.9
+  }
+ ],
+ "biblioteki": {
+  "torch": "2.15.0",
+  "timm": "1.0.32",
+  "numpy": "2.5.5",
+  "safetensors": "0.8.0",
+  "albumentations": "2.0.8"
+ },
+ "pliki": {
+  "model.safetensors": {
+   "bajty": 16262088,
+   "sha256": "70b7cc41b4585a72bfa4391ab19fee77a14381d18585a37ef676a2b797486dd6"
+  }
+ },
+ "przebieg_rund": [
+  {
+   "runda": 1,
+   "model_startowy": {
+    "wersja": "v2_augmentacja",
+    "ziarno": 0,
+    "runda": null,
+    "sha256": "2d32158884a3b92d1b731ac314ea637a17f8cd0ebeeb3059d4d2a3c035ebd0b6"
+   },
+   "dane": {
+    "trening_czesc_uczaca": 1870,
+    "pula": 96,
+    "pula_wg_klasy": {
+     "odchylka_odcienia": 1,
+     "ok": 89,
+     "pekniecie": 4,
+     "wypaczenie": 2
+    },
+    "pula_wg_swiatla": {
+     "ciepłe (linie 2, 3)": 12,
+     "zimne (linia 1)": 84
+    },
+    "pula_wg_rundy": {
+     "1": 96
+    },
+    "oczekiwany_udzial_puli_w_losowaniu": 0.0751073715362794,
+    "wylosowane": [
+     {
+      "klasa": "odchylka_odcienia",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 258
+     },
+     {
+      "klasa": "odchylka_odcienia",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 265
+     },
+     {
+      "klasa": "odprysk",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 272
+     },
+     {
+      "klasa": "odprysk",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 275
+     },
+     {
+      "klasa": "ok",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 1681
+     },
+     {
+      "klasa": "ok",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 1633
+     },
+     {
+      "klasa": "pekniecie",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 248
+     },
+     {
+      "klasa": "pekniecie",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 251
+     },
+     {
+      "klasa": "plama_szkliwa",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 270
+     },
+     {
+      "klasa": "plama_szkliwa",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 219
+     },
+     {
+      "klasa": "wypaczenie",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 254
+     },
+     {
+      "klasa": "wypaczenie",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 272
+     }
+    ]
+   },
+   "historia": [
+    {
+     "epoka": 0,
+     "opis": "model startowy, przed douczaniem",
+     "strata_walidacji": 0.6336770700685905,
+     "trafnosc_walidacji": 0.8212121212121212,
+     "macro_f1_walidacji": 0.7217321796890647
+    },
+    {
+     "epoka": 1,
+     "lr": 0.0001,
+     "strata_uczaca": 0.3207292955592351,
+     "trafnosc_uczaca": 0.8860630722278738,
+     "strata_walidacji": 0.5868600809212887,
+     "trafnosc_walidacji": 0.8151515151515152,
+     "macro_f1_walidacji": 0.7579530355672932,
+     "sekundy": 62.8
+    },
+    {
+     "epoka": 2,
+     "lr": 0.0001,
+     "strata_uczaca": 0.2578535853058009,
+     "trafnosc_uczaca": 0.9175991861648016,
+     "strata_walidacji": 0.6642794988372109,
+     "trafnosc_walidacji": 0.8181818181818182,
+     "macro_f1_walidacji": 0.7615062247513151,
+     "sekundy": 61.6
+    },
+    {
+     "epoka": 3,
+     "lr": 0.0001,
+     "strata_uczaca": 0.280564337013818,
+     "trafnosc_uczaca": 0.9064089521871821,
+     "strata_walidacji": 0.5666204951026222,
+     "trafnosc_walidacji": 0.8484848484848485,
+     "macro_f1_walidacji": 0.7769271729309386,
+     "sekundy": 62.1
+    }
+   ],
+   "sha256": "09a162faf7d00e0c441386f21a938236c542fd887474948ad32c47a596d0b669"
+  },
+  {
+   "runda": 2,
+   "model_startowy": {
+    "wersja": "v3_aktywne_uczenie",
+    "ziarno": 0,
+    "runda": 1,
+    "sha256": "09a162faf7d00e0c441386f21a938236c542fd887474948ad32c47a596d0b669"
+   },
+   "dane": {
+    "trening_czesc_uczaca": 1870,
+    "pula": 191,
+    "pula_wg_klasy": {
+     "odchylka_odcienia": 1,
+     "ok": 181,
+     "pekniecie": 5,
+     "wypaczenie": 4
+    },
+    "pula_wg_swiatla": {
+     "ciepłe (linie 2, 3)": 13,
+     "zimne (linia 1)": 178
+    },
+    "pula_wg_rundy": {
+     "1": 96,
+     "2": 95
+    },
+    "oczekiwany_udzial_puli_w_losowaniu": 0.12723561221747715,
+    "wylosowane": [
+     {
+      "klasa": "odchylka_odcienia",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 276
+     },
+     {
+      "klasa": "odchylka_odcienia",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 260
+     },
+     {
+      "klasa": "odprysk",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 276
+     },
+     {
+      "klasa": "odprysk",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 278
+     },
+     {
+      "klasa": "ok",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 1759
+     },
+     {
+      "klasa": "ok",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 1810
+     },
+     {
+      "klasa": "pekniecie",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 267
+     },
+     {
+      "klasa": "pekniecie",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 254
+     },
+     {
+      "klasa": "plama_szkliwa",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 254
+     },
+     {
+      "klasa": "plama_szkliwa",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 250
+     },
+     {
+      "klasa": "wypaczenie",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 252
+     },
+     {
+      "klasa": "wypaczenie",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 247
+     }
+    ]
+   },
+   "historia": [
+    {
+     "epoka": 0,
+     "opis": "model startowy, przed douczaniem",
+     "strata_walidacji": 0.5666204951026222,
+     "trafnosc_walidacji": 0.8484848484848485,
+     "macro_f1_walidacji": 0.7769271729309386
+    },
+    {
+     "epoka": 1,
+     "lr": 0.0001,
+     "strata_uczaca": 0.24286046997616442,
+     "trafnosc_uczaca": 0.9102377486656963,
+     "strata_walidacji": 0.7003076278802121,
+     "trafnosc_walidacji": 0.8303030303030303,
+     "macro_f1_walidacji": 0.7683028862299713,
+     "sekundy": 65.3
+    },
+    {
+     "epoka": 2,
+     "lr": 0.0001,
+     "strata_uczaca": 0.24434024533677137,
+     "trafnosc_uczaca": 0.9102377486656963,
+     "strata_walidacji": 0.6669961640329072,
+     "trafnosc_walidacji": 0.8515151515151516,
+     "macro_f1_walidacji": 0.753494206280584,
+     "sekundy": 65.3
+    },
+    {
+     "epoka": 3,
+     "lr": 0.0001,
+     "strata_uczaca": 0.19569932191222833,
+     "trafnosc_uczaca": 0.9359534206695779,
+     "strata_walidacji": 0.5707062804337704,
+     "trafnosc_walidacji": 0.8575757575757575,
+     "macro_f1_walidacji": 0.8053119323740688,
+     "sekundy": 65.1
+    }
+   ],
+   "sha256": "b161dd60deccb19e4b7970497b23fe59aaca3860d60d2c5b7622cb6ddaaf6103"
+  },
+  {
+   "runda": 3,
+   "model_startowy": {
+    "wersja": "v3_aktywne_uczenie",
+    "ziarno": 0,
+    "runda": 2,
+    "sha256": "b161dd60deccb19e4b7970497b23fe59aaca3860d60d2c5b7622cb6ddaaf6103"
+   },
+   "dane": {
+    "trening_czesc_uczaca": 1870,
+    "pula": 287,
+    "pula_wg_klasy": {
+     "odchylka_odcienia": 4,
+     "ok": 273,
+     "pekniecie": 5,
+     "wypaczenie": 5
+    },
+    "pula_wg_swiatla": {
+     "ciepłe (linie 2, 3)": 84,
+     "zimne (linia 1)": 203
+    },
+    "pula_wg_rundy": {
+     "1": 96,
+     "2": 95,
+     "3": 96
+    },
+    "oczekiwany_udzial_puli_w_losowaniu": 0.16856845580510127,
+    "wylosowane": [
+     {
+      "klasa": "odchylka_odcienia",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 268
+     },
+     {
+      "klasa": "odchylka_odcienia",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 271
+     },
+     {
+      "klasa": "odprysk",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 238
+     },
+     {
+      "klasa": "odprysk",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 252
+     },
+     {
+      "klasa": "ok",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 1976
+     },
+     {
+      "klasa": "ok",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 1949
+     },
+     {
+      "klasa": "pekniecie",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 278
+     },
+     {
+      "klasa": "pekniecie",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 248
+     },
+     {
+      "klasa": "plama_szkliwa",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 251
+     },
+     {
+      "klasa": "plama_szkliwa",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 234
+     },
+     {
+      "klasa": "wypaczenie",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 258
+     },
+     {
+      "klasa": "wypaczenie",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 248
+     }
+    ]
+   },
+   "historia": [
+    {
+     "epoka": 0,
+     "opis": "model startowy, przed douczaniem",
+     "strata_walidacji": 0.5707062804337704,
+     "trafnosc_walidacji": 0.8575757575757575,
+     "macro_f1_walidacji": 0.8053119323740688
+    },
+    {
+     "epoka": 1,
+     "lr": 0.0001,
+     "strata_uczaca": 0.23368509774911056,
+     "trafnosc_uczaca": 0.9295317570700047,
+     "strata_walidacji": 0.5208499771175963,
+     "trafnosc_walidacji": 0.8696969696969697,
+     "macro_f1_walidacji": 0.8055024213491033,
+     "sekundy": 66.3
+    },
+    {
+     "epoka": 2,
+     "lr": 0.0001,
+     "strata_uczaca": 0.2203826216819334,
+     "trafnosc_uczaca": 0.9248956884561892,
+     "strata_walidacji": 0.5449718648737127,
+     "trafnosc_walidacji": 0.8787878787878788,
+     "macro_f1_walidacji": 0.8344884454998889,
+     "sekundy": 67.5
+    },
+    {
+     "epoka": 3,
+     "lr": 0.0001,
+     "strata_uczaca": 0.14362463595472555,
+     "trafnosc_uczaca": 0.9513212795549374,
+     "strata_walidacji": 0.5823740648500847,
+     "trafnosc_walidacji": 0.8575757575757575,
+     "macro_f1_walidacji": 0.8116756193542874,
+     "sekundy": 66.9
+    }
+   ],
+   "sha256": "70b7cc41b4585a72bfa4391ab19fee77a14381d18585a37ef676a2b797486dd6"
+  }
+ ]
+}

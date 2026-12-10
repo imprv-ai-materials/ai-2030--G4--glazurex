@@ -83,6 +83,8 @@ from api.ai.wady_model.versions.v2_ablacja_2_tlo import model as v2_ablacja_2_tl
 from api.ai.wady_model.versions.v2_ablacja_3_barwa import model as v2_ablacja_3_barwa
 from api.ai.wady_model.versions.v2_ablacja_4_balans import model as v2_ablacja_4_balans
 from api.ai.wady_model.versions.v2_augmentacja import model as v2_augmentacja
+from api.ai.wady_model.versions.v3_aktywne_uczenie import model as v3_aktywne_uczenie
+from api.ai.wady_model.versions.v3_kontrola_losowa import model as v3_kontrola_losowa
 
 KATALOG = Path(__file__).resolve().parent
 ZBIORY_TESTOWE = ("test_A", "test_B")
@@ -131,6 +133,9 @@ ABLACJA = {
     "v2_ablacja_3_barwa": v2_ablacja_3_barwa,
     "v2_ablacja_4_balans": v2_ablacja_4_balans,
 }
+# Active learning (docs/c3_aktywne_uczenie.md, `evals/c3_aktywne_uczenie.py`): v3 i kontrola losowa, każda z ziarnem 0
+# (wersja) i 1 (`artefakty/ziarno_1/`); modele po ostatniej rundzie pętli z `contexts_boundaries/jakosc_bc/`.
+AKTYWNE_UCZENIE = {"v3_aktywne_uczenie": v3_aktywne_uczenie, "v3_kontrola_losowa": v3_kontrola_losowa}
 
 # wersja (katalog z versions/) → (nazwa w porównaniu, wczytanie modelu na CPU)
 WERSJE: dict[str, tuple[str, Callable[[], ModelWad]]] = {
@@ -138,9 +143,15 @@ WERSJE: dict[str, tuple[str, Callable[[], ModelWad]]] = {
     "v1_linear_probe": (v1_linear_probe.NAZWA, _v1_linear_probe),
     "v2_augmentacja": (v2_augmentacja.NAZWA, _v2_augmentacja),
     **{k: (m.NAZWA, _wczytanie(m)) for k, m in ABLACJA.items()},
+    **{k: (m.NAZWA, _wczytanie(m)) for k, m in AKTYWNE_UCZENIE.items()},
     **{
         f"{k}_ziarno_1": (f"{m.NAZWA}, ziarno 1", _wczytanie(m, 1))
-        for k, m in {"v1_transfer": v1_transfer, "v2_augmentacja": v2_augmentacja, **ABLACJA}.items()
+        for k, m in {
+            "v1_transfer": v1_transfer,
+            "v2_augmentacja": v2_augmentacja,
+            **ABLACJA,
+            **AKTYWNE_UCZENIE,
+        }.items()
     },
 }
 ZAWSZE_OK = "zawsze_ok"
@@ -526,8 +537,9 @@ przedział 95% z bootstrapu po zdjęciach (1000 losowań, ziarno 2026).
 - **Odsetek do kontrolera**: ile płytek dobrych (`ok`) model oznaczył jako wadę, czyli odesłał do kontrolera bez
   potrzeby. Na taśmie dobre płytki to zdecydowana większość, więc ta liczba wyznacza obciążenie kontrolera.
 
-Raporty: `docs/c3_test_a.md` (v1, test_A), `docs/c3_skrot.md` (v1, test_B), `docs/c3_v2_augmentacja.md` (v2). Wiersze
-wszystkich produktów: `evals/porownanie.md` w katalogu głównym.
+Raporty: `docs/c3_test_a.md` (v1, test_A), `docs/c3_skrot.md` (v1, test_B), `docs/c3_v2_augmentacja.md` (v2),
+`docs/c3_aktywne_uczenie.md` (v3 i kontrola losowa). Wiersze wszystkich produktów: `evals/porownanie.md` w katalogu
+głównym.
 """
 
 

@@ -1,0 +1,18 @@
+# Label Studio lokalnie (dev/label_studio/compose.yaml) i projekt „Wady płytek” (kontekst jakosc_bc).
+# Uruchomienie z katalogu głównego repozytorium (w .env: LABEL_STUDIO_USERNAME, LABEL_STUDIO_PASSWORD, LABEL_STUDIO_TOKEN):
+#   poetry run pypyr start_label_studio
+# Czeka na kontrolę zdrowia, potem zakłada projekt, magazyn zdjęć puli i konto Haliny Mazur, jeśli ich nie ma.
+# Panel: http://localhost:8103. Zatrzymanie: poetry run pypyr stop_label_studio.
+context_parser: pypyr.parser.keyvaluepairs
+steps:
+  - pypyr.steps.debug
+
+  - name: pypyr.steps.cmd
+    description: Label Studio (docker compose up -d --wait)
+    in:
+      cmd: docker compose --env-file .env -f dev/label_studio/compose.yaml up -d --wait
+
+  - name: pypyr.steps.cmd
+    description: projekt „Wady płytek”
+    in:
+      cmd: env PYTHONPATH=api poetry run python -m api.contexts_boundaries.jakosc_bc.stanowisko_oceny

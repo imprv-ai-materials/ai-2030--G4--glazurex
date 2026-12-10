@@ -44,3 +44,8 @@ node_modules/
 
 # Test obciążenia POST /score: treść zapytań (z glazurex.duckdb) i czasy z locusta, odtwarza ryzyko_bc/obciazenie.py
 /dev/obciazenie/dane/
+# Baza operacyjna działu jakości (rundy active learningu, oceny z Label Studio): api/api/adapters/db/polaczenie.py
+/jakosc_operacje.duckdb
+/jakosc_operacje.duckdb.wal
+# Label Studio lokalnie (dev/label_studio/compose.yaml): baza z zadaniami i ocenami
+/dev/label_studio/dane/

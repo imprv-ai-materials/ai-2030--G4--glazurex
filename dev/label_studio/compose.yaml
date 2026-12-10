@@ -1,0 +1,38 @@
+# Label Studio lokalnie: stanowisko oceny zdjęć płytek (projekt „Wady płytek”, kontekst jakosc_bc).
+# Uruchomienie z katalogu głównego repozytorium (konto i token z .env: LABEL_STUDIO_USERNAME, LABEL_STUDIO_PASSWORD,
+# LABEL_STUDIO_TOKEN):
+#   poetry run pypyr start_label_studio   # docker compose up -d --wait, potem projekt „Wady płytek”
+#   poetry run pypyr stop_label_studio    # docker compose down (baza Label Studio zostaje w dev/label_studio/dane/)
+#
+# Panel: http://localhost:8103 (GLAZUREX_LABEL_STUDIO w api/api/adapters/label_studio/klient.py); port hosta nie jest
+# domyślny (8080), żeby nie kolidować z innymi projektami.
+# Zdjęcia puli są podpięte tylko do odczytu (CLAUDE.md, zasada 1) i serwowane jako pliki lokalne
+# (/data/local-files/?d=pula/IMG-xxxxxx.jpg). Baza Label Studio (SQLite z zadaniami i anotacjami) leży
+# w dev/label_studio/dane/, poza gitem: anotacji nie da się odtworzyć z data/, więc wolumen jest trwały.
+
+name: glazurex-label-studio
+
+services:
+  label-studio:
+    image: heartexlabs/label-studio:1.23.0
+    ports:
+      - "8103:8080"
+    environment:
+      LABEL_STUDIO_LOCAL_FILES_SERVING_ENABLED: "true"
+      LABEL_STUDIO_LOCAL_FILES_DOCUMENT_ROOT: /label-studio/files
+      LABEL_STUDIO_USERNAME: ${LABEL_STUDIO_USERNAME:?brak LABEL_STUDIO_USERNAME w .env}
+      LABEL_STUDIO_PASSWORD: ${LABEL_STUDIO_PASSWORD:?brak LABEL_STUDIO_PASSWORD w .env}
+      LABEL_STUDIO_USER_TOKEN: ${LABEL_STUDIO_TOKEN:?brak LABEL_STUDIO_TOKEN w .env}
+      # stały token z .env (od 1.17 domyślnie wyłączony); działa tylko przy zakładaniu organizacji, czyli przy pierwszym
+      # starcie z pustym katalogiem dane/
+      LABEL_STUDIO_ENABLE_LEGACY_API_TOKEN: "true"
+      LABEL_STUDIO_DISABLE_SIGNUP_WITHOUT_LINK: "true"
+    volumes:
+      - ./dane:/label-studio/data
+      - ../../data/obrazy/pula:/label-studio/files/pula:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/health || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 20s

@@ -1,0 +1,11 @@
+# Zatrzymuje Label Studio z dev/label_studio/compose.yaml. Baza Label Studio (zadania i oceny) zostaje
+# w dev/label_studio/dane/. Uruchomienie z katalogu głównego repozytorium:
+#   poetry run pypyr stop_label_studio
+context_parser: pypyr.parser.keyvaluepairs
+steps:
+  - pypyr.steps.debug
+
+  - name: pypyr.steps.cmd
+    description: Label Studio (docker compose down)
+    in:
+      cmd: docker compose --env-file .env -f dev/label_studio/compose.yaml down

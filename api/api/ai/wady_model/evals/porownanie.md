@@ -10,8 +10,9 @@ przedział 95% z bootstrapu po zdjęciach (1000 losowań, ziarno 2026).
 - **Odsetek do kontrolera**: ile płytek dobrych (`ok`) model oznaczył jako wadę, czyli odesłał do kontrolera bez
   potrzeby. Na taśmie dobre płytki to zdecydowana większość, więc ta liczba wyznacza obciążenie kontrolera.
 
-Raporty: `docs/c3_test_a.md` (v1, test_A), `docs/c3_skrot.md` (v1, test_B), `docs/c3_v2_augmentacja.md` (v2). Wiersze
-wszystkich produktów: `evals/porownanie.md` w katalogu głównym.
+Raporty: `docs/c3_test_a.md` (v1, test_A), `docs/c3_skrot.md` (v1, test_B), `docs/c3_v2_augmentacja.md` (v2),
+`docs/c3_aktywne_uczenie.md` (v3 i kontrola losowa). Wiersze wszystkich produktów: `evals/porownanie.md` w katalogu
+głównym.
 
 | Wersja | Zbiór testowy | Accuracy | Macro-F1 | Recall krytycznych | Odsetek do kontrolera |
 |---|---|---|---|---|---|
@@ -31,4 +32,8 @@ wszystkich produktów: `evals/porownanie.md` w katalogu głównym.
 | Wady płytek v2, ablacja 3: normalizacja, podmiana taśmy, barwa i jasność, ziarno 1 (`v2_ablacja_3_barwa_ziarno_1`) | test_B (600 zdjęć) | 0,695 (0,662–0,730) | 0,560 (0,531–0,592) | 92 z 120: 76,7% (69,8%–84,5%) | 16 z 300: 5,3% (3,0%–8,0%) |
 | Wady płytek v2, ablacja 4: normalizacja, podmiana taśmy, barwa i jasność, balans linii (`v2_ablacja_4_balans`) | test_B (600 zdjęć) | 0,720 (0,685–0,755) | 0,590 (0,555–0,622) | 93 z 120: 77,5% (70,2%–84,6%) | 11 z 300: 3,7% (1,6%–6,0%) |
 | Wady płytek v2, ablacja 4: normalizacja, podmiana taśmy, barwa i jasność, balans linii, ziarno 1 (`v2_ablacja_4_balans_ziarno_1`) | test_B (600 zdjęć) | 0,717 (0,682–0,752) | 0,558 (0,524–0,590) | 90 z 120: 75,0% (67,2%–83,2%) | 1 z 300: 0,3% (0,0%–1,0%) |
+| Wady płytek v3 (`v3_aktywne_uczenie`) | test_B (600 zdjęć) | 0,780 (0,745–0,812) | 0,657 (0,624–0,686) | 110 z 120: 91,7% (86,5%–96,4%) | 2 z 300: 0,7% (0,0%–1,7%) |
+| Wady płytek v3, kontrola losowa (`v3_kontrola_losowa`) | test_B (600 zdjęć) | 0,750 (0,715–0,787) | 0,665 (0,630–0,699) | 103 z 120: 85,8% (79,6%–91,7%) | 19 z 300: 6,3% (3,6%–9,4%) |
+| Wady płytek v3, ziarno 1 (`v3_aktywne_uczenie_ziarno_1`) | test_B (600 zdjęć) | 0,773 (0,740–0,807) | 0,646 (0,613–0,677) | 107 z 120: 89,2% (83,6%–94,7%) | 0 z 300: 0,0% (0,0%–0,0%) |
+| Wady płytek v3, kontrola losowa, ziarno 1 (`v3_kontrola_losowa_ziarno_1`) | test_B (600 zdjęć) | 0,735 (0,702–0,770) | 0,640 (0,607–0,673) | 99 z 120: 82,5% (75,5%–89,2%) | 23 z 300: 7,7% (4,8%–10,8%) |
 | linia bazowa: zawsze `ok` | test_B (600 zdjęć) | 0,500 (0,460–0,538) | 0,111 (0,105–0,117) | 0 z 120: 0,0% (0,0%–0,0%) | 0 z 300: 0,0% (0,0%–0,0%) |

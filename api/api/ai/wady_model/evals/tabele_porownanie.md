@@ -70,14 +70,14 @@
 
 ### test_B: klasy (czułość / F1)
 
-| Klasa | Zdjęcia | v1_transfer: czułość | v2_augmentacja: czułość | v1_transfer_ziarno_1: czułość | v2_augmentacja_ziarno_1: czułość | v2_ablacja_1_normalizacja: czułość | v2_ablacja_1_normalizacja_ziarno_1: czułość | v2_ablacja_2_tlo: czułość | v2_ablacja_2_tlo_ziarno_1: czułość | v2_ablacja_3_barwa: czułość | v2_ablacja_3_barwa_ziarno_1: czułość | v2_ablacja_4_balans: czułość | v2_ablacja_4_balans_ziarno_1: czułość | v1_transfer: F1 | v2_augmentacja: F1 | v1_transfer_ziarno_1: F1 | v2_augmentacja_ziarno_1: F1 | v2_ablacja_1_normalizacja: F1 | v2_ablacja_1_normalizacja_ziarno_1: F1 | v2_ablacja_2_tlo: F1 | v2_ablacja_2_tlo_ziarno_1: F1 | v2_ablacja_3_barwa: F1 | v2_ablacja_3_barwa_ziarno_1: F1 | v2_ablacja_4_balans: F1 | v2_ablacja_4_balans_ziarno_1: F1 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ok | 300 | 0,993 | 0,967 | 0,993 | 0,970 | 1,000 | 0,997 | 0,980 | 0,987 | 0,987 | 0,947 | 0,963 | 0,997 | 0,755 | 0,793 | 0,763 | 0,797 | 0,763 | 0,752 | 0,776 | 0,768 | 0,788 | 0,761 | 0,781 | 0,781 |
-| pekniecie | 60 | 0,550 | 0,800 | 0,633 | 0,833 | 0,617 | 0,550 | 0,667 | 0,650 | 0,717 | 0,683 | 0,717 | 0,700 | 0,695 | 0,881 | 0,760 | 0,901 | 0,763 | 0,680 | 0,800 | 0,788 | 0,827 | 0,804 | 0,819 | 0,816 |
-| odprysk | 60 | 0,700 | 0,883 | 0,700 | 0,867 | 0,783 | 0,600 | 0,800 | 0,700 | 0,900 | 0,800 | 0,783 | 0,767 | 0,824 | 0,938 | 0,824 | 0,912 | 0,879 | 0,750 | 0,889 | 0,824 | 0,947 | 0,889 | 0,879 | 0,868 |
-| plama_szkliwa | 60 | 0,500 | 0,733 | 0,500 | 0,800 | 0,483 | 0,467 | 0,650 | 0,650 | 0,650 | 0,650 | 0,750 | 0,667 | 0,667 | 0,838 | 0,652 | 0,889 | 0,652 | 0,629 | 0,788 | 0,788 | 0,788 | 0,788 | 0,849 | 0,792 |
-| odchylka_odcienia | 60 | 0,033 | 0,017 | 0,067 | 0,067 | 0,017 | 0,033 | 0,017 | 0,000 | 0,000 | 0,000 | 0,017 | 0,000 | 0,063 | 0,031 | 0,125 | 0,113 | 0,033 | 0,065 | 0,029 | 0,000 | 0,000 | 0,000 | 0,031 | 0,000 |
-| wypaczenie | 60 | 0,000 | 0,150 | 0,000 | 0,033 | 0,000 | 0,000 | 0,083 | 0,050 | 0,117 | 0,083 | 0,117 | 0,050 | 0,000 | 0,231 | 0,000 | 0,061 | 0,000 | 0,000 | 0,149 | 0,090 | 0,206 | 0,120 | 0,182 | 0,094 |
+| Klasa | Zdjęcia | v1_transfer: czułość | v2_augmentacja: czułość | v1_transfer_ziarno_1: czułość | v2_augmentacja_ziarno_1: czułość | v2_ablacja_1_normalizacja: czułość | v2_ablacja_1_normalizacja_ziarno_1: czułość | v2_ablacja_2_tlo: czułość | v2_ablacja_2_tlo_ziarno_1: czułość | v2_ablacja_3_barwa: czułość | v2_ablacja_3_barwa_ziarno_1: czułość | v2_ablacja_4_balans: czułość | v2_ablacja_4_balans_ziarno_1: czułość | v3_aktywne_uczenie: czułość | v3_kontrola_losowa: czułość | v3_aktywne_uczenie_ziarno_1: czułość | v3_kontrola_losowa_ziarno_1: czułość | v1_transfer: F1 | v2_augmentacja: F1 | v1_transfer_ziarno_1: F1 | v2_augmentacja_ziarno_1: F1 | v2_ablacja_1_normalizacja: F1 | v2_ablacja_1_normalizacja_ziarno_1: F1 | v2_ablacja_2_tlo: F1 | v2_ablacja_2_tlo_ziarno_1: F1 | v2_ablacja_3_barwa: F1 | v2_ablacja_3_barwa_ziarno_1: F1 | v2_ablacja_4_balans: F1 | v2_ablacja_4_balans_ziarno_1: F1 | v3_aktywne_uczenie: F1 | v3_kontrola_losowa: F1 | v3_aktywne_uczenie_ziarno_1: F1 | v3_kontrola_losowa_ziarno_1: F1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ok | 300 | 0,993 | 0,967 | 0,993 | 0,970 | 1,000 | 0,997 | 0,980 | 0,987 | 0,987 | 0,947 | 0,963 | 0,997 | 0,993 | 0,937 | 1,000 | 0,923 | 0,755 | 0,793 | 0,763 | 0,797 | 0,763 | 0,752 | 0,776 | 0,768 | 0,788 | 0,761 | 0,781 | 0,781 | 0,819 | 0,798 | 0,819 | 0,785 |
+| pekniecie | 60 | 0,550 | 0,800 | 0,633 | 0,833 | 0,617 | 0,550 | 0,667 | 0,650 | 0,717 | 0,683 | 0,717 | 0,700 | 0,917 | 0,800 | 0,867 | 0,733 | 0,695 | 0,881 | 0,760 | 0,901 | 0,763 | 0,680 | 0,800 | 0,788 | 0,827 | 0,804 | 0,819 | 0,816 | 0,957 | 0,889 | 0,929 | 0,830 |
+| odprysk | 60 | 0,700 | 0,883 | 0,700 | 0,867 | 0,783 | 0,600 | 0,800 | 0,700 | 0,900 | 0,800 | 0,783 | 0,767 | 0,917 | 0,883 | 0,900 | 0,850 | 0,824 | 0,938 | 0,824 | 0,912 | 0,879 | 0,750 | 0,889 | 0,824 | 0,947 | 0,889 | 0,879 | 0,868 | 0,957 | 0,930 | 0,931 | 0,903 |
+| plama_szkliwa | 60 | 0,500 | 0,733 | 0,500 | 0,800 | 0,483 | 0,467 | 0,650 | 0,650 | 0,650 | 0,650 | 0,750 | 0,667 | 0,817 | 0,800 | 0,783 | 0,867 | 0,667 | 0,838 | 0,652 | 0,889 | 0,652 | 0,629 | 0,788 | 0,788 | 0,788 | 0,788 | 0,849 | 0,792 | 0,899 | 0,889 | 0,879 | 0,929 |
+| odchylka_odcienia | 60 | 0,033 | 0,017 | 0,067 | 0,067 | 0,017 | 0,033 | 0,017 | 0,000 | 0,000 | 0,000 | 0,017 | 0,000 | 0,017 | 0,083 | 0,033 | 0,067 | 0,063 | 0,031 | 0,125 | 0,113 | 0,033 | 0,065 | 0,029 | 0,000 | 0,000 | 0,000 | 0,031 | 0,000 | 0,032 | 0,119 | 0,065 | 0,114 |
+| wypaczenie | 60 | 0,000 | 0,150 | 0,000 | 0,033 | 0,000 | 0,000 | 0,083 | 0,050 | 0,117 | 0,083 | 0,117 | 0,050 | 0,167 | 0,250 | 0,150 | 0,217 | 0,000 | 0,231 | 0,000 | 0,061 | 0,000 | 0,000 | 0,149 | 0,090 | 0,206 | 0,120 | 0,182 | 0,094 | 0,282 | 0,366 | 0,257 | 0,280 |
 
 ### test_B: macierz pomyłek `v1_transfer` (wiersz: prawdziwa klasa, kolumna: przewidziana)
 
@@ -211,6 +211,50 @@
 | odchylka_odcienia | 60 | 0 | 0 | 0 | 0 | 0 |
 | wypaczenie | 57 | 0 | 0 | 0 | 0 | 3 |
 
+### test_B: macierz pomyłek `v3_aktywne_uczenie` (wiersz: prawdziwa klasa, kolumna: przewidziana)
+
+| Prawdziwa klasa | → ok | → pekniecie | → odprysk | → plama_szkliwa | → odchylka_odcienia | → wypaczenie |
+|---|---|---|---|---|---|---|
+| ok | 298 | 0 | 0 | 0 | 1 | 1 |
+| pekniecie | 5 | 55 | 0 | 0 | 0 | 0 |
+| odprysk | 5 | 0 | 55 | 0 | 0 | 0 |
+| plama_szkliwa | 11 | 0 | 0 | 49 | 0 | 0 |
+| odchylka_odcienia | 59 | 0 | 0 | 0 | 1 | 0 |
+| wypaczenie | 50 | 0 | 0 | 0 | 0 | 10 |
+
+### test_B: macierz pomyłek `v3_kontrola_losowa` (wiersz: prawdziwa klasa, kolumna: przewidziana)
+
+| Prawdziwa klasa | → ok | → pekniecie | → odprysk | → plama_szkliwa | → odchylka_odcienia | → wypaczenie |
+|---|---|---|---|---|---|---|
+| ok | 281 | 0 | 0 | 0 | 14 | 5 |
+| pekniecie | 11 | 48 | 0 | 0 | 1 | 0 |
+| odprysk | 6 | 0 | 53 | 0 | 1 | 0 |
+| plama_szkliwa | 12 | 0 | 0 | 48 | 0 | 0 |
+| odchylka_odcienia | 53 | 0 | 0 | 0 | 5 | 2 |
+| wypaczenie | 41 | 0 | 1 | 0 | 3 | 15 |
+
+### test_B: macierz pomyłek `v3_aktywne_uczenie_ziarno_1` (wiersz: prawdziwa klasa, kolumna: przewidziana)
+
+| Prawdziwa klasa | → ok | → pekniecie | → odprysk | → plama_szkliwa | → odchylka_odcienia | → wypaczenie |
+|---|---|---|---|---|---|---|
+| ok | 300 | 0 | 0 | 0 | 0 | 0 |
+| pekniecie | 7 | 52 | 1 | 0 | 0 | 0 |
+| odprysk | 6 | 0 | 54 | 0 | 0 | 0 |
+| plama_szkliwa | 13 | 0 | 0 | 47 | 0 | 0 |
+| odchylka_odcienia | 57 | 0 | 0 | 0 | 2 | 1 |
+| wypaczenie | 50 | 0 | 1 | 0 | 0 | 9 |
+
+### test_B: macierz pomyłek `v3_kontrola_losowa_ziarno_1` (wiersz: prawdziwa klasa, kolumna: przewidziana)
+
+| Prawdziwa klasa | → ok | → pekniecie | → odprysk | → plama_szkliwa | → odchylka_odcienia | → wypaczenie |
+|---|---|---|---|---|---|---|
+| ok | 277 | 0 | 0 | 0 | 5 | 18 |
+| pekniecie | 14 | 44 | 2 | 0 | 0 | 0 |
+| odprysk | 7 | 2 | 51 | 0 | 0 | 0 |
+| plama_szkliwa | 8 | 0 | 0 | 52 | 0 | 0 |
+| odchylka_odcienia | 54 | 0 | 0 | 0 | 4 | 2 |
+| wypaczenie | 46 | 0 | 0 | 0 | 1 | 13 |
+
 ### test_B: według światła
 
 | Wersja | Światło | Zdjęcia | Trafność (6 klas) | Wady nazwane wadą | Krytyczne nazwane wadą | Ok do kontrolera |
@@ -239,6 +283,14 @@
 | v2_ablacja_4_balans | ciepłe (linie 2, 3) | 600 | 72,0% | 149 z 300 (49,7%) | 93 z 120 (77,5%) | 11 z 300 (3,7%) |
 | v2_ablacja_4_balans_ziarno_1 | zimne (linia 1) | 0 | – | 0 z 0 (–) | 0 z 0 (–) | 0 z 0 (–) |
 | v2_ablacja_4_balans_ziarno_1 | ciepłe (linie 2, 3) | 600 | 71,7% | 133 z 300 (44,3%) | 90 z 120 (75,0%) | 1 z 300 (0,3%) |
+| v3_aktywne_uczenie | zimne (linia 1) | 0 | – | 0 z 0 (–) | 0 z 0 (–) | 0 z 0 (–) |
+| v3_aktywne_uczenie | ciepłe (linie 2, 3) | 600 | 78,0% | 170 z 300 (56,7%) | 110 z 120 (91,7%) | 2 z 300 (0,7%) |
+| v3_kontrola_losowa | zimne (linia 1) | 0 | – | 0 z 0 (–) | 0 z 0 (–) | 0 z 0 (–) |
+| v3_kontrola_losowa | ciepłe (linie 2, 3) | 600 | 75,0% | 177 z 300 (59,0%) | 103 z 120 (85,8%) | 19 z 300 (6,3%) |
+| v3_aktywne_uczenie_ziarno_1 | zimne (linia 1) | 0 | – | 0 z 0 (–) | 0 z 0 (–) | 0 z 0 (–) |
+| v3_aktywne_uczenie_ziarno_1 | ciepłe (linie 2, 3) | 600 | 77,3% | 167 z 300 (55,7%) | 107 z 120 (89,2%) | 0 z 300 (0,0%) |
+| v3_kontrola_losowa_ziarno_1 | zimne (linia 1) | 0 | – | 0 z 0 (–) | 0 z 0 (–) | 0 z 0 (–) |
+| v3_kontrola_losowa_ziarno_1 | ciepłe (linie 2, 3) | 600 | 73,5% | 171 z 300 (57,0%) | 99 z 120 (82,5%) | 23 z 300 (7,7%) |
 
 ### test_B: test a walidacja (te same miary, ten sam kod)
 
@@ -268,6 +320,14 @@
 | Wady płytek v2, ablacja 4: normalizacja, podmiana taśmy, barwa i jasność, balans linii (`v2_ablacja_4_balans`) | test_B | 600 | 0,720 | 0,590 | 93 z 120 (77,5%) | 11 z 300 (3,7%) | 160 z 600 (26,7%) |
 | Wady płytek v2, ablacja 4: normalizacja, podmiana taśmy, barwa i jasność, balans linii, ziarno 1 (`v2_ablacja_4_balans_ziarno_1`) | walidacja | 330 | 0,830 | 0,784 | 58 z 61 (95,1%) | 14 z 180 (7,8%) | 125 z 330 (37,9%) |
 | Wady płytek v2, ablacja 4: normalizacja, podmiana taśmy, barwa i jasność, balans linii, ziarno 1 (`v2_ablacja_4_balans_ziarno_1`) | test_B | 600 | 0,717 | 0,558 | 90 z 120 (75,0%) | 1 z 300 (0,3%) | 134 z 600 (22,3%) |
+| Wady płytek v3 (`v3_aktywne_uczenie`) | walidacja | 330 | 0,858 | 0,812 | 59 z 61 (96,7%) | 8 z 180 (4,4%) | 120 z 330 (36,4%) |
+| Wady płytek v3 (`v3_aktywne_uczenie`) | test_B | 600 | 0,780 | 0,657 | 110 z 120 (91,7%) | 2 z 300 (0,7%) | 172 z 600 (28,7%) |
+| Wady płytek v3, kontrola losowa (`v3_kontrola_losowa`) | walidacja | 330 | 0,861 | 0,828 | 61 z 61 (100,0%) | 14 z 180 (7,8%) | 134 z 330 (40,6%) |
+| Wady płytek v3, kontrola losowa (`v3_kontrola_losowa`) | test_B | 600 | 0,750 | 0,665 | 103 z 120 (85,8%) | 19 z 300 (6,3%) | 196 z 600 (32,7%) |
+| Wady płytek v3, ziarno 1 (`v3_aktywne_uczenie_ziarno_1`) | walidacja | 330 | 0,918 | 0,890 | 61 z 61 (100,0%) | 3 z 180 (1,7%) | 133 z 330 (40,3%) |
+| Wady płytek v3, ziarno 1 (`v3_aktywne_uczenie_ziarno_1`) | test_B | 600 | 0,773 | 0,646 | 107 z 120 (89,2%) | 0 z 300 (0,0%) | 167 z 600 (27,8%) |
+| Wady płytek v3, kontrola losowa, ziarno 1 (`v3_kontrola_losowa_ziarno_1`) | walidacja | 330 | 0,876 | 0,825 | 57 z 61 (93,4%) | 2 z 180 (1,1%) | 115 z 330 (34,8%) |
+| Wady płytek v3, kontrola losowa, ziarno 1 (`v3_kontrola_losowa_ziarno_1`) | test_B | 600 | 0,735 | 0,640 | 99 z 120 (82,5%) | 23 z 300 (7,7%) | 194 z 600 (32,3%) |
 | linia bazowa: zawsze `ok` | walidacja | 330 | 0,545 | 0,118 | 0 z 61 (0,0%) | 0 z 180 (0,0%) | 0 z 330 (0,0%) |
 | linia bazowa: zawsze `ok` | test_B | 600 | 0,500 | 0,111 | 0 z 120 (0,0%) | 0 z 300 (0,0%) | 0 z 600 (0,0%) |
 
@@ -703,6 +763,98 @@
    "macro_f1_test": 0.5583277613300229,
    "macro_f1_walidacja": 0.7836856093323533,
    "roznica": -0.22535784800233039,
+   "werdykt": "obalił"
+  },
+  "T4": {
+   "roznica_pp": null,
+   "werdykt": "nie dotyczy",
+   "powod": "zbiór nie ma zdjęć wad w obu światłach"
+  },
+  "T5": {
+   "roznica_pp": null,
+   "werdykt": "nie dotyczy",
+   "powod": "zbiór nie ma zdjęć `ok` w obu światłach"
+  }
+ },
+ "v3_aktywne_uczenie": {
+  "T1": {
+   "macro_f1": 0.6574592618517879,
+   "macro_f1_zawsze_ok": 0.1111111111111111,
+   "werdykt": "nie obalił"
+  },
+  "T2": {
+   "macro_f1_test": 0.6574592618517879,
+   "macro_f1_walidacja": 0.8116756193542874,
+   "roznica": -0.1542163575024995,
+   "werdykt": "obalił"
+  },
+  "T4": {
+   "roznica_pp": null,
+   "werdykt": "nie dotyczy",
+   "powod": "zbiór nie ma zdjęć wad w obu światłach"
+  },
+  "T5": {
+   "roznica_pp": null,
+   "werdykt": "nie dotyczy",
+   "powod": "zbiór nie ma zdjęć `ok` w obu światłach"
+  }
+ },
+ "v3_kontrola_losowa": {
+  "T1": {
+   "macro_f1": 0.6651331785518242,
+   "macro_f1_zawsze_ok": 0.1111111111111111,
+   "werdykt": "nie obalił"
+  },
+  "T2": {
+   "macro_f1_test": 0.6651331785518242,
+   "macro_f1_walidacja": 0.8283962046970458,
+   "roznica": -0.1632630261452216,
+   "werdykt": "obalił"
+  },
+  "T4": {
+   "roznica_pp": null,
+   "werdykt": "nie dotyczy",
+   "powod": "zbiór nie ma zdjęć wad w obu światłach"
+  },
+  "T5": {
+   "roznica_pp": null,
+   "werdykt": "nie dotyczy",
+   "powod": "zbiór nie ma zdjęć `ok` w obu światłach"
+  }
+ },
+ "v3_aktywne_uczenie_ziarno_1": {
+  "T1": {
+   "macro_f1": 0.6463872430888882,
+   "macro_f1_zawsze_ok": 0.1111111111111111,
+   "werdykt": "nie obalił"
+  },
+  "T2": {
+   "macro_f1_test": 0.6463872430888882,
+   "macro_f1_walidacja": 0.8899699324066153,
+   "roznica": -0.24358268931772709,
+   "werdykt": "obalił"
+  },
+  "T4": {
+   "roznica_pp": null,
+   "werdykt": "nie dotyczy",
+   "powod": "zbiór nie ma zdjęć wad w obu światłach"
+  },
+  "T5": {
+   "roznica_pp": null,
+   "werdykt": "nie dotyczy",
+   "powod": "zbiór nie ma zdjęć `ok` w obu światłach"
+  }
+ },
+ "v3_kontrola_losowa_ziarno_1": {
+  "T1": {
+   "macro_f1": 0.6399955219012088,
+   "macro_f1_zawsze_ok": 0.1111111111111111,
+   "werdykt": "nie obalił"
+  },
+  "T2": {
+   "macro_f1_test": 0.6399955219012088,
+   "macro_f1_walidacja": 0.8248662621541599,
+   "roznica": -0.18487074025295114,
    "werdykt": "obalił"
   },
   "T4": {
