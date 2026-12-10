@@ -16,6 +16,8 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+import pandas as pd
+import pyarrow.parquet as pq
 from PIL import Image
 
 from api.adapters.db.polaczenie import KATALOG_GLOWNY
@@ -54,6 +56,21 @@ def rozmiar_pliku(sciezka: str, katalog_glowny: Path = KATALOG_GLOWNY) -> int:
 def wczytaj_bajty(sciezka: str, katalog_glowny: Path = KATALOG_GLOWNY) -> bytes:
     """Zawartość pliku bez zmian (np. JPEG klatki do wysłania modelowi)."""
     return sciezka_pliku(sciezka, katalog_glowny).read_bytes()
+
+
+def wczytaj_parquet(sciezka: str, katalog_glowny: Path = KATALOG_GLOWNY) -> pd.DataFrame:
+    """Tabela z pliku Parquet w kolejności wierszy z pliku (np. `klatki_anotacja/podzial_grupowy.parquet`)."""
+    return pq.read_table(sciezka_pliku(sciezka, katalog_glowny)).to_pandas()
+
+
+def ramki_yolo(sciezka: str, katalog_glowny: Path = KATALOG_GLOWNY) -> list[tuple[int, float, float, float, float]]:
+    """Ramki z pliku YOLO TXT: (klasa, x środka, y środka, szerokość, wysokość), współrzędne 0-1 względem klatki."""
+    ramki = []
+    for wiersz in sciezka_pliku(sciezka, katalog_glowny).read_text(encoding="utf-8").splitlines():
+        pola = wiersz.split()
+        if pola:
+            ramki.append((int(pola[0]), *(float(p) for p in pola[1:5])))
+    return ramki
 
 
 def md5_pliku(sciezka: str, katalog_glowny: Path = KATALOG_GLOWNY) -> str:

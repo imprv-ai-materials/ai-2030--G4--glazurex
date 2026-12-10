@@ -53,3 +53,6 @@ node_modules/
 # Dockerem; na serwerze zdjęcia zabrane ze stacji (jakosc_bc/synchronizacja_sortowni.py, podpięte w Label Studio)
 /edge/sortownia/dane/
 /sortownia_zdjecia/
+
+# Robocze wyniki poza data/ (np. szkic ramek Grounding DINO dla zespołu anotacji): odtwarza je kod, zob. docs/c4_prelabel.md
+/data_work/

@@ -1,0 +1,496 @@
+{
+ "pomylenia_klas": {
+  "paleta": {
+   "paleta": 1,
+   "karton": 0,
+   "wozek_widlowy": 0,
+   "osoba": 0,
+   "brak ramki z IoU ≥ 0,5": 4
+  },
+  "karton": {
+   "paleta": 333,
+   "karton": 112,
+   "wozek_widlowy": 0,
+   "osoba": 0,
+   "brak ramki z IoU ≥ 0,5": 105
+  },
+  "wozek_widlowy": {
+   "paleta": 0,
+   "karton": 0,
+   "wozek_widlowy": 36,
+   "osoba": 0,
+   "brak ramki z IoU ≥ 0,5": 2
+  },
+  "osoba": {
+   "paleta": 0,
+   "karton": 0,
+   "wozek_widlowy": 0,
+   "osoba": 167,
+   "brak ramki z IoU ≥ 0,5": 328
+  }
+ },
+ "zawieranie": [
+  {
+   "co": "kartony zespołu ze środkiem w ramce palety zespołu",
+   "liczba": 906,
+   "z": 2129
+  },
+  {
+   "co": "osoby detektora ze środkiem w ramce wózka zespołu",
+   "liczba": 307,
+   "z": 495
+  },
+  {
+   "co": "osoby zespołu ze środkiem w ramce wózka zespołu",
+   "liczba": 0,
+   "z": 184
+  }
+ ],
+ "ramki_w_progach": [
+  {
+   "klasa": "paleta",
+   "w_yolo": 5,
+   "pasmo_025_035": 391,
+   "druga_paleta_025": 0
+  },
+  {
+   "klasa": "karton",
+   "w_yolo": 550,
+   "pasmo_025_035": 454,
+   "druga_paleta_025": 327
+  },
+  {
+   "klasa": "wozek_widlowy",
+   "w_yolo": 38,
+   "pasmo_025_035": 89,
+   "druga_paleta_025": 13
+  },
+  {
+   "klasa": "osoba",
+   "w_yolo": 495,
+   "pasmo_025_035": 64,
+   "druga_paleta_025": 0
+  }
+ ],
+ "konfiguracja_szkicu": {
+  "model": "IDEA-Research/grounding-dino-base",
+  "rewizja": "12bdfa3120f3e7ec7b434d90674b3396eccf88eb",
+  "teksty": [
+   "pallet",
+   "cardboard box",
+   "forklift",
+   "person"
+  ],
+  "klasy_yolo": [
+   "paleta",
+   "karton",
+   "wozek_widlowy",
+   "osoba"
+  ],
+  "klasa_ramki": "fraza z najwyższym wynikiem tokenów (sigmoid); wynik ramki = wynik tej frazy",
+  "prog_ramki_yolo": 0.35,
+  "prog_csv": 0.25,
+  "prog_nms_iou": 0.5,
+  "klatki": 400,
+  "czesci": [
+   "trening",
+   "walidacja"
+  ],
+  "kontrola_klatki": 40,
+  "urzadzenie": "mps",
+  "komputer": "macOS-26.6.2-arm64-arm-64bit (arm64)",
+  "transformers": "5.27.0",
+  "torch": "2.15.0",
+  "czas_wczytania_modelu_s": 1.53,
+  "czas_rozgrzewki_s": 1.53,
+  "ramki_usuniete_nms": 86,
+  "utworzono": "2026-12-10T15:21:18"
+ },
+ "miary_liczby": [
+  {
+   "klasa": "paleta",
+   "klatki": 400,
+   "ramki_zespolu": 825,
+   "ramki_detektora": 5,
+   "mae": 2.055,
+   "blad_sredni": -2.05,
+   "klatki_rowne": 53,
+   "stala_mediana": 2.0,
+   "mae_stalej": 0.9175
+  },
+  {
+   "klasa": "karton",
+   "klatki": 400,
+   "ramki_zespolu": 2129,
+   "ramki_detektora": 550,
+   "mae": 5.0025,
+   "blad_sredni": -3.9475,
+   "klatki_rowne": 78,
+   "stala_mediana": 2.0,
+   "mae_stalej": 5.0375
+  },
+  {
+   "klasa": "wozek_widlowy",
+   "klatki": 400,
+   "ramki_zespolu": 485,
+   "ramki_detektora": 38,
+   "mae": 1.1175,
+   "blad_sredni": -1.1175,
+   "klatki_rowne": 136,
+   "stala_mediana": 1.0,
+   "mae_stalej": 0.8275
+  },
+  {
+   "klasa": "osoba",
+   "klatki": 400,
+   "ramki_zespolu": 184,
+   "ramki_detektora": 495,
+   "mae": 0.8425,
+   "blad_sredni": 0.7775,
+   "klatki_rowne": 155,
+   "stala_mediana": 0.0,
+   "mae_stalej": 0.46
+  },
+  {
+   "klasa": "razem",
+   "klatki": 400,
+   "ramki_zespolu": 3623,
+   "ramki_detektora": 1088,
+   "mae": 6.3775,
+   "blad_sredni": -6.3375,
+   "klatki_rowne": 35,
+   "stala_mediana": 7.0,
+   "mae_stalej": 4.6875
+  }
+ ],
+ "dopasowanie": [
+  {
+   "klasa": "paleta",
+   "ramki_zespolu": 825,
+   "ramki_detektora": 5,
+   "trafione": 1,
+   "recall": 0.0012121212,
+   "precision": 0.2,
+   "srednie_iou_trafionych": 0.9762826714
+  },
+  {
+   "klasa": "karton",
+   "ramki_zespolu": 2129,
+   "ramki_detektora": 550,
+   "trafione": 113,
+   "recall": 0.0530765618,
+   "precision": 0.2054545455,
+   "srednie_iou_trafionych": 0.8433548645
+  },
+  {
+   "klasa": "wozek_widlowy",
+   "ramki_zespolu": 485,
+   "ramki_detektora": 38,
+   "trafione": 36,
+   "recall": 0.0742268041,
+   "precision": 0.9473684211,
+   "srednie_iou_trafionych": 0.957320021
+  },
+  {
+   "klasa": "osoba",
+   "ramki_zespolu": 184,
+   "ramki_detektora": 495,
+   "trafione": 167,
+   "recall": 0.9076086957,
+   "precision": 0.3373737374,
+   "srednie_iou_trafionych": 0.9046536542
+  }
+ ],
+ "oswietlenie": [
+  {
+   "oswietlenie": "dzien",
+   "klatki": 215,
+   "ramki_zespolu": 1962,
+   "ramki_detektora": 687,
+   "mae_obiektow": 9.2139534884
+  },
+  {
+   "oswietlenie": "mokra_posadzka",
+   "klatki": 35,
+   "ramki_zespolu": 359,
+   "ramki_detektora": 111,
+   "mae_obiektow": 9.6571428571
+  },
+  {
+   "oswietlenie": "noc",
+   "klatki": 105,
+   "ramki_zespolu": 891,
+   "ramki_detektora": 189,
+   "mae_obiektow": 8.5142857143
+  },
+  {
+   "oswietlenie": "pod_slonce",
+   "klatki": 45,
+   "ramki_zespolu": 411,
+   "ramki_detektora": 101,
+   "mae_obiektow": 8.7555555556
+  }
+ ],
+ "czesci": [
+  {
+   "podzial": "trening",
+   "klatki": 330,
+   "ramki_zespolu": 3057,
+   "ramki_detektora": 908,
+   "mae_obiektow": 9.2212121212
+  },
+  {
+   "podzial": "walidacja",
+   "klatki": 70,
+   "ramki_zespolu": 566,
+   "ramki_detektora": 180,
+   "mae_obiektow": 8.0571428571
+  }
+ ],
+ "czasy": [
+  {
+   "przebieg": "glowny",
+   "urzadzenie": "mps",
+   "klatki": 400,
+   "mediana": 1.35895,
+   "p90": 1.39501,
+   "maksimum": 1.4872,
+   "srednio": 1.3614835,
+   "suma": 544.5934
+  },
+  {
+   "przebieg": "kontrola_ten_sam",
+   "urzadzenie": "mps",
+   "klatki": 40,
+   "mediana": 1.35295,
+   "p90": 1.3814,
+   "maksimum": 1.4139,
+   "srednio": 1.3558225,
+   "suma": 54.2329
+  },
+  {
+   "przebieg": "kontrola_cpu",
+   "urzadzenie": "cpu",
+   "klatki": 40,
+   "mediana": 2.55975,
+   "p90": 2.71478,
+   "maksimum": 4.7554,
+   "srednio": 2.635205,
+   "suma": 105.4082
+  }
+ ],
+ "najwieksze_roznice": [
+  {
+   "klatka": "KA-068_f0217.jpg",
+   "zespol_paleta": 5,
+   "detektor_paleta": 0,
+   "zespol_karton": 36,
+   "detektor_karton": 2,
+   "zespol_wozek_widlowy": 1,
+   "detektor_wozek_widlowy": 0,
+   "zespol_osoba": 0,
+   "detektor_osoba": 1,
+   "roznica": 41,
+   "podzial": "trening",
+   "oswietlenie": "dzien"
+  },
+  {
+   "klatka": "KA-068_f0408.jpg",
+   "zespol_paleta": 4,
+   "detektor_paleta": 0,
+   "zespol_karton": 30,
+   "detektor_karton": 4,
+   "zespol_wozek_widlowy": 2,
+   "detektor_wozek_widlowy": 0,
+   "zespol_osoba": 0,
+   "detektor_osoba": 1,
+   "roznica": 33,
+   "podzial": "trening",
+   "oswietlenie": "dzien"
+  },
+  {
+   "klatka": "KA-082_f0396.jpg",
+   "zespol_paleta": 4,
+   "detektor_paleta": 0,
+   "zespol_karton": 27,
+   "detektor_karton": 2,
+   "zespol_wozek_widlowy": 3,
+   "detektor_wozek_widlowy": 0,
+   "zespol_osoba": 0,
+   "detektor_osoba": 1,
+   "roznica": 33,
+   "podzial": "trening",
+   "oswietlenie": "mokra_posadzka"
+  },
+  {
+   "klatka": "KA-031_f0197.jpg",
+   "zespol_paleta": 4,
+   "detektor_paleta": 0,
+   "zespol_karton": 29,
+   "detektor_karton": 3,
+   "zespol_wozek_widlowy": 1,
+   "detektor_wozek_widlowy": 0,
+   "zespol_osoba": 1,
+   "detektor_osoba": 2,
+   "roznica": 32,
+   "podzial": "trening",
+   "oswietlenie": "dzien"
+  },
+  {
+   "klatka": "KA-057_f0084.jpg",
+   "zespol_paleta": 4,
+   "detektor_paleta": 0,
+   "zespol_karton": 28,
+   "detektor_karton": 1,
+   "zespol_wozek_widlowy": 1,
+   "detektor_wozek_widlowy": 0,
+   "zespol_osoba": 1,
+   "detektor_osoba": 1,
+   "roznica": 32,
+   "podzial": "trening",
+   "oswietlenie": "noc"
+  },
+  {
+   "klatka": "KA-031_f0152.jpg",
+   "zespol_paleta": 4,
+   "detektor_paleta": 0,
+   "zespol_karton": 25,
+   "detektor_karton": 2,
+   "zespol_wozek_widlowy": 2,
+   "detektor_wozek_widlowy": 0,
+   "zespol_osoba": 0,
+   "detektor_osoba": 2,
+   "roznica": 31,
+   "podzial": "trening",
+   "oswietlenie": "dzien"
+  },
+  {
+   "klatka": "KA-002_f0117.jpg",
+   "zespol_paleta": 3,
+   "detektor_paleta": 0,
+   "zespol_karton": 26,
+   "detektor_karton": 2,
+   "zespol_wozek_widlowy": 3,
+   "detektor_wozek_widlowy": 0,
+   "zespol_osoba": 0,
+   "detektor_osoba": 0,
+   "roznica": 30,
+   "podzial": "trening",
+   "oswietlenie": "noc"
+  },
+  {
+   "klatka": "KA-049_f0170.jpg",
+   "zespol_paleta": 3,
+   "detektor_paleta": 0,
+   "zespol_karton": 26,
+   "detektor_karton": 3,
+   "zespol_wozek_widlowy": 2,
+   "detektor_wozek_widlowy": 0,
+   "zespol_osoba": 0,
+   "detektor_osoba": 2,
+   "roznica": 30,
+   "podzial": "trening",
+   "oswietlenie": "dzien"
+  },
+  {
+   "klatka": "KA-002_f0149.jpg",
+   "zespol_paleta": 3,
+   "detektor_paleta": 0,
+   "zespol_karton": 24,
+   "detektor_karton": 1,
+   "zespol_wozek_widlowy": 2,
+   "detektor_wozek_widlowy": 0,
+   "zespol_osoba": 0,
+   "detektor_osoba": 1,
+   "roznica": 29,
+   "podzial": "trening",
+   "oswietlenie": "noc"
+  },
+  {
+   "klatka": "KA-057_f0418.jpg",
+   "zespol_paleta": 4,
+   "detektor_paleta": 0,
+   "zespol_karton": 23,
+   "detektor_karton": 1,
+   "zespol_wozek_widlowy": 2,
+   "detektor_wozek_widlowy": 0,
+   "zespol_osoba": 0,
+   "detektor_osoba": 1,
+   "roznica": 29,
+   "podzial": "trening",
+   "oswietlenie": "noc"
+  }
+ ],
+ "p1": {
+  "paleta": {
+   "recall": 0.0012121212121212121,
+   "obalil": true
+  },
+  "karton": {
+   "recall": 0.05307656176608737,
+   "obalil": true
+  },
+  "wozek_widlowy": {
+   "recall": 0.07422680412371134,
+   "obalil": true
+  },
+  "osoba": {
+   "recall": 0.907608695652174,
+   "obalil": false
+  }
+ },
+ "p2": {
+  "paleta": {
+   "mae": 2.055,
+   "mae_stalej": 0.9175,
+   "obalil": true
+  },
+  "karton": {
+   "mae": 5.0025,
+   "mae_stalej": 5.0375,
+   "obalil": false
+  },
+  "wozek_widlowy": {
+   "mae": 1.1175,
+   "mae_stalej": 0.8275,
+   "obalil": true
+  },
+  "osoba": {
+   "mae": 0.8425,
+   "mae_stalej": 0.46,
+   "obalil": true
+  }
+ },
+ "p3": {
+  "klatki": 40,
+  "te_same": 40,
+  "udzial": 1.0,
+  "obalil": false
+ },
+ "p4": {
+  "mediana_glowny": 1.357,
+  "mediana_powtorka": 1.3529499999999999,
+  "roznica": 0.002984524686809218,
+  "obalil": false
+ },
+ "powtorka_ten_sam": {
+  "klatki": 40,
+  "te_same": 40
+ },
+ "sprawdziany": {
+  "P1": {
+   "paleta": "obalił",
+   "karton": "obalił",
+   "wozek_widlowy": "obalił",
+   "osoba": "nie obalił"
+  },
+  "P2": {
+   "paleta": "obalił",
+   "karton": "nie obalił",
+   "wozek_widlowy": "obalił",
+   "osoba": "obalił"
+  },
+  "P3": "nie obalił",
+  "P4": "nie obalił"
+ }
+}

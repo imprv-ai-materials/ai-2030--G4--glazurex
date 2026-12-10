@@ -175,6 +175,10 @@ api/
                                i polecenie w wyniki/<wersja>/konfiguracja.json (inne polecenie = nowa wersja); ocena.py:
                                MAE w przedziałach gęstości wobec liczby_obiektow, czas, tokeny, koszt z cennik.yaml (ceny
                                wpisuje człowiek ze źródłem), wykres docs/img/c4_zero_shot_blad.png
+        prelabel/              (detektor_dok) szkic ramek dla zespołu anotacji, nie wersja licznika (docs/c4_prelabel.md):
+                               szkic.py liczy Grounding DINO (transformers, wagi przypięte rewizją, MPS albo CPU) na 400
+                               klatkach klatki_anotacja (trening i walidacja, lista docs/c4_prelabel_lista.txt) i zapisuje
+                               YOLO w data_work/prelabel/; ocena.py porównuje z labels_zespol (ocena.json, tabele.md obok)
     data_platform/             budowa glazurex.duckdb z data/ (budowa_bazy.py), wspólne zapytania i kontrole danych
     adapters/                  połączenia ze światem: baza DuckDB (db/polaczenie.py), MLflow (mlflow/sledzenie.py),
                                LLM (llm/openai_json.py: OpenAI przez endpoint UE, klucz z .env; tekst albo tekst
@@ -226,6 +230,8 @@ docs/                          raporty (zasada 5)
   img/                         wykresy do raportów (np. mapa segmentów w HTML z Plotly)
 evals/porownanie.md            porównanie wszystkich wersji wszystkich modeli (zasada 4)
 data/                          dane kursowe, tylko do odczytu (zasada 1)
+data_work/                     robocze wyniki na danych, poza data/ i poza gitem, odtwarzane kodem; prelabel/: szkic
+                               ramek YOLO Grounding DINO dla zespołu anotacji (labels/, ramki.csv, czasy.csv, podglad/)
 eksport/mailo/                 listy segmentów dla Mailo (segmenty_RRRR-MM.csv); lokalnie, poza gitem
 glazurex.duckdb                tabela na każdy Parquet z data/ (schematy main i zamkniete) i tabele pochodne (np. cechy,
                                cechy_zdarzen, cechy_grafu, segmenty_historia); budowana lokalnie, poza gitem; budowa od zera usuwa
