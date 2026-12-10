@@ -1,0 +1,852 @@
+{
+ "czesci": [
+  "trening",
+  "walidacja"
+ ],
+ "permutacje": 10000,
+ "ziarno": 2026,
+ "testy_na_klatke": {
+  "paleta": {
+   "A": 2.1084745762711865,
+   "B": 2.041860465116279,
+   "roznica": -0.06661411115490745,
+   "p": 0.722027797220278,
+   "nagrania_A": 59,
+   "nagrania_B": 43
+  },
+  "karton": {
+   "A": 2.9457627118644067,
+   "B": 8.790697674418604,
+   "roznica": 5.8449349625541975,
+   "p": 9.999000099990002e-05,
+   "nagrania_A": 59,
+   "nagrania_B": 43
+  },
+  "karton_na_palecie": {
+   "A": 0.0,
+   "B": 5.5162790697674415,
+   "roznica": 5.5162790697674415,
+   "p": 9.999000099990002e-05,
+   "nagrania_A": 59,
+   "nagrania_B": 43
+  },
+  "karton_luzny": {
+   "A": 2.9457627118644067,
+   "B": 3.2744186046511627,
+   "roznica": 0.328655892786756,
+   "p": 0.42755724427557246,
+   "nagrania_A": 59,
+   "nagrania_B": 43
+  },
+  "wozek_widlowy": {
+   "A": 1.1457627118644067,
+   "B": 1.255813953488372,
+   "roznica": 0.1100512416239654,
+   "p": 0.2638736126387361,
+   "nagrania_A": 59,
+   "nagrania_B": 43
+  },
+  "osoba": {
+   "A": 0.4847457627118644,
+   "B": 0.46511627906976744,
+   "roznica": -0.01962948364209699,
+   "p": 0.7904209579042096,
+   "nagrania_A": 59,
+   "nagrania_B": 43
+  }
+ },
+ "test_a5": {
+  "A": 0.0,
+  "B": 0.34973544973544973,
+  "roznica": 0.34973544973544973,
+  "p": 9.999000099990002e-05,
+  "nagrania_A": 59,
+  "nagrania_B": 43
+ },
+ "wysuniecie_kartonow_na_paletach": {
+  "B": {
+   "kartony": 1186,
+   "wystaje": 525,
+   "mediana_px": 0.0,
+   "p90_px": 3.2999999999999545,
+   "max_px": 11.800000000000068
+  }
+ },
+ "sprawdziany": {
+  "A1": {
+   "klatki": 510,
+   "klatki_niezgodne": 0,
+   "najwieksza_roznica_px": 0.09888000000006514,
+   "werdykt": "nie obalił"
+  },
+  "A2": {
+   "A": 2.9457627118644067,
+   "B": 8.790697674418604,
+   "roznica": 5.8449349625541975,
+   "p": 9.999000099990002e-05,
+   "nagrania_A": 59,
+   "nagrania_B": 43,
+   "werdykt": "nie obalił"
+  },
+  "A3": {
+   "dzien": {
+    "kartony_A": 2.7714285714285714,
+    "kartony_B": 10.463157894736842,
+    "obalil": false
+   },
+   "noc": {
+    "kartony_A": 2.7733333333333334,
+    "kartony_B": 7.75,
+    "obalil": false
+   },
+   "pod_slonce": {
+    "kartony_A": 4.033333333333333,
+    "kartony_B": 6.485714285714286,
+    "obalil": false
+   },
+   "mokra_posadzka": {
+    "kartony_A": 3.6666666666666665,
+    "kartony_B": 8.16,
+    "obalil": false
+   },
+   "werdykt": "nie obalił"
+  },
+  "A4": {
+   "A": 2.9457627118644067,
+   "B": 3.2744186046511627,
+   "roznica": 0.328655892786756,
+   "p": 0.42755724427557246,
+   "nagrania_A": 59,
+   "nagrania_B": 43,
+   "werdykt": "nie obalił"
+  },
+  "A5": {
+   "A": 0.0,
+   "B": 0.34973544973544973,
+   "roznica": 0.34973544973544973,
+   "p": 9.999000099990002e-05,
+   "nagrania_A": 59,
+   "nagrania_B": 43,
+   "werdykt": "nie obalił"
+  },
+  "A6": {
+   "paleta": {
+    "A": 2.1084745762711865,
+    "B": 2.041860465116279,
+    "roznica": -0.06661411115490745,
+    "p": 0.722027797220278,
+    "nagrania_A": 59,
+    "nagrania_B": 43,
+    "werdykt": "nie obalił"
+   },
+   "wozek_widlowy": {
+    "A": 1.1457627118644067,
+    "B": 1.255813953488372,
+    "roznica": 0.1100512416239654,
+    "p": 0.2638736126387361,
+    "nagrania_A": 59,
+    "nagrania_B": 43,
+    "werdykt": "nie obalił"
+   },
+   "osoba": {
+    "A": 0.4847457627118644,
+    "B": 0.46511627906976744,
+    "roznica": -0.01962948364209699,
+    "p": 0.7904209579042096,
+    "nagrania_A": 59,
+    "nagrania_B": 43,
+    "werdykt": "nie obalił"
+   }
+  },
+  "A7": {
+   "nagrania_z_2_paletami": 43,
+   "mieszane": 37,
+   "udzial_mieszanych": 0.8604651162790697,
+   "obalil": true,
+   "werdykt": "obalił"
+  },
+  "A8": {
+   "klipy": 40,
+   "palety_gt": 557,
+   "kartony_gt": 701,
+   "palety_B": 439,
+   "kartony_B_na_paletach": 1186,
+   "kartonow_B_na_paletach_na_palete": 2.701594533029613,
+   "udzial_palet_B_z_przypisanym_kartonem": 0.428246013667426,
+   "kartonow_na_palecie_z_przypisanym_kartonem": 6.308510638297872,
+   "oczekiwane_kartony_na_paletach_wg_B": 1504.7881548974945,
+   "najwyzszy_mozliwy_udzial_palet_z_kartonami": 0.19949682259514806,
+   "obalil": true,
+   "werdykt": "obalił"
+  },
+  "A9": {
+   "kartony_B_na_paletach": 1186,
+   "udzial_zakrytych": 0.9983136593591906,
+   "werdykt": "obalił"
+  }
+ },
+ "tabele": {
+  "Tabela 2. Ramki na klasę u każdego anotatora": [
+   {
+    "Część": "trening",
+    "Anotator": "A",
+    "Nagrania": 48,
+    "Klatki": 240,
+    "Palety": 515,
+    "Kartony": 693,
+    "Wózki widłowe": 284,
+    "Osoby": 112,
+    "Razem": 1604
+   },
+   {
+    "Część": "trening",
+    "Anotator": "B",
+    "Nagrania": 36,
+    "Klatki": 180,
+    "Palety": 357,
+    "Kartony": 1572,
+    "Wózki widłowe": 221,
+    "Osoby": 85,
+    "Razem": 2235
+   },
+   {
+    "Część": "walidacja",
+    "Anotator": "A",
+    "Nagrania": 11,
+    "Klatki": 55,
+    "Palety": 107,
+    "Kartony": 176,
+    "Wózki widłowe": 54,
+    "Osoby": 31,
+    "Razem": 368
+   },
+   {
+    "Część": "walidacja",
+    "Anotator": "B",
+    "Nagrania": 7,
+    "Klatki": 35,
+    "Palety": 82,
+    "Kartony": 318,
+    "Wózki widłowe": 49,
+    "Osoby": 15,
+    "Razem": 464
+   },
+   {
+    "Część": "razem",
+    "Anotator": "A",
+    "Nagrania": 59,
+    "Klatki": 295,
+    "Palety": 622,
+    "Kartony": 869,
+    "Wózki widłowe": 338,
+    "Osoby": 143,
+    "Razem": 1972
+   },
+   {
+    "Część": "razem",
+    "Anotator": "B",
+    "Nagrania": 43,
+    "Klatki": 215,
+    "Palety": 439,
+    "Kartony": 1890,
+    "Wózki widłowe": 270,
+    "Osoby": 100,
+    "Razem": 2699
+   },
+   {
+    "Część": "razem",
+    "Anotator": "A i B",
+    "Nagrania": 102,
+    "Klatki": 510,
+    "Palety": 1061,
+    "Kartony": 2759,
+    "Wózki widłowe": 608,
+    "Osoby": 243,
+    "Razem": 4671
+   }
+  ],
+  "Tabela 3. Ramki na klatkę u A i B (sprawdziany A2, A4, A6)": [
+   {
+    "Ramki na klatkę": "palety",
+    "A: średnio": "2,11",
+    "B: średnio": "2,04",
+    "B − A": "−0,07",
+    "p (permutacja nagrań)": "0,722",
+    "A: mediana": "2,0",
+    "B: mediana": "2,0",
+    "A: klatki z ≥ 1": "85,8%",
+    "B: klatki z ≥ 1": "88,4%"
+   },
+   {
+    "Ramki na klatkę": "kartony (wszystkie)",
+    "A: średnio": "2,95",
+    "B: średnio": "8,79",
+    "B − A": "+5,84",
+    "p (permutacja nagrań)": "< 0,001",
+    "A: mediana": "0,0",
+    "B: mediana": "7,0",
+    "A: klatki z ≥ 1": "48,1%",
+    "B: klatki z ≥ 1": "74,0%"
+   },
+   {
+    "Ramki na klatkę": "kartony na paletach (≥ 50% pola w ramce palety)",
+    "A: średnio": "0,00",
+    "B: średnio": "5,52",
+    "B − A": "+5,52",
+    "p (permutacja nagrań)": "< 0,001",
+    "A: mediana": "0,0",
+    "B: mediana": "0,0",
+    "A: klatki z ≥ 1": "0,0%",
+    "B: klatki z ≥ 1": "37,7%"
+   },
+   {
+    "Ramki na klatkę": "kartony luźne",
+    "A: średnio": "2,95",
+    "B: średnio": "3,27",
+    "B − A": "+0,33",
+    "p (permutacja nagrań)": "0,428",
+    "A: mediana": "0,0",
+    "B: mediana": "1,0",
+    "A: klatki z ≥ 1": "48,1%",
+    "B: klatki z ≥ 1": "55,8%"
+   },
+   {
+    "Ramki na klatkę": "wózki widłowe",
+    "A: średnio": "1,15",
+    "B: średnio": "1,26",
+    "B − A": "+0,11",
+    "p (permutacja nagrań)": "0,264",
+    "A: mediana": "1,0",
+    "B: mediana": "1,0",
+    "A: klatki z ≥ 1": "66,8%",
+    "B: klatki z ≥ 1": "70,2%"
+   },
+   {
+    "Ramki na klatkę": "osoby",
+    "A: średnio": "0,48",
+    "B: średnio": "0,47",
+    "B − A": "−0,02",
+    "p (permutacja nagrań)": "0,790",
+    "A: mediana": "0,0",
+    "B: mediana": "0,0",
+    "A: klatki z ≥ 1": "39,0%",
+    "B: klatki z ≥ 1": "39,5%"
+   }
+  ],
+  "Tabela 4. Kartony a ramki palet (sprawdzian A5)": [
+   {
+    "Anotator": "A",
+    "Kartony": 869,
+    "W całości w ramce palety (0 px)": "0 (0,0%)",
+    "W całości, tolerancja 2 px": "0 (0,0%)",
+    "≥ 90% pola w palecie": "0 (0,0%)",
+    "≥ 50% pola (na palecie)": "0 (0,0%)",
+    "0-50% pola": "3",
+    "Poza paletami (0%)": "866 (99,7%)",
+    "p (A5: B − A w całości, permutacja nagrań)": ""
+   },
+   {
+    "Anotator": "B",
+    "Kartony": 1890,
+    "W całości w ramce palety (0 px)": "661 (35,0%)",
+    "W całości, tolerancja 2 px": "956 (50,6%)",
+    "≥ 90% pola w palecie": "1 179 (62,4%)",
+    "≥ 50% pola (na palecie)": "1 186 (62,8%)",
+    "0-50% pola": "3",
+    "Poza paletami (0%)": "701 (37,1%)",
+    "p (A5: B − A w całości, permutacja nagrań)": "< 0,001"
+   },
+   {
+    "Anotator": "A i B",
+    "Kartony": 2759,
+    "W całości w ramce palety (0 px)": "661 (24,0%)",
+    "W całości, tolerancja 2 px": "956 (34,7%)",
+    "≥ 90% pola w palecie": "1 179 (42,7%)",
+    "≥ 50% pola (na palecie)": "1 186 (43,0%)",
+    "0-50% pola": "6",
+    "Poza paletami (0%)": "1 567 (56,8%)",
+    "p (A5: B − A w całości, permutacja nagrań)": ""
+   }
+  ],
+  "Tabela 5. Kartony w oświetleniach (sprawdzian A3)": [
+   {
+    "Oświetlenie": "dzień",
+    "Nagrania A / B": "35 / 19",
+    "Klatki A / B": "175 / 95",
+    "Kartony na klatkę: A": "2,77",
+    "Kartony na klatkę: B": "10,46",
+    "Luźne kartony na klatkę: A": "2,77",
+    "Luźne kartony na klatkę: B": "3,47",
+    "Kartony w całości w palecie: A": "0,0%",
+    "Kartony w całości w palecie: B": "35,8%",
+    "A3: B > A": "tak"
+   },
+   {
+    "Oświetlenie": "noc",
+    "Nagrania A / B": "15 / 12",
+    "Klatki A / B": "75 / 60",
+    "Kartony na klatkę: A": "2,77",
+    "Kartony na klatkę: B": "7,75",
+    "Luźne kartony na klatkę: A": "2,77",
+    "Luźne kartony na klatkę: B": "3,18",
+    "Kartony w całości w palecie: A": "0,0%",
+    "Kartony w całości w palecie: B": "37,4%",
+    "A3: B > A": "tak"
+   },
+   {
+    "Oświetlenie": "pod słońce",
+    "Nagrania A / B": "6 / 7",
+    "Klatki A / B": "30 / 35",
+    "Kartony na klatkę: A": "4,03",
+    "Kartony na klatkę: B": "6,49",
+    "Luźne kartony na klatkę: A": "4,03",
+    "Luźne kartony na klatkę: B": "3,06",
+    "Kartony w całości w palecie: A": "0,0%",
+    "Kartony w całości w palecie: B": "27,8%",
+    "A3: B > A": "tak"
+   },
+   {
+    "Oświetlenie": "mokra posadzka",
+    "Nagrania A / B": "3 / 5",
+    "Klatki A / B": "15 / 25",
+    "Kartony na klatkę: A": "3,67",
+    "Kartony na klatkę: B": "8,16",
+    "Luźne kartony na klatkę: A": "3,67",
+    "Luźne kartony na klatkę: B": "3,04",
+    "Kartony w całości w palecie: A": "0,0%",
+    "Kartony w całości w palecie: B": "33,3%",
+    "A3: B > A": "tak"
+   }
+  ],
+  "Tabela 6. Palety z kartonami (sprawdzian A7)": [
+   {
+    "Anotator": "A",
+    "Palety": 622,
+    "Palety z kartonami": "0 (0,0%)",
+    "Kartony na paletach (każdy raz)": 0,
+    "Palety z przypisanym kartonem": 0,
+    "Kartonów przypisanych na taką paletę: średnio": "–",
+    "mediana": "–",
+    "max": "–",
+    "Nagrania z ≥ 2 paletami": 59,
+    "w tym: każda paleta z kartonami": 0,
+    "w tym: żadna": 59,
+    "w tym: mieszane (A7)": "0 (0,0%)"
+   },
+   {
+    "Anotator": "B",
+    "Palety": 439,
+    "Palety z kartonami": "188 (42,8%)",
+    "Kartony na paletach (każdy raz)": 1186,
+    "Palety z przypisanym kartonem": 188,
+    "Kartonów przypisanych na taką paletę: średnio": "6,31",
+    "mediana": "6,0",
+    "max": "9",
+    "Nagrania z ≥ 2 paletami": 43,
+    "w tym: każda paleta z kartonami": 3,
+    "w tym: żadna": 3,
+    "w tym: mieszane (A7)": "37 (86,0%)"
+   }
+  ],
+  "Tabela 7. Inne zasady rysowania u A i B (opis, sprawdzian A9)": [
+   {
+    "Co": "ramka styka się z krawędzią kadru (≤ 1 px)",
+    "Wśród": "palety",
+    "A": "264 z 622 (42,4%)",
+    "B": "177 z 439 (40,3%)",
+    "p (permutacja nagrań)": "0,524"
+   },
+   {
+    "Co": "ramka styka się z krawędzią kadru (≤ 1 px)",
+    "Wśród": "kartony",
+    "A": "37 z 869 (4,3%)",
+    "B": "480 z 1 890 (25,4%)",
+    "p (permutacja nagrań)": "< 0,001"
+   },
+   {
+    "Co": "ramka styka się z krawędzią kadru (≤ 1 px)",
+    "Wśród": "wózki widłowe",
+    "A": "205 z 338 (60,7%)",
+    "B": "159 z 270 (58,9%)",
+    "p (permutacja nagrań)": "0,683"
+   },
+   {
+    "Co": "ramka styka się z krawędzią kadru (≤ 1 px)",
+    "Wśród": "osoby",
+    "A": "48 z 143 (33,6%)",
+    "B": "35 z 100 (35,0%)",
+    "p (permutacja nagrań)": "0,778"
+   },
+   {
+    "Co": "ponad połowa pola w ramce innego kartonu",
+    "Wśród": "kartony na paletach",
+    "A": "0 z 0",
+    "B": "1 184 z 1 186 (99,8%)",
+    "p (permutacja nagrań)": "–"
+   },
+   {
+    "Co": "ponad połowa pola w ramce innego kartonu",
+    "Wśród": "kartony luźne",
+    "A": "104 z 869 (12,0%)",
+    "B": "123 z 704 (17,5%)",
+    "p (permutacja nagrań)": "0,317"
+   },
+   {
+    "Co": "operator: co najmniej połowa pola w ramce wózka",
+    "Wśród": "osoby",
+    "A": "0 z 143 (0,0%)",
+    "B": "0 z 100 (0,0%)",
+    "p (permutacja nagrań)": "1,000"
+   },
+   {
+    "Co": "ładunek: co najmniej 90% pola w ramce wózka",
+    "Wśród": "palety",
+    "A": "13 z 622 (2,1%)",
+    "B": "7 z 439 (1,6%)",
+    "p (permutacja nagrań)": "0,607"
+   },
+   {
+    "Co": "piętrowanie: ponad 30% pola w ramce innej palety",
+    "Wśród": "palety",
+    "A": "64 z 622 (10,3%)",
+    "B": "22 z 439 (5,0%)",
+    "p (permutacja nagrań)": "0,033"
+   }
+  ],
+  "Tabela 8. Wielkość ramek (pole w px²)": [
+   {
+    "Ramki": "palety",
+    "A: ramki": 622,
+    "A: pole min": "16 243",
+    "A: mediana": "61 498",
+    "A: max": "107 660",
+    "B: ramki": 439,
+    "B: pole min": "16 256",
+    "B: mediana": "61 056",
+    "B: max": "108 090"
+   },
+   {
+    "Ramki": "kartony",
+    "A: ramki": 869,
+    "A: pole min": "1 961",
+    "A: mediana": "6 225",
+    "A: max": "11 893",
+    "B: ramki": 1890,
+    "B: pole min": "2 028",
+    "B: mediana": "15 840",
+    "B: max": "55 639"
+   },
+   {
+    "Ramki": "kartony na paletach",
+    "A: ramki": 0,
+    "A: pole min": "–",
+    "A: mediana": "–",
+    "A: max": "–",
+    "B: ramki": 1186,
+    "B: pole min": "2 347",
+    "B: mediana": "19 063",
+    "B: max": "55 639"
+   },
+   {
+    "Ramki": "kartony luźne",
+    "A: ramki": 869,
+    "A: pole min": "1 961",
+    "A: mediana": "6 225",
+    "A: max": "11 893",
+    "B: ramki": 704,
+    "B: pole min": "2 028",
+    "B: mediana": "6 411",
+    "B: max": "10 820"
+   },
+   {
+    "Ramki": "wózki widłowe",
+    "A: ramki": 338,
+    "A: pole min": "31 602",
+    "A: mediana": "149 943",
+    "A: max": "326 111",
+    "B: ramki": 270,
+    "B: pole min": "33 380",
+    "B: mediana": "142 280",
+    "B: max": "308 178"
+   },
+   {
+    "Ramki": "osoby",
+    "A: ramki": 143,
+    "A: pole min": "5 670",
+    "A: mediana": "29 805",
+    "A: max": "60 735",
+    "B: ramki": 100,
+    "B: pole min": "5 202",
+    "B: mediana": "31 022",
+    "B: max": "53 546"
+   }
+  ],
+  "Tabela 9. Ręczne liczenie z nagrań a konwencja B (sprawdzian A8)": [
+   {
+    "Klipy walidacyjne": 40,
+    "Palety: ręczne liczenie (palety_gt)": 557,
+    "Kartony: ręczne liczenie (kartony_gt)": 701,
+    "Kartony B na paletach / palety B": "1 186 / 439 = 2,70",
+    "Palety B z przypisanym kartonem": "42,8%",
+    "Kartonów na takiej palecie": "6,31",
+    "Kartony na paletach, gdyby liczyć jak B (dolna granica)": "1 505",
+    "Najwyższy możliwy udział palet z kartonami w klipach": "19,9%",
+    "Klipy: kartony_gt = dokument WMS": "40 z 40",
+    "Klipy: palety_gt = dokument WMS": "36 z 40",
+    "Klipy z mniej kartonami niż paletami": 14,
+    "Klipy bez kartonów": 2
+   }
+  ],
+  "Tabela 10. Klatki na rysunkach 1-6": [
+   {
+    "Przykład": 1,
+    "Strona": "lewa",
+    "Klatka": "KA-053_f0151",
+    "Część": "walidacja",
+    "Anotator": "A",
+    "Oświetlenie": "dzień",
+    "Palety": 2,
+    "Kartony": 5,
+    "w tym na paletach": 0,
+    "Wózki widłowe": 1,
+    "Osoby": 1,
+    "Kartony przypisane kolejnym paletom (od lewej)": "0, 0",
+    "Wycinek (px)": "cała klatka"
+   },
+   {
+    "Przykład": 1,
+    "Strona": "prawa",
+    "Klatka": "KA-012_f0249",
+    "Część": "trening",
+    "Anotator": "B",
+    "Oświetlenie": "dzień",
+    "Palety": 2,
+    "Kartony": 12,
+    "w tym na paletach": 12,
+    "Wózki widłowe": 1,
+    "Osoby": 0,
+    "Kartony przypisane kolejnym paletom (od lewej)": "6, 6",
+    "Wycinek (px)": "cała klatka"
+   },
+   {
+    "Przykład": 2,
+    "Strona": "lewa",
+    "Klatka": "KA-018_f0159",
+    "Część": "trening",
+    "Anotator": "B",
+    "Oświetlenie": "dzień",
+    "Palety": 3,
+    "Kartony": 22,
+    "w tym na paletach": 22,
+    "Wózki widłowe": 1,
+    "Osoby": 0,
+    "Kartony przypisane kolejnym paletom (od lewej)": "9, 9, 4",
+    "Wycinek (px)": "cała klatka"
+   },
+   {
+    "Przykład": 2,
+    "Strona": "prawa",
+    "Klatka": "KA-018_f0299",
+    "Część": "trening",
+    "Anotator": "B",
+    "Oświetlenie": "dzień",
+    "Palety": 3,
+    "Kartony": 0,
+    "w tym na paletach": 0,
+    "Wózki widłowe": 1,
+    "Osoby": 1,
+    "Kartony przypisane kolejnym paletom (od lewej)": "0, 0, 0",
+    "Wycinek (px)": "cała klatka"
+   },
+   {
+    "Przykład": 3,
+    "Strona": "lewa",
+    "Klatka": "KA-119_f0162",
+    "Część": "trening",
+    "Anotator": "B",
+    "Oświetlenie": "pod słońce",
+    "Palety": 1,
+    "Kartony": 6,
+    "w tym na paletach": 6,
+    "Wózki widłowe": 2,
+    "Osoby": 0,
+    "Kartony przypisane kolejnym paletom (od lewej)": "6",
+    "Wycinek (px)": "350, 140, 670, 460"
+   },
+   {
+    "Przykład": 3,
+    "Strona": "prawa",
+    "Klatka": "KA-045_f0059",
+    "Część": "trening",
+    "Anotator": "B",
+    "Oświetlenie": "mokra posadzka",
+    "Palety": 0,
+    "Kartony": 6,
+    "w tym na paletach": 0,
+    "Wózki widłowe": 0,
+    "Osoby": 1,
+    "Kartony przypisane kolejnym paletom (od lewej)": "–",
+    "Wycinek (px)": "570, 400, 890, 720"
+   },
+   {
+    "Przykład": 4,
+    "Strona": "lewa",
+    "Klatka": "KA-025_f0305",
+    "Część": "walidacja",
+    "Anotator": "A",
+    "Oświetlenie": "noc",
+    "Palety": 3,
+    "Kartony": 0,
+    "w tym na paletach": 0,
+    "Wózki widłowe": 2,
+    "Osoby": 0,
+    "Kartony przypisane kolejnym paletom (od lewej)": "0, 0, 0",
+    "Wycinek (px)": "cała klatka"
+   },
+   {
+    "Przykład": 4,
+    "Strona": "prawa",
+    "Klatka": "KA-025_f0257",
+    "Część": "walidacja",
+    "Anotator": "A",
+    "Oświetlenie": "noc",
+    "Palety": 4,
+    "Kartony": 0,
+    "w tym na paletach": 0,
+    "Wózki widłowe": 1,
+    "Osoby": 0,
+    "Kartony przypisane kolejnym paletom (od lewej)": "0, 0, 0, 0",
+    "Wycinek (px)": "cała klatka"
+   },
+   {
+    "Przykład": 5,
+    "Strona": "lewa",
+    "Klatka": "KA-022_f0091",
+    "Część": "walidacja",
+    "Anotator": "A",
+    "Oświetlenie": "dzień",
+    "Palety": 2,
+    "Kartony": 0,
+    "w tym na paletach": 0,
+    "Wózki widłowe": 2,
+    "Osoby": 0,
+    "Kartony przypisane kolejnym paletom (od lewej)": "0, 0",
+    "Wycinek (px)": "cała klatka"
+   },
+   {
+    "Przykład": 5,
+    "Strona": "prawa",
+    "Klatka": "KA-015_f0202",
+    "Część": "trening",
+    "Anotator": "A",
+    "Oświetlenie": "dzień",
+    "Palety": 5,
+    "Kartony": 0,
+    "w tym na paletach": 0,
+    "Wózki widłowe": 2,
+    "Osoby": 0,
+    "Kartony przypisane kolejnym paletom (od lewej)": "0, 0, 0, 0, 0",
+    "Wycinek (px)": "cała klatka"
+   },
+   {
+    "Przykład": 6,
+    "Strona": "lewa",
+    "Klatka": "KA-019_f0078",
+    "Część": "trening",
+    "Anotator": "B",
+    "Oświetlenie": "pod słońce",
+    "Palety": 2,
+    "Kartony": 0,
+    "w tym na paletach": 0,
+    "Wózki widłowe": 2,
+    "Osoby": 0,
+    "Kartony przypisane kolejnym paletom (od lewej)": "0, 0",
+    "Wycinek (px)": "cała klatka"
+   },
+   {
+    "Przykład": 6,
+    "Strona": "prawa",
+    "Klatka": "KA-049_f0235",
+    "Część": "trening",
+    "Anotator": "B",
+    "Oświetlenie": "dzień",
+    "Palety": 3,
+    "Kartony": 7,
+    "w tym na paletach": 0,
+    "Wózki widłowe": 2,
+    "Osoby": 0,
+    "Kartony przypisane kolejnym paletom (od lewej)": "0, 0, 0",
+    "Wycinek (px)": "cała klatka"
+   }
+  ],
+  "Tabela 11. Pliki YOLO TXT a COCO (sprawdzian A1)": [
+   {
+    "Klatki": 510,
+    "Ramki COCO": 4671,
+    "Ramki YOLO": 4671,
+    "Klatki z inną liczbą ramek": 0,
+    "Ramki COCO bez pary w YOLO (> 1 px)": 0,
+    "Największa różnica współrzędnych (px)": "0,10"
+   }
+  ],
+  "Tabela 12. Typowa wielkość obiektu widocznego w całości": [
+   {
+    "Ramki (nie stykają się z krawędzią kadru)": "palety",
+    "Ramki": 620,
+    "Szerokość: mediana (px)": "202",
+    "Wysokość: mediana (px)": "272",
+    "Pole: mediana (px²)": "59 055",
+    "30% mediany pola (px²)": "17 717"
+   },
+   {
+    "Ramki (nie stykają się z krawędzią kadru)": "kartony luźne",
+    "Ramki": 1492,
+    "Szerokość: mediana (px)": "84",
+    "Wysokość: mediana (px)": "77",
+    "Pole: mediana (px²)": "6 320",
+    "30% mediany pola (px²)": "1 896"
+   },
+   {
+    "Ramki (nie stykają się z krawędzią kadru)": "wózki widłowe",
+    "Ramki": 244,
+    "Szerokość: mediana (px)": "294",
+    "Wysokość: mediana (px)": "556",
+    "Pole: mediana (px²)": "160 244",
+    "30% mediany pola (px²)": "48 073"
+   },
+   {
+    "Ramki (nie stykają się z krawędzią kadru)": "osoby",
+    "Ramki": 160,
+    "Szerokość: mediana (px)": "134",
+    "Wysokość: mediana (px)": "234",
+    "Pole: mediana (px²)": "31 889",
+    "30% mediany pola (px²)": "9 567"
+   }
+  ],
+  "Tabela 13. Część test: klatki u anotatorów (opisy klatek, bez ramek)": [
+   {
+    "Anotator": "A",
+    "Nagrania": 13,
+    "Klatki": 65
+   },
+   {
+    "Anotator": "B",
+    "Nagrania": 5,
+    "Klatki": 25
+   }
+  ]
+ },
+ "zapytanie_a8": [
+  {
+   "klipy": 40.0,
+   "palety_gt": 557.0,
+   "kartony_gt": 701.0,
+   "palety_dokument": 557.0,
+   "kartony_dokument": 701.0,
+   "palety_jak_dokument": 36.0,
+   "kartony_jak_dokument": 40.0,
+   "mniej_kartonow_niz_palet": 14.0,
+   "bez_kartonow": 2.0
+  }
+ ]
+}

@@ -6,7 +6,8 @@ katalogu głównego repozytorium (np. `data/wideo/klatki_v1/V1-001.jpg`). Moduł
 
 Prawdy do oceny końcowej moduł nie otwiera: `klipy_test_gt.parquet` oraz anotacji klatek nocnych (`test_noc/labels/`,
 `test_noc/coco.json`). Nazwy tych plików wolno wypisać (`pliki`), a zdjęcia `test_noc/images/` wolno otworzyć, żeby
-odczytać nagłówek JPEG; ich zawartość służy tylko do oceny wersji.
+odczytać nagłówek JPEG; ich zawartość służy tylko do oceny wersji. Ramki zespołu z części `test` podziału grupowego
+`klatki_anotacja` traktuje tak samo: `coco_zespolu` ich nie zwraca.
 """
 
 import hashlib
@@ -25,6 +26,9 @@ from api.adapters.db.polaczenie import KATALOG_GLOWNY
 # Pliki i katalogi z prawdą do oceny końcowej, względem `data/wideo/` (CLAUDE.md, zasada 1).
 ZAMKNIETE = ("klipy_test_gt.parquet", "test_noc/labels", "test_noc/coco.json")
 COCO_ZESPOLU = "klatki_anotacja/labels_zespol/zespol_coco.json"
+PODZIAL_KLATEK = "data/wideo/klatki_anotacja/podzial_grupowy.parquet"
+# Część podziału grupowego `klatki_anotacja`, którą traktujemy jak zbiór testowy (docs/c4_dane.md).
+CZESC_TESTOWA = "test"
 
 
 def _katalog_wideo(katalog_glowny: Path) -> Path:
@@ -175,3 +179,26 @@ def obrazy_coco_zespolu(katalog_glowny: Path = KATALOG_GLOWNY) -> list[dict]:
     """
     with sciezka_pliku(f"data/wideo/{COCO_ZESPOLU}", katalog_glowny).open(encoding="utf-8") as plik:
         return json.load(plik)["images"]
+
+
+def coco_zespolu(czesci: tuple[str, ...] = ("trening", "walidacja"), katalog_glowny: Path = KATALOG_GLOWNY) -> dict:
+    """COCO zespołu anotacji tylko dla nagrań z podanych części podziału grupowego `klatki_anotacja`.
+
+    Zwraca `{"images", "annotations", "categories"}`; opis klatki ma dodatkowo `podzial`. Części `test` funkcja nie
+    zwraca i odmawia, gdy się o nią poprosi: jej ramki służą tylko do oceny wersji detektora (CLAUDE.md, zasada 1).
+    Plik COCO jest jeden na wszystkie części, więc ramki części testowej odrzuca zaraz po odczycie.
+    """
+    if CZESC_TESTOWA in czesci:
+        raise ValueError("Ramki części testowej klatki_anotacja służą tylko do oceny końcowej (CLAUDE.md, zasada 1)")
+    podzial = wczytaj_parquet(PODZIAL_KLATEK, katalog_glowny)
+    czesc_nagrania = dict(zip(podzial["id_klipu"], podzial["podzial"]))
+    with sciezka_pliku(f"data/wideo/{COCO_ZESPOLU}", katalog_glowny).open(encoding="utf-8") as plik:
+        coco = json.load(plik)
+    obrazy = [
+        {**opis, "podzial": czesc_nagrania[opis["id_klipu"]]}
+        for opis in coco["images"]
+        if czesc_nagrania.get(opis["id_klipu"]) in czesci
+    ]
+    numery = {opis["id"] for opis in obrazy}
+    ramki = [a for a in coco["annotations"] if a["image_id"] in numery]
+    return {"images": obrazy, "annotations": ramki, "categories": coco["categories"]}

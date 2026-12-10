@@ -187,7 +187,8 @@ api/
                                API Kafki, GLAZUREX_KAFKA; strumien/redis_cechy.py: Redis z cechami, GLAZUREX_REDIS),
                                pliki (pliki/zdjecia.py: zdjęcia płytek z data/obrazy/, tylko odczyt; pliki/wideo.py:
                                klipy i klatki z data/wideo/, tylko odczyt, nie otwiera klipy_test_gt ani anotacji
-                               test_noc), Label Studio
+                               test_noc; `coco_zespolu` zwraca ramki zespołu bez części `test` klatki_anotacja),
+                               Label Studio
                                (label_studio/klient.py: REST przez urllib, GLAZUREX_LABEL_STUDIO, token LABEL_STUDIO_TOKEN
                                z .env), stacje na sortowni (sortownia/klient.py: /health i /sync/* stacji,
                                GLAZUREX_STACJE_SORTOWNI, GLAZUREX_SORTOWNIA_TOKEN), API modeli, systemy firmy
@@ -389,6 +390,10 @@ z uzasadnieniem.
   magazynier, a `palety_wg_dokumentu` pochodzi z dokumentu. Ani jedno, ani drugie nie mówi, co naprawdę przejechało;
   prawdę zawierają tylko `klipy_*_gt` (liczenie ręczne). Linia licząca jest w pikselach klipu 640 × 360, a klatki mają
   1280 × 720. Klatki do anotacji dzielisz według klipów (`podzial_grupowy`), nie według klatek.
+- **Ramki zespołu (`labels_zespol`) nie są spójne.** Każde nagranie oznaczał jeden anotator (A albo B). B rysuje też
+  kartony stojące na paletach (62,8% jego kartonów ma ≥ 50% pola w ramce palety), a A nigdy. Ręczne liczenie
+  z nagrań i dokument WMS takich kartonów nie liczą. Przed treningiem detektora kartonów trzeba wybrać konwencję
+  (docs/c4_anotacje.md, projekt instrukcji v2 czeka na decyzję).
 - **Dane osobowe.** Nie ma ich: telefony, nazwiska i adresy ulic występują jako skróty SHA-256 z solą, karty jako skróty
   PAN. Nie próbuj ich odwracać.
 
