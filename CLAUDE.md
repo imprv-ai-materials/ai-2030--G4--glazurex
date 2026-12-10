@@ -93,11 +93,14 @@ api/
                                ≥ 0,97) i niezatwierdzony próg P(ok) do kontrolera dla v3_al (wylicza i sprawdza go
                                ai/wady_model/evals/c3_prog.py, docs/c3_prog.md; nie wdrażać: na test_B nie spełnia wymogu)
       doki_bc/                 operacje PZ/WZ, spory z przewoźnikami          → model ai/detektor_dok
-                               zalozenia.yaml: `progi_detektora` (wyliczone przez evals/c4_progi.py, niezatwierdzone)
+                               zalozenia.yaml: `progi_detektora` (wyliczone przez evals/c4_progi.py) i `licznik_v3`
+                               (evals/c4_licznik_v3.py); obie wyliczone z danych, niezatwierdzone
         licznik.py             licznik palet i kartonów w klipie (docs/c4_licznik.md): detektor przez base.py →
                                ByteTrack (pakiet `trackers`) osobno na klasę → v3a: liczba torów, v3b: przejazdy środka
                                dolnej krawędzi ramki przez linię z klipy_metadane, saldo wg typu (PZ do hali, WZ do
-                               naczepy), `min_dlugosc_toru`; nagranie MP4 z ramkami, id i linią (`--wideo`)
+                               naczepy), linia bez kierunku, `min_dlugosc_toru`; ustawienia dobrane na walidacji:
+                               `ustawienia_strojone()` / `--strojone` (zalozenia.yaml, `licznik_v3`); nagranie MP4
+                               z ramkami, id i linią (`--wideo`)
         zalozenia.yaml         (w każdym _bc) wartości od właściciela kontekstu, na start pusty
     ai/                        modele, jeden katalog na model
       segmentacja/  fraud_model/  wady_model/  detektor_dok/
@@ -216,6 +219,10 @@ api/
                                w data_work/liczenie/
         evals/c4_licznik.py    (detektor_dok) licznik doki_bc/licznik.py (v3a, v3b) na 40 klipach walidacyjnych z ramek
                                data_work/liczenie/, sprawdziany T0-T5, nagrania pokazowe docs/video/c4_licznik_*.mp4
+        evals/c4_licznik_v3.py (detektor_dok) Liczenie palet v3 strojone: siatka ByteTracka i długości toru na 40 klipach
+                               walidacyjnych (sekcja `licznik_v3` w doki_bc/zalozenia.yaml), ocena końcowa raz na 160
+                               klipach testowych (wszystkie liczniki, dzień/noc, wpis magazyniera; S1-S7; blokada
+                               drugiego otwarcia klipy_test_gt), przyczyny błędów i ilustracje docs/img/c4_licznik_v3_*.jpg
     data_platform/             budowa glazurex.duckdb z data/ (budowa_bazy.py), wspólne zapytania i kontrole danych
     adapters/                  połączenia ze światem: baza DuckDB (db/polaczenie.py), MLflow (mlflow/sledzenie.py),
                                LLM (llm/openai_json.py: OpenAI przez endpoint UE, klucz z .env; tekst albo tekst
@@ -223,8 +230,8 @@ api/
                                (mailo/lista_segmentow.py: CSV importu list), strumień (strumien/kafka.py: Redpanda przez
                                API Kafki, GLAZUREX_KAFKA; strumien/redis_cechy.py: Redis z cechami, GLAZUREX_REDIS),
                                pliki (pliki/zdjecia.py: zdjęcia płytek z data/obrazy/, tylko odczyt; pliki/wideo.py:
-                               klipy i klatki z data/wideo/, tylko odczyt, nie otwiera klipy_test_gt ani anotacji
-                               test_noc; `coco_zespolu` zwraca ramki zespołu bez części `test` klatki_anotacja, chyba
+                               klipy i klatki z data/wideo/, tylko odczyt, nie otwiera klipy_test_gt (wyjątek: jawne
+                               `prawda_klipow_test_do_oceny_koncowej(ocena_koncowa=True)`) ani anotacji test_noc; `coco_zespolu` zwraca ramki zespołu bez części `test` klatki_anotacja, chyba
                                że jawnie `przenosze_test_do_nowej_instrukcji=True`),
                                Label Studio
                                (label_studio/klient.py: REST przez urllib, GLAZUREX_LABEL_STUDIO, token LABEL_STUDIO_TOKEN
@@ -277,7 +284,8 @@ data_work/                     robocze wyniki na danych, poza data/ i poza gitem
                                yolo/zbiory/: zbiory a, b, c i test_noc (tylko ocena) detektora (zbiory_yolo.py);
                                ultralytics/: ustawienia
                                Ultralytics (YOLO_CONFIG_DIR), wagi startowe, przebiegi uczenia, wyniki zdjęć z oceny;
-                               liczenie/: ramki detektora z każdej klatki klipów walidacyjnych (c4_liczenie.py)
+                               liczenie/: ramki detektora z każdej klatki 200 klipów (c4_liczenie.ramki_klipu);
+                               licznik_v3/: logi i nagrania licznika dla ilustracji (c4_licznik_v3.py)
 eksport/mailo/                 listy segmentów dla Mailo (segmenty_RRRR-MM.csv); lokalnie, poza gitem
 glazurex.duckdb                tabela na każdy Parquet z data/ (schematy main i zamkniete) i tabele pochodne (np. cechy,
                                cechy_zdarzen, cechy_grafu, segmenty_historia); budowana lokalnie, poza gitem; budowa od zera usuwa

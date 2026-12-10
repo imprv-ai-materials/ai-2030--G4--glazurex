@@ -324,6 +324,16 @@ def zapisz_zalozenia(wyniki: dict[str, dict]) -> None:
                 " (docs/c4_detektor_v2d.md)"
             ),
         }
+    # Inne sekcje (np. `licznik_v3` z c4_licznik_v3.py) i dalsze linie komentarza nagłówka zostają.
+    if SCIEZKA_ZALOZEN.exists():
+        tekst = SCIEZKA_ZALOZEN.read_text(encoding="utf-8")
+        stary_naglowek = []
+        for linia in tekst.splitlines():
+            if not linia.startswith("#"):
+                break
+            stary_naglowek.append(linia)
+        naglowek = naglowek[:-1] + stary_naglowek[len(naglowek) - 1 :] + [""]
+        dane = {**(yaml.safe_load(tekst) or {}), **dane}
     SCIEZKA_ZALOZEN.write_text(
         "\n".join(naglowek) + yaml.safe_dump(dane, allow_unicode=True, sort_keys=False), encoding="utf-8"
     )

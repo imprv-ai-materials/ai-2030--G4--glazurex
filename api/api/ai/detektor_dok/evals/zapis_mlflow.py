@@ -95,6 +95,37 @@ def z_liczenia(wersja: str) -> tuple[dict[str, float], dict[str, str], list[Path
     return metryki, tagi, [WYNIKI_LICZENIA, KATALOG / "tabele_c4_liczenie.md"]
 
 
+WYNIKI_LICZNIKA_V3 = KATALOG / "wyniki_c4_licznik_v3_test.json"
+STROJENIE_LICZNIKA_V3 = KATALOG / "wyniki_c4_licznik_v3_strojenie.json"
+
+
+def z_licznika_v3(wersja: str) -> tuple[dict[str, float], dict[str, str], dict[str, object], list[Path]]:
+    """Liczenie palet v3 strojone (walidacja) i ocena końcowa na 160 klipach testowych (`wyniki_c4_licznik_v3_*`)."""
+    if not (WYNIKI_LICZNIKA_V3.exists() and STROJENIE_LICZNIKA_V3.exists()):
+        return {}, {}, {}, []
+    st, test = _czytaj(STROJENIE_LICZNIKA_V3), _czytaj(WYNIKI_LICZNIKA_V3)
+    if st["wersja_detektora"] != wersja or "miary" not in test:
+        return {}, {}, {}, []
+    metryki, tagi, parametry = {}, {}, {}
+    for licznik, w in st["wybor"].items():
+        for kl, v in w["mae_walidacji"].items():
+            metryki[f"licznik_v3/walidacja/{kl}/{licznik}/mae"] = v
+        for k, v in w["ustawienia"].items():
+            parametry[f"licznik_v3/{licznik}/{k}"] = v
+    for m in test["miary"]:
+        for miara in ("mae", "dokladnie", "blad_do_1", "sredni_blad_ze_znakiem"):
+            metryki[f"licznik_v3/test/{m['pora']}/{m['klasa']}/{m['licznik']}/{miara}"] = m[miara]
+    for nazwa, s in test["sprawdziany"].items():
+        if "obalil" in s:
+            tagi[f"sprawdzian/{nazwa}"] = "obalił" if s["obalil"] else "nie obalił"
+        else:
+            for kl, r in s.items():
+                tagi[f"sprawdzian/{nazwa}_{kl}"] = "obalił" if r["obalil"] else "nie obalił"
+    pliki = [STROJENIE_LICZNIKA_V3, WYNIKI_LICZNIKA_V3, KATALOG / "tabele_c4_licznik_v3.md"]
+    przyczyny = KATALOG / "wyniki_c4_licznik_v3_przyczyny.json"
+    return metryki, tagi, parametry, pliki + ([przyczyny] if przyczyny.exists() else [])
+
+
 def z_licznika(wersja: str) -> tuple[dict[str, float], dict[str, str], list[Path]]:
     """Licznik ze śledzeniem (v3a, v3b) na klipach walidacyjnych i sprawdziany T0-T5 z `wyniki_c4_licznik.json`."""
     if not WYNIKI_LICZNIKA.exists():
@@ -156,11 +187,14 @@ def zapis_wersji(wersja: str) -> dict:
     metryki_liczenia, tagi_liczenia, pliki_liczenia = z_liczenia(wersja)
     metryki |= metryki_liczenia
     metryki_licznika, tagi_licznika, pliki_licznika = z_licznika(wersja)
+    metryki_v3, tagi_v3, parametry_v3, pliki_v3 = z_licznika_v3(wersja)
+    metryki |= metryki_v3
     metryki |= metryki_licznika
     tagi = (
         tagi_progow
         | tagi_liczenia
         | tagi_licznika
+        | tagi_v3
         | {
             f"sprawdzian/{s}": wyniki["sprawdziany"][s]["werdykt"]
             for s in SPRAWDZIANY_WERSJI[wersja]
@@ -184,6 +218,7 @@ def zapis_wersji(wersja: str) -> dict:
         "uczenie/albumentations": _albumentations(opis["uczenie"].get("albumentations")),
         **{f"biblioteki/{k}": v for k, v in opis["biblioteki"].items()},
         **parametry_progow,
+        **parametry_v3,
     }
     artefakty = katalog / "artefakty"
     model = [katalog / "artefakty.json", *(artefakty / p for p in ("best.pt", "results.csv", "args.yaml"))]
@@ -197,7 +232,14 @@ def zapis_wersji(wersja: str) -> dict:
         "metryki": metryki,
         "historia": opis["historia"],
         "tagi": tagi,
-        "pliki": [WYNIKI_POROWNANIA, KATALOG / "porownanie.md", *pliki_progow, *pliki_liczenia, *pliki_licznika],
+        "pliki": [
+            WYNIKI_POROWNANIA,
+            KATALOG / "porownanie.md",
+            *pliki_progow,
+            *pliki_liczenia,
+            *pliki_licznika,
+            *pliki_v3,
+        ],
         "model": model,
     }
 

@@ -116,3 +116,8 @@ def test_w13_test_dwumianowy():
     wynik = sprawdzian_w13(cechy).set_index("cecha")
     assert not wynik.loc["podobna", "obalil"]
     assert wynik.loc["inna", "obalil"]
+
+
+def test_prawda_klipow_test_wymaga_jawnej_oceny_koncowej(katalog):
+    with pytest.raises(ValueError):
+        wideo.prawda_klipow_test_do_oceny_koncowej(katalog_glowny=katalog)

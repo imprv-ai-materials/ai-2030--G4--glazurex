@@ -1,0 +1,120 @@
+{
+ "data": "2026-12-10",
+ "odleglosc_za_linia_px": 100.0,
+ "podsumowanie": [
+  {
+   "klasa": "karton",
+   "grupa": "dokładne",
+   "operacje": 147,
+   "suma_bledu": 0.0,
+   "tory_za_linia": 245,
+   "operacje_z_torem_za_linia": 30
+  },
+  {
+   "klasa": "karton",
+   "grupa": "zaniżone",
+   "operacje": 9,
+   "suma_bledu": -11.0,
+   "tory_za_linia": 18,
+   "operacje_z_torem_za_linia": 8
+  },
+  {
+   "klasa": "karton",
+   "grupa": "zawyżone",
+   "operacje": 4,
+   "suma_bledu": 4.0,
+   "tory_za_linia": 7,
+   "operacje_z_torem_za_linia": 1
+  },
+  {
+   "klasa": "paleta",
+   "grupa": "dokładne",
+   "operacje": 133,
+   "suma_bledu": 0.0,
+   "tory_za_linia": 125,
+   "operacje_z_torem_za_linia": 33
+  },
+  {
+   "klasa": "paleta",
+   "grupa": "zaniżone",
+   "operacje": 27,
+   "suma_bledu": -32.0,
+   "tory_za_linia": 34,
+   "operacje_z_torem_za_linia": 22
+  }
+ ],
+ "wg_typu": [
+  {
+   "klasa": "karton",
+   "typ": "PZ",
+   "pora": "dzien",
+   "operacje": 46,
+   "z_bledem": 1,
+   "zanizone": 0,
+   "mae": 0.021739130434782608
+  },
+  {
+   "klasa": "karton",
+   "typ": "PZ",
+   "pora": "noc",
+   "operacje": 32,
+   "z_bledem": 6,
+   "zanizone": 6,
+   "mae": 0.25
+  },
+  {
+   "klasa": "karton",
+   "typ": "WZ",
+   "pora": "dzien",
+   "operacje": 57,
+   "z_bledem": 4,
+   "zanizone": 2,
+   "mae": 0.07017543859649122
+  },
+  {
+   "klasa": "karton",
+   "typ": "WZ",
+   "pora": "noc",
+   "operacje": 25,
+   "z_bledem": 2,
+   "zanizone": 1,
+   "mae": 0.08
+  },
+  {
+   "klasa": "paleta",
+   "typ": "PZ",
+   "pora": "dzien",
+   "operacje": 46,
+   "z_bledem": 18,
+   "zanizone": 18,
+   "mae": 0.45652173913043476
+  },
+  {
+   "klasa": "paleta",
+   "typ": "PZ",
+   "pora": "noc",
+   "operacje": 32,
+   "z_bledem": 8,
+   "zanizone": 8,
+   "mae": 0.3125
+  },
+  {
+   "klasa": "paleta",
+   "typ": "WZ",
+   "pora": "dzien",
+   "operacje": 57,
+   "z_bledem": 0,
+   "zanizone": 0,
+   "mae": 0.0
+  },
+  {
+   "klasa": "paleta",
+   "typ": "WZ",
+   "pora": "noc",
+   "operacje": 25,
+   "z_bledem": 1,
+   "zanizone": 1,
+   "mae": 0.04
+  }
+ ]
+}

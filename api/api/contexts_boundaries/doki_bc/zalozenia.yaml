@@ -7,6 +7,11 @@
 # pod błąd liczby obiektów na klatkę (nie pod mAP). Skrypt nadpisuje tę sekcję przy każdym uruchomieniu;
 # czeka na decyzję właściciela doków. Kontekst doki_bc jeszcze ich nie używa, a
 # ai/detektor_dok/current.yaml zostaje `null`.
+#
+# Sekcja `licznik_v3` też nie pochodzi od właściciela: ustawienia ByteTracka i minimalną długość toru dla
+# trzech liczników torów dobrał api/api/ai/detektor_dok/evals/c4_licznik_v3.py na 40 klipach walidacyjnych
+# pod sumę MAE palet i kartonów (docs/c4_licznik_v3.md). Skrypt nadpisuje tylko tę sekcję; czeka na decyzję
+# kierownika centrum dystrybucyjnego. Licznik czyta ją przez `licznik.ustawienia_strojone(...)`.
 progi_detektora:
   v2c_grupowy:
     model: api/api/ai/detektor_dok/versions/v2c_grupowy/artefakty/best.pt
@@ -50,3 +55,55 @@ progi_detektora:
     stan: 'Niezatwierdzone. Sprawdziany: P1 (lepiej niż domyślne 0,25 / NMS 0,5 na
       teście grupowym): obalił; P2 (to samo na test_noc): nie obalił; P3 (stabilność
       wyboru na walidacji): obalił; P4 (lepiej niż stała): nie obalił (docs/c4_detektor_v2d.md)'
+licznik_v3:
+  unikalne_id:
+    ustawienia:
+      prog_detekcji: 0.1
+      min_dlugosc_toru: 16
+      lost_track_buffer: 30
+      track_activation_threshold: 0.7
+      minimum_consecutive_frames: 2
+      minimum_iou_threshold: 0.1
+      high_conf_det_threshold: 0.75
+    kryterium: najmniejsza suma MAE palet i kartonów na klip, 40 klipów walidacyjnych
+    mae_walidacji:
+      paleta: 0.075
+      karton: 0.675
+    podal: wyliczone z danych 2026-12-10 (c4_licznik_v3.py), nie przez właściciela
+    data: '2026-12-10'
+    zatwierdzil: null
+    stan: Niezatwierdzone (docs/c4_licznik_v3.md)
+  linia_bez_kierunku:
+    ustawienia:
+      prog_detekcji: 0.1
+      min_dlugosc_toru: 8
+      lost_track_buffer: 15
+      track_activation_threshold: 0.4
+      minimum_consecutive_frames: 2
+      minimum_iou_threshold: 0.3
+      high_conf_det_threshold: 0.45
+    kryterium: najmniejsza suma MAE palet i kartonów na klip, 40 klipów walidacyjnych
+    mae_walidacji:
+      paleta: 0.15
+      karton: 0.025
+    podal: wyliczone z danych 2026-12-10 (c4_licznik_v3.py), nie przez właściciela
+    data: '2026-12-10'
+    zatwierdzil: null
+    stan: Niezatwierdzone (docs/c4_licznik_v3.md)
+  linia_z_kierunkiem:
+    ustawienia:
+      prog_detekcji: 0.1
+      min_dlugosc_toru: 8
+      lost_track_buffer: 15
+      track_activation_threshold: 0.4
+      minimum_consecutive_frames: 2
+      minimum_iou_threshold: 0.3
+      high_conf_det_threshold: 0.45
+    kryterium: najmniejsza suma MAE palet i kartonów na klip, 40 klipów walidacyjnych
+    mae_walidacji:
+      paleta: 0.075
+      karton: 0.025
+    podal: wyliczone z danych 2026-12-10 (c4_licznik_v3.py), nie przez właściciela
+    data: '2026-12-10'
+    zatwierdzil: null
+    stan: Niezatwierdzone (docs/c4_licznik_v3.md)

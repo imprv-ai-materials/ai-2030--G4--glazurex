@@ -113,3 +113,19 @@ def test_ramki_ponizej_progu_nie_tworza_torow():
     for i, y in enumerate(np.linspace(100, 260, 20)):
         licznik.krok(i, [_ramka("paleta", 320.0, y, pewnosc=0.05), _ramka("wozek_widlowy", 320.0, y)])
     assert licznik.stan()["paleta"]["unikalne_id"] == 0
+
+
+def test_linia_bez_kierunku_liczy_kazdy_tor_ktory_przecial_linie():
+    licznik = Licznik("PZ", LINIA, 15.0)
+    koniec = _przejazd(licznik, 0, list(np.linspace(100, 260, 15)) + list(np.linspace(250, 100, 15)))
+    _przejazd(licznik, koniec + 40, np.linspace(260, 100, 20))  # PZ, ale w stronę naczepy
+    wynik = licznik.stan()["paleta"]
+    assert wynik["linia_bez_kierunku"] == 2
+    assert wynik["saldo"] == -1
+
+
+def test_ustawienia_strojone_nieznany_licznik():
+    from api.contexts_boundaries.doki_bc.licznik import ustawienia_strojone
+
+    with pytest.raises(ValueError):
+        ustawienia_strojone("cos_innego")

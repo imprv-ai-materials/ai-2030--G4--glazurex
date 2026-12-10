@@ -30,7 +30,7 @@ import shutil
 import subprocess
 import tempfile
 from collections.abc import Iterable
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 
 import cv2
@@ -60,6 +60,20 @@ class Ustawienia:
     minimum_consecutive_frames: int = 2
     minimum_iou_threshold: float = 0.1
     high_conf_det_threshold: float = 0.6
+
+
+LICZNIKI_STROJONE = ("unikalne_id", "linia_bez_kierunku", "linia_z_kierunkiem")
+ZALOZENIA = KATALOG_GLOWNY / "api" / "api" / "contexts_boundaries" / "doki_bc" / "zalozenia.yaml"
+
+
+def ustawienia_strojone(licznik: str = "linia_z_kierunkiem") -> Ustawienia:
+    """Ustawienia licznika dobrane na walidacji (`evals/c4_licznik_v3.py`), sekcja `licznik_v3` w zalozenia.yaml."""
+    if licznik not in LICZNIKI_STROJONE:
+        raise ValueError(f"Nieznany licznik {licznik!r}: {', '.join(LICZNIKI_STROJONE)}")
+    sekcja = (yaml.safe_load(ZALOZENIA.read_text(encoding="utf-8")) or {}).get("licznik_v3")
+    if not sekcja or licznik not in sekcja:
+        raise KeyError("Brak sekcji licznik_v3 w doki_bc/zalozenia.yaml: uruchom evals/c4_licznik_v3.py strojenie")
+    return Ustawienia(**sekcja[licznik]["ustawienia"])
 
 
 @dataclass(frozen=True)
@@ -130,6 +144,10 @@ class Tor:
         suma = sum(k for nr, k in self.przekroczenia if do_klatki is None or nr <= do_klatki)
         return int(np.clip(suma, -1, 1))
 
+    def przekroczyl(self, do_klatki: int | None = None) -> bool:
+        """Czy tor choć raz przeciął linię (w dowolnym kierunku) do klatki `do_klatki`."""
+        return any(do_klatki is None or nr <= do_klatki for nr, _ in self.przekroczenia)
+
     def dlugosc(self, do_klatki: int | None = None) -> int:
         return len(self.klatki) if do_klatki is None else sum(1 for nr in self.klatki if nr <= do_klatki)
 
@@ -197,6 +215,7 @@ class Licznik:
             netto = [t.netto(do_klatki) for t in dlugie]
             wynik[klasa] = {
                 "unikalne_id": len(widoczne),
+                "linia_bez_kierunku": sum(1 for t in dlugie if t.przekroczyl(do_klatki)),
                 "do_hali": sum(1 for n in netto if n > 0),
                 "do_naczepy": sum(1 for n in netto if n < 0),
                 "saldo": kierunek * sum(netto),
@@ -351,15 +370,19 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Licznik palet i kartonów w klipie (ByteTrack i linia licząca).")
     parser.add_argument("klip", help="np. KL-011")
     parser.add_argument("--wersja", default=None, help="wersja detektora z ai/detektor_dok/versions/")
-    parser.add_argument("--min-dlugosc-toru", type=int, default=Ustawienia.min_dlugosc_toru)
+    parser.add_argument("--min-dlugosc-toru", type=int, default=None, help="domyślnie z ustawień")
+    parser.add_argument(
+        "--strojone",
+        choices=LICZNIKI_STROJONE,
+        default=None,
+        help="ustawienia dobrane na walidacji dla tego licznika (doki_bc/zalozenia.yaml, licznik_v3)",
+    )
     parser.add_argument("--wideo", type=Path, default=None, help="ścieżka MP4 z ramkami, identyfikatorami i linią")
     args = parser.parse_args()
-    wynik = policz_klip(
-        wczytaj_detektor(args.wersja),
-        args.klip,
-        Ustawienia(min_dlugosc_toru=args.min_dlugosc_toru),
-        wideo_wyjscie=args.wideo,
-    )
+    ustawienia = ustawienia_strojone(args.strojone) if args.strojone else Ustawienia()
+    if args.min_dlugosc_toru is not None:
+        ustawienia = replace(ustawienia, min_dlugosc_toru=args.min_dlugosc_toru)
+    wynik = policz_klip(wczytaj_detektor(args.wersja), args.klip, ustawienia, wideo_wyjscie=args.wideo)
     print(yaml.safe_dump({k: v for k, v in wynik.items() if k in ("id_klipu", "typ", "klatki", "wynik")}))
 
 

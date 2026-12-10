@@ -226,3 +226,15 @@ def prawda_test_noc_do_oceny_koncowej(*, ocena_koncowa: bool = False, katalog_gl
     with (katalog / "coco.json").open(encoding="utf-8") as plik:
         obrazy = json.load(plik)["images"]
     return {"etykiety": etykiety, "obrazy": obrazy}
+
+
+def prawda_klipow_test_do_oceny_koncowej(*, ocena_koncowa: bool = False, katalog_glowny: Path = KATALOG_GLOWNY):
+    """Liczby palet i kartonów policzone ręcznie dla 160 klipów testowych (`klipy_test_gt.parquet`).
+
+    Wolno je otworzyć jeden raz, do oceny końcowej licznika wpisywanej do `evals/porownanie.md` (CLAUDE.md, zasada 1),
+    nigdy do strojenia, dlatego funkcja wymaga jawnego `ocena_koncowa=True`. Pilnowanie, że ocena końcowa idzie raz,
+    należy do skryptu oceny (np. `ai/detektor_dok/evals/c4_licznik_v3.py`).
+    """
+    if not ocena_koncowa:
+        raise ValueError("klipy_test_gt służy tylko do oceny końcowej: podaj jawnie ocena_koncowa=True")
+    return pq.read_table(_katalog_wideo(katalog_glowny) / "klipy_test_gt.parquet").to_pandas()
