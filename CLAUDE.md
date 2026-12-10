@@ -183,6 +183,21 @@ api/
                                z klatek anotatora B kartony z ≥ 50% pola w ramce palety (wiersze YOLO przepisane bez
                                zmian), wszystkie części z podzial_grupowy (test bez oglądania, jawny parametr adaptera)
                                i zapisuje zbiór YOLO w data_work/labels_v2/; sprawdziany: evals/c4_anotacje_v2.py
+        zbiory_yolo.py         (detektor_dok) trzy zbiory YOLO w data_work/yolo/zbiory/ (docs/c4_detektor_v2.md):
+                               a_zespol_grupowy (ramki zespołu, podział po nagraniu), b_v2_losowy (ramki v2, losowo po
+                               klatkach 420/90/90, ziarno 2026; celowo zły podział), c_v2_grupowy (ramki v2, po nagraniu);
+                               dowiązania do klatek z data/, etykiety skopiowane, dataset.yaml, podzial.csv
+        yolo_v2.py             (detektor_dok) wspólna część Liczenia palet v2: Ultralytics z ustawieniami w
+                               data_work/ultralytics/ (bez sync i wbudowanego MLflow), uczenie YOLO26n (yolo26n.pt, COCO,
+                               640 px, 100 epok, partia 16, ziarno 0, MPS), artefakty i `DetektorYolo` (kontrakt base.py)
+        versions/v2a_zespol/, v2b_losowy/, v2c_grupowy/
+                               (detektor_dok) YOLO26n na zbiorach a, b, c: model.py (`wczytaj()`), trening.py
+                               (`--ziarno 1`: drugi przebieg w artefakty/ziarno_1/); artefakty/best.pt, results.csv,
+                               args.yaml; v2b tylko do pokazania przecieku, nie wdrażać
+        evals/porownanie.py    (detektor_dok) ocena wersji na test_grupowy_v2, test_grupowy_zespol i test_losowy_v2
+                               walidatorem Ultralytics z zachowaniem wyników zdjęć (bootstrap po nagraniach, sprawdziany
+                               D1-D5); wyniki_porownanie.json i porownanie.md obok; zapis_mlflow.py: eksperyment
+                               detektor_dok; c4_detektor_v2.py: rysunki i tabela uczenia do docs/c4_detektor_v2.md
     data_platform/             budowa glazurex.duckdb z data/ (budowa_bazy.py), wspólne zapytania i kontrole danych
     adapters/                  połączenia ze światem: baza DuckDB (db/polaczenie.py), MLflow (mlflow/sledzenie.py),
                                LLM (llm/openai_json.py: OpenAI przez endpoint UE, klucz z .env; tekst albo tekst
@@ -239,7 +254,9 @@ data/                          dane kursowe, tylko do odczytu (zasada 1)
 data_work/                     robocze wyniki na danych, poza data/ i poza gitem, odtwarzane kodem; prelabel/: szkic
                                ramek YOLO Grounding DINO dla zespołu anotacji (labels/, ramki.csv, czasy.csv, podglad/);
                                labels_v2/: zbiór YOLO według instrukcji v2 (images/<część>/ to dowiązania do klatek
-                               z data/, labels/<część>/, dataset.yaml bez `path`, zespol_coco_v2.json, zmiany.csv)
+                               z data/, labels/<część>/, dataset.yaml bez `path`, zespol_coco_v2.json, zmiany.csv);
+                               yolo/zbiory/: zbiory a, b, c detektora (zbiory_yolo.py); ultralytics/: ustawienia
+                               Ultralytics (YOLO_CONFIG_DIR), wagi startowe, przebiegi uczenia, wyniki zdjęć z oceny
 eksport/mailo/                 listy segmentów dla Mailo (segmenty_RRRR-MM.csv); lokalnie, poza gitem
 glazurex.duckdb                tabela na każdy Parquet z data/ (schematy main i zamkniete) i tabele pochodne (np. cechy,
                                cechy_zdarzen, cechy_grafu, segmenty_historia); budowana lokalnie, poza gitem; budowa od zera usuwa
@@ -323,6 +340,10 @@ sortownia_zdjecia/             zdjęcia płytek do kontrolera zabrane ze stacji 
   generuje `porownanie.md` obok), i logujesz w MLflow, w eksperymencie `wady`, pod nazwą folderu z `versions/`:
   `PYTHONPATH=api poetry run python -m api.ai.wady_model.evals.zapis_mlflow --wersja <folder>`. Nowa wersja potrzebuje
   wpisu w `WERSJE` w obu plikach.
+- Każdą wersję detektora przy doku oceniasz w `api/api/ai/detektor_dok/evals/porownanie.py` (zbiory oceny z części
+  `test` podziału grupowego; generuje `porownanie.md` obok) i logujesz w MLflow, w eksperymencie `detektor_dok`, pod
+  nazwą folderu z `versions/`: `PYTHONPATH=api poetry run python -m api.ai.detektor_dok.evals.zapis_mlflow --wersja
+  <folder>`. Nowa wersja potrzebuje wpisu w `OCENY` i `WERSJE` w tych plikach.
 - Wersje porównujesz tylko na tym samym zbiorze oceny i tą samą metryką. Zmiana zbioru oceny oznacza nową linię bazową
   w osobnym wierszu.
 - Kolumny tabeli:
@@ -409,6 +430,11 @@ z uzasadnieniem.
 
 - Python 3.12 i Poetry (`.venv` w katalogu projektu). Biblioteki do danych: DuckDB, pandas, pyarrow, scikit-learn
   (wersje w `poetry.lock`). Kolejną bibliotekę dodajesz `poetry add <pakiet>` dopiero wtedy, gdy jest potrzebna.
+- Detektor przy doku uczysz w Ultralytics (`ultralytics` 8.4, licencja AGPL-3.0; obok `opencv-python-headless`
+  instaluje `opencv-python` w tej samej wersji). Importujesz go przez `api.ai.detektor_dok.yolo_v2`: ustawia
+  `YOLO_CONFIG_DIR` na `data_work/ultralytics/ustawienia` i wyłącza synchronizację oraz wbudowany zapis do MLflow
+  (bez tego założyłby bazę MLflow w bieżącym katalogu), a wagi i przebiegi trzyma w `data_work/ultralytics/`.
+  Etykiet z `data/` nie podajesz Ultralytics wprost, bo zapisuje obok nich plik `.cache`.
 - Model wad dla stacji przy linii działa w ONNX Runtime (`onnxruntime`, eksport z PyTorch: `onnx` i `onnxscript`).
   Czas na zdjęcie mierzy `ai/wady_model/evals/c3_edge.py` na CPU tego komputera, a nie na stacji (docs/c3_edge.md).
 - Stacja na sortowni (`edge/sortownia/`): lokalnie `PYTHONPATH=api poetry run python -m edge.sortownia`

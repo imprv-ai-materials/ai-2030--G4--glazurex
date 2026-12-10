@@ -1,0 +1,812 @@
+{
+ "oceny": {
+  "v2a_zespol/test_grupowy_v2": {
+   "wersja": "v2a_zespol",
+   "ziarno": 0,
+   "zbior_oceny": "test_grupowy_v2",
+   "zdjecia": 90,
+   "ramki": 584,
+   "map50": 0.9856961928169358,
+   "map50_95": 0.8783233988487268,
+   "precyzja": 0.9623974655852129,
+   "czulosc": 0.9784265841658657,
+   "klasy": {
+    "paleta": {
+     "precyzja": 0.9853025348427081,
+     "czulosc": 0.9956303747888654,
+     "ap50": 0.9957980670183606,
+     "ap50_95": 0.9572690277142609
+    },
+    "karton": {
+     "precyzja": 0.9597702194157919,
+     "czulosc": 0.985781990521327,
+     "ap50": 0.9910374062137914,
+     "ap50_95": 0.7366276630802928
+    },
+    "wozek_widlowy": {
+     "precyzja": 0.955950463117088,
+     "czulosc": 0.9864507939363417,
+     "ap50": 0.9959060248795433,
+     "ap50_95": 0.9756112456623415
+    },
+    "osoba": {
+     "precyzja": 0.9485666449652634,
+     "czulosc": 0.9458431774169287,
+     "ap50": 0.9600432731560478,
+     "ap50_95": 0.8437856589380119
+    }
+   }
+  },
+  "v2a_zespol/test_grupowy_zespol": {
+   "wersja": "v2a_zespol",
+   "ziarno": 0,
+   "zbior_oceny": "test_grupowy_zespol",
+   "zdjecia": 90,
+   "ramki": 801,
+   "map50": 0.90730264686124,
+   "map50_95": 0.8143668485970625,
+   "precyzja": 0.9609173881490667,
+   "czulosc": 0.8560043064201008,
+   "klasy": {
+    "paleta": {
+     "precyzja": 0.9853160845156431,
+     "czulosc": 0.99656543637656,
+     "ap50": 0.9957980670183606,
+     "ap50_95": 0.9572690277142609
+    },
+    "karton": {
+     "precyzja": 0.9595450876999517,
+     "czulosc": 0.49065420560747663,
+     "ap50": 0.677463222391008,
+     "ap50_95": 0.4808014620736357
+    },
+    "wozek_widlowy": {
+     "precyzja": 0.9560197011004137,
+     "czulosc": 0.9880796349784181,
+     "ap50": 0.9959060248795433,
+     "ap50_95": 0.9756112456623415
+    },
+    "osoba": {
+     "precyzja": 0.9427886792802578,
+     "czulosc": 0.9487179487179487,
+     "ap50": 0.9600432731560478,
+     "ap50_95": 0.8437856589380119
+    }
+   }
+  },
+  "v2b_losowy/test_losowy_v2": {
+   "wersja": "v2b_losowy",
+   "ziarno": 0,
+   "zbior_oceny": "test_losowy_v2",
+   "zdjecia": 90,
+   "ramki": 595,
+   "map50": 0.993187375942294,
+   "map50_95": 0.9012596495563068,
+   "precyzja": 0.9793385446364831,
+   "czulosc": 0.9847386436080445,
+   "klasy": {
+    "paleta": {
+     "precyzja": 0.9858432162964772,
+     "czulosc": 0.9893617021276596,
+     "ap50": 0.9992963776673885,
+     "ap50_95": 0.9647249671368534
+    },
+    "karton": {
+     "precyzja": 0.9705688282157582,
+     "czulosc": 0.957857335114436,
+     "ap50": 0.9745666061591397,
+     "ap50_95": 0.7468651107316868
+    },
+    "wozek_widlowy": {
+     "precyzja": 0.9846076970952603,
+     "czulosc": 0.9917355371900827,
+     "ap50": 0.9995322366882358,
+     "ap50_95": 0.9947338612932102
+    },
+    "osoba": {
+     "precyzja": 0.9763344369384365,
+     "czulosc": 1.0,
+     "ap50": 0.9993542832544124,
+     "ap50_95": 0.8987146590634765
+    }
+   }
+  },
+  "v2c_grupowy/test_grupowy_v2": {
+   "wersja": "v2c_grupowy",
+   "ziarno": 0,
+   "zbior_oceny": "test_grupowy_v2",
+   "zdjecia": 90,
+   "ramki": 584,
+   "map50": 0.9882445481146026,
+   "map50_95": 0.8827503226412622,
+   "precyzja": 0.9737377907842311,
+   "czulosc": 0.9904044973662035,
+   "klasy": {
+    "paleta": {
+     "precyzja": 0.9804836560575497,
+     "czulosc": 0.9948347726815971,
+     "ap50": 0.9946521948580384,
+     "ap50_95": 0.9648890143786696
+    },
+    "karton": {
+     "precyzja": 0.9868440939217614,
+     "czulosc": 1.0,
+     "ap50": 0.9925264826952178,
+     "ap50_95": 0.7646188589518566
+    },
+    "wozek_widlowy": {
+     "precyzja": 0.9808168290846161,
+     "czulosc": 0.9924242424242424,
+     "ap50": 0.9969876337170351,
+     "ap50_95": 0.9639553892765459
+    },
+    "osoba": {
+     "precyzja": 0.9468065840729969,
+     "czulosc": 0.9743589743589743,
+     "ap50": 0.9688118811881189,
+     "ap50_95": 0.837538027957977
+    }
+   }
+  },
+  "v2c_grupowy/test_grupowy_zespol": {
+   "wersja": "v2c_grupowy",
+   "ziarno": 0,
+   "zbior_oceny": "test_grupowy_zespol",
+   "zdjecia": 90,
+   "ramki": 801,
+   "map50": 0.8629619024791471,
+   "map50_95": 0.7864301632739089,
+   "precyzja": 0.9737377907842311,
+   "czulosc": 0.8636521609176053,
+   "klasy": {
+    "paleta": {
+     "precyzja": 0.9804836560575497,
+     "czulosc": 0.9948347726815971,
+     "ap50": 0.9946521948580384,
+     "ap50_95": 0.9648890143786696
+    },
+    "karton": {
+     "precyzja": 0.9868440939217614,
+     "czulosc": 0.4929906542056075,
+     "ap50": 0.4913959001533956,
+     "ap50_95": 0.379338221482443
+    },
+    "wozek_widlowy": {
+     "precyzja": 0.9808168290846161,
+     "czulosc": 0.9924242424242424,
+     "ap50": 0.9969876337170351,
+     "ap50_95": 0.9639553892765459
+    },
+    "osoba": {
+     "precyzja": 0.9468065840729969,
+     "czulosc": 0.9743589743589743,
+     "ap50": 0.9688118811881189,
+     "ap50_95": 0.837538027957977
+    }
+   }
+  },
+  "v2c_grupowy/walidacja_grupowa_v2": {
+   "wersja": "v2c_grupowy",
+   "ziarno": 0,
+   "zbior_oceny": "walidacja_grupowa_v2",
+   "zdjecia": 90,
+   "ramki": 588,
+   "map50": 0.9928196670465492,
+   "map50_95": 0.8983229427223829,
+   "precyzja": 0.9828087668069988,
+   "czulosc": 0.9873544973544973,
+   "klasy": {
+    "paleta": {
+     "precyzja": 0.9938059780174034,
+     "czulosc": 0.9894179894179894,
+     "ap50": 0.9997926494220104,
+     "ap50_95": 0.9679396090276275
+    },
+    "karton": {
+     "precyzja": 0.9735697544145898,
+     "czulosc": 0.96,
+     "ap50": 0.9714860187641866,
+     "ap50_95": 0.737518101473037
+    },
+    "wozek_widlowy": {
+     "precyzja": 0.978307730813051,
+     "czulosc": 1.0,
+     "ap50": 1.0,
+     "ap50_95": 0.9933831093943125
+    },
+    "osoba": {
+     "precyzja": 0.9855516039829507,
+     "czulosc": 1.0,
+     "ap50": 1.0,
+     "ap50_95": 0.8944509509945545
+    }
+   }
+  },
+  "v2a_zespol_ziarno_1/test_grupowy_v2": {
+   "wersja": "v2a_zespol",
+   "ziarno": 1,
+   "zbior_oceny": "test_grupowy_v2",
+   "zdjecia": 90,
+   "ramki": 584,
+   "map50": 0.9825454539534677,
+   "map50_95": 0.867196362532631,
+   "precyzja": 0.9663515155794611,
+   "czulosc": 0.9731509389000972,
+   "klasy": {
+    "paleta": {
+     "precyzja": 0.981330067793766,
+     "czulosc": 0.995049504950495,
+     "ap50": 0.9947941427669397,
+     "ap50_95": 0.9569333583043911
+    },
+    "karton": {
+     "precyzja": 0.9905842045647688,
+     "czulosc": 0.997204600300243,
+     "ap50": 0.9920588556762031,
+     "ap50_95": 0.7451766663704741
+    },
+    "wozek_widlowy": {
+     "precyzja": 0.9491430507406925,
+     "czulosc": 0.9772727272727273,
+     "ap50": 0.989033516210317,
+     "ap50_95": 0.9681209371329276
+    },
+    "osoba": {
+     "precyzja": 0.944348739218617,
+     "czulosc": 0.9230769230769231,
+     "ap50": 0.9542953011604114,
+     "ap50_95": 0.7985544883227317
+    }
+   }
+  },
+  "v2c_grupowy_ziarno_1/test_grupowy_v2": {
+   "wersja": "v2c_grupowy",
+   "ziarno": 1,
+   "zbior_oceny": "test_grupowy_v2",
+   "zdjecia": 90,
+   "ramki": 584,
+   "map50": 0.9856695755466287,
+   "map50_95": 0.8815874743019936,
+   "precyzja": 0.9729743415649779,
+   "czulosc": 0.9782522748880937,
+   "klasy": {
+    "paleta": {
+     "precyzja": 0.9735885046579639,
+     "czulosc": 0.995049504950495,
+     "ap50": 0.994773544292822,
+     "ap50_95": 0.9666480602243078
+    },
+    "karton": {
+     "precyzja": 0.9904900409832265,
+     "czulosc": 0.9872362937601026,
+     "ap50": 0.9913540649839633,
+     "ap50_95": 0.7607542256964113
+    },
+    "wozek_widlowy": {
+     "precyzja": 0.979250510465228,
+     "czulosc": 0.9848484848484849,
+     "ap50": 0.9935767299357672,
+     "ap50_95": 0.973733231779933
+    },
+    "osoba": {
+     "precyzja": 0.9485683101534931,
+     "czulosc": 0.9458748159932923,
+     "ap50": 0.9629739629739629,
+     "ap50_95": 0.8252143795073232
+    }
+   }
+  }
+ },
+ "sprawdziany": {
+  "D1": {
+   "wartosc": 0.027991195871563734,
+   "od": 0.014254182976410842,
+   "do": 0.04567979425334098,
+   "nagrania": 18,
+   "klatki": 90,
+   "werdykt": "nie obalił"
+  },
+  "D2": {
+   "paleta": {
+    "wartosc": 0.007619986664408662,
+    "od": -0.0009707228487777775,
+    "do": 0.01617486657060334,
+    "nagrania": 18,
+    "klatki": 90
+   },
+   "wozek_widlowy": {
+    "wartosc": -0.011655856385795582,
+    "od": -0.029052737132080196,
+    "do": 0.002778703750388673,
+    "nagrania": 18,
+    "klatki": 90
+   },
+   "osoba": {
+    "wartosc": -0.006247630980034891,
+    "od": -0.051097758441990035,
+    "do": 0.0281346538437335,
+    "nagrania": 18,
+    "klatki": 90
+   },
+   "werdykt": "nie obalił"
+  },
+  "roznica_v2c_v2a_test_grupowy_v2": {
+   "paleta/ap50_95": {
+    "wartosc": 0.007619986664408662,
+    "od": -0.0009707228487777775,
+    "do": 0.01617486657060334,
+    "nagrania": 18,
+    "klatki": 90
+   },
+   "karton/ap50_95": {
+    "wartosc": 0.027991195871563734,
+    "od": 0.014254182976410842,
+    "do": 0.04567979425334098,
+    "nagrania": 18,
+    "klatki": 90
+   },
+   "wozek_widlowy/ap50_95": {
+    "wartosc": -0.011655856385795582,
+    "od": -0.029052737132080196,
+    "do": 0.002778703750388673,
+    "nagrania": 18,
+    "klatki": 90
+   },
+   "osoba/ap50_95": {
+    "wartosc": -0.006247630980034891,
+    "od": -0.051097758441990035,
+    "do": 0.0281346538437335,
+    "nagrania": 18,
+    "klatki": 90
+   },
+   "map50": {
+    "wartosc": 0.0025483552976668378,
+    "od": 6.991216112984257e-05,
+    "do": 0.006269864932860969,
+    "nagrania": 18,
+    "klatki": 90
+   },
+   "map50_95": {
+    "wartosc": 0.004426923792535398,
+    "od": -0.008822225859245211,
+    "do": 0.016420487340252164,
+    "nagrania": 18,
+    "klatki": 90
+   }
+  },
+  "D3": {
+   "v2a": 0.7451766663704741,
+   "v2c": 0.7607542256964113,
+   "roznica": 0.015577559325937185,
+   "werdykt": "nie obalił"
+  },
+  "D4": {
+   "najwieksza_roznica": 0.0,
+   "oceny_z_inna_liczba_zdjec": [],
+   "werdykt": "nie obalił"
+  },
+  "D5": {
+   "udzial_klatek_testu_z_nagraniem_w_treningu": 0.9555555555555556,
+   "para_v2b_minus_v2c": {
+    "paleta/ap50_95": {
+     "wartosc": -0.002001370782095835,
+     "od": -0.010229166340917053,
+     "do": 0.004936328644497358,
+     "nagrania": 22,
+     "klatki": 28
+    },
+    "karton/ap50_95": {
+     "wartosc": -0.008762575457446964,
+     "od": -0.026263739198703086,
+     "do": 0.009979655262863438,
+     "nagrania": 22,
+     "klatki": 28
+    },
+    "wozek_widlowy/ap50_95": {
+     "wartosc": 0.030218403257108006,
+     "od": 0.0,
+     "do": 0.08116410795214857,
+     "nagrania": 22,
+     "klatki": 28
+    },
+    "osoba/ap50_95": {
+     "wartosc": -0.01728672867286729,
+     "od": -0.04639989713257053,
+     "do": 0.030099009900990126,
+     "nagrania": 22,
+     "klatki": 28
+    },
+    "map50": {
+     "wartosc": -0.0006032562617654946,
+     "od": -0.0018410591434293495,
+     "do": 0.0,
+     "nagrania": 22,
+     "klatki": 28
+    },
+    "map50_95": {
+     "wartosc": 0.0005419320861743682,
+     "od": -0.014065684224297732,
+     "do": 0.016918760178975104,
+     "nagrania": 22,
+     "klatki": 28
+    }
+   },
+   "para_v2b_minus_v2c_tylko_czesc_test": {
+    "map50": {
+     "wartosc": 0.0,
+     "od": 0.0,
+     "do": 0.0,
+     "nagrania": 10,
+     "klatki": 13
+    },
+    "map50_95": {
+     "wartosc": 0.0064225819440889564,
+     "od": -0.017088952634759322,
+     "do": 0.04412621700122523,
+     "nagrania": 10,
+     "klatki": 13
+    }
+   },
+   "werdykt": "obalił"
+  },
+  "przeciek": {
+   "b_v2_losowy": {
+    "zbior": "b_v2_losowy",
+    "klatki_testu": 90,
+    "nagrania_testu": 63,
+    "klatki_testu_z_nagraniem_w_treningu": 86,
+    "klatek_tego_nagrania_w_treningu_srednio": 2.8222222222222224,
+    "ramki_testu": 595,
+    "ramki_powtorzone_w_tym_samym_nagraniu": 138,
+    "ramki_powtorzone_w_dowolnym_nagraniu": 367,
+    "prog_iou": 0.9
+   },
+   "c_v2_grupowy": {
+    "zbior": "c_v2_grupowy",
+    "klatki_testu": 90,
+    "nagrania_testu": 18,
+    "klatki_testu_z_nagraniem_w_treningu": 0,
+    "klatek_tego_nagrania_w_treningu_srednio": 0.0,
+    "ramki_testu": 584,
+    "ramki_powtorzone_w_tym_samym_nagraniu": 0,
+    "ramki_powtorzone_w_dowolnym_nagraniu": 410,
+    "prog_iou": 0.9
+   }
+  },
+  "przedzialy_95": {
+   "v2a_zespol/test_grupowy_v2": {
+    "paleta/ap50_95": {
+     "wartosc": 0.9572690277142609,
+     "od": 0.9477052146045227,
+     "do": 0.9675791959326552,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "karton/ap50_95": {
+     "wartosc": 0.7366276630802928,
+     "od": 0.7076235864902489,
+     "do": 0.7639803226729964,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "wozek_widlowy/ap50_95": {
+     "wartosc": 0.9756112456623415,
+     "od": 0.9547576565720752,
+     "do": 0.9924570937342713,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "osoba/ap50_95": {
+     "wartosc": 0.8437856589380119,
+     "od": 0.7542023118918312,
+     "do": 0.9093599043089245,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "map50": {
+     "wartosc": 0.9856961928169358,
+     "od": 0.9699282383042858,
+     "do": 0.9964918098344134,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "map50_95": {
+     "wartosc": 0.8783233988487268,
+     "od": 0.8530011699478214,
+     "do": 0.898497619855634,
+     "nagrania": 18,
+     "klatki": 90
+    }
+   },
+   "v2a_zespol/test_grupowy_zespol": {
+    "paleta/ap50_95": {
+     "wartosc": 0.9572690277142609,
+     "od": 0.9477052146045227,
+     "do": 0.9675791959326552,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "karton/ap50_95": {
+     "wartosc": 0.4808014620736357,
+     "od": 0.37372027548514924,
+     "do": 0.6394499230935565,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "wozek_widlowy/ap50_95": {
+     "wartosc": 0.9756112456623415,
+     "od": 0.9547576565720752,
+     "do": 0.9924570937342713,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "osoba/ap50_95": {
+     "wartosc": 0.8437856589380119,
+     "od": 0.7542023118918312,
+     "do": 0.9093599043089245,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "map50": {
+     "wartosc": 0.90730264686124,
+     "od": 0.8682467060116394,
+     "do": 0.954053636428073,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "map50_95": {
+     "wartosc": 0.8143668485970625,
+     "od": 0.7738797553097033,
+     "do": 0.8621723729562998,
+     "nagrania": 18,
+     "klatki": 90
+    }
+   },
+   "v2b_losowy/test_losowy_v2": {
+    "paleta/ap50_95": {
+     "wartosc": 0.9647249671368534,
+     "od": 0.956431468464832,
+     "do": 0.9751564219062022,
+     "nagrania": 63,
+     "klatki": 90
+    },
+    "karton/ap50_95": {
+     "wartosc": 0.7468651107316868,
+     "od": 0.7146827707089743,
+     "do": 0.7757722603441655,
+     "nagrania": 63,
+     "klatki": 90
+    },
+    "wozek_widlowy/ap50_95": {
+     "wartosc": 0.9947338612932102,
+     "od": 0.9906211553546607,
+     "do": 0.9989134706153541,
+     "nagrania": 63,
+     "klatki": 90
+    },
+    "osoba/ap50_95": {
+     "wartosc": 0.8987146590634765,
+     "od": 0.8617701550861901,
+     "do": 0.9365617620643759,
+     "nagrania": 63,
+     "klatki": 90
+    },
+    "map50": {
+     "wartosc": 0.993187375942294,
+     "od": 0.9870244492945337,
+     "do": 0.9990741161573415,
+     "nagrania": 63,
+     "klatki": 90
+    },
+    "map50_95": {
+     "wartosc": 0.9012596495563068,
+     "od": 0.8908631528493022,
+     "do": 0.913487732047848,
+     "nagrania": 63,
+     "klatki": 90
+    }
+   },
+   "v2c_grupowy/test_grupowy_v2": {
+    "paleta/ap50_95": {
+     "wartosc": 0.9648890143786696,
+     "od": 0.9549619024399305,
+     "do": 0.9757538383285738,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "karton/ap50_95": {
+     "wartosc": 0.7646188589518566,
+     "od": 0.7370970168674217,
+     "do": 0.7934174851688318,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "wozek_widlowy/ap50_95": {
+     "wartosc": 0.9639553892765459,
+     "od": 0.9393235977634922,
+     "do": 0.989455952877948,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "osoba/ap50_95": {
+     "wartosc": 0.837538027957977,
+     "od": 0.7227219933951599,
+     "do": 0.9135929609452699,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "map50": {
+     "wartosc": 0.9882445481146026,
+     "od": 0.9738644769715731,
+     "do": 0.9978593378225072,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "map50_95": {
+     "wartosc": 0.8827503226412622,
+     "od": 0.8507503018881205,
+     "do": 0.9068775183798465,
+     "nagrania": 18,
+     "klatki": 90
+    }
+   },
+   "v2c_grupowy/test_grupowy_zespol": {
+    "paleta/ap50_95": {
+     "wartosc": 0.9648890143786696,
+     "od": 0.9549619024399305,
+     "do": 0.9757538383285738,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "karton/ap50_95": {
+     "wartosc": 0.379338221482443,
+     "od": 0.2179696781369731,
+     "do": 0.6120438061142889,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "wozek_widlowy/ap50_95": {
+     "wartosc": 0.9639553892765459,
+     "od": 0.9393235977634922,
+     "do": 0.989455952877948,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "osoba/ap50_95": {
+     "wartosc": 0.837538027957977,
+     "od": 0.7227219933951599,
+     "do": 0.9135929609452699,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "map50": {
+     "wartosc": 0.8629619024791471,
+     "od": 0.8081044766085979,
+     "do": 0.9369416457275966,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "map50_95": {
+     "wartosc": 0.7864301632739089,
+     "od": 0.7329265303595514,
+     "do": 0.8533992992654578,
+     "nagrania": 18,
+     "klatki": 90
+    }
+   },
+   "v2a_zespol_ziarno_1/test_grupowy_v2": {
+    "paleta/ap50_95": {
+     "wartosc": 0.9569333583043911,
+     "od": 0.9420182975806294,
+     "do": 0.970042439449396,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "karton/ap50_95": {
+     "wartosc": 0.7451766663704741,
+     "od": 0.7182000835689878,
+     "do": 0.7764275508760987,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "wozek_widlowy/ap50_95": {
+     "wartosc": 0.9681209371329276,
+     "od": 0.9485633724765822,
+     "do": 0.9848469900035264,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "osoba/ap50_95": {
+     "wartosc": 0.7985544883227317,
+     "od": 0.6784941391688848,
+     "do": 0.8882862931563726,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "map50": {
+     "wartosc": 0.9825454539534677,
+     "od": 0.9633473259267279,
+     "do": 0.9953205269002711,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "map50_95": {
+     "wartosc": 0.867196362532631,
+     "od": 0.8349353718883828,
+     "do": 0.8917026252276348,
+     "nagrania": 18,
+     "klatki": 90
+    }
+   },
+   "v2c_grupowy_ziarno_1/test_grupowy_v2": {
+    "paleta/ap50_95": {
+     "wartosc": 0.9666480602243078,
+     "od": 0.9520180767809281,
+     "do": 0.9785678132830512,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "karton/ap50_95": {
+     "wartosc": 0.7607542256964113,
+     "od": 0.7410823859781036,
+     "do": 0.7834201295053119,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "wozek_widlowy/ap50_95": {
+     "wartosc": 0.973733231779933,
+     "od": 0.9558484599308364,
+     "do": 0.9898500901268836,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "osoba/ap50_95": {
+     "wartosc": 0.8252143795073232,
+     "od": 0.7124681694038204,
+     "do": 0.8998656334847068,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "map50": {
+     "wartosc": 0.9856695755466287,
+     "od": 0.969329394829432,
+     "do": 0.9963837545567834,
+     "nagrania": 18,
+     "klatki": 90
+    },
+    "map50_95": {
+     "wartosc": 0.8815874743019936,
+     "od": 0.85258140243532,
+     "do": 0.9023649074112896,
+     "nagrania": 18,
+     "klatki": 90
+    }
+   }
+  }
+ },
+ "zbiory_oceny": {
+  "test_grupowy_v2": {
+   "zbior": "c_v2_grupowy",
+   "czesc": "test",
+   "opis": "test podziału grupowego (90 klatek, 18 nagrań), ramki v2"
+  },
+  "test_grupowy_zespol": {
+   "zbior": "a_zespol_grupowy",
+   "czesc": "test",
+   "opis": "test podziału grupowego (90 klatek, 18 nagrań), ramki zespołu (v1)"
+  },
+  "test_losowy_v2": {
+   "zbior": "b_v2_losowy",
+   "czesc": "test",
+   "opis": "test podziału losowego (90 klatek z 63 nagrań), ramki v2"
+  },
+  "walidacja_grupowa_v2": {
+   "zbior": "c_v2_grupowy",
+   "czesc": "walidacja",
+   "opis": "walidacja podziału grupowego (90 klatek, 18 nagrań), ramki v2"
+  }
+ },
+ "losowania_bootstrap": 2000,
+ "ziarno_bootstrap": 2026,
+ "urzadzenie": "mps"
+}

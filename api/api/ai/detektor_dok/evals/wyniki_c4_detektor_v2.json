@@ -1,0 +1,96 @@
+{
+ "uczenie": [
+  {
+   "wersja": "v2a_zespol",
+   "ziarno": 0,
+   "zbior": "a_zespol_grupowy",
+   "epoki": 100,
+   "najlepsza_epoka": 60,
+   "map50_walidacji": 0.91616,
+   "map50_95_walidacji": 0.82664,
+   "minuty": 34.3,
+   "urzadzenie": "mps"
+  },
+  {
+   "wersja": "v2a_zespol",
+   "ziarno": 1,
+   "zbior": "a_zespol_grupowy",
+   "epoki": 100,
+   "najlepsza_epoka": 42,
+   "map50_walidacji": 0.92655,
+   "map50_95_walidacji": 0.82584,
+   "minuty": 35.10666666666667,
+   "urzadzenie": "mps"
+  },
+  {
+   "wersja": "v2b_losowy",
+   "ziarno": 0,
+   "zbior": "b_v2_losowy",
+   "epoki": 100,
+   "najlepsza_epoka": 79,
+   "map50_walidacji": 0.99711,
+   "map50_95_walidacji": 0.90498,
+   "minuty": 34.285,
+   "urzadzenie": "mps"
+  },
+  {
+   "wersja": "v2c_grupowy",
+   "ziarno": 0,
+   "zbior": "c_v2_grupowy",
+   "epoki": 100,
+   "najlepsza_epoka": 76,
+   "map50_walidacji": 0.99283,
+   "map50_95_walidacji": 0.89867,
+   "minuty": 37.818333333333335,
+   "urzadzenie": "mps"
+  },
+  {
+   "wersja": "v2c_grupowy",
+   "ziarno": 1,
+   "zbior": "c_v2_grupowy",
+   "epoki": 100,
+   "najlepsza_epoka": 67,
+   "map50_walidacji": 0.99367,
+   "map50_95_walidacji": 0.90117,
+   "minuty": 33.983333333333334,
+   "urzadzenie": "mps"
+  }
+ ],
+ "kartony": {
+  "podsumowanie_walidacji": {
+   "klatki_walidacji": 90,
+   "kartony_v2a": 326,
+   "kartony_v2a_na_paletach": 76,
+   "kartony_v2c": 255,
+   "kartony_v2c_na_paletach": 0,
+   "kartony_v2_prawda": 250,
+   "klatki_z_kartonem_v2a_na_palecie": 19,
+   "klatki_z_kartonem_v2c_na_palecie": 0
+  },
+  "klatki": [
+   {
+    "klatka": "KA-101_f0118.jpg",
+    "v2a_zespol_kartony": 9,
+    "v2a_zespol_kartony_na_paletach": 9,
+    "v2c_grupowy_kartony": 0,
+    "v2c_grupowy_kartony_na_paletach": 0,
+    "kartony_v2": 0
+   },
+   {
+    "klatka": "KA-084_f0219.jpg",
+    "v2a_zespol_kartony": 8,
+    "v2a_zespol_kartony_na_paletach": 8,
+    "v2c_grupowy_kartony": 0,
+    "v2c_grupowy_kartony_na_paletach": 0,
+    "kartony_v2": 0
+   }
+  ]
+ },
+ "przeciek": {
+  "klatka_testu": "KA-049_f0537.jpg",
+  "klatka_treningu": "KA-049_f0375.jpg",
+  "ramki_testu": 11,
+  "ramki_powtorzone": 5,
+  "prog_iou": 0.9
+ }
+}
