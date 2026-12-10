@@ -23,6 +23,12 @@ produktów: `evals/porownanie.md` w katalogu głównym.
 | Wady płytek v1 (`v1_transfer`) | test_A (440 zdjęć) | 0,820 (0,784–0,855) | 0,772 (0,723–0,814) | 73 z 80: 91,2% (85,0%–97,1%) | 18 z 240: 7,5% (4,4%–11,2%) |
 | Wady płytek v1, sama głowica (`v1_linear_probe`) | test_A (440 zdjęć) | 0,648 (0,602–0,693) | 0,523 (0,465–0,574) | 60 z 80: 75,0% (65,5%–84,4%) | 41 z 240: 17,1% (12,1%–21,7%) |
 | Wady płytek v2 (`v2_augmentacja`) | test_A (440 zdjęć) | 0,818 (0,782–0,850) | 0,711 (0,667–0,753) | 75 z 80: 93,8% (87,8%–98,7%) | 3 z 240: 1,2% (0,0%–2,7%) |
+| Wady płytek v3 (`v3_aktywne_uczenie`) | test_A (440 zdjęć) | 0,859 (0,827–0,891) | 0,811 (0,769–0,846) | 78 z 80: 97,5% (93,7%–100,0%) | 9 z 240: 3,8% (1,3%–6,3%) |
+| Wady płytek v3, kontrola losowa (`v3_kontrola_losowa`) | test_A (440 zdjęć) | 0,864 (0,830–0,893) | 0,835 (0,794–0,869) | 78 z 80: 97,5% (93,7%–100,0%) | 17 z 240: 7,1% (3,8%–10,6%) |
+| Wady płytek v1, ziarno 1 (`v1_transfer_ziarno_1`) | test_A (440 zdjęć) | 0,818 (0,784–0,852) | 0,765 (0,718–0,804) | 71 z 80: 88,8% (81,5%–94,8%) | 17 z 240: 7,1% (4,3%–10,5%) |
+| Wady płytek v2, ziarno 1 (`v2_augmentacja_ziarno_1`) | test_A (440 zdjęć) | 0,827 (0,791–0,859) | 0,756 (0,716–0,794) | 79 z 80: 98,8% (95,8%–100,0%) | 15 z 240: 6,2% (3,3%–9,4%) |
+| Wady płytek v3, ziarno 1 (`v3_aktywne_uczenie_ziarno_1`) | test_A (440 zdjęć) | 0,875 (0,843–0,907) | 0,827 (0,787–0,865) | 78 z 80: 97,5% (93,7%–100,0%) | 6 z 240: 2,5% (0,8%–4,8%) |
+| Wady płytek v3, kontrola losowa, ziarno 1 (`v3_kontrola_losowa_ziarno_1`) | test_A (440 zdjęć) | 0,857 (0,823–0,886) | 0,793 (0,754–0,831) | 77 z 80: 96,2% (91,7%–100,0%) | 10 z 240: 4,2% (1,9%–6,9%) |
 | linia bazowa: zawsze `ok` | test_A (440 zdjęć) | 0,545 (0,498–0,593) | 0,118 (0,111–0,124) | 0 z 80: 0,0% (0,0%–0,0%) | 0 z 240: 0,0% (0,0%–0,0%) |
 | Wady płytek v1 (`v1_transfer`) | test_B (600 zdjęć) | 0,675 (0,638–0,712) | 0,501 (0,467–0,535) | 77 z 120: 64,2% (55,8%–72,9%) | 2 z 300: 0,7% (0,0%–1,7%) |
 | Wady płytek v2 (`v2_augmentacja`) | test_B (600 zdjęć) | 0,742 (0,708–0,777) | 0,619 (0,586–0,651) | 102 z 120: 85,0% (78,9%–91,3%) | 10 z 300: 3,3% (1,4%–5,5%) |
@@ -47,4 +53,10 @@ produktów: `evals/porownanie.md` w katalogu głównym.
 | Wady płytek v3, nakłucie szkliwa (`v3_al`) | test_nowa (60 zdjęć) | 0,950 (0,883–1,000) | 0,158 (0,145–0,167) | 0 z 0: –% (–%––%) | 3 z 30: 10,0% (0,0%–22,6%) |
 | Wady płytek v3, ziarno 1 (`v3_aktywne_uczenie_ziarno_1`) | test_nowa (60 zdjęć) | 0,500 (0,383–0,633) | 0,111 (0,092–0,129) | 0 z 0: –% (–%––%) | 0 z 30: 0,0% (0,0%–0,0%) |
 | Wady płytek v3, nakłucie szkliwa, ziarno 1 (`v3_al_ziarno_1`) | test_nowa (60 zdjęć) | 0,983 (0,933–1,000) | 0,164 (0,156–0,167) | 0 z 0: –% (–%––%) | 0 z 30: 0,0% (0,0%–0,0%) |
+| Wady płytek v1 (`v1_transfer`) | test_nowa (60 zdjęć) | 0,500 (0,383–0,633) | 0,112 (0,092–0,129) | 0 z 0: –% (–%––%) | 0 z 30: 0,0% (0,0%–0,0%) |
+| Wady płytek v2 (`v2_augmentacja`) | test_nowa (60 zdjęć) | 0,500 (0,383–0,633) | 0,114 (0,094–0,131) | 0 z 0: –% (–%––%) | 0 z 30: 0,0% (0,0%–0,0%) |
+| Wady płytek v3, kontrola losowa (`v3_kontrola_losowa`) | test_nowa (60 zdjęć) | 0,483 (0,367–0,600) | 0,111 (0,092–0,128) | 0 z 0: –% (–%––%) | 1 z 30: 3,3% (0,0%–10,7%) |
+| Wady płytek v1, ziarno 1 (`v1_transfer_ziarno_1`) | test_nowa (60 zdjęć) | 0,500 (0,383–0,633) | 0,111 (0,092–0,129) | 0 z 0: –% (–%––%) | 0 z 30: 0,0% (0,0%–0,0%) |
+| Wady płytek v2, ziarno 1 (`v2_augmentacja_ziarno_1`) | test_nowa (60 zdjęć) | 0,467 (0,350–0,583) | 0,107 (0,088–0,125) | 0 z 0: –% (–%––%) | 2 z 30: 6,7% (0,0%–17,7%) |
+| Wady płytek v3, kontrola losowa, ziarno 1 (`v3_kontrola_losowa_ziarno_1`) | test_nowa (60 zdjęć) | 0,483 (0,367–0,617) | 0,110 (0,091–0,128) | 0 z 0: –% (–%––%) | 1 z 30: 3,3% (0,0%–11,1%) |
 | linia bazowa: zawsze `ok` | test_nowa (60 zdjęć) | 0,500 (0,383–0,633) | 0,111 (0,092–0,129) | 0 z 0: –% (–%––%) | 0 z 30: 0,0% (0,0%–0,0%) |
