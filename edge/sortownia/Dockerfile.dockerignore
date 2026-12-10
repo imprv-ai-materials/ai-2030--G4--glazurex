@@ -1,0 +1,17 @@
+# Kontekst budowy edge/sortownia/Dockerfile (BuildKit czyta plik <Dockerfile>.dockerignore obok Dockerfile):
+# wszystko wykluczone, potem tylko pliki, które obraz kopiuje. Bez tego kontekst objąłby data/ (gigabajty z Git LFS).
+*
+!api/api/__init__.py
+!api/api/ai/__init__.py
+!api/api/ai/wady_model/__init__.py
+!api/api/ai/wady_model/base.py
+!api/api/ai/wady_model/kolor.py
+!api/api/ai/wady_model/versions/__init__.py
+!api/api/ai/wady_model/versions/v4_onnx/__init__.py
+!api/api/ai/wady_model/versions/v4_onnx/model.py
+!api/api/ai/wady_model/versions/v4_onnx/artefakty.json
+!api/api/ai/wady_model/versions/v4_onnx/artefakty/model_fp32.onnx
+!api/api/contexts_boundaries/jakosc_bc/zalozenia.yaml
+!edge/__init__.py
+!edge/sortownia/*.py
+!edge/sortownia/requirements.txt

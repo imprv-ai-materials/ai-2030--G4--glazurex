@@ -1,0 +1,13 @@
+# Biblioteki obrazu stacji na sortowni (edge/sortownia/Dockerfile): te same wersje co w poetry.lock projektu.
+# Tylko to, czego potrzebuje serwis: bez PyTorch, pandas i DuckDB.
+fastapi==0.165.2
+starlette==1.10.0
+pydantic==2.14.4
+pydantic-core==2.50.5
+uvicorn==0.56.0
+numpy==2.5.5
+pillow==13.0.0
+pyyaml==6.0.4
+onnxruntime==1.32.0
+onnx==1.23.2
+protobuf==7.36.2

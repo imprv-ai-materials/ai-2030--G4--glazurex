@@ -49,3 +49,7 @@ node_modules/
 /jakosc_operacje.duckdb.wal
 # Label Studio lokalnie (dev/label_studio/compose.yaml): baza z zadaniami i ocenami
 /dev/label_studio/dane/
+# Stacja na sortowni (edge/sortownia/): lokalna baza SQLite i zdjęcia płytek do kontrolera, gdy serwis działa poza
+# Dockerem; na serwerze zdjęcia zabrane ze stacji (jakosc_bc/synchronizacja_sortowni.py, podpięte w Label Studio)
+/edge/sortownia/dane/
+/sortownia_zdjecia/

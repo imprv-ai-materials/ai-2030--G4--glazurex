@@ -67,6 +67,15 @@ class KlientLabelStudio:
             ) from blad
         return json.loads(surowa) if surowa else None
 
+    def pobierz(self, sciezka: str) -> bytes:
+        """Surowe bajty spod adresu Label Studio, np. pliku zadania (`/data/local-files/?d=…`)."""
+        zadanie = urllib.request.Request(self.adres + sciezka, headers={"Authorization": f"Token {self.token}"})
+        try:
+            with urllib.request.urlopen(zadanie, timeout=self.czas_s) as odpowiedz:
+                return odpowiedz.read()
+        except urllib.error.URLError as blad:
+            raise BladLabelStudio(f"GET {sciezka}: {blad}") from blad
+
     # ---- projekty i magazyny -----------------------------------------------------------------------------------
 
     def projekty(self) -> list[dict]:

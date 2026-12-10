@@ -1,0 +1,589 @@
+{
+ "gradcam": {
+  "zdjecia": 30,
+  "min_korelacja": 0.9999999999807547,
+  "mediana_korelacji": 0.9999999999993421,
+  "max_roznica": 0.012710511684417725,
+  "mediana_max_roznicy": 0.0055671632289886475,
+  "wg_etykiety": {
+   "odchylka_odcienia": 8,
+   "odprysk": 7,
+   "pekniecie": 5,
+   "plama_szkliwa": 3,
+   "wypaczenie": 7
+  }
+ },
+ "sprawdziany": [
+  {
+   "id": "S1",
+   "hipoteza": "Od przyjęcia zdjęcia do odpowiedzi mija najwyżej 300 ms",
+   "sprawdzian": "p99 czasu klienta, osobno przepuszczone i do kontrolera, w każdym z 6 przebiegów (lokalnie i w Dockerze)",
+   "prog_obalenia": "p99 > 300 ms w którejkolwiek grupie któregokolwiek przebiegu",
+   "wynik": "najgorsze p99: 91,0 ms (docker 1, do_kontrolera); najlepsze: 26,2 ms",
+   "werdykt": "nie obalił"
+  },
+  {
+   "id": "S2",
+   "hipoteza": "Serwis decyduje tak samo jak ocena offline (v3_al w PyTorch, ten sam próg)",
+   "sprawdzian": "zdjęcia, których P(ok) offline leży dalej od progu niż 0,0001, każdy przebieg",
+   "prog_obalenia": "choć jedna niezgodność",
+   "wynik": "0 niezgodnych z 3462 porównań w 6 przebiegach",
+   "werdykt": "nie obalił"
+  },
+  {
+   "id": "S3",
+   "hipoteza": "Grad-CAM z ONNX bez gradientów = Grad-CAM pytorch-grad-cam (bn2, v3_al)",
+   "sprawdzian": "30 zdjęć z wadą z walidacji, ta sama klasa",
+   "prog_obalenia": "korelacja < 0,99 albo różnica > 0,05",
+   "wynik": "najmniejsza korelacja 1,0000; największa różnica 0,0127",
+   "werdykt": "nie obalił"
+  },
+  {
+   "id": "S4",
+   "hipoteza": "Stacja działa bez sieci",
+   "sprawdzian": "kontener z --network none, 3 uruchomienia: stan healthy, odpowiedzi na /inspect, próba połączenia z 1.1.1.1:443 z wnętrza",
+   "prog_obalenia": "brak stanu healthy, błąd żądania albo udane połączenie z internetem",
+   "wynik": "healthy: 3 z 3; odpowiedzi 200: 1731; brak połączenia z 1.1.1.1:443 (Network is unreachable)",
+   "werdykt": "nie obalił"
+  },
+  {
+   "id": "S5",
+   "hipoteza": "Synchronizacja jest pełna i powtarzalna",
+   "sprawdzian": "stacja lokalna po pomiarze → serwer (baza tymczasowa) → Label Studio (dev)",
+   "prog_obalenia": "którykolwiek warunek niespełniony",
+   "wynik": "serwer_ma_wszystkie_wyniki: tak; stacja_bez_oczekujacych: tak; zdjecie_kazdej_do_kontrolera: tak; zadanie_ls_kazdej_do_kontrolera: tak; label_studio_serwuje_to_samo_zdjecie: tak; drugi_przebieg_nic_nie_dodaje: tak; nieosiagalna_stacja_to_brak_polaczenia: tak",
+   "werdykt": "nie obalił"
+  }
+ ],
+ "przebiegi": [
+  {
+   "uruchomienie": "lokalnie",
+   "nr": 1,
+   "czas": "2026-12-10T12:23:26",
+   "obciazenie_przed": [
+    9.57275390625,
+    7.72265625,
+    5.78857421875
+   ],
+   "obciazenie_po": [
+    9.5517578125,
+    7.7802734375,
+    5.83154296875
+   ],
+   "stacja": "pomiar-lokalnie",
+   "model": "v4_onnx (fp32)",
+   "sprzet": {
+    "procesor": "Apple M4",
+    "architektura": "arm64",
+    "system": "macOS-26.6.2-arm64-arm-64bit",
+    "rdzenie": 10,
+    "watki_pomiaru": 4
+   },
+   "podsumowanie": {
+    "razem": {
+     "zdjecia": 577,
+     "mediana_ms": 12.93179183267057,
+     "p99_ms": 33.59028717502952,
+     "max_ms": 57.65100009739399
+    },
+    "przepusc": {
+     "zdjecia": 485,
+     "mediana_ms": 12.447250075638294,
+     "p99_ms": 32.648676801472874,
+     "max_ms": 57.65100009739399
+    },
+    "przepusc_serwer": {
+     "zdjecia": 485,
+     "mediana_ms": 11.216,
+     "p99_ms": 30.75103999999998,
+     "max_ms": 52.728
+    },
+    "do_kontrolera": {
+     "zdjecia": 92,
+     "mediana_ms": 16.460104612633586,
+     "p99_ms": 47.73672896437349,
+     "max_ms": 53.093292051926255
+    },
+    "do_kontrolera_serwer": {
+     "zdjecia": 92,
+     "mediana_ms": 15.027999999999999,
+     "p99_ms": 45.93758000000001,
+     "max_ms": 49.088
+    },
+    "w_budzecie": true
+   },
+   "zgodnosc": {
+    "zdjecia": 577,
+    "porownane": 577,
+    "niezgodne": [],
+    "do_kontrolera": 92,
+    "max_roznica_p_ok": 9.99999999995449e-06
+   },
+   "bajty_odpowiedzi_do_kontrolera": {
+    "zdjecia": 92,
+    "mediana_ms": 186335.5,
+    "p99_ms": 226455.05000000002,
+    "max_ms": 231137.0
+   },
+   "zdjecia_wg_zrodla": {
+    "500 losowych z taśmy": 500,
+    "taśma, P(ok) offline < próg": 77
+   }
+  },
+  {
+   "uruchomienie": "lokalnie",
+   "nr": 2,
+   "czas": "2026-12-10T12:23:38",
+   "obciazenie_przed": [
+    9.5517578125,
+    7.7802734375,
+    5.83154296875
+   ],
+   "obciazenie_po": [
+    10.65771484375,
+    8.08154296875,
+    5.96142578125
+   ],
+   "stacja": "pomiar-lokalnie",
+   "model": "v4_onnx (fp32)",
+   "sprzet": {
+    "procesor": "Apple M4",
+    "architektura": "arm64",
+    "system": "macOS-26.6.2-arm64-arm-64bit",
+    "rdzenie": 10,
+    "watki_pomiaru": 4
+   },
+   "podsumowanie": {
+    "razem": {
+     "zdjecia": 577,
+     "mediana_ms": 12.99954205751419,
+     "p99_ms": 31.183524988591675,
+     "max_ms": 57.51254200004041
+    },
+    "przepusc": {
+     "zdjecia": 485,
+     "mediana_ms": 12.66620890237391,
+     "p99_ms": 29.44683633744715,
+     "max_ms": 57.51254200004041
+    },
+    "przepusc_serwer": {
+     "zdjecia": 485,
+     "mediana_ms": 11.343,
+     "p99_ms": 24.704879999999978,
+     "max_ms": 40.535
+    },
+    "do_kontrolera": {
+     "zdjecia": 92,
+     "mediana_ms": 17.028437461704016,
+     "p99_ms": 33.63074576947839,
+     "max_ms": 34.77662522345781
+    },
+    "do_kontrolera_serwer": {
+     "zdjecia": 92,
+     "mediana_ms": 15.245999999999999,
+     "p99_ms": 30.52701,
+     "max_ms": 31.154
+    },
+    "w_budzecie": true
+   },
+   "zgodnosc": {
+    "zdjecia": 577,
+    "porownane": 577,
+    "niezgodne": [],
+    "do_kontrolera": 92,
+    "max_roznica_p_ok": 9.99999999995449e-06
+   },
+   "bajty_odpowiedzi_do_kontrolera": {
+    "zdjecia": 92,
+    "mediana_ms": 186335.5,
+    "p99_ms": 226455.05000000002,
+    "max_ms": 231137.0
+   },
+   "zdjecia_wg_zrodla": {
+    "500 losowych z taśmy": 500,
+    "taśma, P(ok) offline < próg": 77
+   }
+  },
+  {
+   "uruchomienie": "lokalnie",
+   "nr": 3,
+   "czas": "2026-12-10T12:23:51",
+   "obciazenie_przed": [
+    12.84716796875,
+    8.578125,
+    6.14892578125
+   ],
+   "obciazenie_po": [
+    12.876953125,
+    8.7236328125,
+    6.228515625
+   ],
+   "stacja": "pomiar-lokalnie",
+   "model": "v4_onnx (fp32)",
+   "sprzet": {
+    "procesor": "Apple M4",
+    "architektura": "arm64",
+    "system": "macOS-26.6.2-arm64-arm-64bit",
+    "rdzenie": 10,
+    "watki_pomiaru": 4
+   },
+   "podsumowanie": {
+    "razem": {
+     "zdjecia": 577,
+     "mediana_ms": 13.03049991838634,
+     "p99_ms": 31.692418968305,
+     "max_ms": 39.622040931135416
+    },
+    "przepusc": {
+     "zdjecia": 485,
+     "mediana_ms": 12.742041843011975,
+     "p99_ms": 26.189773157238935,
+     "max_ms": 34.93783297017217
+    },
+    "przepusc_serwer": {
+     "zdjecia": 485,
+     "mediana_ms": 11.477,
+     "p99_ms": 23.17243999999996,
+     "max_ms": 32.079
+    },
+    "do_kontrolera": {
+     "zdjecia": 92,
+     "mediana_ms": 17.129396088421345,
+     "p99_ms": 33.49903038702907,
+     "max_ms": 39.622040931135416
+    },
+    "do_kontrolera_serwer": {
+     "zdjecia": 92,
+     "mediana_ms": 15.5525,
+     "p99_ms": 31.159480000000023,
+     "max_ms": 37.686
+    },
+    "w_budzecie": true
+   },
+   "zgodnosc": {
+    "zdjecia": 577,
+    "porownane": 577,
+    "niezgodne": [],
+    "do_kontrolera": 92,
+    "max_roznica_p_ok": 9.99999999995449e-06
+   },
+   "bajty_odpowiedzi_do_kontrolera": {
+    "zdjecia": 92,
+    "mediana_ms": 186335.5,
+    "p99_ms": 226455.05000000002,
+    "max_ms": 231137.0
+   },
+   "zdjecia_wg_zrodla": {
+    "500 losowych z taśmy": 500,
+    "taśma, P(ok) offline < próg": 77
+   }
+  },
+  {
+   "uruchomienie": "docker",
+   "nr": 1,
+   "czas": "2026-12-10T12:24:03",
+   "obciazenie_przed": [
+    12.876953125,
+    8.7236328125,
+    6.228515625
+   ],
+   "obciazenie_po": [
+    11.7685546875,
+    8.80615234375,
+    6.33056640625
+   ],
+   "podsumowanie": {
+    "razem": {
+     "zdjecia": 577,
+     "mediana_ms": 21.264416998747038,
+     "p99_ms": 88.40011899956153,
+     "max_ms": 117.10779100030777
+    },
+    "przepusc": {
+     "zdjecia": 485,
+     "mediana_ms": 20.18158300052164,
+     "p99_ms": 83.39202316099527,
+     "max_ms": 117.10779100030777
+    },
+    "przepusc_serwer": {
+     "zdjecia": 485,
+     "mediana_ms": 17.596,
+     "p99_ms": 70.54851999999987,
+     "max_ms": 93.009
+    },
+    "do_kontrolera": {
+     "zdjecia": 92,
+     "mediana_ms": 28.89395799866179,
+     "p99_ms": 90.9802639994451,
+     "max_ms": 113.7093340003048
+    },
+    "do_kontrolera_serwer": {
+     "zdjecia": 92,
+     "mediana_ms": 25.169,
+     "p99_ms": 85.29755000000007,
+     "max_ms": 104.494
+    },
+    "w_budzecie": true
+   },
+   "zgodnosc": {
+    "zdjecia": 577,
+    "porownane": 577,
+    "niezgodne": [],
+    "do_kontrolera": 92,
+    "max_roznica_p_ok": 1.0999999999983245e-05
+   },
+   "bajty_odpowiedzi_do_kontrolera": {
+    "zdjecia": 92,
+    "mediana_ms": 129124.5,
+    "p99_ms": 155043.85,
+    "max_ms": 159198.0
+   },
+   "zdjecia_wg_zrodla": {
+    "500 losowych z taśmy": 500,
+    "taśma, P(ok) offline < próg": 77
+   },
+   "s4": {
+    "healthy": true,
+    "siec": "none",
+    "proba_internetu": "brak połączenia z 1.1.1.1:443 (Network is unreachable)",
+    "odpowiedzi": 577
+   },
+   "obraz": {
+    "id": "sha256:8094cc6edab00c47901841118c607380f7421cc89addb2209a940895566fbfc1",
+    "architektura": "arm64",
+    "docker_save_bajty": 131099648,
+    "docker_save_gzip_bajty": 130275067
+   },
+   "docker_vm": {
+    "procesory": 10,
+    "pamiec_bajty": 8319504384,
+    "system": "Docker Desktop"
+   },
+   "cpus_kontenera": 4
+  },
+  {
+   "uruchomienie": "docker",
+   "nr": 2,
+   "czas": "2026-12-10T12:24:33",
+   "obciazenie_przed": [
+    12.66748046875,
+    9.04150390625,
+    6.42822265625
+   ],
+   "obciazenie_po": [
+    11.6591796875,
+    9.07421875,
+    6.513671875
+   ],
+   "podsumowanie": {
+    "razem": {
+     "zdjecia": 577,
+     "mediana_ms": 16.193250001379056,
+     "p99_ms": 43.58103175763972,
+     "max_ms": 59.58487499810872
+    },
+    "przepusc": {
+     "zdjecia": 485,
+     "mediana_ms": 15.630833000614075,
+     "p99_ms": 41.37008143981794,
+     "max_ms": 48.84374999892316
+    },
+    "przepusc_serwer": {
+     "zdjecia": 485,
+     "mediana_ms": 13.499,
+     "p99_ms": 36.35823999999995,
+     "max_ms": 46.573
+    },
+    "do_kontrolera": {
+     "zdjecia": 92,
+     "mediana_ms": 23.4136250019219,
+     "p99_ms": 45.048003558840776,
+     "max_ms": 59.58487499810872
+    },
+    "do_kontrolera_serwer": {
+     "zdjecia": 92,
+     "mediana_ms": 20.456,
+     "p99_ms": 41.44853000000005,
+     "max_ms": 53.658
+    },
+    "w_budzecie": true
+   },
+   "zgodnosc": {
+    "zdjecia": 577,
+    "porownane": 577,
+    "niezgodne": [],
+    "do_kontrolera": 92,
+    "max_roznica_p_ok": 1.0999999999983245e-05
+   },
+   "bajty_odpowiedzi_do_kontrolera": {
+    "zdjecia": 92,
+    "mediana_ms": 129124.5,
+    "p99_ms": 155042.94,
+    "max_ms": 159198.0
+   },
+   "zdjecia_wg_zrodla": {
+    "500 losowych z taśmy": 500,
+    "taśma, P(ok) offline < próg": 77
+   },
+   "s4": {
+    "healthy": true,
+    "siec": "none",
+    "proba_internetu": "brak połączenia z 1.1.1.1:443 (Network is unreachable)",
+    "odpowiedzi": 577
+   },
+   "obraz": {
+    "id": "sha256:8094cc6edab00c47901841118c607380f7421cc89addb2209a940895566fbfc1",
+    "architektura": "arm64",
+    "docker_save_bajty": 131099648,
+    "docker_save_gzip_bajty": 130275067
+   },
+   "docker_vm": {
+    "procesory": 10,
+    "pamiec_bajty": 8319504384,
+    "system": "Docker Desktop"
+   },
+   "cpus_kontenera": 4
+  },
+  {
+   "uruchomienie": "docker",
+   "nr": 3,
+   "czas": "2026-12-10T12:24:58",
+   "obciazenie_przed": [
+    11.6591796875,
+    9.07421875,
+    6.513671875
+   ],
+   "obciazenie_po": [
+    10.365234375,
+    8.958984375,
+    6.5439453125
+   ],
+   "podsumowanie": {
+    "razem": {
+     "zdjecia": 577,
+     "mediana_ms": 17.165458000818035,
+     "p99_ms": 54.18915492002271,
+     "max_ms": 68.0844159978733
+    },
+    "przepusc": {
+     "zdjecia": 485,
+     "mediana_ms": 16.320957998686936,
+     "p99_ms": 48.78224171930912,
+     "max_ms": 68.0844159978733
+    },
+    "przepusc_serwer": {
+     "zdjecia": 485,
+     "mediana_ms": 13.964,
+     "p99_ms": 44.11191999999994,
+     "max_ms": 64.218
+    },
+    "do_kontrolera": {
+     "zdjecia": 92,
+     "mediana_ms": 24.300353998114588,
+     "p99_ms": 61.63678071792675,
+     "max_ms": 62.71349999951781
+    },
+    "do_kontrolera_serwer": {
+     "zdjecia": 92,
+     "mediana_ms": 21.098,
+     "p99_ms": 54.08131000000001,
+     "max_ms": 55.591
+    },
+    "w_budzecie": true
+   },
+   "zgodnosc": {
+    "zdjecia": 577,
+    "porownane": 577,
+    "niezgodne": [],
+    "do_kontrolera": 92,
+    "max_roznica_p_ok": 1.0999999999983245e-05
+   },
+   "bajty_odpowiedzi_do_kontrolera": {
+    "zdjecia": 92,
+    "mediana_ms": 129124.0,
+    "p99_ms": 155043.85,
+    "max_ms": 159198.0
+   },
+   "zdjecia_wg_zrodla": {
+    "500 losowych z taśmy": 500,
+    "taśma, P(ok) offline < próg": 77
+   },
+   "s4": {
+    "healthy": true,
+    "siec": "none",
+    "proba_internetu": "brak połączenia z 1.1.1.1:443 (Network is unreachable)",
+    "odpowiedzi": 577
+   },
+   "obraz": {
+    "id": "sha256:8094cc6edab00c47901841118c607380f7421cc89addb2209a940895566fbfc1",
+    "architektura": "arm64",
+    "docker_save_bajty": 131099648,
+    "docker_save_gzip_bajty": 130275067
+   },
+   "docker_vm": {
+    "procesory": 10,
+    "pamiec_bajty": 8319504384,
+    "system": "Docker Desktop"
+   },
+   "cpus_kontenera": 4
+  }
+ ],
+ "synchronizacja": {
+  "stacja": "pomiar-lokalnie",
+  "przed": {
+   "wyniki": 2388,
+   "do_kontrolera": 376,
+   "oczekujace_na_serwer": 2388
+  },
+  "po": {
+   "wyniki": 2388,
+   "do_kontrolera": 376,
+   "oczekujace_na_serwer": 0
+  },
+  "pierwsza": {
+   "adres": "http://127.0.0.1:8104",
+   "stacja": "pomiar-lokalnie",
+   "pobrane": 2388,
+   "nowe": 2388,
+   "zdjecia": 376,
+   "potwierdzone": 2388,
+   "stan": "ok"
+  },
+  "zadania_ls_1": {
+   "stan": "ok",
+   "nowe_zadania": 376,
+   "projekt": 3
+  },
+  "centralnie": {
+   "wyniki": 2388,
+   "do_kontrolera": 376,
+   "zdjecia": 376
+  },
+  "pliki_w_katalogu": 376,
+  "zadania_ls_w_projekcie": 376,
+  "druga": {
+   "stan": "ok",
+   "pobrane": 0,
+   "nowe": 0
+  },
+  "zadania_ls_2": {
+   "stan": "ok",
+   "nowe_zadania": 0
+  },
+  "nieosiagalna": {
+   "adres": "http://127.0.0.1:9",
+   "stan": "brak_polaczenia"
+  },
+  "projekt_ls_istnial_wczesniej": false,
+  "sprzatanie": "projekt Label Studio usunięty",
+  "warunki": {
+   "serwer_ma_wszystkie_wyniki": true,
+   "stacja_bez_oczekujacych": true,
+   "zdjecie_kazdej_do_kontrolera": true,
+   "zadanie_ls_kazdej_do_kontrolera": true,
+   "label_studio_serwuje_to_samo_zdjecie": true,
+   "drugi_przebieg_nic_nie_dodaje": true,
+   "nieosiagalna_stacja_to_brak_polaczenia": true
+  }
+ }
+}

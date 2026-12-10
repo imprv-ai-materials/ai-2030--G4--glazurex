@@ -80,6 +80,10 @@ api/
         rundy_celowane.py      rundy oceny zbioru wskazanego regułą (docs/c3_nowa_wada.md): linia 3 z pojemnika od
                                2026-08-01 bez partii test_nowa (5 × 100) i kontrole K1 (linia 3, lipiec) i K2 (linie 1-2
                                od sierpnia) po 100; oceny jak w pętli, tabele al_* z przebiegiem = nazwa zestawu
+        synchronizacja_sortowni.py  serwer zabiera ze stacji na sortowni (edge/sortownia/) wyniki i zdjęcia płytek do
+                               kontrolera (jakosc_operacje.duckdb, sortownia_zdjecia/), potwierdza je stacji i zakłada
+                               zadania w projekcie Label Studio „Wady płytek: sortownia”; powtarzalne, brak sieci to
+                               `brak_polaczenia` (funkcja Inngest `jakosc-synchronizacja-sortowni`)
         zalozenia.yaml         wymagania Grzegorza Lisa (najwyżej 10% płytek do kontrolera, recall pęknięć i odprysków
                                ≥ 0,97) i niezatwierdzony próg P(ok) do kontrolera dla v3_al (wylicza i sprawdza go
                                ai/wady_model/evals/c3_prog.py, docs/c3_prog.md; nie wdrażać: na test_B nie spełnia wymogu)
@@ -148,7 +152,8 @@ api/
         versions/v4_onnx/      (wady_model) v3_al (ziarno 0) w ONNX dla stacji przy linii: eksport.py (fp32 eksporterem
                                dynamo i statyczna kwantyzacja int8 w ONNX Runtime, kalibracja 100 + 100 zdjęć części
                                uczącej z obu oświetleń), model.py (przygotowanie zdjęcia w numpy przed modelem, bez
-                               PyTorch; `WYBRANY` = wariant na linię: fp32, bo int8 traci na walidacji 36 pp);
+                               PyTorch; `WYBRANY` = wariant na linię: fp32, bo int8 traci na walidacji 36 pp;
+                               `wczytaj(z_gradcam=True)`: mapa cech bn2 jako drugie wyjście i Grad-CAM bez gradientów);
                                artefakty/model_fp32.onnx i model_int8.onnx; ocena: evals/c3_edge.py (docs/c3_edge.md:
                                rozmiar, czas na zdjęcie przy 4 wątkach, jakość; `porownanie.py`: v4_onnx i v4_onnx_int8)
         evals/porownanie.py    (wady_model) ocena wersji na zbiorach testowych, raz na wersję (`--zbior test_A`;
@@ -166,16 +171,24 @@ api/
                                API Kafki, GLAZUREX_KAFKA; strumien/redis_cechy.py: Redis z cechami, GLAZUREX_REDIS),
                                pliki (pliki/zdjecia.py: zdjęcia płytek z data/obrazy/, tylko odczyt), Label Studio
                                (label_studio/klient.py: REST przez urllib, GLAZUREX_LABEL_STUDIO, token LABEL_STUDIO_TOKEN
-                               z .env), API modeli, systemy firmy
+                               z .env), stacje na sortowni (sortownia/klient.py: /health i /sync/* stacji,
+                               GLAZUREX_STACJE_SORTOWNI, GLAZUREX_SORTOWNIA_TOKEN), API modeli, systemy firmy
     main.py                    API FastAPI (`pypyr start_api`, port 8101): endpointy, np. GET /segment/{id_czlonka},
                                POST /score (decyzja o zdarzeniu ryzyka), GET /kolejka i POST /kolejka/{id}/decyzja
                                (kolejka analityka), i funkcje Inngest pod /api/inngest
     inngest_app.py             funkcje Inngest (zadania w tle); serwuje je main.py, serwer Inngest woła
                                app:8101/api/inngest; segmenty co miesiąc, kolejka analityka codziennie o 00:30,
-                               raport dojrzałości etykiet o 06:00, retrening nadużyć 1. dnia miesiąca o 03:00
+                               raport dojrzałości etykiet o 06:00, retrening nadużyć 1. dnia miesiąca o 03:00,
+                               synchronizacja stacji na sortowni i kolejki Label Studio co 5 minut
   tests/                       testy pytest (`pypyr test`); `from api.…` działa dzięki `pythonpath` w pyproject.toml
 edge/                          kod przy urządzeniach, poza API
   sortownia/                   stacja wizyjna na sortowni                     → model ai/wady_model
+                               serwis FastAPI (`python -m edge.sortownia`, port 8104; Docker: Dockerfile, compose.yaml,
+                               README.md): POST /inspect (zdjęcie → klasa, pewność, decyzja przepuść / do kontrolera
+                               z progiem z jakosc_bc/zalozenia.yaml, Grad-CAM PNG tylko dla płytek do kontrolera; model
+                               versions/v4_onnx z Grad-CAM bez gradientów); działa bez sieci: wyniki w SQLite, zdjęcia
+                               do kontrolera w katalogu (magazyn.py; poza Dockerem w sortownia/dane/, poza gitem),
+                               /sync/* dla serwera; pomiar.py mierzy czas odpowiedzi (docs/c3_sortownia.md)
   dok/                         kamera nad dokiem                              → model ai/detektor_dok
 ui/                            panel Next.js (pnpm, `ui/package.json`, port 3100); dane tylko z API
   app/segmenty/                ekran kart segmentów; app/lista/[kod]/ pobiera listę do Mailo przez API
@@ -189,7 +202,8 @@ dev/                           pipeline'y pypyr (install, format, lint, test, pr
                                (`pypyr start_strumien`); bez trwałych wolumenów
   obciazenie/locustfile.py     locust dla POST /score; obciazenie/dane/ (zapytania i czasy) lokalnie, poza gitem
   label_studio/compose.yaml    Label Studio 1.23.0 (localhost:8103) w Docker Compose (`pypyr start_label_studio`);
-                               zdjęcia puli podpięte tylko do odczytu; baza Label Studio w label_studio/dane/, poza gitem
+                               zdjęcia puli i sortownia_zdjecia/ podpięte tylko do odczytu; baza Label Studio
+                               w label_studio/dane/, poza gitem
 docs/                          raporty (zasada 5)
   img/                         wykresy do raportów (np. mapa segmentów w HTML z Plotly)
 evals/porownanie.md            porównanie wszystkich wersji wszystkich modeli (zasada 4)
@@ -203,7 +217,11 @@ ryzyko_operacje.duckdb         dane pracy zespołu ryzyka, których nie da się 
                                glazurex.duckdb go nie rusza (`polacz_operacje`, inny plik: GLAZUREX_OPERACJE)
 jakosc_operacje.duckdb         dane pracy działu jakości: oceny puli w rundach active learningu (al_oceny_puli), zdjęcia
                                wysłane do Label Studio (al_wybrane), oceny odczytane z Label Studio (al_anotacje) i
-                               douczanie (al_rundy); poza gitem (`polacz_jakosc`, inny plik: GLAZUREX_JAKOSC_OPERACJE)
+                               douczanie (al_rundy); wyniki stacji na sortowni zabrane przez serwer (sortownia_wyniki)
+                               i ich zadania Label Studio (sortownia_zadania_ls); poza gitem (`polacz_jakosc`, inny plik:
+                               GLAZUREX_JAKOSC_OPERACJE)
+sortownia_zdjecia/             zdjęcia płytek do kontrolera zabrane ze stacji na sortowni (<stacja>/<id>.jpg); Label
+                               Studio widzi je tylko do odczytu; poza gitem (GLAZUREX_SORTOWNIA_ZDJECIA)
 ```
 
 - Kontekst zależy od kontraktu `ai/<model>/base.py`, a nie od konkretnej wersji. Wersję wybiera `current.yaml`,
@@ -355,6 +373,10 @@ z uzasadnieniem.
   (wersje w `poetry.lock`). Kolejną bibliotekę dodajesz `poetry add <pakiet>` dopiero wtedy, gdy jest potrzebna.
 - Model wad dla stacji przy linii działa w ONNX Runtime (`onnxruntime`, eksport z PyTorch: `onnx` i `onnxscript`).
   Czas na zdjęcie mierzy `ai/wady_model/evals/c3_edge.py` na CPU tego komputera, a nie na stacji (docs/c3_edge.md).
+- Stacja na sortowni (`edge/sortownia/`): lokalnie `PYTHONPATH=api poetry run python -m edge.sortownia`
+  (http://localhost:8104/docs), w Dockerze i na mini-PC: `edge/sortownia/README.md`. Obraz ma własne
+  `requirements.txt` (bez PyTorch). Synchronizację ze stacjami robi serwer (`GLAZUREX_STACJE_SORTOWNI`), ręcznie:
+  `PYTHONPATH=api poetry run python -m api.contexts_boundaries.jakosc_bc.synchronizacja_sortowni`.
 - PyTorch i LightGBM nie mogą liczyć w jednym procesie: każda przynosi własne `libomp.dylib` i na macOS proces kończy
   się błędem pamięci (kod 139) w obu kolejnościach importu. Moduły, które ładują obie, rozdzielasz na osobne procesy
   (tak robią `ai/fraud_model/evals/porownanie.py` i `versions/v3_lgbm`; opis w `ai/fraud_model/__init__.py`).

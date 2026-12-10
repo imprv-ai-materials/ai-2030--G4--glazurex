@@ -8,6 +8,11 @@ steps:
   - pypyr.steps.debug
 
   - name: pypyr.steps.cmd
+    description: katalog zdjęć ze stacji na sortowni (podpięty w kontenerze tylko do odczytu)
+    in:
+      cmd: mkdir -p sortownia_zdjecia
+
+  - name: pypyr.steps.cmd
     description: Label Studio (docker compose up -d --wait)
     in:
       cmd: docker compose --env-file .env -f dev/label_studio/compose.yaml up -d --wait

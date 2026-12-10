@@ -30,6 +30,8 @@ services:
     volumes:
       - ./dane:/label-studio/data
       - ../../data/obrazy/pula:/label-studio/files/pula:ro
+      # zdjęcia płytek do kontrolera ze stacji na sortowni, zabrane przez serwer (jakosc_bc/synchronizacja_sortowni.py)
+      - ../../sortownia_zdjecia:/label-studio/files/sortownia:ro
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:8080/health || exit 1"]
       interval: 5s

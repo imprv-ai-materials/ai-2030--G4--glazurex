@@ -24,6 +24,11 @@ Funkcje:
   z `{"miesiac": "RRRR-MM", "nadpisz": false}`: retrening `v4_retrening` na zdarzeniach starszych niż 120 dni
   (`ryzyko_bc/retrening.py`; uczenie w osobnym procesie). Model nie staje się sam aktywny (`current.yaml`).
 Funkcje nadużyć nie ponawiają błędu, którego ponawianie nie naprawi (brak zdarzeń dnia, kolejka z decyzjami).
+- `jakosc-synchronizacja-sortowni`: co 5 minut albo na zdarzenie `jakosc/sortownia.synchronizuj`. Zabiera wyniki
+  i zdjęcia płytek do kontrolera ze stacji na sortowni (`GLAZUREX_STACJE_SORTOWNI`, `edge/sortownia/`) do
+  `jakosc_operacje.duckdb` i katalogu centralnego. Potem zakłada dla nich zadania w Label Studio
+  (`jakosc_bc/synchronizacja_sortowni.py`). Każda stacja to osobny krok. Stacja albo Label Studio bez sieci to
+  wynik `brak_polaczenia`, a nie błąd: następne uruchomienie zabierze resztę. Stacja działa bez serwera.
 """
 
 import logging
@@ -38,6 +43,8 @@ HARMONOGRAM_SEGMENTOW = "TZ=Europe/Warsaw 0 2 1 * *"
 HARMONOGRAM_KOLEJKI = "TZ=Europe/Warsaw 30 0 * * *"
 HARMONOGRAM_DOJRZALOSCI = "TZ=Europe/Warsaw 0 6 * * *"
 HARMONOGRAM_RETRENINGU = "TZ=Europe/Warsaw 0 3 1 * *"
+HARMONOGRAM_SORTOWNI = "*/5 * * * *"
+ZDARZENIE_SORTOWNI = "jakosc/sortownia.synchronizuj"
 ZDARZENIE_KOLEJKI = "ryzyko/kolejka.zbuduj"
 ZDARZENIE_DOJRZALOSCI = "ryzyko/dojrzalosc.policz"
 ZDARZENIE_RETRENINGU = "ryzyko/naduzycia.retrening"
@@ -147,4 +154,23 @@ def retrening_miesieczny(ctx: inngest.ContextSync) -> dict:
     return ctx.step.run("retrening", _bez_ponawiania(lambda: retrening.uruchom(dane), ValueError))
 
 
-FUNKCJE = [przeliczenie_segmentow, kolejka_dnia, dojrzalosc_etykiet, retrening_miesieczny]
+@klient.create_function(
+    fn_id="jakosc-synchronizacja-sortowni",
+    name="Jakość: synchronizacja stacji na sortowni i kolejki Label Studio",
+    trigger=[inngest.TriggerCron(cron=HARMONOGRAM_SORTOWNI), inngest.TriggerEvent(event=ZDARZENIE_SORTOWNI)],
+    concurrency=[inngest.Concurrency(limit=1)],
+    retries=2,
+)
+def synchronizacja_sortowni(ctx: inngest.ContextSync) -> dict:
+    from api.adapters.sortownia.klient import adresy_stacji
+    from api.contexts_boundaries.jakosc_bc import synchronizacja_sortowni as sync
+
+    stacje = ctx.step.run("stacje", adresy_stacji)
+    wyniki = [
+        ctx.step.run(f"stacja-{i}", lambda adres=adres: sync.synchronizuj_stacje(adres))
+        for i, adres in enumerate(stacje)
+    ]
+    return {"stacje": wyniki, "label_studio": ctx.step.run("label-studio", sync.utworz_zadania_ls)}
+
+
+FUNKCJE = [przeliczenie_segmentow, kolejka_dnia, dojrzalosc_etykiet, retrening_miesieczny, synchronizacja_sortowni]

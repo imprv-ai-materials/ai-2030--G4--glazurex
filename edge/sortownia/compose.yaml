@@ -1,0 +1,29 @@
+# Stacja wizyjna na sortowni na mini-PC przy linii (instrukcja: edge/sortownia/README.md).
+# Uruchomienie w katalogu z tym plikiem i plikiem .env (WERSJA_OBRAZU, GLAZUREX_STACJA, GLAZUREX_SORTOWNIA_TOKEN):
+#   docker compose up -d
+# Obraz wczytuje się wcześniej z archiwum (docker load), bo przy linii nie ma internetu. Wyniki i zdjęcia płytek do
+# kontrolera leżą w wolumenie `dane` i przeżywają aktualizację obrazu.
+
+name: glazurex-sortownia
+
+services:
+  sortownia:
+    image: glazurex/sortownia:${WERSJA_OBRAZU:?ustaw WERSJA_OBRAZU w .env, np. skrót commitu}
+    restart: unless-stopped
+    ports:
+      - "8104:8104"
+    environment:
+      GLAZUREX_STACJA: ${GLAZUREX_STACJA:?ustaw GLAZUREX_STACJA w .env, np. sortownia-l1}
+      GLAZUREX_SORTOWNIA_TOKEN: ${GLAZUREX_SORTOWNIA_TOKEN:-}
+      GLAZUREX_WATKI: ${GLAZUREX_WATKI:-4}
+    volumes:
+      - dane:/dane
+    cpus: 4
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+volumes:
+  dane:
