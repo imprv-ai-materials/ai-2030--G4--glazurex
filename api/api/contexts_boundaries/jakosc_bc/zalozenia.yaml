@@ -1,0 +1,51 @@
+# Wartości od właścicieli kontekstu jakosc_bc (CLAUDE.md, zasada 2). Każda ma podane, kto ją dał i kiedy.
+# Tych wartości nie wymyślamy: gdy brakuje potrzebnej, pytamy właściciela (kierownik jakości: Grzegorz Lis), a w raporcie
+# piszemy, że jej nie ma.
+
+kontroler:
+  # Używa: api/api/ai/wady_model/evals/c3_prog.py (raport docs/c3_prog.md).
+  pojemnosc_kontrolera:
+    wartosc: 0.10
+    opis: >-
+      Największy odsetek płytek z taśmy, jaki kontroler sortowni może zweryfikować ręcznie. Do kontrolera idzie płytka,
+      której model daje P(ok) poniżej progu (`prog_kontrolera.prog_p_ok`), niezależnie od tego, jaką wadę widzi.
+    podal: Grzegorz Lis (kierownik jakości); przekazane przez prowadzącego projekt w poleceniu z 2026-12-10
+    data: 2026-12-10
+    uwagi: >-
+      Nie wiemy, czy 10% to limit średni, na zmianę czy na dobę i czy obowiązuje każdą linię osobno. W c3_prog.py
+      sprawdzamy średnią z 3 000 losowych zdjęć z taśmy (lipiec-wrzesień 2026, linie 1-3), a obok podajemy linie
+      i miesiące (pytanie do Grzegorza Lisa w docs/c3_prog.md).
+  minimalny_recall_wad_krytycznych:
+    wartosc: 0.97
+    opis: >-
+      Najmniejszy odsetek płytek z wadą krytyczną (pęknięcie albo odprysk, `base.KRYTYCZNE`), które muszą trafić do
+      kontrolera. Liczymy go łącznie dla pęknięć i odprysków; każdą z tych klas osobno pokazujemy obok.
+    podal: Grzegorz Lis (kierownik jakości); przekazane przez prowadzącego projekt w poleceniu z 2026-12-10
+    data: 2026-12-10
+    uwagi: >-
+      Nie wiemy, czy wymóg dotyczy obu klas łącznie, czy każdej osobno, ani czy wystarcza wynik na zbiorze oceny, czy
+      potrzebna jest dolna granica przedziału ufności (pytania w docs/c3_prog.md).
+
+prog_kontrolera:
+  # Ta sekcja nie zawiera wartości od właściciela. Próg wyliczyliśmy z danych według wymagań z sekcji `kontroler` i czeka
+  # na decyzję Grzegorza Lisa. api/api/ai/wady_model/evals/c3_prog.py wylicza go od nowa i porównuje z tym wpisem
+  # (test api/tests/test_wady_c3_prog.py). Gdy próg się zmieni, poprawiamy ten wpis razem z docs/c3_prog.md.
+  prog_p_ok:
+    wartosc: 0.05182
+    opis: >-
+      Płytka idzie do kontrolera, gdy model `v3_al` (ziarno 0) daje jej P(ok) < 0.05182. Reguła: na walidacji (330
+      zdjęć, 61 pęknięć i odprysków) wolno przepuścić 1 wadę krytyczną (⌊61 × 0,03⌋). Próg leży w połowie między
+      najwyższym P(ok) wady, którą trzeba złapać (0,025203), a P(ok) jedynej, którą wolno przepuścić (0,078437, odprysk
+      z linii 3).
+    model: v3_al, ziarno 0 (api/api/ai/wady_model/versions/v3_al/artefakty/model.safetensors)
+    podal: >-
+      wyliczony z danych 2026-12-10 (c3_prog.py, docs/c3_prog.md), nie przez właściciela; czeka na decyzję
+      Grzegorza Lisa
+    data: 2026-12-10
+    zatwierdzil: null
+    stan: >-
+      Nie wdrażać. Na test_B próg łapie 102 ze 120 pęknięć i odprysków, a wymóg to 0,97 (sprawdzian P1 obalił). Na
+      taśmie kontroler dostaje przy nim 3,1% płytek, więc w granicy 10% (P2 nie obalił). Drugi przebieg uczenia
+      (ziarno 1) tą samą regułą daje próg 0,9844 i 32% płytek do kontrolera (P3 obalił). Nawet przy pełnych 10%
+      kontrolera v3_al łapie na test_B 110 ze 120 (P6 obalił). Kontekst jakosc_bc nie używa jeszcze tego progu
+      w żadnej decyzji, a `ai/wady_model/current.yaml` zostaje `null`.

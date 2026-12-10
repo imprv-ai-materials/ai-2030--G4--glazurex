@@ -1,0 +1,3533 @@
+{
+ "wersja": "v3_al",
+ "zalozenia": {
+  "pojemnosc_kontrolera": {
+   "wartosc": 0.1,
+   "podal": "Grzegorz Lis (kierownik jakości); przekazane przez prowadzącego projekt w poleceniu z 2026-12-10",
+   "data": "2026-12-10"
+  },
+  "minimalny_recall_wad_krytycznych": {
+   "wartosc": 0.97,
+   "podal": "Grzegorz Lis (kierownik jakości); przekazane przez prowadzącego projekt w poleceniu z 2026-12-10",
+   "data": "2026-12-10"
+  }
+ },
+ "przebiegi": {
+  "0": {
+   "klucz": "v3_al",
+   "odtworzenie_walidacji_max_roznica_p_ok": 5.299530029256871e-07,
+   "zdjecia_tasmy_z_uczenia": 155,
+   "prog": {
+    "wady_krytyczne": 61,
+    "dozwolone_przepuszczenia": 1,
+    "p_ok_ostatniej_do_zlapania": 0.025203,
+    "p_ok_pierwszej_do_przepuszczenia": 0.078437,
+    "prog": 0.051820000000000005,
+    "zlapane": 60
+   },
+   "walidacja": {
+    "krytyczne": {
+     "trafione": 60,
+     "zdjecia": 61,
+     "wartosc": 0.9836065573770492,
+     "dolna_95": 0.9245779679694984,
+     "gorna_95": 0.9991594797567154
+    },
+    "pekniecie": {
+     "trafione": 31,
+     "zdjecia": 31,
+     "wartosc": 1.0,
+     "dolna_95": 0.9078859400526763,
+     "gorna_95": 1.0
+    },
+    "odprysk": {
+     "trafione": 29,
+     "zdjecia": 30,
+     "wartosc": 0.9666666666666667,
+     "dolna_95": 0.8514039313408869,
+     "gorna_95": 0.9982916843555343
+    },
+    "wady": {
+     "trafione": 106,
+     "zdjecia": 150,
+     "wartosc": 0.7066666666666667,
+     "dolna_95": 0.6394477295337583,
+     "gorna_95": 0.7676456176779187
+    },
+    "ok_do_kontrolera": {
+     "trafione": 1,
+     "zdjecia": 180,
+     "wartosc": 0.005555555555555556,
+     "dolna_95": 0.0002849221485704288,
+     "gorna_95": 0.02608230332886085
+    },
+    "wszystkie_do_kontrolera": {
+     "trafione": 107,
+     "zdjecia": 330,
+     "wartosc": 0.3242424242424242,
+     "dolna_95": 0.2816476559296901,
+     "gorna_95": 0.36920726061494724
+    },
+    "linie": {
+     "1": {
+      "krytyczne": {
+       "trafione": 51,
+       "zdjecia": 51,
+       "wartosc": 1.0,
+       "dolna_95": 0.9429520476395572,
+       "gorna_95": 1.0
+      },
+      "pekniecie": {
+       "trafione": 26,
+       "zdjecia": 26,
+       "wartosc": 1.0,
+       "dolna_95": 0.8911696442392152,
+       "gorna_95": 1.0
+      },
+      "odprysk": {
+       "trafione": 25,
+       "zdjecia": 25,
+       "wartosc": 1.0,
+       "dolna_95": 0.8870718549931568,
+       "gorna_95": 1.0
+      },
+      "wady": {
+       "trafione": 94,
+       "zdjecia": 127,
+       "wartosc": 0.7401574803149606,
+       "dolna_95": 0.6683548621804487,
+       "gorna_95": 0.8033398500832353
+      },
+      "ok_do_kontrolera": {
+       "trafione": 0,
+       "zdjecia": 45,
+       "wartosc": 0.0,
+       "dolna_95": 0.0,
+       "gorna_95": 0.06440428880778348
+      },
+      "wszystkie_do_kontrolera": {
+       "trafione": 94,
+       "zdjecia": 172,
+       "wartosc": 0.5465116279069767,
+       "dolna_95": 0.48092945220124494,
+       "gorna_95": 0.6108790132037297
+      }
+     },
+     "2": {
+      "krytyczne": {
+       "trafione": 5,
+       "zdjecia": 5,
+       "wartosc": 1.0,
+       "dolna_95": 0.5492802716530588,
+       "gorna_95": 1.0
+      },
+      "pekniecie": {
+       "trafione": 2,
+       "zdjecia": 2,
+       "wartosc": 1.0,
+       "dolna_95": 0.22360679774997896,
+       "gorna_95": 1.0
+      },
+      "odprysk": {
+       "trafione": 3,
+       "zdjecia": 3,
+       "wartosc": 1.0,
+       "dolna_95": 0.3684031498640387,
+       "gorna_95": 1.0
+      },
+      "wady": {
+       "trafione": 6,
+       "zdjecia": 12,
+       "wartosc": 0.5,
+       "dolna_95": 0.24529980127412515,
+       "gorna_95": 0.7547001987258748
+      },
+      "ok_do_kontrolera": {
+       "trafione": 0,
+       "zdjecia": 66,
+       "wartosc": 0.0,
+       "dolna_95": 0.0,
+       "gorna_95": 0.04437517261818429
+      },
+      "wszystkie_do_kontrolera": {
+       "trafione": 6,
+       "zdjecia": 78,
+       "wartosc": 0.07692307692307693,
+       "dolna_95": 0.03402916302465959,
+       "gorna_95": 0.14618270971632974
+      }
+     },
+     "3": {
+      "krytyczne": {
+       "trafione": 4,
+       "zdjecia": 5,
+       "wartosc": 0.8,
+       "dolna_95": 0.3425916819988613,
+       "gorna_95": 0.9897937816869885
+      },
+      "pekniecie": {
+       "trafione": 3,
+       "zdjecia": 3,
+       "wartosc": 1.0,
+       "dolna_95": 0.3684031498640387,
+       "gorna_95": 1.0
+      },
+      "odprysk": {
+       "trafione": 1,
+       "zdjecia": 2,
+       "wartosc": 0.5,
+       "dolna_95": 0.02532056551910361,
+       "gorna_95": 0.9746794344808963
+      },
+      "wady": {
+       "trafione": 6,
+       "zdjecia": 11,
+       "wartosc": 0.5454545454545454,
+       "dolna_95": 0.27124991407766885,
+       "gorna_95": 0.8004238501161631
+      },
+      "ok_do_kontrolera": {
+       "trafione": 1,
+       "zdjecia": 69,
+       "wartosc": 0.014492753623188406,
+       "dolna_95": 0.0007431048388214048,
+       "gorna_95": 0.066914328895333
+      },
+      "wszystkie_do_kontrolera": {
+       "trafione": 7,
+       "zdjecia": 80,
+       "wartosc": 0.0875,
+       "dolna_95": 0.04178850598697189,
+       "gorna_95": 0.1580720382083767
+      }
+     }
+    }
+   },
+   "test_B": {
+    "krytyczne": {
+     "trafione": 102,
+     "zdjecia": 120,
+     "wartosc": 0.85,
+     "dolna_95": 0.7857212579847758,
+     "gorna_95": 0.9007511404740857
+    },
+    "pekniecie": {
+     "trafione": 50,
+     "zdjecia": 60,
+     "wartosc": 0.8333333333333334,
+     "dolna_95": 0.7337092016272058,
+     "gorna_95": 0.9066930672947636
+    },
+    "odprysk": {
+     "trafione": 52,
+     "zdjecia": 60,
+     "wartosc": 0.8666666666666667,
+     "dolna_95": 0.772260054335675,
+     "gorna_95": 0.9318897217197961
+    },
+    "wady": {
+     "trafione": 160,
+     "zdjecia": 300,
+     "wartosc": 0.5333333333333333,
+     "dolna_95": 0.48420006124119985,
+     "gorna_95": 0.5819726643332788
+    },
+    "ok_do_kontrolera": {
+     "trafione": 7,
+     "zdjecia": 300,
+     "wartosc": 0.023333333333333334,
+     "dolna_95": 0.011001063631057918,
+     "gorna_95": 0.04337867564300364
+    },
+    "wszystkie_do_kontrolera": {
+     "trafione": 167,
+     "zdjecia": 600,
+     "wartosc": 0.2783333333333333,
+     "dolna_95": 0.24826286472513256,
+     "gorna_95": 0.31003464420811794
+    },
+    "linie": {
+     "2": {
+      "krytyczne": {
+       "trafione": 50,
+       "zdjecia": 57,
+       "wartosc": 0.8771929824561403,
+       "dolna_95": 0.7816753064191355,
+       "gorna_95": 0.9409190639170791
+      },
+      "pekniecie": {
+       "trafione": 28,
+       "zdjecia": 30,
+       "wartosc": 0.9333333333333333,
+       "dolna_95": 0.804673956345074,
+       "gorna_95": 0.9880241990347909
+      },
+      "odprysk": {
+       "trafione": 22,
+       "zdjecia": 27,
+       "wartosc": 0.8148148148148148,
+       "dolna_95": 0.6493802093053329,
+       "gorna_95": 0.9240637956841798
+      },
+      "wady": {
+       "trafione": 75,
+       "zdjecia": 141,
+       "wartosc": 0.5319148936170213,
+       "dolna_95": 0.45924385105646875,
+       "gorna_95": 0.6035650507836705
+      },
+      "ok_do_kontrolera": {
+       "trafione": 1,
+       "zdjecia": 145,
+       "wartosc": 0.006896551724137931,
+       "dolna_95": 0.0003536842968026,
+       "gorna_95": 0.03229696379917888
+      },
+      "wszystkie_do_kontrolera": {
+       "trafione": 76,
+       "zdjecia": 286,
+       "wartosc": 0.26573426573426573,
+       "dolna_95": 0.22298529321027125,
+       "gorna_95": 0.3121476029738366
+      }
+     },
+     "3": {
+      "krytyczne": {
+       "trafione": 52,
+       "zdjecia": 63,
+       "wartosc": 0.8253968253968254,
+       "dolna_95": 0.7275792914380281,
+       "gorna_95": 0.8988828261095538
+      },
+      "pekniecie": {
+       "trafione": 22,
+       "zdjecia": 30,
+       "wartosc": 0.7333333333333333,
+       "dolna_95": 0.5700660661937069,
+       "gorna_95": 0.8598149005322323
+      },
+      "odprysk": {
+       "trafione": 30,
+       "zdjecia": 33,
+       "wartosc": 0.9090909090909091,
+       "dolna_95": 0.7814967972978327,
+       "gorna_95": 0.9747610808165035
+      },
+      "wady": {
+       "trafione": 85,
+       "zdjecia": 159,
+       "wartosc": 0.5345911949685535,
+       "dolna_95": 0.4663098109244063,
+       "gorna_95": 0.6018937922040379
+      },
+      "ok_do_kontrolera": {
+       "trafione": 6,
+       "zdjecia": 155,
+       "wartosc": 0.03870967741935484,
+       "dolna_95": 0.016990012534494992,
+       "gorna_95": 0.07496826266192844
+      },
+      "wszystkie_do_kontrolera": {
+       "trafione": 91,
+       "zdjecia": 314,
+       "wartosc": 0.2898089171974522,
+       "dolna_95": 0.24771730059003427,
+       "gorna_95": 0.3348861005088469
+      }
+     }
+    }
+   },
+   "tasma": {
+    "wszystkie": {
+     "trafione": 92,
+     "zdjecia": 3000,
+     "wartosc": 0.030666666666666665,
+     "dolna_95": 0.0256650438753668,
+     "gorna_95": 0.03636367123346426
+    },
+    "bez_zdjec_z_uczenia": {
+     "trafione": 89,
+     "zdjecia": 2845,
+     "wartosc": 0.031282952548330405,
+     "dolna_95": 0.02610001582766096,
+     "gorna_95": 0.03719865716110677
+    },
+    "zdjecia_z_uczenia": {
+     "trafione": 3,
+     "zdjecia": 155,
+     "wartosc": 0.01935483870967742,
+     "dolna_95": 0.005295702673274498,
+     "gorna_95": 0.04926112958393709
+    },
+    "linie": {
+     "1": {
+      "trafione": 31,
+      "zdjecia": 1002,
+      "wartosc": 0.03093812375249501,
+      "dolna_95": 0.02248507857627162,
+      "gorna_95": 0.041527474456421354
+     },
+     "2": {
+      "trafione": 16,
+      "zdjecia": 999,
+      "wartosc": 0.016016016016016016,
+      "dolna_95": 0.010071110939771722,
+      "gorna_95": 0.024224349025998296
+     },
+     "3": {
+      "trafione": 45,
+      "zdjecia": 999,
+      "wartosc": 0.04504504504504504,
+      "dolna_95": 0.03476352360280013,
+      "gorna_95": 0.057383275041993816
+     }
+    },
+    "miesiace": {
+     "2026-07": {
+      "trafione": 34,
+      "zdjecia": 1008,
+      "wartosc": 0.03373015873015873,
+      "dolna_95": 0.024911109733469987,
+      "gorna_95": 0.04465434222164635
+     },
+     "2026-08": {
+      "trafione": 25,
+      "zdjecia": 977,
+      "wartosc": 0.0255885363357216,
+      "dolna_95": 0.017852133272199897,
+      "gorna_95": 0.03555621630802767
+     },
+     "2026-09": {
+      "trafione": 33,
+      "zdjecia": 1015,
+      "wartosc": 0.03251231527093596,
+      "dolna_95": 0.023888780309300837,
+      "gorna_95": 0.043233771319907716
+     }
+    },
+    "linia_miesiac": {
+     "1 / 2026-07": {
+      "trafione": 15,
+      "zdjecia": 316,
+      "wartosc": 0.04746835443037975,
+      "dolna_95": 0.029484607770374326,
+      "gorna_95": 0.07215340179759767
+     },
+     "1 / 2026-08": {
+      "trafione": 8,
+      "zdjecia": 332,
+      "wartosc": 0.024096385542168676,
+      "dolna_95": 0.012045472597377132,
+      "gorna_95": 0.043056961827558554
+     },
+     "1 / 2026-09": {
+      "trafione": 8,
+      "zdjecia": 354,
+      "wartosc": 0.022598870056497175,
+      "dolna_95": 0.01129364686751537,
+      "gorna_95": 0.040405614348433226
+     },
+     "2 / 2026-07": {
+      "trafione": 4,
+      "zdjecia": 339,
+      "wartosc": 0.011799410029498525,
+      "dolna_95": 0.004040195449382747,
+      "gorna_95": 0.026796801580548948
+     },
+     "2 / 2026-08": {
+      "trafione": 8,
+      "zdjecia": 330,
+      "wartosc": 0.024242424242424242,
+      "dolna_95": 0.012118814320722888,
+      "gorna_95": 0.04331534932908239
+     },
+     "2 / 2026-09": {
+      "trafione": 4,
+      "zdjecia": 330,
+      "wartosc": 0.012121212121212121,
+      "dolna_95": 0.0041506573101722085,
+      "gorna_95": 0.027521902271061653
+     },
+     "3 / 2026-07": {
+      "trafione": 15,
+      "zdjecia": 353,
+      "wartosc": 0.042492917847025496,
+      "dolna_95": 0.0263727869307478,
+      "gorna_95": 0.06467887181695084
+     },
+     "3 / 2026-08": {
+      "trafione": 9,
+      "zdjecia": 315,
+      "wartosc": 0.02857142857142857,
+      "dolna_95": 0.014984556577440897,
+      "gorna_95": 0.049327511336034004
+     },
+     "3 / 2026-09": {
+      "trafione": 21,
+      "zdjecia": 331,
+      "wartosc": 0.0634441087613293,
+      "dolna_95": 0.042903330136878144,
+      "gorna_95": 0.0900783495809881
+     }
+    }
+   },
+   "bez_progu": {
+    "walidacja": {
+     "krytyczne": {
+      "trafione": 61,
+      "zdjecia": 61,
+      "wartosc": 1.0,
+      "dolna_95": 0.9520760478933926,
+      "gorna_95": 1.0
+     },
+     "ok_do_kontrolera": {
+      "trafione": 8,
+      "zdjecia": 180,
+      "wartosc": 0.044444444444444446,
+      "dolna_95": 0.022304472027870968,
+      "gorna_95": 0.07876178657733685
+     },
+     "wszystkie_do_kontrolera": {
+      "trafione": 129,
+      "zdjecia": 330,
+      "wartosc": 0.39090909090909093,
+      "dolna_95": 0.3460760048382801,
+      "gorna_95": 0.43721072029167984
+     }
+    },
+    "test_B": {
+     "krytyczne": {
+      "trafione": 107,
+      "zdjecia": 120,
+      "wartosc": 0.8916666666666667,
+      "dolna_95": 0.8332881874392384,
+      "gorna_95": 0.9347194782429823
+     },
+     "ok_do_kontrolera": {
+      "trafione": 20,
+      "zdjecia": 300,
+      "wartosc": 0.06666666666666667,
+      "dolna_95": 0.044615783742388095,
+      "gorna_95": 0.0954019763464509
+     },
+     "wszystkie_do_kontrolera": {
+      "trafione": 200,
+      "zdjecia": 600,
+      "wartosc": 0.3333333333333333,
+      "dolna_95": 0.30150524217760644,
+      "gorna_95": 0.36638560956065264
+     }
+    },
+    "tasma": {
+     "wszystkie_do_kontrolera": {
+      "trafione": 192,
+      "zdjecia": 3000,
+      "wartosc": 0.064,
+      "dolna_95": 0.05680086144685284,
+      "gorna_95": 0.0718377790154995
+     }
+    }
+   },
+   "prog_kazdej_klasy": {
+    "uwaga": "opis wariantu: wymóg recall dla pęknięć i odprysków osobno (zalozenia.yaml: łącznie)",
+    "klasy": {
+     "pekniecie": {
+      "wady_krytyczne": 31,
+      "dozwolone_przepuszczenia": 0,
+      "p_ok_ostatniej_do_zlapania": 0.025203,
+      "p_ok_pierwszej_do_przepuszczenia": null,
+      "prog": 0.025204,
+      "zlapane": 31
+     },
+     "odprysk": {
+      "wady_krytyczne": 30,
+      "dozwolone_przepuszczenia": 0,
+      "p_ok_ostatniej_do_zlapania": 0.078437,
+      "p_ok_pierwszej_do_przepuszczenia": null,
+      "prog": 0.07843800000000001,
+      "zlapane": 30
+     }
+    },
+    "prog": 0.07843800000000001,
+    "tasma": {
+     "trafione": 97,
+     "zdjecia": 3000,
+     "wartosc": 0.03233333333333333,
+     "dolna_95": 0.027196130906009853,
+     "gorna_95": 0.03816277581091626
+    },
+    "walidacja": {
+     "krytyczne": {
+      "trafione": 61,
+      "zdjecia": 61,
+      "wartosc": 1.0,
+      "dolna_95": 0.9520760478933926,
+      "gorna_95": 1.0
+     },
+     "pekniecie": {
+      "trafione": 31,
+      "zdjecia": 31,
+      "wartosc": 1.0,
+      "dolna_95": 0.9078859400526763,
+      "gorna_95": 1.0
+     },
+     "odprysk": {
+      "trafione": 30,
+      "zdjecia": 30,
+      "wartosc": 1.0,
+      "dolna_95": 0.9049661471446958,
+      "gorna_95": 1.0
+     },
+     "wady": {
+      "trafione": 113,
+      "zdjecia": 150,
+      "wartosc": 0.7533333333333333,
+      "dolna_95": 0.688603917591291,
+      "gorna_95": 0.8103871490378496
+     },
+     "ok_do_kontrolera": {
+      "trafione": 1,
+      "zdjecia": 180,
+      "wartosc": 0.005555555555555556,
+      "dolna_95": 0.0002849221485704288,
+      "gorna_95": 0.02608230332886085
+     },
+     "wszystkie_do_kontrolera": {
+      "trafione": 114,
+      "zdjecia": 330,
+      "wartosc": 0.34545454545454546,
+      "dolna_95": 0.3020478758960785,
+      "gorna_95": 0.3909438641437291
+     },
+     "linie": {
+      "1": {
+       "krytyczne": {
+        "trafione": 51,
+        "zdjecia": 51,
+        "wartosc": 1.0,
+        "dolna_95": 0.9429520476395572,
+        "gorna_95": 1.0
+       },
+       "pekniecie": {
+        "trafione": 26,
+        "zdjecia": 26,
+        "wartosc": 1.0,
+        "dolna_95": 0.8911696442392152,
+        "gorna_95": 1.0
+       },
+       "odprysk": {
+        "trafione": 25,
+        "zdjecia": 25,
+        "wartosc": 1.0,
+        "dolna_95": 0.8870718549931568,
+        "gorna_95": 1.0
+       },
+       "wady": {
+        "trafione": 100,
+        "zdjecia": 127,
+        "wartosc": 0.7874015748031497,
+        "dolna_95": 0.7189446060931965,
+        "gorna_95": 0.84549160142804
+       },
+       "ok_do_kontrolera": {
+        "trafione": 0,
+        "zdjecia": 45,
+        "wartosc": 0.0,
+        "dolna_95": 0.0,
+        "gorna_95": 0.06440428880778348
+       },
+       "wszystkie_do_kontrolera": {
+        "trafione": 100,
+        "zdjecia": 172,
+        "wartosc": 0.5813953488372093,
+        "dolna_95": 0.515915252885922,
+        "gorna_95": 0.6447485177317596
+       }
+      },
+      "2": {
+       "krytyczne": {
+        "trafione": 5,
+        "zdjecia": 5,
+        "wartosc": 1.0,
+        "dolna_95": 0.5492802716530588,
+        "gorna_95": 1.0
+       },
+       "pekniecie": {
+        "trafione": 2,
+        "zdjecia": 2,
+        "wartosc": 1.0,
+        "dolna_95": 0.22360679774997896,
+        "gorna_95": 1.0
+       },
+       "odprysk": {
+        "trafione": 3,
+        "zdjecia": 3,
+        "wartosc": 1.0,
+        "dolna_95": 0.3684031498640387,
+        "gorna_95": 1.0
+       },
+       "wady": {
+        "trafione": 6,
+        "zdjecia": 12,
+        "wartosc": 0.5,
+        "dolna_95": 0.24529980127412515,
+        "gorna_95": 0.7547001987258748
+       },
+       "ok_do_kontrolera": {
+        "trafione": 0,
+        "zdjecia": 66,
+        "wartosc": 0.0,
+        "dolna_95": 0.0,
+        "gorna_95": 0.04437517261818429
+       },
+       "wszystkie_do_kontrolera": {
+        "trafione": 6,
+        "zdjecia": 78,
+        "wartosc": 0.07692307692307693,
+        "dolna_95": 0.03402916302465959,
+        "gorna_95": 0.14618270971632974
+       }
+      },
+      "3": {
+       "krytyczne": {
+        "trafione": 5,
+        "zdjecia": 5,
+        "wartosc": 1.0,
+        "dolna_95": 0.5492802716530588,
+        "gorna_95": 1.0
+       },
+       "pekniecie": {
+        "trafione": 3,
+        "zdjecia": 3,
+        "wartosc": 1.0,
+        "dolna_95": 0.3684031498640387,
+        "gorna_95": 1.0
+       },
+       "odprysk": {
+        "trafione": 2,
+        "zdjecia": 2,
+        "wartosc": 1.0,
+        "dolna_95": 0.22360679774997896,
+        "gorna_95": 1.0
+       },
+       "wady": {
+        "trafione": 7,
+        "zdjecia": 11,
+        "wartosc": 0.6363636363636364,
+        "dolna_95": 0.34981153457191755,
+        "gorna_95": 0.8649245270803587
+       },
+       "ok_do_kontrolera": {
+        "trafione": 1,
+        "zdjecia": 69,
+        "wartosc": 0.014492753623188406,
+        "dolna_95": 0.0007431048388214048,
+        "gorna_95": 0.066914328895333
+       },
+       "wszystkie_do_kontrolera": {
+        "trafione": 8,
+        "zdjecia": 80,
+        "wartosc": 0.1,
+        "dolna_95": 0.05073815925100405,
+        "gorna_95": 0.17320462604366654
+       }
+      }
+     }
+    },
+    "test_B": {
+     "krytyczne": {
+      "trafione": 103,
+      "zdjecia": 120,
+      "wartosc": 0.8583333333333333,
+      "dolna_95": 0.7951098655045514,
+      "gorna_95": 0.9076792882682414
+     },
+     "pekniecie": {
+      "trafione": 51,
+      "zdjecia": 60,
+      "wartosc": 0.85,
+      "dolna_95": 0.7528405325337821,
+      "gorna_95": 0.9194545119227059
+     },
+     "odprysk": {
+      "trafione": 52,
+      "zdjecia": 60,
+      "wartosc": 0.8666666666666667,
+      "dolna_95": 0.772260054335675,
+      "gorna_95": 0.9318897217197961
+     },
+     "wady": {
+      "trafione": 162,
+      "zdjecia": 300,
+      "wartosc": 0.54,
+      "dolna_95": 0.49086357084900095,
+      "gorna_95": 0.5885436755581233
+     },
+     "ok_do_kontrolera": {
+      "trafione": 7,
+      "zdjecia": 300,
+      "wartosc": 0.023333333333333334,
+      "dolna_95": 0.011001063631057918,
+      "gorna_95": 0.04337867564300364
+     },
+     "wszystkie_do_kontrolera": {
+      "trafione": 169,
+      "zdjecia": 600,
+      "wartosc": 0.2816666666666667,
+      "dolna_95": 0.2514745452801713,
+      "gorna_95": 0.3134649122110677
+     },
+     "linie": {
+      "2": {
+       "krytyczne": {
+        "trafione": 50,
+        "zdjecia": 57,
+        "wartosc": 0.8771929824561403,
+        "dolna_95": 0.7816753064191355,
+        "gorna_95": 0.9409190639170791
+       },
+       "pekniecie": {
+        "trafione": 28,
+        "zdjecia": 30,
+        "wartosc": 0.9333333333333333,
+        "dolna_95": 0.804673956345074,
+        "gorna_95": 0.9880241990347909
+       },
+       "odprysk": {
+        "trafione": 22,
+        "zdjecia": 27,
+        "wartosc": 0.8148148148148148,
+        "dolna_95": 0.6493802093053329,
+        "gorna_95": 0.9240637956841798
+       },
+       "wady": {
+        "trafione": 75,
+        "zdjecia": 141,
+        "wartosc": 0.5319148936170213,
+        "dolna_95": 0.45924385105646875,
+        "gorna_95": 0.6035650507836705
+       },
+       "ok_do_kontrolera": {
+        "trafione": 1,
+        "zdjecia": 145,
+        "wartosc": 0.006896551724137931,
+        "dolna_95": 0.0003536842968026,
+        "gorna_95": 0.03229696379917888
+       },
+       "wszystkie_do_kontrolera": {
+        "trafione": 76,
+        "zdjecia": 286,
+        "wartosc": 0.26573426573426573,
+        "dolna_95": 0.22298529321027125,
+        "gorna_95": 0.3121476029738366
+       }
+      },
+      "3": {
+       "krytyczne": {
+        "trafione": 53,
+        "zdjecia": 63,
+        "wartosc": 0.8412698412698413,
+        "dolna_95": 0.7456436639671697,
+        "gorna_95": 0.9112759870501477
+       },
+       "pekniecie": {
+        "trafione": 23,
+        "zdjecia": 30,
+        "wartosc": 0.7666666666666667,
+        "dolna_95": 0.6060525774776367,
+        "gorna_95": 0.8850131044302613
+       },
+       "odprysk": {
+        "trafione": 30,
+        "zdjecia": 33,
+        "wartosc": 0.9090909090909091,
+        "dolna_95": 0.7814967972978327,
+        "gorna_95": 0.9747610808165035
+       },
+       "wady": {
+        "trafione": 87,
+        "zdjecia": 159,
+        "wartosc": 0.5471698113207547,
+        "dolna_95": 0.4788433494897438,
+        "gorna_95": 0.614161409872449
+       },
+       "ok_do_kontrolera": {
+        "trafione": 6,
+        "zdjecia": 155,
+        "wartosc": 0.03870967741935484,
+        "dolna_95": 0.016990012534494992,
+        "gorna_95": 0.07496826266192844
+       },
+       "wszystkie_do_kontrolera": {
+        "trafione": 93,
+        "zdjecia": 314,
+        "wartosc": 0.2961783439490446,
+        "dolna_95": 0.2537739366398206,
+        "gorna_95": 0.3414770280297401
+       }
+      }
+     }
+    }
+   },
+   "prog_budzetu": {
+    "prog": 0.688822,
+    "tasma": {
+     "trafione": 300,
+     "zdjecia": 3000,
+     "wartosc": 0.1,
+     "dolna_95": 0.09111567827412821,
+     "gorna_95": 0.10946725500907349
+    },
+    "walidacja": {
+     "krytyczne": {
+      "trafione": 61,
+      "zdjecia": 61,
+      "wartosc": 1.0,
+      "dolna_95": 0.9520760478933926,
+      "gorna_95": 1.0
+     },
+     "pekniecie": {
+      "trafione": 31,
+      "zdjecia": 31,
+      "wartosc": 1.0,
+      "dolna_95": 0.9078859400526763,
+      "gorna_95": 1.0
+     },
+     "odprysk": {
+      "trafione": 30,
+      "zdjecia": 30,
+      "wartosc": 1.0,
+      "dolna_95": 0.9049661471446958,
+      "gorna_95": 1.0
+     },
+     "wady": {
+      "trafione": 122,
+      "zdjecia": 150,
+      "wartosc": 0.8133333333333334,
+      "dolna_95": 0.7531445337050877,
+      "gorna_95": 0.8639632163144373
+     },
+     "ok_do_kontrolera": {
+      "trafione": 13,
+      "zdjecia": 180,
+      "wartosc": 0.07222222222222222,
+      "dolna_95": 0.04324585213941779,
+      "gorna_95": 0.11237306380981084
+     },
+     "wszystkie_do_kontrolera": {
+      "trafione": 135,
+      "zdjecia": 330,
+      "wartosc": 0.4090909090909091,
+      "dolna_95": 0.36380116870607215,
+      "gorna_95": 0.4556040596889224
+     },
+     "linie": {
+      "1": {
+       "krytyczne": {
+        "trafione": 51,
+        "zdjecia": 51,
+        "wartosc": 1.0,
+        "dolna_95": 0.9429520476395572,
+        "gorna_95": 1.0
+       },
+       "pekniecie": {
+        "trafione": 26,
+        "zdjecia": 26,
+        "wartosc": 1.0,
+        "dolna_95": 0.8911696442392152,
+        "gorna_95": 1.0
+       },
+       "odprysk": {
+        "trafione": 25,
+        "zdjecia": 25,
+        "wartosc": 1.0,
+        "dolna_95": 0.8870718549931568,
+        "gorna_95": 1.0
+       },
+       "wady": {
+        "trafione": 109,
+        "zdjecia": 127,
+        "wartosc": 0.8582677165354331,
+        "dolna_95": 0.7971018715709597,
+        "gorna_95": 0.9063479955895428
+       },
+       "ok_do_kontrolera": {
+        "trafione": 3,
+        "zdjecia": 45,
+        "wartosc": 0.06666666666666667,
+        "dolna_95": 0.018416064941837666,
+        "gorna_95": 0.16338838109952247
+       },
+       "wszystkie_do_kontrolera": {
+        "trafione": 112,
+        "zdjecia": 172,
+        "wartosc": 0.6511627906976745,
+        "dolna_95": 0.5868411690395551,
+        "gorna_95": 0.7115268876631022
+       }
+      },
+      "2": {
+       "krytyczne": {
+        "trafione": 5,
+        "zdjecia": 5,
+        "wartosc": 1.0,
+        "dolna_95": 0.5492802716530588,
+        "gorna_95": 1.0
+       },
+       "pekniecie": {
+        "trafione": 2,
+        "zdjecia": 2,
+        "wartosc": 1.0,
+        "dolna_95": 0.22360679774997896,
+        "gorna_95": 1.0
+       },
+       "odprysk": {
+        "trafione": 3,
+        "zdjecia": 3,
+        "wartosc": 1.0,
+        "dolna_95": 0.3684031498640387,
+        "gorna_95": 1.0
+       },
+       "wady": {
+        "trafione": 6,
+        "zdjecia": 12,
+        "wartosc": 0.5,
+        "dolna_95": 0.24529980127412515,
+        "gorna_95": 0.7547001987258748
+       },
+       "ok_do_kontrolera": {
+        "trafione": 3,
+        "zdjecia": 66,
+        "wartosc": 0.045454545454545456,
+        "dolna_95": 0.012502253278045158,
+        "gorna_95": 0.11330819953922315
+       },
+       "wszystkie_do_kontrolera": {
+        "trafione": 9,
+        "zdjecia": 78,
+        "wartosc": 0.11538461538461539,
+        "dolna_95": 0.06153139451084417,
+        "gorna_95": 0.19271114202483394
+       }
+      },
+      "3": {
+       "krytyczne": {
+        "trafione": 5,
+        "zdjecia": 5,
+        "wartosc": 1.0,
+        "dolna_95": 0.5492802716530588,
+        "gorna_95": 1.0
+       },
+       "pekniecie": {
+        "trafione": 3,
+        "zdjecia": 3,
+        "wartosc": 1.0,
+        "dolna_95": 0.3684031498640387,
+        "gorna_95": 1.0
+       },
+       "odprysk": {
+        "trafione": 2,
+        "zdjecia": 2,
+        "wartosc": 1.0,
+        "dolna_95": 0.22360679774997896,
+        "gorna_95": 1.0
+       },
+       "wady": {
+        "trafione": 7,
+        "zdjecia": 11,
+        "wartosc": 0.6363636363636364,
+        "dolna_95": 0.34981153457191755,
+        "gorna_95": 0.8649245270803587
+       },
+       "ok_do_kontrolera": {
+        "trafione": 7,
+        "zdjecia": 69,
+        "wartosc": 0.10144927536231885,
+        "dolna_95": 0.04858962609524277,
+        "gorna_95": 0.18211828035848696
+       },
+       "wszystkie_do_kontrolera": {
+        "trafione": 14,
+        "zdjecia": 80,
+        "wartosc": 0.175,
+        "dolna_95": 0.10901505929898933,
+        "gorna_95": 0.2599718435412602
+       }
+      }
+     }
+    },
+    "test_B": {
+     "krytyczne": {
+      "trafione": 110,
+      "zdjecia": 120,
+      "wartosc": 0.9166666666666666,
+      "dolna_95": 0.8627482443425809,
+      "gorna_95": 0.9540922468085113
+     },
+     "pekniecie": {
+      "trafione": 54,
+      "zdjecia": 60,
+      "wartosc": 0.9,
+      "dolna_95": 0.8121426180110177,
+      "gorna_95": 0.9555470322310538
+     },
+     "odprysk": {
+      "trafione": 56,
+      "zdjecia": 60,
+      "wartosc": 0.9333333333333333,
+      "dolna_95": 0.8539027945492881,
+      "gorna_95": 0.976909459208912
+     },
+     "wady": {
+      "trafione": 188,
+      "zdjecia": 300,
+      "wartosc": 0.6266666666666667,
+      "dolna_95": 0.5782744227628511,
+      "gorna_95": 0.673179479082585
+     },
+     "ok_do_kontrolera": {
+      "trafione": 26,
+      "zdjecia": 300,
+      "wartosc": 0.08666666666666667,
+      "dolna_95": 0.06143672887617814,
+      "gorna_95": 0.11821635785369995
+     },
+     "wszystkie_do_kontrolera": {
+      "trafione": 214,
+      "zdjecia": 600,
+      "wartosc": 0.3566666666666667,
+      "dolna_95": 0.3242432764286105,
+      "gorna_95": 0.3901423252028105
+     },
+     "linie": {
+      "2": {
+       "krytyczne": {
+        "trafione": 52,
+        "zdjecia": 57,
+        "wartosc": 0.9122807017543859,
+        "dolna_95": 0.8243689185879283,
+        "gorna_95": 0.9647978856285089
+       },
+       "pekniecie": {
+        "trafione": 28,
+        "zdjecia": 30,
+        "wartosc": 0.9333333333333333,
+        "dolna_95": 0.804673956345074,
+        "gorna_95": 0.9880241990347909
+       },
+       "odprysk": {
+        "trafione": 24,
+        "zdjecia": 27,
+        "wartosc": 0.8888888888888888,
+        "dolna_95": 0.7372611569249589,
+        "gorna_95": 0.9690216067659646
+       },
+       "wady": {
+        "trafione": 83,
+        "zdjecia": 141,
+        "wartosc": 0.5886524822695035,
+        "dolna_95": 0.5160156657760124,
+        "gorna_95": 0.6584511719940158
+       },
+       "ok_do_kontrolera": {
+        "trafione": 5,
+        "zdjecia": 145,
+        "wartosc": 0.034482758620689655,
+        "dolna_95": 0.013683680310939882,
+        "gorna_95": 0.0711322828534157
+       },
+       "wszystkie_do_kontrolera": {
+        "trafione": 88,
+        "zdjecia": 286,
+        "wartosc": 0.3076923076923077,
+        "dolna_95": 0.26269884490138107,
+        "gorna_95": 0.3556876734174068
+       }
+      },
+      "3": {
+       "krytyczne": {
+        "trafione": 58,
+        "zdjecia": 63,
+        "wartosc": 0.9206349206349206,
+        "dolna_95": 0.8403450837823272,
+        "gorna_95": 0.9682072903056446
+       },
+       "pekniecie": {
+        "trafione": 26,
+        "zdjecia": 30,
+        "wartosc": 0.8666666666666667,
+        "dolna_95": 0.7203848341065179,
+        "gorna_95": 0.9531451730853993
+       },
+       "odprysk": {
+        "trafione": 32,
+        "zdjecia": 33,
+        "wartosc": 0.9696969696969697,
+        "dolna_95": 0.8641493532014525,
+        "gorna_95": 0.9984468651101199
+       },
+       "wady": {
+        "trafione": 105,
+        "zdjecia": 159,
+        "wartosc": 0.660377358490566,
+        "dolna_95": 0.593558573892171,
+        "gorna_95": 0.7226446975369702
+       },
+       "ok_do_kontrolera": {
+        "trafione": 21,
+        "zdjecia": 155,
+        "wartosc": 0.13548387096774195,
+        "dolna_95": 0.0926142120884009,
+        "gorna_95": 0.1892091317538224
+       },
+       "wszystkie_do_kontrolera": {
+        "trafione": 126,
+        "zdjecia": 314,
+        "wartosc": 0.4012738853503185,
+        "dolna_95": 0.3550236792532927,
+        "gorna_95": 0.44892174923321154
+       }
+      }
+     }
+    }
+   },
+   "opis_prog_wymagany_przez_test_B": {
+    "wady_krytyczne": 120,
+    "dozwolone_przepuszczenia": 3,
+    "p_ok_ostatniej_do_zlapania": 0.947619,
+    "p_ok_pierwszej_do_przepuszczenia": 0.97081,
+    "prog": 0.9592145,
+    "zlapane": 117,
+    "uwaga": "opis, nie wybór progu: dobrany na teście (CLAUDE.md, zasada 1)",
+    "tasma": {
+     "trafione": 966,
+     "zdjecia": 3000,
+     "wartosc": 0.322,
+     "dolna_95": 0.3079344073631719,
+     "gorna_95": 0.3363228910299931
+    },
+    "test_B_ok_do_kontrolera": {
+     "trafione": 86,
+     "zdjecia": 300,
+     "wartosc": 0.2866666666666667,
+     "dolna_95": 0.2437712515633817,
+     "gorna_95": 0.3327368772420089
+    }
+   },
+   "bootstrap": {
+    "losowania": 1000,
+    "ziarno": 2026,
+    "prog_95": [
+     0.0017185,
+     0.07843800000000001
+    ],
+    "prog_min_max": [
+     0.0005870000000000001,
+     0.07843800000000001
+    ],
+    "odsetek_tasmy_95": [
+     0.02266666666666667,
+     0.03233333333333333
+    ],
+    "odsetek_tasmy_max": 0.03233333333333333,
+    "losowania_ponad_pojemnosc": 0.0
+   },
+   "krzywa": [
+    {
+     "prog": 0.01,
+     "walidacja_krytyczne": {
+      "trafione": 58,
+      "zdjecia": 61,
+      "wartosc": 0.9508196721311475,
+      "dolna_95": 0.8777685988693263,
+      "gorna_95": 0.9864627530251818
+     },
+     "walidacja_ok_do_kontrolera": {
+      "trafione": 0,
+      "zdjecia": 180,
+      "wartosc": 0.0,
+      "dolna_95": 0.0,
+      "gorna_95": 0.016505228195662733
+     },
+     "test_B_krytyczne": {
+      "trafione": 100,
+      "zdjecia": 120,
+      "wartosc": 0.8333333333333334,
+      "dolna_95": 0.7671024598874592,
+      "gorna_95": 0.8867261112602834
+     },
+     "test_B_ok_do_kontrolera": {
+      "trafione": 2,
+      "zdjecia": 300,
+      "wartosc": 0.006666666666666667,
+      "dolna_95": 0.0011858141109343163,
+      "gorna_95": 0.020836230527024657
+     },
+     "tasma": {
+      "trafione": 77,
+      "zdjecia": 3000,
+      "wartosc": 0.025666666666666667,
+      "dolna_95": 0.021097739207007606,
+      "gorna_95": 0.03094081574193628
+     }
+    },
+    {
+     "prog": 0.02,
+     "walidacja_krytyczne": {
+      "trafione": 59,
+      "zdjecia": 61,
+      "wartosc": 0.9672131147540983,
+      "dolna_95": 0.9003651198057676,
+      "gorna_95": 0.9941432496787294
+     },
+     "walidacja_ok_do_kontrolera": {
+      "trafione": 1,
+      "zdjecia": 180,
+      "wartosc": 0.005555555555555556,
+      "dolna_95": 0.0002849221485704288,
+      "gorna_95": 0.02608230332886085
+     },
+     "test_B_krytyczne": {
+      "trafione": 100,
+      "zdjecia": 120,
+      "wartosc": 0.8333333333333334,
+      "dolna_95": 0.7671024598874592,
+      "gorna_95": 0.8867261112602834
+     },
+     "test_B_ok_do_kontrolera": {
+      "trafione": 5,
+      "zdjecia": 300,
+      "wartosc": 0.016666666666666666,
+      "dolna_95": 0.006589532238975587,
+      "gorna_95": 0.03472224430129498
+     },
+     "tasma": {
+      "trafione": 86,
+      "zdjecia": 3000,
+      "wartosc": 0.028666666666666667,
+      "dolna_95": 0.023833162196332622,
+      "gorna_95": 0.03419940637952474
+     }
+    },
+    {
+     "prog": 0.05,
+     "walidacja_krytyczne": {
+      "trafione": 60,
+      "zdjecia": 61,
+      "wartosc": 0.9836065573770492,
+      "dolna_95": 0.9245779679694984,
+      "gorna_95": 0.9991594797567154
+     },
+     "walidacja_ok_do_kontrolera": {
+      "trafione": 1,
+      "zdjecia": 180,
+      "wartosc": 0.005555555555555556,
+      "dolna_95": 0.0002849221485704288,
+      "gorna_95": 0.02608230332886085
+     },
+     "test_B_krytyczne": {
+      "trafione": 101,
+      "zdjecia": 120,
+      "wartosc": 0.8416666666666667,
+      "dolna_95": 0.7763865571665212,
+      "gorna_95": 0.8937654997541762
+     },
+     "test_B_ok_do_kontrolera": {
+      "trafione": 7,
+      "zdjecia": 300,
+      "wartosc": 0.023333333333333334,
+      "dolna_95": 0.011001063631057918,
+      "gorna_95": 0.04337867564300364
+     },
+     "tasma": {
+      "trafione": 92,
+      "zdjecia": 3000,
+      "wartosc": 0.030666666666666665,
+      "dolna_95": 0.0256650438753668,
+      "gorna_95": 0.03636367123346426
+     }
+    },
+    {
+     "prog": 0.1,
+     "walidacja_krytyczne": {
+      "trafione": 61,
+      "zdjecia": 61,
+      "wartosc": 1.0,
+      "dolna_95": 0.9520760478933926,
+      "gorna_95": 1.0
+     },
+     "walidacja_ok_do_kontrolera": {
+      "trafione": 3,
+      "zdjecia": 180,
+      "wartosc": 0.016666666666666666,
+      "dolna_95": 0.0045577476834647475,
+      "gorna_95": 0.042510022399352164
+     },
+     "test_B_krytyczne": {
+      "trafione": 103,
+      "zdjecia": 120,
+      "wartosc": 0.8583333333333333,
+      "dolna_95": 0.7951098655045514,
+      "gorna_95": 0.9076792882682414
+     },
+     "test_B_ok_do_kontrolera": {
+      "trafione": 9,
+      "zdjecia": 300,
+      "wartosc": 0.03,
+      "dolna_95": 0.015737985150693506,
+      "gorna_95": 0.05176606189949998
+     },
+     "tasma": {
+      "trafione": 100,
+      "zdjecia": 3000,
+      "wartosc": 0.03333333333333333,
+      "dolna_95": 0.028116616559913127,
+      "gorna_95": 0.039240431914381625
+     }
+    },
+    {
+     "prog": 0.2,
+     "walidacja_krytyczne": {
+      "trafione": 61,
+      "zdjecia": 61,
+      "wartosc": 1.0,
+      "dolna_95": 0.9520760478933926,
+      "gorna_95": 1.0
+     },
+     "walidacja_ok_do_kontrolera": {
+      "trafione": 4,
+      "zdjecia": 180,
+      "wartosc": 0.022222222222222223,
+      "dolna_95": 0.007625413868913494,
+      "gorna_95": 0.05012830728666798
+     },
+     "test_B_krytyczne": {
+      "trafione": 107,
+      "zdjecia": 120,
+      "wartosc": 0.8916666666666667,
+      "dolna_95": 0.8332881874392384,
+      "gorna_95": 0.9347194782429823
+     },
+     "test_B_ok_do_kontrolera": {
+      "trafione": 12,
+      "zdjecia": 300,
+      "wartosc": 0.04,
+      "dolna_95": 0.02323992798875469,
+      "gorna_95": 0.06400391537870745
+     },
+     "tasma": {
+      "trafione": 123,
+      "zdjecia": 3000,
+      "wartosc": 0.041,
+      "dolna_95": 0.03521326249298259,
+      "gorna_95": 0.04746339764552007
+     }
+    },
+    {
+     "prog": 0.3,
+     "walidacja_krytyczne": {
+      "trafione": 61,
+      "zdjecia": 61,
+      "wartosc": 1.0,
+      "dolna_95": 0.9520760478933926,
+      "gorna_95": 1.0
+     },
+     "walidacja_ok_do_kontrolera": {
+      "trafione": 4,
+      "zdjecia": 180,
+      "wartosc": 0.022222222222222223,
+      "dolna_95": 0.007625413868913494,
+      "gorna_95": 0.05012830728666798
+     },
+     "test_B_krytyczne": {
+      "trafione": 107,
+      "zdjecia": 120,
+      "wartosc": 0.8916666666666667,
+      "dolna_95": 0.8332881874392384,
+      "gorna_95": 0.9347194782429823
+     },
+     "test_B_ok_do_kontrolera": {
+      "trafione": 14,
+      "zdjecia": 300,
+      "wartosc": 0.04666666666666667,
+      "dolna_95": 0.028430237105767496,
+      "gorna_95": 0.07199405714629507
+     },
+     "tasma": {
+      "trafione": 150,
+      "zdjecia": 3000,
+      "wartosc": 0.05,
+      "dolna_95": 0.043616251035447876,
+      "gorna_95": 0.0570451266502066
+     }
+    },
+    {
+     "prog": 0.5,
+     "walidacja_krytyczne": {
+      "trafione": 61,
+      "zdjecia": 61,
+      "wartosc": 1.0,
+      "dolna_95": 0.9520760478933926,
+      "gorna_95": 1.0
+     },
+     "walidacja_ok_do_kontrolera": {
+      "trafione": 8,
+      "zdjecia": 180,
+      "wartosc": 0.044444444444444446,
+      "dolna_95": 0.022304472027870968,
+      "gorna_95": 0.07876178657733685
+     },
+     "test_B_krytyczne": {
+      "trafione": 107,
+      "zdjecia": 120,
+      "wartosc": 0.8916666666666667,
+      "dolna_95": 0.8332881874392384,
+      "gorna_95": 0.9347194782429823
+     },
+     "test_B_ok_do_kontrolera": {
+      "trafione": 20,
+      "zdjecia": 300,
+      "wartosc": 0.06666666666666667,
+      "dolna_95": 0.044615783742388095,
+      "gorna_95": 0.0954019763464509
+     },
+     "tasma": {
+      "trafione": 193,
+      "zdjecia": 3000,
+      "wartosc": 0.06433333333333334,
+      "dolna_95": 0.05711614711138044,
+      "gorna_95": 0.07218862929744482
+     }
+    },
+    {
+     "prog": 0.7,
+     "walidacja_krytyczne": {
+      "trafione": 61,
+      "zdjecia": 61,
+      "wartosc": 1.0,
+      "dolna_95": 0.9520760478933926,
+      "gorna_95": 1.0
+     },
+     "walidacja_ok_do_kontrolera": {
+      "trafione": 13,
+      "zdjecia": 180,
+      "wartosc": 0.07222222222222222,
+      "dolna_95": 0.04324585213941779,
+      "gorna_95": 0.11237306380981084
+     },
+     "test_B_krytyczne": {
+      "trafione": 111,
+      "zdjecia": 120,
+      "wartosc": 0.925,
+      "dolna_95": 0.8727744636727051,
+      "gorna_95": 0.9603179567657146
+     },
+     "test_B_ok_do_kontrolera": {
+      "trafione": 27,
+      "zdjecia": 300,
+      "wartosc": 0.09,
+      "dolna_95": 0.06428628352816011,
+      "gorna_95": 0.12197510772470535
+     },
+     "tasma": {
+      "trafione": 310,
+      "zdjecia": 3000,
+      "wartosc": 0.10333333333333333,
+      "dolna_95": 0.09431466699442398,
+      "gorna_95": 0.11292988621716189
+     }
+    },
+    {
+     "prog": 0.8,
+     "walidacja_krytyczne": {
+      "trafione": 61,
+      "zdjecia": 61,
+      "wartosc": 1.0,
+      "dolna_95": 0.9520760478933926,
+      "gorna_95": 1.0
+     },
+     "walidacja_ok_do_kontrolera": {
+      "trafione": 17,
+      "zdjecia": 180,
+      "wartosc": 0.09444444444444444,
+      "dolna_95": 0.0610739234877903,
+      "gorna_95": 0.1382957704480279
+     },
+     "test_B_krytyczne": {
+      "trafione": 113,
+      "zdjecia": 120,
+      "wartosc": 0.9416666666666667,
+      "dolna_95": 0.8932282745846778,
+      "gorna_95": 0.9723053178128136
+     },
+     "test_B_ok_do_kontrolera": {
+      "trafione": 41,
+      "zdjecia": 300,
+      "wartosc": 0.13666666666666666,
+      "dolna_95": 0.10517163973091785,
+      "gorna_95": 0.17364641012178567
+     },
+     "tasma": {
+      "trafione": 406,
+      "zdjecia": 3000,
+      "wartosc": 0.13533333333333333,
+      "dolna_95": 0.12515999715317183,
+      "gorna_95": 0.14603662897680872
+     }
+    },
+    {
+     "prog": 0.9,
+     "walidacja_krytyczne": {
+      "trafione": 61,
+      "zdjecia": 61,
+      "wartosc": 1.0,
+      "dolna_95": 0.9520760478933926,
+      "gorna_95": 1.0
+     },
+     "walidacja_ok_do_kontrolera": {
+      "trafione": 29,
+      "zdjecia": 180,
+      "wartosc": 0.16111111111111112,
+      "dolna_95": 0.11771959998608081,
+      "gorna_95": 0.21310919107609153
+     },
+     "test_B_krytyczne": {
+      "trafione": 116,
+      "zdjecia": 120,
+      "wartosc": 0.9666666666666667,
+      "dolna_95": 0.9253471918334457,
+      "gorna_95": 0.9885354579565093
+     },
+     "test_B_ok_do_kontrolera": {
+      "trafione": 60,
+      "zdjecia": 300,
+      "wartosc": 0.2,
+      "dolna_95": 0.16268470623861403,
+      "gorna_95": 0.2418063725748658
+     },
+     "tasma": {
+      "trafione": 623,
+      "zdjecia": 3000,
+      "wartosc": 0.20766666666666667,
+      "dolna_95": 0.1955329434459504,
+      "gorna_95": 0.22022390081891188
+     }
+    },
+    {
+     "prog": 0.95,
+     "walidacja_krytyczne": {
+      "trafione": 61,
+      "zdjecia": 61,
+      "wartosc": 1.0,
+      "dolna_95": 0.9520760478933926,
+      "gorna_95": 1.0
+     },
+     "walidacja_ok_do_kontrolera": {
+      "trafione": 51,
+      "zdjecia": 180,
+      "wartosc": 0.2833333333333333,
+      "dolna_95": 0.22830589410214272,
+      "gorna_95": 0.34379300074595565
+     },
+     "test_B_krytyczne": {
+      "trafione": 117,
+      "zdjecia": 120,
+      "wartosc": 0.975,
+      "dolna_95": 0.9366560589981412,
+      "gorna_95": 0.9931520036090219
+     },
+     "test_B_ok_do_kontrolera": {
+      "trafione": 81,
+      "zdjecia": 300,
+      "wartosc": 0.27,
+      "dolna_95": 0.2280075951939066,
+      "gorna_95": 0.315418130075384
+     },
+     "tasma": {
+      "trafione": 897,
+      "zdjecia": 3000,
+      "wartosc": 0.299,
+      "dolna_95": 0.2852338647283254,
+      "gorna_95": 0.3130567681004107
+     }
+    },
+    {
+     "prog": 0.99,
+     "walidacja_krytyczne": {
+      "trafione": 61,
+      "zdjecia": 61,
+      "wartosc": 1.0,
+      "dolna_95": 0.9520760478933926,
+      "gorna_95": 1.0
+     },
+     "walidacja_ok_do_kontrolera": {
+      "trafione": 87,
+      "zdjecia": 180,
+      "wartosc": 0.48333333333333334,
+      "dolna_95": 0.41984446649748763,
+      "gorna_95": 0.5472376900131729
+     },
+     "test_B_krytyczne": {
+      "trafione": 118,
+      "zdjecia": 120,
+      "wartosc": 0.9833333333333333,
+      "dolna_95": 0.948466286313622,
+      "gorna_95": 0.9970306516560826
+     },
+     "test_B_ok_do_kontrolera": {
+      "trafione": 136,
+      "zdjecia": 300,
+      "wartosc": 0.4533333333333333,
+      "dolna_95": 0.40489378735006804,
+      "gorna_95": 0.5024644587620185
+     },
+     "tasma": {
+      "trafione": 1647,
+      "zdjecia": 3000,
+      "wartosc": 0.549,
+      "dolna_95": 0.533859544945009,
+      "gorna_95": 0.5640696893229293
+     }
+    },
+    {
+     "prog": 0.999,
+     "walidacja_krytyczne": {
+      "trafione": 61,
+      "zdjecia": 61,
+      "wartosc": 1.0,
+      "dolna_95": 0.9520760478933926,
+      "gorna_95": 1.0
+     },
+     "walidacja_ok_do_kontrolera": {
+      "trafione": 140,
+      "zdjecia": 180,
+      "wartosc": 0.7777777777777778,
+      "dolna_95": 0.7207606929911776,
+      "gorna_95": 0.8277968361647108
+     },
+     "test_B_krytyczne": {
+      "trafione": 119,
+      "zdjecia": 120,
+      "wartosc": 0.9916666666666667,
+      "dolna_95": 0.9610791531398315,
+      "gorna_95": 0.9995726472213267
+     },
+     "test_B_ok_do_kontrolera": {
+      "trafione": 214,
+      "zdjecia": 300,
+      "wartosc": 0.7133333333333334,
+      "dolna_95": 0.667263122757991,
+      "gorna_95": 0.7562287484366184
+     },
+     "tasma": {
+      "trafione": 2443,
+      "zdjecia": 3000,
+      "wartosc": 0.8143333333333334,
+      "dolna_95": 0.8022641124136625,
+      "gorna_95": 0.8259468389520228
+     }
+    }
+   ]
+  },
+  "1": {
+   "klucz": "v3_al_ziarno_1",
+   "odtworzenie_walidacji_max_roznica_p_ok": 5.299530029256871e-07,
+   "zdjecia_tasmy_z_uczenia": 163,
+   "prog": {
+    "wady_krytyczne": 61,
+    "dozwolone_przepuszczenia": 1,
+    "p_ok_ostatniej_do_zlapania": 0.9782,
+    "p_ok_pierwszej_do_przepuszczenia": 0.990679,
+    "prog": 0.9844394999999999,
+    "zlapane": 60
+   },
+   "walidacja": {
+    "krytyczne": {
+     "trafione": 60,
+     "zdjecia": 61,
+     "wartosc": 0.9836065573770492,
+     "dolna_95": 0.9245779679694984,
+     "gorna_95": 0.9991594797567154
+    },
+    "pekniecie": {
+     "trafione": 30,
+     "zdjecia": 31,
+     "wartosc": 0.967741935483871,
+     "dolna_95": 0.8559096086816552,
+     "gorna_95": 0.998346745733359
+    },
+    "odprysk": {
+     "trafione": 30,
+     "zdjecia": 30,
+     "wartosc": 1.0,
+     "dolna_95": 0.9049661471446958,
+     "gorna_95": 1.0
+    },
+    "wady": {
+     "trafione": 138,
+     "zdjecia": 150,
+     "wartosc": 0.92,
+     "dolna_95": 0.8736050730777156,
+     "gorna_95": 0.953191548507194
+    },
+    "ok_do_kontrolera": {
+     "trafione": 41,
+     "zdjecia": 180,
+     "wartosc": 0.22777777777777777,
+     "dolna_95": 0.1772437411333611,
+     "gorna_95": 0.28516617220221224
+    },
+    "wszystkie_do_kontrolera": {
+     "trafione": 179,
+     "zdjecia": 330,
+     "wartosc": 0.5424242424242425,
+     "dolna_95": 0.49564967806482413,
+     "gorna_95": 0.5886281843715606
+    },
+    "linie": {
+     "1": {
+      "krytyczne": {
+       "trafione": 51,
+       "zdjecia": 51,
+       "wartosc": 1.0,
+       "dolna_95": 0.9429520476395572,
+       "gorna_95": 1.0
+      },
+      "pekniecie": {
+       "trafione": 26,
+       "zdjecia": 26,
+       "wartosc": 1.0,
+       "dolna_95": 0.8911696442392152,
+       "gorna_95": 1.0
+      },
+      "odprysk": {
+       "trafione": 25,
+       "zdjecia": 25,
+       "wartosc": 1.0,
+       "dolna_95": 0.8870718549931568,
+       "gorna_95": 1.0
+      },
+      "wady": {
+       "trafione": 122,
+       "zdjecia": 127,
+       "wartosc": 0.9606299212598425,
+       "dolna_95": 0.9190066400725889,
+       "gorna_95": 0.9843610419236057
+      },
+      "ok_do_kontrolera": {
+       "trafione": 22,
+       "zdjecia": 45,
+       "wartosc": 0.4888888888888889,
+       "dolna_95": 0.3587925953388743,
+       "gorna_95": 0.6201277390160063
+      },
+      "wszystkie_do_kontrolera": {
+       "trafione": 144,
+       "zdjecia": 172,
+       "wartosc": 0.8372093023255814,
+       "dolna_95": 0.7836846375443449,
+       "gorna_95": 0.8817628302662125
+      }
+     },
+     "2": {
+      "krytyczne": {
+       "trafione": 5,
+       "zdjecia": 5,
+       "wartosc": 1.0,
+       "dolna_95": 0.5492802716530588,
+       "gorna_95": 1.0
+      },
+      "pekniecie": {
+       "trafione": 2,
+       "zdjecia": 2,
+       "wartosc": 1.0,
+       "dolna_95": 0.22360679774997896,
+       "gorna_95": 1.0
+      },
+      "odprysk": {
+       "trafione": 3,
+       "zdjecia": 3,
+       "wartosc": 1.0,
+       "dolna_95": 0.3684031498640387,
+       "gorna_95": 1.0
+      },
+      "wady": {
+       "trafione": 9,
+       "zdjecia": 12,
+       "wartosc": 0.75,
+       "dolna_95": 0.4726733964396566,
+       "gorna_95": 0.9281297444577301
+      },
+      "ok_do_kontrolera": {
+       "trafione": 2,
+       "zdjecia": 66,
+       "wartosc": 0.030303030303030304,
+       "dolna_95": 0.005410851702384933,
+       "gorna_95": 0.0923332997002888
+      },
+      "wszystkie_do_kontrolera": {
+       "trafione": 11,
+       "zdjecia": 78,
+       "wartosc": 0.14102564102564102,
+       "dolna_95": 0.08114534795950362,
+       "gorna_95": 0.22261896166956166
+      }
+     },
+     "3": {
+      "krytyczne": {
+       "trafione": 4,
+       "zdjecia": 5,
+       "wartosc": 0.8,
+       "dolna_95": 0.3425916819988613,
+       "gorna_95": 0.9897937816869885
+      },
+      "pekniecie": {
+       "trafione": 2,
+       "zdjecia": 3,
+       "wartosc": 0.6666666666666666,
+       "dolna_95": 0.13535036217158378,
+       "gorna_95": 0.9830475724915585
+      },
+      "odprysk": {
+       "trafione": 2,
+       "zdjecia": 2,
+       "wartosc": 1.0,
+       "dolna_95": 0.22360679774997896,
+       "gorna_95": 1.0
+      },
+      "wady": {
+       "trafione": 7,
+       "zdjecia": 11,
+       "wartosc": 0.6363636363636364,
+       "dolna_95": 0.34981153457191755,
+       "gorna_95": 0.8649245270803587
+      },
+      "ok_do_kontrolera": {
+       "trafione": 17,
+       "zdjecia": 69,
+       "wartosc": 0.2463768115942029,
+       "dolna_95": 0.16347799124397802,
+       "gorna_95": 0.34633381834144306
+      },
+      "wszystkie_do_kontrolera": {
+       "trafione": 24,
+       "zdjecia": 80,
+       "wartosc": 0.3,
+       "dolna_95": 0.2162578840447254,
+       "gorna_95": 0.39523733425521607
+      }
+     }
+    }
+   },
+   "test_B": {
+    "krytyczne": {
+     "trafione": 111,
+     "zdjecia": 120,
+     "wartosc": 0.925,
+     "dolna_95": 0.8727744636727051,
+     "gorna_95": 0.9603179567657146
+    },
+    "pekniecie": {
+     "trafione": 58,
+     "zdjecia": 60,
+     "wartosc": 0.9666666666666667,
+     "dolna_95": 0.8987641050758384,
+     "gorna_95": 0.9940451028697584
+    },
+    "odprysk": {
+     "trafione": 53,
+     "zdjecia": 60,
+     "wartosc": 0.8833333333333333,
+     "dolna_95": 0.7920090628092025,
+     "gorna_95": 0.9439451183644998
+    },
+    "wady": {
+     "trafione": 207,
+     "zdjecia": 300,
+     "wartosc": 0.69,
+     "dolna_95": 0.6431344823821926,
+     "gorna_95": 0.7340408359003132
+    },
+    "ok_do_kontrolera": {
+     "trafione": 70,
+     "zdjecia": 300,
+     "wartosc": 0.23333333333333334,
+     "dolna_95": 0.19359932339979052,
+     "gorna_95": 0.2770483438168464
+    },
+    "wszystkie_do_kontrolera": {
+     "trafione": 277,
+     "zdjecia": 600,
+     "wartosc": 0.46166666666666667,
+     "dolna_95": 0.42755170074359783,
+     "gorna_95": 0.4960627087950909
+    },
+    "linie": {
+     "2": {
+      "krytyczne": {
+       "trafione": 50,
+       "zdjecia": 57,
+       "wartosc": 0.8771929824561403,
+       "dolna_95": 0.7816753064191355,
+       "gorna_95": 0.9409190639170791
+      },
+      "pekniecie": {
+       "trafione": 29,
+       "zdjecia": 30,
+       "wartosc": 0.9666666666666667,
+       "dolna_95": 0.8514039313408869,
+       "gorna_95": 0.9982916843555343
+      },
+      "odprysk": {
+       "trafione": 21,
+       "zdjecia": 27,
+       "wartosc": 0.7777777777777778,
+       "dolna_95": 0.6079016499319254,
+       "gorna_95": 0.8985150469964673
+      },
+      "wady": {
+       "trafione": 89,
+       "zdjecia": 141,
+       "wartosc": 0.6312056737588653,
+       "dolna_95": 0.5591963759158126,
+       "gorna_95": 0.6990095795669412
+      },
+      "ok_do_kontrolera": {
+       "trafione": 16,
+       "zdjecia": 145,
+       "wartosc": 0.1103448275862069,
+       "dolna_95": 0.07044947932441377,
+       "gorna_95": 0.1627630068206311
+      },
+      "wszystkie_do_kontrolera": {
+       "trafione": 105,
+       "zdjecia": 286,
+       "wartosc": 0.36713286713286714,
+       "dolna_95": 0.31969517320791463,
+       "gorna_95": 0.41664056686677065
+      }
+     },
+     "3": {
+      "krytyczne": {
+       "trafione": 61,
+       "zdjecia": 63,
+       "wartosc": 0.9682539682539683,
+       "dolna_95": 0.903419988707412,
+       "gorna_95": 0.9943301469541158
+      },
+      "pekniecie": {
+       "trafione": 29,
+       "zdjecia": 30,
+       "wartosc": 0.9666666666666667,
+       "dolna_95": 0.8514039313408869,
+       "gorna_95": 0.9982916843555343
+      },
+      "odprysk": {
+       "trafione": 32,
+       "zdjecia": 33,
+       "wartosc": 0.9696969696969697,
+       "dolna_95": 0.8641493532014525,
+       "gorna_95": 0.9984468651101199
+      },
+      "wady": {
+       "trafione": 118,
+       "zdjecia": 159,
+       "wartosc": 0.7421383647798742,
+       "dolna_95": 0.6787941037468739,
+       "gorna_95": 0.7985778184006866
+      },
+      "ok_do_kontrolera": {
+       "trafione": 54,
+       "zdjecia": 155,
+       "wartosc": 0.34838709677419355,
+       "dolna_95": 0.2848180953875044,
+       "gorna_95": 0.41637075291373843
+      },
+      "wszystkie_do_kontrolera": {
+       "trafione": 172,
+       "zdjecia": 314,
+       "wartosc": 0.5477707006369427,
+       "dolna_95": 0.4997867215958684,
+       "gorna_95": 0.5950788193772621
+      }
+     }
+    }
+   },
+   "tasma": {
+    "wszystkie": {
+     "trafione": 961,
+     "zdjecia": 3000,
+     "wartosc": 0.32033333333333336,
+     "dolna_95": 0.3062881046189479,
+     "gorna_95": 0.33463827483128994
+    },
+    "bez_zdjec_z_uczenia": {
+     "trafione": 863,
+     "zdjecia": 2837,
+     "wartosc": 0.30419457173070147,
+     "dolna_95": 0.2899648845451807,
+     "gorna_95": 0.3187237457711107
+    },
+    "zdjecia_z_uczenia": {
+     "trafione": 98,
+     "zdjecia": 163,
+     "wartosc": 0.6012269938650306,
+     "dolna_95": 0.5340673688020313,
+     "gorna_95": 0.6655911600408695
+    },
+    "linie": {
+     "1": {
+      "trafione": 567,
+      "zdjecia": 1002,
+      "wartosc": 0.5658682634730539,
+      "dolna_95": 0.5394951274565264,
+      "gorna_95": 0.5919539077529702
+     },
+     "2": {
+      "trafione": 108,
+      "zdjecia": 999,
+      "wartosc": 0.10810810810810811,
+      "dolna_95": 0.09232057307278346,
+      "gorna_95": 0.12563545410249147
+     },
+     "3": {
+      "trafione": 286,
+      "zdjecia": 999,
+      "wartosc": 0.2862862862862863,
+      "dolna_95": 0.262751030058199,
+      "gorna_95": 0.31075929749337133
+     }
+    },
+    "miesiace": {
+     "2026-07": {
+      "trafione": 304,
+      "zdjecia": 1008,
+      "wartosc": 0.30158730158730157,
+      "dolna_95": 0.2777659345551369,
+      "gorna_95": 0.3262710840220821
+     },
+     "2026-08": {
+      "trafione": 312,
+      "zdjecia": 977,
+      "wartosc": 0.3193449334698055,
+      "dolna_95": 0.2947263340507126,
+      "gorna_95": 0.34477364735353694
+     },
+     "2026-09": {
+      "trafione": 345,
+      "zdjecia": 1015,
+      "wartosc": 0.3399014778325123,
+      "dolna_95": 0.31532059901345094,
+      "gorna_95": 0.36517283778065873
+     }
+    },
+    "linia_miesiac": {
+     "1 / 2026-07": {
+      "trafione": 170,
+      "zdjecia": 316,
+      "wartosc": 0.5379746835443038,
+      "dolna_95": 0.49013931485261847,
+      "gorna_95": 0.5852762801503739
+     },
+     "1 / 2026-08": {
+      "trafione": 189,
+      "zdjecia": 332,
+      "wartosc": 0.5692771084337349,
+      "dolna_95": 0.5227396097135262,
+      "gorna_95": 0.6148882841454206
+     },
+     "1 / 2026-09": {
+      "trafione": 208,
+      "zdjecia": 354,
+      "wartosc": 0.5875706214689266,
+      "dolna_95": 0.5426927013693416,
+      "gorna_95": 0.6313512828478466
+     },
+     "2 / 2026-07": {
+      "trafione": 39,
+      "zdjecia": 339,
+      "wartosc": 0.11504424778761062,
+      "dolna_95": 0.08766243982688442,
+      "gorna_95": 0.1475747339183378
+     },
+     "2 / 2026-08": {
+      "trafione": 38,
+      "zdjecia": 330,
+      "wartosc": 0.11515151515151516,
+      "dolna_95": 0.0874041821419044,
+      "gorna_95": 0.14819009384427792
+     },
+     "2 / 2026-09": {
+      "trafione": 31,
+      "zdjecia": 330,
+      "wartosc": 0.09393939393939393,
+      "dolna_95": 0.06881876266545675,
+      "gorna_95": 0.12467432446720861
+     },
+     "3 / 2026-07": {
+      "trafione": 95,
+      "zdjecia": 353,
+      "wartosc": 0.26912181303116145,
+      "dolna_95": 0.23042982034357812,
+      "gorna_95": 0.3107274907117419
+     },
+     "3 / 2026-08": {
+      "trafione": 85,
+      "zdjecia": 315,
+      "wartosc": 0.2698412698412698,
+      "dolna_95": 0.22886102855118792,
+      "gorna_95": 0.31408332534607836
+     },
+     "3 / 2026-09": {
+      "trafione": 106,
+      "zdjecia": 331,
+      "wartosc": 0.3202416918429003,
+      "dolna_95": 0.2778751680658964,
+      "gorna_95": 0.365025113288423
+     }
+    }
+   },
+   "bez_progu": {
+    "walidacja": {
+     "krytyczne": {
+      "trafione": 59,
+      "zdjecia": 61,
+      "wartosc": 0.9672131147540983,
+      "dolna_95": 0.9003651198057676,
+      "gorna_95": 0.9941432496787294
+     },
+     "ok_do_kontrolera": {
+      "trafione": 3,
+      "zdjecia": 180,
+      "wartosc": 0.016666666666666666,
+      "dolna_95": 0.0045577476834647475,
+      "gorna_95": 0.042510022399352164
+     },
+     "wszystkie_do_kontrolera": {
+      "trafione": 122,
+      "zdjecia": 330,
+      "wartosc": 0.3696969696969697,
+      "dolna_95": 0.3254778713093095,
+      "gorna_95": 0.41567093465062327
+     }
+    },
+    "test_B": {
+     "krytyczne": {
+      "trafione": 96,
+      "zdjecia": 120,
+      "wartosc": 0.8,
+      "dolna_95": 0.7304185985050717,
+      "gorna_95": 0.8580911924736258
+     },
+     "ok_do_kontrolera": {
+      "trafione": 3,
+      "zdjecia": 300,
+      "wartosc": 0.01,
+      "dolna_95": 0.0027310302182070373,
+      "gorna_95": 0.025641393082609616
+     },
+     "wszystkie_do_kontrolera": {
+      "trafione": 164,
+      "zdjecia": 600,
+      "wartosc": 0.2733333333333333,
+      "dolna_95": 0.2434492316270129,
+      "gorna_95": 0.3048853755859801
+     }
+    },
+    "tasma": {
+     "wszystkie_do_kontrolera": {
+      "trafione": 112,
+      "zdjecia": 3000,
+      "wartosc": 0.037333333333333336,
+      "dolna_95": 0.0318110522202981,
+      "gorna_95": 0.043538734127866796
+     }
+    }
+   },
+   "prog_kazdej_klasy": {
+    "uwaga": "opis wariantu: wymóg recall dla pęknięć i odprysków osobno (zalozenia.yaml: łącznie)",
+    "klasy": {
+     "pekniecie": {
+      "wady_krytyczne": 31,
+      "dozwolone_przepuszczenia": 0,
+      "p_ok_ostatniej_do_zlapania": 0.990679,
+      "p_ok_pierwszej_do_przepuszczenia": null,
+      "prog": 0.99068,
+      "zlapane": 31
+     },
+     "odprysk": {
+      "wady_krytyczne": 30,
+      "dozwolone_przepuszczenia": 0,
+      "p_ok_ostatniej_do_zlapania": 0.9782,
+      "p_ok_pierwszej_do_przepuszczenia": null,
+      "prog": 0.978201,
+      "zlapane": 30
+     }
+    },
+    "prog": 0.99068,
+    "tasma": {
+     "trafione": 1187,
+     "zdjecia": 3000,
+     "wartosc": 0.39566666666666667,
+     "dolna_95": 0.3808950395464539,
+     "gorna_95": 0.41058900851333935
+    },
+    "walidacja": {
+     "krytyczne": {
+      "trafione": 61,
+      "zdjecia": 61,
+      "wartosc": 1.0,
+      "dolna_95": 0.9520760478933926,
+      "gorna_95": 1.0
+     },
+     "pekniecie": {
+      "trafione": 31,
+      "zdjecia": 31,
+      "wartosc": 1.0,
+      "dolna_95": 0.9078859400526763,
+      "gorna_95": 1.0
+     },
+     "odprysk": {
+      "trafione": 30,
+      "zdjecia": 30,
+      "wartosc": 1.0,
+      "dolna_95": 0.9049661471446958,
+      "gorna_95": 1.0
+     },
+     "wady": {
+      "trafione": 140,
+      "zdjecia": 150,
+      "wartosc": 0.9333333333333333,
+      "dolna_95": 0.8895424681557611,
+      "gorna_95": 0.9633881676311332
+     },
+     "ok_do_kontrolera": {
+      "trafione": 53,
+      "zdjecia": 180,
+      "wartosc": 0.29444444444444445,
+      "dolna_95": 0.23864876004830818,
+      "gorna_95": 0.3553904047724023
+     },
+     "wszystkie_do_kontrolera": {
+      "trafione": 193,
+      "zdjecia": 330,
+      "wartosc": 0.5848484848484848,
+      "dolna_95": 0.5382787761884792,
+      "gorna_95": 0.6302764452600598
+     },
+     "linie": {
+      "1": {
+       "krytyczne": {
+        "trafione": 51,
+        "zdjecia": 51,
+        "wartosc": 1.0,
+        "dolna_95": 0.9429520476395572,
+        "gorna_95": 1.0
+       },
+       "pekniecie": {
+        "trafione": 26,
+        "zdjecia": 26,
+        "wartosc": 1.0,
+        "dolna_95": 0.8911696442392152,
+        "gorna_95": 1.0
+       },
+       "odprysk": {
+        "trafione": 25,
+        "zdjecia": 25,
+        "wartosc": 1.0,
+        "dolna_95": 0.8870718549931568,
+        "gorna_95": 1.0
+       },
+       "wady": {
+        "trafione": 123,
+        "zdjecia": 127,
+        "wartosc": 0.968503937007874,
+        "dolna_95": 0.9293777604468587,
+        "gorna_95": 0.9891715055477373
+       },
+       "ok_do_kontrolera": {
+        "trafione": 26,
+        "zdjecia": 45,
+        "wartosc": 0.5777777777777777,
+        "dolna_95": 0.4445066610102268,
+        "gorna_95": 0.7030418879326492
+       },
+       "wszystkie_do_kontrolera": {
+        "trafione": 149,
+        "zdjecia": 172,
+        "wartosc": 0.8662790697674418,
+        "dolna_95": 0.8159022311094287,
+        "gorna_95": 0.9068537040544438
+       }
+      },
+      "2": {
+       "krytyczne": {
+        "trafione": 5,
+        "zdjecia": 5,
+        "wartosc": 1.0,
+        "dolna_95": 0.5492802716530588,
+        "gorna_95": 1.0
+       },
+       "pekniecie": {
+        "trafione": 2,
+        "zdjecia": 2,
+        "wartosc": 1.0,
+        "dolna_95": 0.22360679774997896,
+        "gorna_95": 1.0
+       },
+       "odprysk": {
+        "trafione": 3,
+        "zdjecia": 3,
+        "wartosc": 1.0,
+        "dolna_95": 0.3684031498640387,
+        "gorna_95": 1.0
+       },
+       "wady": {
+        "trafione": 9,
+        "zdjecia": 12,
+        "wartosc": 0.75,
+        "dolna_95": 0.4726733964396566,
+        "gorna_95": 0.9281297444577301
+       },
+       "ok_do_kontrolera": {
+        "trafione": 4,
+        "zdjecia": 66,
+        "wartosc": 0.06060606060606061,
+        "dolna_95": 0.02096441075209949,
+        "gorna_95": 0.13334300740996705
+       },
+       "wszystkie_do_kontrolera": {
+        "trafione": 13,
+        "zdjecia": 78,
+        "wartosc": 0.16666666666666666,
+        "dolna_95": 0.10149590556765557,
+        "gorna_95": 0.25186390033069433
+       }
+      },
+      "3": {
+       "krytyczne": {
+        "trafione": 5,
+        "zdjecia": 5,
+        "wartosc": 1.0,
+        "dolna_95": 0.5492802716530588,
+        "gorna_95": 1.0
+       },
+       "pekniecie": {
+        "trafione": 3,
+        "zdjecia": 3,
+        "wartosc": 1.0,
+        "dolna_95": 0.3684031498640387,
+        "gorna_95": 1.0
+       },
+       "odprysk": {
+        "trafione": 2,
+        "zdjecia": 2,
+        "wartosc": 1.0,
+        "dolna_95": 0.22360679774997896,
+        "gorna_95": 1.0
+       },
+       "wady": {
+        "trafione": 8,
+        "zdjecia": 11,
+        "wartosc": 0.7272727272727273,
+        "dolna_95": 0.43562581171077036,
+        "gorna_95": 0.921179954333971
+       },
+       "ok_do_kontrolera": {
+        "trafione": 23,
+        "zdjecia": 69,
+        "wartosc": 0.3333333333333333,
+        "dolna_95": 0.23968344941586214,
+        "gorna_95": 0.43810586847161104
+       },
+       "wszystkie_do_kontrolera": {
+        "trafione": 31,
+        "zdjecia": 80,
+        "wartosc": 0.3875,
+        "dolna_95": 0.29604159319889756,
+        "gorna_95": 0.48539346201427835
+       }
+      }
+     }
+    },
+    "test_B": {
+     "krytyczne": {
+      "trafione": 112,
+      "zdjecia": 120,
+      "wartosc": 0.9333333333333333,
+      "dolna_95": 0.8829276384217002,
+      "gorna_95": 0.9663978371966957
+     },
+     "pekniecie": {
+      "trafione": 58,
+      "zdjecia": 60,
+      "wartosc": 0.9666666666666667,
+      "dolna_95": 0.8987641050758384,
+      "gorna_95": 0.9940451028697584
+     },
+     "odprysk": {
+      "trafione": 54,
+      "zdjecia": 60,
+      "wartosc": 0.9,
+      "dolna_95": 0.8121426180110177,
+      "gorna_95": 0.9555470322310538
+     },
+     "wady": {
+      "trafione": 216,
+      "zdjecia": 300,
+      "wartosc": 0.72,
+      "dolna_95": 0.6741819601874659,
+      "gorna_95": 0.7625429658183633
+     },
+     "ok_do_kontrolera": {
+      "trafione": 83,
+      "zdjecia": 300,
+      "wartosc": 0.27666666666666667,
+      "dolna_95": 0.2343042704254179,
+      "gorna_95": 0.32235432182119034
+     },
+     "wszystkie_do_kontrolera": {
+      "trafione": 299,
+      "zdjecia": 600,
+      "wartosc": 0.49833333333333335,
+      "dolna_95": 0.4639856293389156,
+      "gorna_95": 0.5326932569521117
+     },
+     "linie": {
+      "2": {
+       "krytyczne": {
+        "trafione": 51,
+        "zdjecia": 57,
+        "wartosc": 0.8947368421052632,
+        "dolna_95": 0.8027774801930637,
+        "gorna_95": 0.9531551429155634
+       },
+       "pekniecie": {
+        "trafione": 29,
+        "zdjecia": 30,
+        "wartosc": 0.9666666666666667,
+        "dolna_95": 0.8514039313408869,
+        "gorna_95": 0.9982916843555343
+       },
+       "odprysk": {
+        "trafione": 22,
+        "zdjecia": 27,
+        "wartosc": 0.8148148148148148,
+        "dolna_95": 0.6493802093053329,
+        "gorna_95": 0.9240637956841798
+       },
+       "wady": {
+        "trafione": 94,
+        "zdjecia": 141,
+        "wartosc": 0.6666666666666666,
+        "dolna_95": 0.5955974428579272,
+        "gorna_95": 0.7323863212808637
+       },
+       "ok_do_kontrolera": {
+        "trafione": 23,
+        "zdjecia": 145,
+        "wartosc": 0.15862068965517243,
+        "dolna_95": 0.11090257914970884,
+        "gorna_95": 0.21717422830519037
+       },
+       "wszystkie_do_kontrolera": {
+        "trafione": 117,
+        "zdjecia": 286,
+        "wartosc": 0.4090909090909091,
+        "dolna_95": 0.3603943928849991,
+        "gorna_95": 0.45920252351173746
+       }
+      },
+      "3": {
+       "krytyczne": {
+        "trafione": 61,
+        "zdjecia": 63,
+        "wartosc": 0.9682539682539683,
+        "dolna_95": 0.903419988707412,
+        "gorna_95": 0.9943301469541158
+       },
+       "pekniecie": {
+        "trafione": 29,
+        "zdjecia": 30,
+        "wartosc": 0.9666666666666667,
+        "dolna_95": 0.8514039313408869,
+        "gorna_95": 0.9982916843555343
+       },
+       "odprysk": {
+        "trafione": 32,
+        "zdjecia": 33,
+        "wartosc": 0.9696969696969697,
+        "dolna_95": 0.8641493532014525,
+        "gorna_95": 0.9984468651101199
+       },
+       "wady": {
+        "trafione": 122,
+        "zdjecia": 159,
+        "wartosc": 0.7672955974842768,
+        "dolna_95": 0.7055021018271279,
+        "gorna_95": 0.8214501029592652
+       },
+       "ok_do_kontrolera": {
+        "trafione": 60,
+        "zdjecia": 155,
+        "wartosc": 0.3870967741935484,
+        "dolna_95": 0.3215761529283341,
+        "gorna_95": 0.4559006955688758
+       },
+       "wszystkie_do_kontrolera": {
+        "trafione": 182,
+        "zdjecia": 314,
+        "wartosc": 0.5796178343949044,
+        "dolna_95": 0.5317858704592331,
+        "gorna_95": 0.6263229828823632
+       }
+      }
+     }
+    }
+   },
+   "prog_budzetu": {
+    "prog": 0.880132,
+    "tasma": {
+     "trafione": 300,
+     "zdjecia": 3000,
+     "wartosc": 0.1,
+     "dolna_95": 0.09111567827412821,
+     "gorna_95": 0.10946725500907349
+    },
+    "walidacja": {
+     "krytyczne": {
+      "trafione": 59,
+      "zdjecia": 61,
+      "wartosc": 0.9672131147540983,
+      "dolna_95": 0.9003651198057676,
+      "gorna_95": 0.9941432496787294
+     },
+     "pekniecie": {
+      "trafione": 30,
+      "zdjecia": 31,
+      "wartosc": 0.967741935483871,
+      "dolna_95": 0.8559096086816552,
+      "gorna_95": 0.998346745733359
+     },
+     "odprysk": {
+      "trafione": 29,
+      "zdjecia": 30,
+      "wartosc": 0.9666666666666667,
+      "dolna_95": 0.8514039313408869,
+      "gorna_95": 0.9982916843555343
+     },
+     "wady": {
+      "trafione": 130,
+      "zdjecia": 150,
+      "wartosc": 0.8666666666666667,
+      "dolna_95": 0.8121760120372513,
+      "gorna_95": 0.9098558551199785
+     },
+     "ok_do_kontrolera": {
+      "trafione": 12,
+      "zdjecia": 180,
+      "wartosc": 0.06666666666666667,
+      "dolna_95": 0.03891479179014297,
+      "gorna_95": 0.10577751868869122
+     },
+     "wszystkie_do_kontrolera": {
+      "trafione": 142,
+      "zdjecia": 330,
+      "wartosc": 0.4303030303030303,
+      "dolna_95": 0.38455969539245977,
+      "gorna_95": 0.47698404884818213
+     },
+     "linie": {
+      "1": {
+       "krytyczne": {
+        "trafione": 51,
+        "zdjecia": 51,
+        "wartosc": 1.0,
+        "dolna_95": 0.9429520476395572,
+        "gorna_95": 1.0
+       },
+       "pekniecie": {
+        "trafione": 26,
+        "zdjecia": 26,
+        "wartosc": 1.0,
+        "dolna_95": 0.8911696442392152,
+        "gorna_95": 1.0
+       },
+       "odprysk": {
+        "trafione": 25,
+        "zdjecia": 25,
+        "wartosc": 1.0,
+        "dolna_95": 0.8870718549931568,
+        "gorna_95": 1.0
+       },
+       "wady": {
+        "trafione": 116,
+        "zdjecia": 127,
+        "wartosc": 0.9133858267716536,
+        "dolna_95": 0.8607066696360032,
+        "gorna_95": 0.9506670549450426
+       },
+       "ok_do_kontrolera": {
+        "trafione": 7,
+        "zdjecia": 45,
+        "wartosc": 0.15555555555555556,
+        "dolna_95": 0.07535675588147718,
+        "gorna_95": 0.2724100495433601
+       },
+       "wszystkie_do_kontrolera": {
+        "trafione": 123,
+        "zdjecia": 172,
+        "wartosc": 0.7151162790697675,
+        "dolna_95": 0.6530771914924948,
+        "gorna_95": 0.7715058961060408
+       }
+      },
+      "2": {
+       "krytyczne": {
+        "trafione": 5,
+        "zdjecia": 5,
+        "wartosc": 1.0,
+        "dolna_95": 0.5492802716530588,
+        "gorna_95": 1.0
+       },
+       "pekniecie": {
+        "trafione": 2,
+        "zdjecia": 2,
+        "wartosc": 1.0,
+        "dolna_95": 0.22360679774997896,
+        "gorna_95": 1.0
+       },
+       "odprysk": {
+        "trafione": 3,
+        "zdjecia": 3,
+        "wartosc": 1.0,
+        "dolna_95": 0.3684031498640387,
+        "gorna_95": 1.0
+       },
+       "wady": {
+        "trafione": 8,
+        "zdjecia": 12,
+        "wartosc": 0.6666666666666666,
+        "dolna_95": 0.39086230177096337,
+        "gorna_95": 0.877149336756399
+       },
+       "ok_do_kontrolera": {
+        "trafione": 0,
+        "zdjecia": 66,
+        "wartosc": 0.0,
+        "dolna_95": 0.0,
+        "gorna_95": 0.04437517261818429
+       },
+       "wszystkie_do_kontrolera": {
+        "trafione": 8,
+        "zdjecia": 78,
+        "wartosc": 0.10256410256410256,
+        "dolna_95": 0.05206596317671904,
+        "gorna_95": 0.17745630657897152
+       }
+      },
+      "3": {
+       "krytyczne": {
+        "trafione": 3,
+        "zdjecia": 5,
+        "wartosc": 0.6,
+        "dolna_95": 0.1892553774377708,
+        "gorna_95": 0.923559608587671
+       },
+       "pekniecie": {
+        "trafione": 2,
+        "zdjecia": 3,
+        "wartosc": 0.6666666666666666,
+        "dolna_95": 0.13535036217158378,
+        "gorna_95": 0.9830475724915585
+       },
+       "odprysk": {
+        "trafione": 1,
+        "zdjecia": 2,
+        "wartosc": 0.5,
+        "dolna_95": 0.02532056551910361,
+        "gorna_95": 0.9746794344808963
+       },
+       "wady": {
+        "trafione": 6,
+        "zdjecia": 11,
+        "wartosc": 0.5454545454545454,
+        "dolna_95": 0.27124991407766885,
+        "gorna_95": 0.8004238501161631
+       },
+       "ok_do_kontrolera": {
+        "trafione": 5,
+        "zdjecia": 69,
+        "wartosc": 0.07246376811594203,
+        "dolna_95": 0.02898554475502047,
+        "gorna_95": 0.14633919812671078
+       },
+       "wszystkie_do_kontrolera": {
+        "trafione": 11,
+        "zdjecia": 80,
+        "wartosc": 0.1375,
+        "dolna_95": 0.07906370784792598,
+        "gorna_95": 0.21731793774273064
+       }
+      }
+     }
+    },
+    "test_B": {
+     "krytyczne": {
+      "trafione": 103,
+      "zdjecia": 120,
+      "wartosc": 0.8583333333333333,
+      "dolna_95": 0.7951098655045514,
+      "gorna_95": 0.9076792882682414
+     },
+     "pekniecie": {
+      "trafione": 53,
+      "zdjecia": 60,
+      "wartosc": 0.8833333333333333,
+      "dolna_95": 0.7920090628092025,
+      "gorna_95": 0.9439451183644998
+     },
+     "odprysk": {
+      "trafione": 50,
+      "zdjecia": 60,
+      "wartosc": 0.8333333333333334,
+      "dolna_95": 0.7337092016272058,
+      "gorna_95": 0.9066930672947636
+     },
+     "wady": {
+      "trafione": 177,
+      "zdjecia": 300,
+      "wartosc": 0.59,
+      "dolna_95": 0.5411119980728842,
+      "gorna_95": 0.6375535644287781
+     },
+     "ok_do_kontrolera": {
+      "trafione": 18,
+      "zdjecia": 300,
+      "wartosc": 0.06,
+      "dolna_95": 0.039135662457532625,
+      "gorna_95": 0.0876779761031709
+     },
+     "wszystkie_do_kontrolera": {
+      "trafione": 195,
+      "zdjecia": 600,
+      "wartosc": 0.325,
+      "dolna_95": 0.29340540027024037,
+      "gorna_95": 0.3578802578758167
+     },
+     "linie": {
+      "2": {
+       "krytyczne": {
+        "trafione": 49,
+        "zdjecia": 57,
+        "wartosc": 0.8596491228070176,
+        "dolna_95": 0.760982167004044,
+        "gorna_95": 0.9282013680301684
+       },
+       "pekniecie": {
+        "trafione": 29,
+        "zdjecia": 30,
+        "wartosc": 0.9666666666666667,
+        "dolna_95": 0.8514039313408869,
+        "gorna_95": 0.9982916843555343
+       },
+       "odprysk": {
+        "trafione": 20,
+        "zdjecia": 27,
+        "wartosc": 0.7407407407407407,
+        "dolna_95": 0.5676980049645464,
+        "gorna_95": 0.8714776365150805
+       },
+       "wady": {
+        "trafione": 80,
+        "zdjecia": 141,
+        "wartosc": 0.5673758865248227,
+        "dolna_95": 0.4946208937796327,
+        "gorna_95": 0.6379747728698615
+       },
+       "ok_do_kontrolera": {
+        "trafione": 3,
+        "zdjecia": 145,
+        "wartosc": 0.020689655172413793,
+        "dolna_95": 0.0056624304366528445,
+        "gorna_95": 0.052602600348407164
+       },
+       "wszystkie_do_kontrolera": {
+        "trafione": 83,
+        "zdjecia": 286,
+        "wartosc": 0.2902097902097902,
+        "dolna_95": 0.24609557754432476,
+        "gorna_95": 0.3376013409967965
+       }
+      },
+      "3": {
+       "krytyczne": {
+        "trafione": 54,
+        "zdjecia": 63,
+        "wartosc": 0.8571428571428571,
+        "dolna_95": 0.7639486854194295,
+        "gorna_95": 0.9234003259923405
+       },
+       "pekniecie": {
+        "trafione": 24,
+        "zdjecia": 30,
+        "wartosc": 0.8,
+        "dolna_95": 0.6429908854383468,
+        "gorna_95": 0.9091259402949787
+       },
+       "odprysk": {
+        "trafione": 30,
+        "zdjecia": 33,
+        "wartosc": 0.9090909090909091,
+        "dolna_95": 0.7814967972978327,
+        "gorna_95": 0.9747610808165035
+       },
+       "wady": {
+        "trafione": 97,
+        "zdjecia": 159,
+        "wartosc": 0.610062893081761,
+        "dolna_95": 0.5421374634427334,
+        "gorna_95": 0.6748700704861592
+       },
+       "ok_do_kontrolera": {
+        "trafione": 15,
+        "zdjecia": 155,
+        "wartosc": 0.0967741935483871,
+        "dolna_95": 0.06060315561315466,
+        "gorna_95": 0.14510056537070962
+       },
+       "wszystkie_do_kontrolera": {
+        "trafione": 112,
+        "zdjecia": 314,
+        "wartosc": 0.35668789808917195,
+        "dolna_95": 0.31178127429479713,
+        "gorna_95": 0.4036253342905685
+       }
+      }
+     }
+    }
+   },
+   "opis_prog_wymagany_przez_test_B": {
+    "wady_krytyczne": 120,
+    "dozwolone_przepuszczenia": 3,
+    "p_ok_ostatniej_do_zlapania": 0.99848,
+    "p_ok_pierwszej_do_przepuszczenia": 0.998807,
+    "prog": 0.9986435,
+    "zlapane": 117,
+    "uwaga": "opis, nie wybór progu: dobrany na teście (CLAUDE.md, zasada 1)",
+    "tasma": {
+     "trafione": 1970,
+     "zdjecia": 3000,
+     "wartosc": 0.6566666666666666,
+     "dolna_95": 0.6421317833473701,
+     "gorna_95": 0.6709751420577654
+    },
+    "test_B_ok_do_kontrolera": {
+     "trafione": 155,
+     "zdjecia": 300,
+     "wartosc": 0.5166666666666667,
+     "dolna_95": 0.46757815880351977,
+     "gorna_95": 0.5655082211617486
+    }
+   },
+   "bootstrap": {
+    "losowania": 1000,
+    "ziarno": 2026,
+    "prog_95": [
+     0.007766,
+     0.99068
+    ],
+    "prog_min_max": [
+     0.0011515000000000002,
+     0.99068
+    ],
+    "odsetek_tasmy_95": [
+     0.019333333333333334,
+     0.39566666666666667
+    ],
+    "odsetek_tasmy_max": 0.39566666666666667,
+    "losowania_ponad_pojemnosc": 0.599
+   },
+   "krzywa": [
+    {
+     "prog": 0.01,
+     "walidacja_krytyczne": {
+      "trafione": 58,
+      "zdjecia": 61,
+      "wartosc": 0.9508196721311475,
+      "dolna_95": 0.8777685988693263,
+      "gorna_95": 0.9864627530251818
+     },
+     "walidacja_ok_do_kontrolera": {
+      "trafione": 0,
+      "zdjecia": 180,
+      "wartosc": 0.0,
+      "dolna_95": 0.0,
+      "gorna_95": 0.016505228195662733
+     },
+     "test_B_krytyczne": {
+      "trafione": 88,
+      "zdjecia": 120,
+      "wartosc": 0.7333333333333333,
+      "dolna_95": 0.658835996362134,
+      "gorna_95": 0.798959168146876
+     },
+     "test_B_ok_do_kontrolera": {
+      "trafione": 0,
+      "zdjecia": 300,
+      "wartosc": 0.0,
+      "dolna_95": 0.0,
+      "gorna_95": 0.009936081944457708
+     },
+     "tasma": {
+      "trafione": 61,
+      "zdjecia": 3000,
+      "wartosc": 0.02033333333333333,
+      "dolna_95": 0.016279472286790726,
+      "gorna_95": 0.02510391285511496
+     }
+    },
+    {
+     "prog": 0.02,
+     "walidacja_krytyczne": {
+      "trafione": 58,
+      "zdjecia": 61,
+      "wartosc": 0.9508196721311475,
+      "dolna_95": 0.8777685988693263,
+      "gorna_95": 0.9864627530251818
+     },
+     "walidacja_ok_do_kontrolera": {
+      "trafione": 0,
+      "zdjecia": 180,
+      "wartosc": 0.0,
+      "dolna_95": 0.0,
+      "gorna_95": 0.016505228195662733
+     },
+     "test_B_krytyczne": {
+      "trafione": 90,
+      "zdjecia": 120,
+      "wartosc": 0.75,
+      "dolna_95": 0.6765365873160197,
+      "gorna_95": 0.8139440946834193
+     },
+     "test_B_ok_do_kontrolera": {
+      "trafione": 0,
+      "zdjecia": 300,
+      "wartosc": 0.0,
+      "dolna_95": 0.0,
+      "gorna_95": 0.009936081944457708
+     },
+     "tasma": {
+      "trafione": 64,
+      "zdjecia": 3000,
+      "wartosc": 0.021333333333333333,
+      "dolna_95": 0.017177845594162446,
+      "gorna_95": 0.026203277479815632
+     }
+    },
+    {
+     "prog": 0.05,
+     "walidacja_krytyczne": {
+      "trafione": 59,
+      "zdjecia": 61,
+      "wartosc": 0.9672131147540983,
+      "dolna_95": 0.9003651198057676,
+      "gorna_95": 0.9941432496787294
+     },
+     "walidacja_ok_do_kontrolera": {
+      "trafione": 0,
+      "zdjecia": 180,
+      "wartosc": 0.0,
+      "dolna_95": 0.0,
+      "gorna_95": 0.016505228195662733
+     },
+     "test_B_krytyczne": {
+      "trafione": 93,
+      "zdjecia": 120,
+      "wartosc": 0.775,
+      "dolna_95": 0.7033225092349789,
+      "gorna_95": 0.8361786873911585
+     },
+     "test_B_ok_do_kontrolera": {
+      "trafione": 0,
+      "zdjecia": 300,
+      "wartosc": 0.0,
+      "dolna_95": 0.0,
+      "gorna_95": 0.009936081944457708
+     },
+     "tasma": {
+      "trafione": 66,
+      "zdjecia": 3000,
+      "wartosc": 0.022,
+      "dolna_95": 0.017778161683452923,
+      "gorna_95": 0.026934817695249386
+     }
+    },
+    {
+     "prog": 0.1,
+     "walidacja_krytyczne": {
+      "trafione": 59,
+      "zdjecia": 61,
+      "wartosc": 0.9672131147540983,
+      "dolna_95": 0.9003651198057676,
+      "gorna_95": 0.9941432496787294
+     },
+     "walidacja_ok_do_kontrolera": {
+      "trafione": 0,
+      "zdjecia": 180,
+      "wartosc": 0.0,
+      "dolna_95": 0.0,
+      "gorna_95": 0.016505228195662733
+     },
+     "test_B_krytyczne": {
+      "trafione": 94,
+      "zdjecia": 120,
+      "wartosc": 0.7833333333333333,
+      "dolna_95": 0.7123182883213024,
+      "gorna_95": 0.8435206030350999
+     },
+     "test_B_ok_do_kontrolera": {
+      "trafione": 0,
+      "zdjecia": 300,
+      "wartosc": 0.0,
+      "dolna_95": 0.0,
+      "gorna_95": 0.009936081944457708
+     },
+     "tasma": {
+      "trafione": 71,
+      "zdjecia": 3000,
+      "wartosc": 0.023666666666666666,
+      "dolna_95": 0.0192835010066209,
+      "gorna_95": 0.028759214939739017
+     }
+    },
+    {
+     "prog": 0.2,
+     "walidacja_krytyczne": {
+      "trafione": 59,
+      "zdjecia": 61,
+      "wartosc": 0.9672131147540983,
+      "dolna_95": 0.9003651198057676,
+      "gorna_95": 0.9941432496787294
+     },
+     "walidacja_ok_do_kontrolera": {
+      "trafione": 0,
+      "zdjecia": 180,
+      "wartosc": 0.0,
+      "dolna_95": 0.0,
+      "gorna_95": 0.016505228195662733
+     },
+     "test_B_krytyczne": {
+      "trafione": 95,
+      "zdjecia": 120,
+      "wartosc": 0.7916666666666666,
+      "dolna_95": 0.7213498159028306,
+      "gorna_95": 0.8508253236937872
+     },
+     "test_B_ok_do_kontrolera": {
+      "trafione": 1,
+      "zdjecia": 300,
+      "wartosc": 0.0033333333333333335,
+      "dolna_95": 0.00017096303211345723,
+      "gorna_95": 0.01571455489158395
+     },
+     "tasma": {
+      "trafione": 82,
+      "zdjecia": 3000,
+      "wartosc": 0.027333333333333334,
+      "dolna_95": 0.022615474003467587,
+      "gorna_95": 0.03275305492066559
+     }
+    },
+    {
+     "prog": 0.3,
+     "walidacja_krytyczne": {
+      "trafione": 59,
+      "zdjecia": 61,
+      "wartosc": 0.9672131147540983,
+      "dolna_95": 0.9003651198057676,
+      "gorna_95": 0.9941432496787294
+     },
+     "walidacja_ok_do_kontrolera": {
+      "trafione": 0,
+      "zdjecia": 180,
+      "wartosc": 0.0,
+      "dolna_95": 0.0,
+      "gorna_95": 0.016505228195662733
+     },
+     "test_B_krytyczne": {
+      "trafione": 95,
+      "zdjecia": 120,
+      "wartosc": 0.7916666666666666,
+      "dolna_95": 0.7213498159028306,
+      "gorna_95": 0.8508253236937872
+     },
+     "test_B_ok_do_kontrolera": {
+      "trafione": 2,
+      "zdjecia": 300,
+      "wartosc": 0.006666666666666667,
+      "dolna_95": 0.0011858141109343163,
+      "gorna_95": 0.020836230527024657
+     },
+     "tasma": {
+      "trafione": 88,
+      "zdjecia": 3000,
+      "wartosc": 0.029333333333333333,
+      "dolna_95": 0.02444309997118578,
+      "gorna_95": 0.03492150649417401
+     }
+    },
+    {
+     "prog": 0.5,
+     "walidacja_krytyczne": {
+      "trafione": 59,
+      "zdjecia": 61,
+      "wartosc": 0.9672131147540983,
+      "dolna_95": 0.9003651198057676,
+      "gorna_95": 0.9941432496787294
+     },
+     "walidacja_ok_do_kontrolera": {
+      "trafione": 3,
+      "zdjecia": 180,
+      "wartosc": 0.016666666666666666,
+      "dolna_95": 0.0045577476834647475,
+      "gorna_95": 0.042510022399352164
+     },
+     "test_B_krytyczne": {
+      "trafione": 96,
+      "zdjecia": 120,
+      "wartosc": 0.8,
+      "dolna_95": 0.7304185985050717,
+      "gorna_95": 0.8580911924736258
+     },
+     "test_B_ok_do_kontrolera": {
+      "trafione": 3,
+      "zdjecia": 300,
+      "wartosc": 0.01,
+      "dolna_95": 0.0027310302182070373,
+      "gorna_95": 0.025641393082609616
+     },
+     "tasma": {
+      "trafione": 113,
+      "zdjecia": 3000,
+      "wartosc": 0.03766666666666667,
+      "dolna_95": 0.03211976018148963,
+      "gorna_95": 0.04389609853967824
+     }
+    },
+    {
+     "prog": 0.7,
+     "walidacja_krytyczne": {
+      "trafione": 59,
+      "zdjecia": 61,
+      "wartosc": 0.9672131147540983,
+      "dolna_95": 0.9003651198057676,
+      "gorna_95": 0.9941432496787294
+     },
+     "walidacja_ok_do_kontrolera": {
+      "trafione": 4,
+      "zdjecia": 180,
+      "wartosc": 0.022222222222222223,
+      "dolna_95": 0.007625413868913494,
+      "gorna_95": 0.05012830728666798
+     },
+     "test_B_krytyczne": {
+      "trafione": 101,
+      "zdjecia": 120,
+      "wartosc": 0.8416666666666667,
+      "dolna_95": 0.7763865571665212,
+      "gorna_95": 0.8937654997541762
+     },
+     "test_B_ok_do_kontrolera": {
+      "trafione": 8,
+      "zdjecia": 300,
+      "wartosc": 0.02666666666666667,
+      "dolna_95": 0.013336889693128158,
+      "gorna_95": 0.04760007441497145
+     },
+     "tasma": {
+      "trafione": 163,
+      "zdjecia": 3000,
+      "wartosc": 0.05433333333333333,
+      "dolna_95": 0.04768422053069332,
+      "gorna_95": 0.06163667884401315
+     }
+    },
+    {
+     "prog": 0.8,
+     "walidacja_krytyczne": {
+      "trafione": 59,
+      "zdjecia": 61,
+      "wartosc": 0.9672131147540983,
+      "dolna_95": 0.9003651198057676,
+      "gorna_95": 0.9941432496787294
+     },
+     "walidacja_ok_do_kontrolera": {
+      "trafione": 10,
+      "zdjecia": 180,
+      "wartosc": 0.05555555555555555,
+      "dolna_95": 0.030447037602979215,
+      "gorna_95": 0.09241239725110496
+     },
+     "test_B_krytyczne": {
+      "trafione": 102,
+      "zdjecia": 120,
+      "wartosc": 0.85,
+      "dolna_95": 0.7857212579847758,
+      "gorna_95": 0.9007511404740857
+     },
+     "test_B_ok_do_kontrolera": {
+      "trafione": 12,
+      "zdjecia": 300,
+      "wartosc": 0.04,
+      "dolna_95": 0.02323992798875469,
+      "gorna_95": 0.06400391537870745
+     },
+     "tasma": {
+      "trafione": 217,
+      "zdjecia": 3000,
+      "wartosc": 0.07233333333333333,
+      "dolna_95": 0.06469909403121271,
+      "gorna_95": 0.08059305492004004
+     }
+    },
+    {
+     "prog": 0.9,
+     "walidacja_krytyczne": {
+      "trafione": 59,
+      "zdjecia": 61,
+      "wartosc": 0.9672131147540983,
+      "dolna_95": 0.9003651198057676,
+      "gorna_95": 0.9941432496787294
+     },
+     "walidacja_ok_do_kontrolera": {
+      "trafione": 13,
+      "zdjecia": 180,
+      "wartosc": 0.07222222222222222,
+      "dolna_95": 0.04324585213941779,
+      "gorna_95": 0.11237306380981084
+     },
+     "test_B_krytyczne": {
+      "trafione": 104,
+      "zdjecia": 120,
+      "wartosc": 0.8666666666666667,
+      "dolna_95": 0.8045561538017076,
+      "gorna_95": 0.9145456359389339
+     },
+     "test_B_ok_do_kontrolera": {
+      "trafione": 20,
+      "zdjecia": 300,
+      "wartosc": 0.06666666666666667,
+      "dolna_95": 0.044615783742388095,
+      "gorna_95": 0.0954019763464509
+     },
+     "tasma": {
+      "trafione": 343,
+      "zdjecia": 3000,
+      "wartosc": 0.11433333333333333,
+      "dolna_95": 0.10489168501126983,
+      "gorna_95": 0.12433629771907546
+     }
+    },
+    {
+     "prog": 0.95,
+     "walidacja_krytyczne": {
+      "trafione": 59,
+      "zdjecia": 61,
+      "wartosc": 0.9672131147540983,
+      "dolna_95": 0.9003651198057676,
+      "gorna_95": 0.9941432496787294
+     },
+     "walidacja_ok_do_kontrolera": {
+      "trafione": 21,
+      "zdjecia": 180,
+      "wartosc": 0.11666666666666667,
+      "dolna_95": 0.07952264969169323,
+      "gorna_95": 0.16364305359356104
+     },
+     "test_B_krytyczne": {
+      "trafione": 108,
+      "zdjecia": 120,
+      "wartosc": 0.9,
+      "dolna_95": 0.8430164860718398,
+      "gorna_95": 0.9412790373253721
+     },
+     "test_B_ok_do_kontrolera": {
+      "trafione": 34,
+      "zdjecia": 300,
+      "wartosc": 0.11333333333333333,
+      "dolna_95": 0.0845228278145424,
+      "gorna_95": 0.14800929319239808
+     },
+     "tasma": {
+      "trafione": 514,
+      "zdjecia": 3000,
+      "wartosc": 0.17133333333333334,
+      "dolna_95": 0.16009156440289862,
+      "gorna_95": 0.18305186580407928
+     }
+    },
+    {
+     "prog": 0.99,
+     "walidacja_krytyczne": {
+      "trafione": 60,
+      "zdjecia": 61,
+      "wartosc": 0.9836065573770492,
+      "dolna_95": 0.9245779679694984,
+      "gorna_95": 0.9991594797567154
+     },
+     "walidacja_ok_do_kontrolera": {
+      "trafione": 50,
+      "zdjecia": 180,
+      "wartosc": 0.2777777777777778,
+      "dolna_95": 0.22314981321189278,
+      "gorna_95": 0.3379792051371072
+     },
+     "test_B_krytyczne": {
+      "trafione": 112,
+      "zdjecia": 120,
+      "wartosc": 0.9333333333333333,
+      "dolna_95": 0.8829276384217002,
+      "gorna_95": 0.9663978371966957
+     },
+     "test_B_ok_do_kontrolera": {
+      "trafione": 80,
+      "zdjecia": 300,
+      "wartosc": 0.26666666666666666,
+      "dolna_95": 0.22486375203394846,
+      "gorna_95": 0.31194559021168844
+     },
+     "tasma": {
+      "trafione": 1156,
+      "zdjecia": 3000,
+      "wartosc": 0.38533333333333336,
+      "dolna_95": 0.37063878343811213,
+      "gorna_95": 0.4001935360857972
+     }
+    },
+    {
+     "prog": 0.999,
+     "walidacja_krytyczne": {
+      "trafione": 61,
+      "zdjecia": 61,
+      "wartosc": 1.0,
+      "dolna_95": 0.9520760478933926,
+      "gorna_95": 1.0
+     },
+     "walidacja_ok_do_kontrolera": {
+      "trafione": 98,
+      "zdjecia": 180,
+      "wartosc": 0.5444444444444444,
+      "dolna_95": 0.4804000669343478,
+      "gorna_95": 0.6073806501493542
+     },
+     "test_B_krytyczne": {
+      "trafione": 118,
+      "zdjecia": 120,
+      "wartosc": 0.9833333333333333,
+      "dolna_95": 0.948466286313622,
+      "gorna_95": 0.9970306516560826
+     },
+     "test_B_ok_do_kontrolera": {
+      "trafione": 167,
+      "zdjecia": 300,
+      "wartosc": 0.5566666666666666,
+      "dolna_95": 0.5075594241460631,
+      "gorna_95": 0.604934060851843
+     },
+     "tasma": {
+      "trafione": 2069,
+      "zdjecia": 3000,
+      "wartosc": 0.6896666666666667,
+      "dolna_95": 0.6754737587311899,
+      "gorna_95": 0.7035853718469638
+     }
+    }
+   ]
+  }
+ },
+ "mes": {
+  "okres": [
+   "2026-07-01",
+   "2026-09-30"
+  ],
+  "sortownia": {
+   "plytek": 9638830,
+   "odrzut_krytyczne": 162250,
+   "odrzut_wszystkie": 340130
+  },
+  "audyt": {
+   "skontrolowane": 456512,
+   "wady_krytyczne": 41,
+   "wady_wszystkie": 102
+  },
+  "odsetek_odrzutow_krytycznych": 0.016832955867050255,
+  "odsetek_odrzutow": 0.035287477837040386,
+  "odsetek_krytycznych_w_audycie": 8.981143978690593e-05,
+  "krytyczne_na_tasmie_oszacowanie": 0.01691959808764617
+ },
+ "potrzebne_wady_bez_pomylki": 99,
+ "sprawdziany": [
+  {
+   "id": "P1",
+   "hipoteza": "Próg z walidacji daje na test_B recall pęknięć i odprysków ≥ 0,97",
+   "sprawdzian": "pęknięcia i odpryski test_B z P(ok) < 0,0518",
+   "prog_obalenia": "recall < 0,97",
+   "wynik": "102 z 120 (85,0%); dolna granica 95%: 78,6%",
+   "werdykt": "obalił"
+  },
+  {
+   "id": "P1b",
+   "hipoteza": "To samo dla każdej klasy osobno (≥ 0,97)",
+   "sprawdzian": "jak P1, osobno pęknięcia i odpryski",
+   "prog_obalenia": "którakolwiek klasa < 0,97",
+   "wynik": "pekniecie: 50 z 60 (83,3%); odprysk: 52 z 60 (86,7%)",
+   "werdykt": "obalił"
+  },
+  {
+   "id": "P2",
+   "hipoteza": "Przy tym progu kontroler dostaje najwyżej 10,0% płytek z taśmy",
+   "sprawdzian": "zdjęcia taśmy (pula, strumień `tasma`) z P(ok) < próg",
+   "prog_obalenia": "odsetek > 10,0%",
+   "wynik": "92 z 3000 (3,1%); górna granica 95%: 3,6%",
+   "werdykt": "nie obalił"
+  },
+  {
+   "id": "P3",
+   "hipoteza": "Drugi przebieg uczenia (ziarno 1) prowadzi do tych samych wniosków",
+   "sprawdzian": "ta sama reguła na walidacji v3_al z ziarnem 1, potem P1 i P2",
+   "prog_obalenia": "inny werdykt P1 albo P2 albo odsetek taśmy różny o > 5 pp",
+   "wynik": "próg 0,9844; test_B 111 z 120 (92,5%) (P1: obalił); taśma 961 z 3000 (32,0%) (P2: obalił); różnica taśmy 29,0 pp",
+   "werdykt": "obalił"
+  },
+  {
+   "id": "P4",
+   "hipoteza": "Próg nie zależy od pojedynczych zdjęć walidacji",
+   "sprawdzian": "1000 losowań wad krytycznych walidacji ze zwracaniem, próg z każdego, odsetek taśmy przy nim",
+   "prog_obalenia": "w > 5,0% losowań odsetek taśmy > 10,0%",
+   "wynik": "próg (95% losowań) 0,0017–0,0784; taśma 2,3%–3,2%; ponad 10,0%: 0,0% losowań",
+   "werdykt": "nie obalił"
+  },
+  {
+   "id": "P5",
+   "hipoteza": "Kontroler dostaje z taśmy co najmniej tyle płytek, ile jest na niej wad krytycznych (MES)",
+   "sprawdzian": "odsetek taśmy do kontrolera wobec oszacowania z MES (sortownia + audyt, lipiec-wrzesień 2026)",
+   "prog_obalenia": "odsetek taśmy < oszacowanie",
+   "wynik": "3,1% wobec 1,69%",
+   "werdykt": "nie obalił"
+  },
+  {
+   "id": "P6",
+   "hipoteza": "Przy pełnym wykorzystaniu kontrolera (10,0% taśmy) recall na test_B ≥ 0,97",
+   "sprawdzian": "próg budżetu z samej taśmy (0,6888), recall pęknięć i odprysków na test_B",
+   "prog_obalenia": "recall < 0,97",
+   "wynik": "110 z 120 (91,7%); taśma 300 z 3000 (10,0%)",
+   "werdykt": "obalił"
+  }
+ ],
+ "zalozenia_yaml": {
+  "zapisany": 0.05182,
+  "wyliczony": 0.05182,
+  "zgodny": true
+ }
+}

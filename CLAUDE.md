@@ -80,6 +80,9 @@ api/
         rundy_celowane.py      rundy oceny zbioru wskazanego regułą (docs/c3_nowa_wada.md): linia 3 z pojemnika od
                                2026-08-01 bez partii test_nowa (5 × 100) i kontrole K1 (linia 3, lipiec) i K2 (linie 1-2
                                od sierpnia) po 100; oceny jak w pętli, tabele al_* z przebiegiem = nazwa zestawu
+        zalozenia.yaml         wymagania Grzegorza Lisa (najwyżej 10% płytek do kontrolera, recall pęknięć i odprysków
+                               ≥ 0,97) i niezatwierdzony próg P(ok) do kontrolera dla v3_al (wylicza i sprawdza go
+                               ai/wady_model/evals/c3_prog.py, docs/c3_prog.md; nie wdrażać: na test_B nie spełnia wymogu)
       doki_bc/                 operacje PZ/WZ, spory z przewoźnikami          → model ai/detektor_dok
         zalozenia.yaml         (w każdym _bc) wartości od właściciela kontekstu, na start pusty
     ai/                        modele, jeden katalog na model

@@ -54,9 +54,9 @@ i walidacji już wtedy znałem, wyników test_B nie (docs/c3_skrot.md):
   świetle. Sprawdzian: odsetek wad nazwanych wadą i odsetek `ok` odesłanych do kontrolera pod ciepłym światłem na
   zbiorze wobec ciepłego światła na test_A. Próg obalenia: wady różnią się o ponad 20 pp albo odesłania o ponad 10 pp
   (w którąkolwiek stronę). Jeśli T6 obali, a T7 nie, spadek bierze się ze światła, a nie z okresu.
-Recall wad krytycznych nie ma progu odbioru: do niego potrzebny jest koszt przepuszczonej wady krytycznej i koszt
-niepotrzebnego odesłania do kontrolera od kierownika jakości, a `jakosc_bc/zalozenia.yaml` jest pusty. Ocenę „recall
-wystarcza” podpisujemy więc „niesprawdzony”.
+Recall wad krytycznych nie ma tu progu odbioru: ta tabela liczy klasę o najwyższym p, bez progu. Od 2026-12-10
+`jakosc_bc/zalozenia.yaml` ma wymagania Grzegorza Lisa (recall pęknięć i odprysków ≥ 0,97 przy najwyżej 10% płytek
+do kontrolera). Próg P(ok) pod te wymagania wyznacza i sprawdza `c3_prog.py` (docs/c3_prog.md), a nie ten skrypt.
 Nowa wersja potrzebuje wpisu w `WERSJE` (CLAUDE.md, zasada 4).
 """
 
