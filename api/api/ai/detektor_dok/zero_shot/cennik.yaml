@@ -1,0 +1,13 @@
+# Ceny tokenów modelu zero-shot, USD za 1 mln tokenów, taryfa Standard (bez Batch, Flex, Priority).
+# Uzupełnia człowiek z oficjalnego cennika OpenAI: wpisz ceny, adres strony (zrodlo) i datę odczytu. Nie wpisujemy
+# cen z pamięci (CLAUDE.md, zasada 2). Dopóki ceny są null, ocena.py pisze przy koszcie „nie policzono”; po
+# uzupełnieniu przelicz: PYTHONPATH=api poetry run python -m api.ai.detektor_dok.zero_shot.liczenie_vlm --tylko-ocena
+# Zapytania idą przez endpoint UE (OPENAI_BASE_URL w .env): sprawdź w cenniku, czy przetwarzanie w regionie ma dopłatę,
+# i wpisz ceny już z dopłatą.
+model: gpt-5.5-2026-04-23
+waluta: USD
+cena_wejscia_za_mln: null
+cena_wejscia_z_cache_za_mln: null
+cena_wyjscia_za_mln: null
+zrodlo: null
+data_odczytu: null

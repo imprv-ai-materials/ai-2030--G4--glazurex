@@ -1,0 +1,27 @@
+{
+ "wersja": "zero_shot_v1",
+ "model": "gpt-5.5-2026-04-23",
+ "wysilek_rozumowania": "medium",
+ "detail_obrazu": "high",
+ "instrukcja": "Liczysz towar na zdjęciach z kamery w centrum dystrybucyjnym producenta płytek ceramicznych. Kamera wisi w hali nad bramą doku i patrzy w dół: u góry zdjęcia jest wnętrze naczepy, pośrodku próg bramy, na dole posadzka hali. Odpowiadasz tylko liczbami w formacie JSON.",
+ "polecenie": "Policz na tym zdjęciu palety i luźne kartony.\n- palety: każda paleta to jedna paleta, także paleta z kartonami albo płytkami ułożonymi na niej (paleta z kartonami to jedna paleta; kartonów stojących na palecie nie licz osobno);\n- kartony: tylko luźne kartony, które nie stoją na palecie (np. na posadzce, na wózku platformowym, w rękach człowieka).\nLicz w całym kadrze: w naczepie, na progu i w hali. Nie licz wózków widłowych ani ludzi.\nZwróć JSON {\"palety\": liczba palet, \"kartony\": liczba luźnych kartonów}.",
+ "schemat": {
+  "type": "object",
+  "properties": {
+   "palety": {
+    "type": "integer"
+   },
+   "kartony": {
+    "type": "integer"
+   }
+  },
+  "required": [
+   "palety",
+   "kartony"
+  ],
+  "additionalProperties": false
+ },
+ "zbior": "data/wideo/klatki_v1/*.jpg",
+ "rownolegle_zapytania": 5,
+ "utworzono": "2026-12-10T14:12:38"
+}

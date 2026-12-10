@@ -51,9 +51,14 @@ def rozmiar_pliku(sciezka: str, katalog_glowny: Path = KATALOG_GLOWNY) -> int:
     return sciezka_pliku(sciezka, katalog_glowny).stat().st_size
 
 
+def wczytaj_bajty(sciezka: str, katalog_glowny: Path = KATALOG_GLOWNY) -> bytes:
+    """Zawartość pliku bez zmian (np. JPEG klatki do wysłania modelowi)."""
+    return sciezka_pliku(sciezka, katalog_glowny).read_bytes()
+
+
 def md5_pliku(sciezka: str, katalog_glowny: Path = KATALOG_GLOWNY) -> str:
     """Skrót MD5 zawartości pliku (do szukania kopii bajt w bajt)."""
-    return hashlib.md5(sciezka_pliku(sciezka, katalog_glowny).read_bytes()).hexdigest()
+    return hashlib.md5(wczytaj_bajty(sciezka, katalog_glowny)).hexdigest()
 
 
 def _otworz_klip(sciezka: str, katalog_glowny: Path) -> cv2.VideoCapture:

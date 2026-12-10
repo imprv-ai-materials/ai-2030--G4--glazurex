@@ -8,6 +8,7 @@ Odpowiedzi nie zapisujemy po stronie OpenAI (`store=False`). Obok treści zwraca
 odpowiedział (`response.model`), numer odpowiedzi i zużycie tokenów. Te metadane zapisuje się obok wyniku.
 """
 
+import base64
 import json
 import os
 from dataclasses import asdict, dataclass
@@ -29,6 +30,9 @@ class Odpowiedz:
     id_odpowiedzi: str
     tokeny_wejscia: int
     tokeny_wyjscia: int
+    # Części powyższych liczb: tokeny rozumowania są wliczone w tokeny wyjścia, tokeny z cache w tokeny wejścia.
+    tokeny_rozumowania: int = 0
+    tokeny_z_cache: int = 0
 
     def metadane(self) -> dict:
         wynik = asdict(self)
@@ -47,6 +51,23 @@ def klient() -> OpenAI:
 def rozmowa(*wiadomosci: tuple[str, str]) -> list[dict]:
     """Rozmowa jako wejście modelu: pary (rola, treść), rola to `user` albo `assistant`."""
     return [{"role": rola, "content": tresc} for rola, tresc in wiadomosci]
+
+
+def wiadomosc_z_obrazem(tekst: str, jpeg: bytes, detail: str = "high") -> list[dict]:
+    """Jedna wiadomość użytkownika: tekst i obraz JPEG (base64 w adresie data:), wejście dla `zapytaj_json`.
+
+    `detail` to rozdzielczość, w której model ogląda obraz (`low`, `high`, `auto`); zmienia liczbę tokenów obrazu.
+    """
+    adres = "data:image/jpeg;base64," + base64.b64encode(jpeg).decode("ascii")
+    return [
+        {
+            "role": "user",
+            "content": [
+                {"type": "input_text", "text": tekst},
+                {"type": "input_image", "image_url": adres, "detail": detail},
+            ],
+        }
+    ]
 
 
 def zapytaj_json(
@@ -76,10 +97,14 @@ def zapytaj_json(
     r = c.responses.create(**argumenty)
     if r.status != "completed":
         raise RuntimeError(f"Odpowiedź {r.id} ma status {r.status}: {r.incomplete_details}")
+    szczegoly_wyjscia = getattr(r.usage, "output_tokens_details", None)
+    szczegoly_wejscia = getattr(r.usage, "input_tokens_details", None)
     return Odpowiedz(
         dane=json.loads(r.output_text),
         model=r.model,
         id_odpowiedzi=r.id,
         tokeny_wejscia=r.usage.input_tokens,
         tokeny_wyjscia=r.usage.output_tokens,
+        tokeny_rozumowania=int(getattr(szczegoly_wyjscia, "reasoning_tokens", 0) or 0),
+        tokeny_z_cache=int(getattr(szczegoly_wejscia, "cached_tokens", 0) or 0),
     )

@@ -169,9 +169,16 @@ api/
                                (`artefakty/ziarno_1/`), oceniany jak osobna wersja; klasy przewidywań z `model.klasy`;
                                macro-F1 zawsze na sześciu `KLASY`, nowe klasy w `nowe_klasy`; test_nowa (nakłucia):
                                T1 i T2 „nie dotyczy”, nową klasę ocenia evals/c3_nowa_wada.py
+        zero_shot/             (detektor_dok) liczenie palet i kartonów bez trenowania (docs/c4_zero_shot.md):
+                               liczenie_vlm.py wysyła każdą klatkę klatki_v1 do modelu wizyjno-językowego (adapter
+                               llm/openai_json.py), wznawialnie, odpowiedzi w wyniki/<wersja>/przebieg_<n>.jsonl, model
+                               i polecenie w wyniki/<wersja>/konfiguracja.json (inne polecenie = nowa wersja); ocena.py:
+                               MAE w przedziałach gęstości wobec liczby_obiektow, czas, tokeny, koszt z cennik.yaml (ceny
+                               wpisuje człowiek ze źródłem), wykres docs/img/c4_zero_shot_blad.png
     data_platform/             budowa glazurex.duckdb z data/ (budowa_bazy.py), wspólne zapytania i kontrole danych
     adapters/                  połączenia ze światem: baza DuckDB (db/polaczenie.py), MLflow (mlflow/sledzenie.py),
-                               LLM (llm/openai_json.py: OpenAI przez endpoint UE, klucz z .env), Mailo
+                               LLM (llm/openai_json.py: OpenAI przez endpoint UE, klucz z .env; tekst albo tekst
+                               z obrazem JPEG, `wiadomosc_z_obrazem`), Mailo
                                (mailo/lista_segmentow.py: CSV importu list), strumień (strumien/kafka.py: Redpanda przez
                                API Kafki, GLAZUREX_KAFKA; strumien/redis_cechy.py: Redis z cechami, GLAZUREX_REDIS),
                                pliki (pliki/zdjecia.py: zdjęcia płytek z data/obrazy/, tylko odczyt; pliki/wideo.py:
