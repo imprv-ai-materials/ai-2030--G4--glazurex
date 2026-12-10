@@ -128,7 +128,8 @@ GLAZUREX_SORTOWNIA_ZDJECIA=/sciezka/do/sortownia_zdjecia   # domyślnie sortowni
 Funkcja `jakosc-synchronizacja-sortowni` (co 5 minut albo na zdarzenie `jakosc/sortownia.synchronizuj`) robi dwie
 rzeczy:
 1. Zabiera ze stacji niepotwierdzone wyniki do `jakosc_operacje.duckdb` (`sortownia_wyniki`), a zdjęcia płytek do
-   kontrolera do katalogu centralnego. Potem potwierdza je stacji.
+   kontrolera i ich mapy uwagi (Grad-CAM) do katalogu centralnego. Potem potwierdza je stacji. Kontroler ogląda je
+   na ekranie „Płytki do kontrolera” w panelu (`ui/app/kontroler`, docs/c3_kontroler.md).
 2. Zakłada dla tych zdjęć zadania w projekcie Label Studio „Wady płytek: sortownia”. Label Studio widzi katalog
    centralny tylko do odczytu (`dev/label_studio/compose.yaml`).
 

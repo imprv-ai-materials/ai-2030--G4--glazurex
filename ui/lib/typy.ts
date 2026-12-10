@@ -132,3 +132,113 @@ export type KolejkaDnia = {
 };
 
 export type DzienKolejki = { dzien: string; zgloszenia: number; zdecydowane: number };
+
+// Typy odpowiedzi GET /kontroler/plytki, POST /kontroler/plytki/{stacja}/{id}/korekta i GET /jakosc/raport
+// (modele PlytkiKontrolera, ZapisanaKorekta, RaportJakosci w api/api/main.py).
+
+export type DecyzjaKontrolera =
+  | "ok"
+  | "pekniecie"
+  | "odprysk"
+  | "plama_szkliwa"
+  | "odchylka_odcienia"
+  | "wypaczenie"
+  | "inna_wada";
+
+export type DecyzjaNaPlytce = { decyzja: DecyzjaKontrolera; kontroler: string; kiedy: string; klikniecia: number };
+
+export type Plytka = {
+  stacja: string;
+  id: string;
+  czas_przyjecia: string;
+  id_zdjecia: string | null;
+  linia: number | null;
+  id_partii: string | null;
+  klasa: string;
+  pewnosc: number;
+  p_ok: number;
+  prawdopodobienstwa: Record<string, number>;
+  klasa_gradcam: string | null;
+  prog_p_ok: number;
+  prog_zatwierdzony: boolean;
+  wersja_modelu: string;
+  ma_zdjecie: boolean;
+  ma_mape: boolean;
+  decyzja: DecyzjaNaPlytce | null;
+};
+
+export type PlytkiKontrolera = {
+  dzien: string | null;
+  plytki: Plytka[];
+  sprawdzone: number;
+  ostatni_odbior: string | null;
+  kontrolerzy: string[];
+};
+
+export type DzienKontrolera = { dzien: string; plytki: number; sprawdzone: number };
+
+export type ZapisanaKorekta = {
+  id_korekty: number;
+  stacja: string;
+  id: string;
+  kontroler: string;
+  kiedy: string;
+  decyzja: DecyzjaKontrolera;
+  klasa_modelu: string;
+  obowiazujaca: DecyzjaKontrolera;
+  klikniecia: number;
+  zgodna_z_modelem: boolean;
+};
+
+export type GodzinaZmiany = {
+  zmiana: string;
+  godzina_zmiany: number;
+  od: string;
+  do: string;
+  plytki: number;
+  do_kontrolera: number;
+  odsetek: number;
+};
+
+export type KorektyDnia = {
+  do_kontrolera: number;
+  sprawdzone: number;
+  czeka: number;
+  zgodne: number;
+  korekty: number;
+  nie_wada: number;
+  inna_wada_z_listy: number;
+  wada_spoza: number;
+  zmiany_zdania: number;
+  krytyczne_wg_kontrolera: number;
+  kolejka_dogrywania: { zdjecia: number; z_etykieta_do_uczenia: number };
+};
+
+export type AudytOkresu = {
+  od: string;
+  do: string;
+  dni: number;
+  linia: number | null;
+  brak_danych: boolean;
+  plytki?: number | null;
+  zatrzymane?: number | null;
+  przeszly_sortownie?: number | null;
+  skontrolowane_w_audycie?: number | null;
+  krytyczne_w_audycie?: number | null;
+  co_ktora_plytka_w_audycie?: number | null;
+  przepuszczone_szacunek?: number | null;
+  zatrzymane_na_100?: number | null;
+};
+
+export type ZalozenieWlasciciela = { odsetek: number; podal: string; data: string };
+
+export type RaportJakosci = {
+  dzien: string | null;
+  limit_kontrolera: ZalozenieWlasciciela | null;
+  wymog_krytycznych: ZalozenieWlasciciela | null;
+  godziny: GodzinaZmiany[];
+  korekty: KorektyDnia | null;
+  dzien_audytu: string | null;
+  audyt: AudytOkresu[];
+  audyt_linie: AudytOkresu[];
+};

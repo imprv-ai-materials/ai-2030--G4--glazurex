@@ -1,0 +1,188 @@
+{
+ "K5": {
+  "zapytania": 64,
+  "inne_niz_200": 0
+ },
+ "K6": {
+  "plytki": 92,
+  "niezgodne": []
+ },
+ "K3": {
+  "okresy": [
+   {
+    "dni": 1,
+    "linia": null,
+    "api": 100.0,
+    "sql": 100.0
+   },
+   {
+    "dni": 7,
+    "linia": null,
+    "api": 99.6729805311661,
+    "sql": 99.6729805311661
+   },
+   {
+    "dni": 30,
+    "linia": null,
+    "api": 99.5065790911481,
+    "sql": 99.5065790911481
+   },
+   {
+    "dni": 30,
+    "linia": 1,
+    "api": 99.31384484139537,
+    "sql": 99.31384484139537
+   },
+   {
+    "dni": 30,
+    "linia": 2,
+    "api": 99.54665807474598,
+    "sql": 99.54665807474598
+   },
+   {
+    "dni": 30,
+    "linia": 3,
+    "api": 99.65826897183354,
+    "sql": 99.65826897183354
+   }
+  ],
+  "max_roznica": 0.0
+ },
+ "raport_audyt": [
+  {
+   "od": "2026-09-30",
+   "do": "2026-09-30",
+   "dni": 1,
+   "linia": null,
+   "brak_danych": false,
+   "plytki": 104734,
+   "zatrzymane": 1763,
+   "przeszly_sortownie": 101011,
+   "skontrolowane_w_audycie": 4917,
+   "krytyczne_w_audycie": 0,
+   "co_ktora_plytka_w_audycie": 20.54321740898922,
+   "przepuszczone_szacunek": 0.0,
+   "zatrzymane_na_100": 100.0
+  },
+  {
+   "od": "2026-09-24",
+   "do": "2026-09-30",
+   "dni": 7,
+   "linia": null,
+   "brak_danych": false,
+   "plytki": 733669,
+   "zatrzymane": 12426,
+   "przeszly_sortownie": 707603,
+   "skontrolowane_w_audycie": 34713,
+   "krytyczne_w_audycie": 2,
+   "co_ktora_plytka_w_audycie": 20.384380491458533,
+   "przepuszczone_szacunek": 40.768760982917065,
+   "zatrzymane_na_100": 99.6729805311661
+  },
+  {
+   "od": "2026-09-01",
+   "do": "2026-09-30",
+   "dni": 30,
+   "linia": null,
+   "brak_danych": false,
+   "plytki": 3143181,
+   "zatrzymane": 53114,
+   "przeszly_sortownie": 3031468,
+   "skontrolowane_w_audycie": 149631,
+   "krytyczne_w_audycie": 13,
+   "co_ktora_plytka_w_audycie": 20.259625345015404,
+   "przepuszczone_szacunek": 263.37512948520026,
+   "zatrzymane_na_100": 99.5065790911481
+  }
+ ],
+ "K1": {
+  "plytki_z_kliknieciem": 20,
+  "z_wieloma_kliknieciami": 1,
+  "rozne": 0
+ },
+ "K2": {
+  "godziny_api": [
+   [
+    13,
+    3000,
+    92
+   ]
+  ],
+  "godziny_sql": [
+   [
+    13,
+    3000,
+    92
+   ]
+  ],
+  "godziny_zgodne": true,
+  "korekty_sql": {
+   "do_kontrolera": 92,
+   "sprawdzone": 20,
+   "zgodne": 15,
+   "nie_wada": 3,
+   "inna_wada_z_listy": 1,
+   "wada_spoza": 1,
+   "zmiany_zdania": 1,
+   "krytyczne_wg_kontrolera": 7
+  },
+  "rozne_korekty": []
+ },
+ "K4": {
+  "zdjecia_na_stacji": 3000,
+  "dopasowane_do_offline": 3000,
+  "do_kontrolera_stacja": 92,
+  "do_kontrolera_offline": 92,
+  "rozne": []
+ },
+ "sprawdziany": [
+  {
+   "id": "K1",
+   "hipoteza": "Obowiązuje ostatnie kliknięcie",
+   "sprawdzian": "widok i API wobec niezależnego arg_max po czasie kliknięcia",
+   "prog_obalenia": "choć jedna różnica",
+   "wynik": "0 różnic na 20 płytkach (w tym 1 z kilkoma kliknięciami)",
+   "werdykt": "nie obalił"
+  },
+  {
+   "id": "K2",
+   "hipoteza": "Części 1 i 2 raportu liczą to, co zapisano",
+   "sprawdzian": "API wobec niezależnych zapytań na tabelach (bez widoku)",
+   "prog_obalenia": "choć jedna różnica",
+   "wynik": "godziny zgodne: tak; różne liczby korekt: brak",
+   "werdykt": "nie obalił"
+  },
+  {
+   "id": "K3",
+   "hipoteza": "Część 3 (audyt) liczy według wzoru",
+   "sprawdzian": "6 okresów i linii: API wobec jednego niezależnego zapytania SQL",
+   "prog_obalenia": "różnica > 1e-9",
+   "wynik": "największa różnica 0,0e+00",
+   "werdykt": "nie obalił"
+  },
+  {
+   "id": "K4",
+   "hipoteza": "Stacja wysyła do kontrolera te same płytki co ocena offline",
+   "sprawdzian": "decyzje stacji na pokazie wobec P(ok) < próg z predykcje/v3_al_pula_tasma.csv",
+   "prog_obalenia": "choć jedna płytka różna (poza bliższymi progu niż 1e-4)",
+   "wynik": "stacja 92, offline 92 z 3000; różne: 0",
+   "werdykt": "nie obalił"
+  },
+  {
+   "id": "K5",
+   "hipoteza": "Równoległe zapytania panelu nie kończą się błędem",
+   "sprawdzian": "64 zapytań naraz (płytki i dni)",
+   "prog_obalenia": "choć jedna odpowiedź inna niż 200",
+   "wynik": "inne niż 200: 0",
+   "werdykt": "nie obalił"
+  },
+  {
+   "id": "K6",
+   "hipoteza": "Ekran pokazuje właściwe zdjęcie i mapę uwagi",
+   "sprawdzian": "trasa panelu: zdjęcie bajt w bajt jak w puli, mapa PNG 320 × 320, każda płytka",
+   "prog_obalenia": "choć jedna płytka niezgodna",
+   "wynik": "niezgodne: 0 z 92",
+   "werdykt": "nie obalił"
+  }
+ ]
+}

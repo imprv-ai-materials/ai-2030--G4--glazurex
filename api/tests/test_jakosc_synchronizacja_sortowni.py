@@ -30,6 +30,7 @@ def wynik(i, decyzja="do_kontrolera", klasa="pekniecie"):
         "sha256_modelu": "abc",
         "czas_ms": 12.0,
         "plik_zdjecia": f"zdjecia/2026-12-10/w{i}.jpg" if decyzja == "do_kontrolera" else None,
+        "plik_gradcam": f"zdjecia/2026-12-10/w{i}_gradcam.png" if decyzja == "do_kontrolera" else None,
     }
 
 
@@ -49,7 +50,7 @@ class Stacja:
 
     def plik(self, id_wyniku, rodzaj):
         self.pobrane_pliki += 1
-        return f"jpeg {id_wyniku}".encode()
+        return f"{'jpeg' if rodzaj == 'zdjecie' else 'png'} {id_wyniku}".encode()
 
     def potwierdz(self, ids):
         if self.gubi_potwierdzenie:
@@ -112,9 +113,13 @@ def test_wyniki_i_zdjecia_trafiaja_na_serwer_i_sa_potwierdzane(tmp_path, baza):
     w = sync.synchronizuj_stacje("http://s", stacja, baza, tmp_path / "zdjecia", porcja=2)
     assert w["stan"] == "ok" and w["pobrane"] == 3 and w["nowe"] == 3 and w["zdjecia"] == 2 and w["potwierdzone"] == 3
     assert (tmp_path / "zdjecia" / "sortownia-l3" / "w1.jpg").read_bytes() == b"jpeg w1"
+    assert (tmp_path / "zdjecia" / "sortownia-l3" / "w1_gradcam.png").read_bytes() == b"png w1"
     assert _ile(baza, "sortownia_wyniki") == 3 and stacja.oczekujace(10) == []
     with baza() as con:
         assert con.execute("SELECT plik_centralny FROM sortownia_wyniki WHERE id = 'w2'").fetchone()[0] is None
+        assert con.execute("SELECT plik_gradcam_centralny FROM sortownia_wyniki WHERE id = 'w1'").fetchone()[0] == (
+            "sortownia-l3/w1_gradcam.png"
+        )
     assert sync.synchronizuj_stacje("http://s", stacja, baza, tmp_path / "zdjecia")["pobrane"] == 0
 
 

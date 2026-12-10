@@ -71,3 +71,8 @@ export function formaLiczby(n: number, jeden: string, kilka: string, wiele: stri
   if ([2, 3, 4].includes(m % 10) && ![12, 13, 14].includes(m % 100)) return kilka;
   return wiele;
 }
+
+/** Sama godzina z czasu API, np. „7:15”. */
+export function godzina(iso: string): string {
+  return new Intl.DateTimeFormat("pl-PL", { hour: "numeric", minute: "2-digit", timeZone: "UTC" }).format(jakoUtc(iso));
+}

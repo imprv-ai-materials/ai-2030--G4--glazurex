@@ -651,3 +651,280 @@ h3 {
     overflow-x: auto;
   }
 }
+
+/* ---- Ekran kontrolera (app/kontroler) ---- */
+.strona-szeroka {
+  max-width: 90rem;
+}
+.ostrzezenie {
+  padding: 0.6rem 0.9rem;
+  border-left: 4px solid var(--zle);
+  background: var(--zle-tlo);
+  color: var(--atrament);
+}
+.info {
+  padding: 0.6rem 0.9rem;
+  background: var(--info-tlo);
+  border-radius: 6px;
+}
+.ekran-kontrolera {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(18rem, 2fr);
+  grid-template-areas: "plytka werdykt" "lista lista";
+  gap: 1.25rem;
+  align-items: start;
+}
+.plytka-duza {
+  grid-area: plytka;
+}
+.plytka-duza figure {
+  margin: 0;
+}
+.plytka-duza img {
+  display: block;
+  width: 100%;
+  max-width: 44rem;
+  aspect-ratio: 1;
+  object-fit: contain;
+  image-rendering: auto;
+  border: 1px solid var(--ramka);
+  border-radius: 8px;
+  background: var(--neutralnie-tlo);
+}
+.plytka-duza figcaption {
+  margin-top: 0.4rem;
+  color: var(--atrament-2);
+  font-size: 0.95rem;
+}
+.przelacznik {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+.przelacznik button,
+.przyciski-kontrolera button,
+.przycisk-dalej,
+.lista-plytek button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--ramka);
+  border-radius: 8px;
+  background: var(--tlo-karty);
+  color: var(--atrament);
+}
+.przelacznik button {
+  padding: 0.4rem 0.8rem;
+}
+.przelacznik button[aria-pressed="true"] {
+  border-color: var(--akcent);
+  background: var(--akcent-tlo);
+}
+.werdykt {
+  grid-area: werdykt;
+}
+.werdykt h2 {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 1.6rem;
+}
+.znacznik-krytyczna,
+.znacznik-nowa {
+  display: inline-block;
+  margin-left: 0.6rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  vertical-align: middle;
+}
+.znacznik-krytyczna {
+  background: var(--zle-tlo);
+  color: var(--zle);
+}
+.znacznik-nowa {
+  background: var(--info-tlo);
+  color: var(--akcent-tekst);
+}
+.pewnosc {
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.pasek-pewnosci {
+  display: inline-block;
+  width: 10rem;
+  height: 0.7rem;
+  border-radius: 999px;
+  background: var(--neutralnie-tlo);
+  overflow: hidden;
+}
+.pasek-pewnosci span {
+  display: block;
+  height: 100%;
+  background: var(--akcent);
+}
+.przyciski-kontrolera {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+.przyciski-kontrolera fieldset {
+  border: 1px solid var(--linia);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 0.5rem;
+}
+.przyciski-kontrolera legend {
+  padding: 0 0.3rem;
+  font-weight: 600;
+}
+.przyciski-kontrolera button {
+  min-height: 3.25rem; /* duże pola do kliknięcia przy linii, także w rękawicach */
+  padding: 0.5rem 0.75rem;
+  font-size: 1.1rem;
+}
+.przycisk-nie-wada {
+  border-color: var(--dobrze) !important;
+  color: var(--dobrze) !important;
+}
+.przycisk-wada {
+  border-color: var(--zle) !important;
+}
+.przyciski-kontrolera button.wybrany {
+  outline: 3px solid var(--akcent);
+  outline-offset: 1px;
+  background: var(--akcent-tlo);
+  font-weight: 700;
+}
+.przyciski-kontrolera button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.przyciski-kontrolera button:focus-visible,
+.przelacznik button:focus-visible,
+.przycisk-dalej:focus-visible,
+.lista-plytek button:focus-visible {
+  outline: 3px solid var(--akcent);
+  outline-offset: 2px;
+}
+.postep {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+.przycisk-dalej {
+  padding: 0.6rem 1rem;
+  font-size: 1.05rem;
+  border-color: var(--akcent);
+  color: var(--akcent-tekst);
+}
+.lista-plytek {
+  grid-area: lista;
+}
+.lista-plytek ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.4rem;
+}
+.lista-plytek button {
+  width: 100%;
+  text-align: left;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.9rem;
+}
+.lista-plytek button[aria-current="true"] {
+  border-color: var(--akcent);
+  background: var(--akcent-tlo);
+}
+.ma-decyzje {
+  color: var(--dobrze);
+}
+.bez-decyzji {
+  color: var(--atrament-3);
+}
+
+/* ---- Raport jakości (app/jakosc) ---- */
+.raport-jakosci section {
+  margin-bottom: 2rem;
+}
+.raport-jakosci h2 {
+  font-size: 1.3rem;
+  margin-bottom: 0.3rem;
+}
+.podsumowanie {
+  font-size: 1.1rem;
+}
+.tabela-raportu {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.5rem 0;
+  font-variant-numeric: tabular-nums;
+}
+.tabela-raportu caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 0.3rem;
+}
+.tabela-raportu th,
+.tabela-raportu td {
+  border-bottom: 1px solid var(--linia);
+  padding: 0.35rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+.tabela-raportu td {
+  text-align: right;
+}
+.tabela-raportu thead th {
+  color: var(--atrament-2);
+  font-weight: 600;
+}
+.tabela-raportu th.liczba {
+  text-align: right;
+}
+.tabela-raportu td.tekst {
+  text-align: left;
+}
+.lista-plytek button span {
+  display: block;
+}
+.ponad-limit td,
+.ponad-limit th {
+  background: var(--zle-tlo);
+  color: var(--zle);
+}
+.kafelki {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 0.75rem;
+}
+.kafelki li {
+  border: 1px solid var(--ramka);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  background: var(--tlo-karty);
+  color: var(--atrament-2);
+}
+.kafelek-liczba {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--atrament);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 60rem) {
+  .ekran-kontrolera {
+    grid-template-columns: 1fr;
+    grid-template-areas: "plytka" "werdykt" "lista";
+  }
+}

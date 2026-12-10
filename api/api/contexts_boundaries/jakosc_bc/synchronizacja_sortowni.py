@@ -4,10 +4,11 @@ Stacja (`edge/sortownia/`) działa bez sieci: wyniki trzyma w SQLite, a zdjęcia
 Łączy się z nią serwer, gdy jest sieć, w dwóch krokach. Każdy krok można powtórzyć bez skutków ubocznych:
 
 1. `synchronizuj_stacje(adres)`: zabiera ze stacji wyniki bez potwierdzenia (porcjami). Zdjęcia płytek do kontrolera
-   zapisuje w katalogu centralnym (`GLAZUREX_SORTOWNIA_ZDJECIA`, domyślnie `sortownia_zdjecia/` w katalogu głównym;
-   `<stacja>/<id>.<jpg|png>`). Wyniki zapisuje w `jakosc_operacje.duckdb` (`sortownia_wyniki`; wynik już zapisany
-   jest pomijany). Dopiero potem potwierdza je stacji. Gdy stacja nie odpowiada, zwraca `stan: brak_polaczenia` bez
-   błędu, a następne uruchomienie zabierze resztę.
+   i ich nakładki Grad-CAM zapisuje w katalogu centralnym (`GLAZUREX_SORTOWNIA_ZDJECIA`, domyślnie
+   `sortownia_zdjecia/` w katalogu głównym; `<stacja>/<id>.<jpg|png>` i `<stacja>/<id>_gradcam.png`; nakładkę
+   pokazuje ekran kontrolera w `ui/`). Wyniki zapisuje w `jakosc_operacje.duckdb` (`sortownia_wyniki`; wynik już
+   zapisany jest pomijany). Dopiero potem potwierdza je stacji. Gdy stacja nie odpowiada, zwraca
+   `stan: brak_polaczenia` bez błędu, a następne uruchomienie zabierze resztę.
 2. `utworz_zadania_ls()`: dla zdjęć płytek do kontrolera, które nie mają jeszcze zadania (`sortownia_zadania_ls`),
    zakłada zadania w projekcie Label Studio „Wady płytek: sortownia”. Etykiety i konfiguracja są te same co
    w „Wady płytek” (`stanowisko_oceny.py`), a podpowiedź modelu to tylko podgląd. Label Studio widzi katalog centralny
@@ -21,6 +22,7 @@ tak jak odpowiada wtedy Halina (docs/c3_nowa_wada.md).
 import json
 import os
 import re
+import threading
 import urllib.error
 from collections.abc import Callable
 from datetime import datetime
@@ -61,6 +63,7 @@ CREATE TABLE IF NOT EXISTS sortownia_wyniki (
     odebrano TIMESTAMP,
     PRIMARY KEY (stacja, id)
 );
+ALTER TABLE sortownia_wyniki ADD COLUMN IF NOT EXISTS plik_gradcam_centralny VARCHAR;
 CREATE TABLE IF NOT EXISTS sortownia_zadania_ls (
     stacja VARCHAR NOT NULL,
     id VARCHAR NOT NULL,
@@ -94,9 +97,27 @@ def katalog_zdjec() -> Path:
     return Path(os.environ.get("GLAZUREX_SORTOWNIA_ZDJECIA") or KATALOG_GLOWNY / "sortownia_zdjecia")
 
 
+_przygotowane: set[tuple[str, str]] = set()
+_blokada_schematu = threading.Lock()
+
+
+def przygotuj_schemat(con: duckdb.DuckDBPyConnection, schemat: str) -> None:
+    """Tabele i widoki raz na proces i plik bazy, pod blokadą.
+
+    Równoległe `CREATE OR REPLACE VIEW` albo `ALTER TABLE` w tej samej bazie (np. dwa zapytania panelu naraz) DuckDB
+    przerywa konfliktem katalogu (`TransactionException: Catalog write-write conflict`).
+    """
+    sciezka = con.execute("SELECT path FROM duckdb_databases() WHERE database_name = current_database()").fetchone()[0]
+    klucz = (str(sciezka), schemat)
+    with _blokada_schematu:
+        if klucz not in _przygotowane:
+            con.execute(schemat)
+            _przygotowane.add(klucz)
+
+
 def polacz() -> duckdb.DuckDBPyConnection:
     con = polacz_jakosc()
-    con.execute(SCHEMAT)
+    przygotuj_schemat(con, SCHEMAT)
     return con
 
 
@@ -115,9 +136,9 @@ def zapisz_wyniki(con: duckdb.DuckDBPyConnection, stacja: str, wiersze: list[dic
         wartosci = [w.get(k) for k in KOLUMNY]
         wartosci[KOLUMNY.index("prawdopodobienstwa")] = json.dumps(w["prawdopodobienstwa"])
         con.execute(
-            f"INSERT OR IGNORE INTO sortownia_wyniki (stacja, {', '.join(KOLUMNY)}, plik_centralny, odebrano)"
-            f" VALUES (?, {', '.join('?' * len(KOLUMNY))}, ?, ?)",
-            [stacja, *wartosci, w.get("plik_centralny"), teraz],
+            f"INSERT OR IGNORE INTO sortownia_wyniki (stacja, {', '.join(KOLUMNY)}, plik_centralny,"
+            f" plik_gradcam_centralny, odebrano) VALUES (?, {', '.join('?' * len(KOLUMNY))}, ?, ?, ?)",
+            [stacja, *wartosci, w.get("plik_centralny"), w.get("plik_gradcam_centralny"), teraz],
         )
     return len(nowe)
 
@@ -152,6 +173,11 @@ def synchronizuj_stacje(
                     cel.write_bytes(klient.plik(w["id"], "zdjecie"))
                     wynik["zdjecia"] += 1
                 w["plik_centralny"] = cel.relative_to(katalog).as_posix()
+                if w.get("plik_gradcam"):
+                    mapa = katalog / stacja / f"{w['id']}_gradcam.png"
+                    if not mapa.exists():
+                        mapa.write_bytes(klient.plik(w["id"], "gradcam"))
+                    w["plik_gradcam_centralny"] = mapa.relative_to(katalog).as_posix()
             with polaczenie() as con:
                 wynik["nowe"] += zapisz_wyniki(con, stacja, wiersze)
             wynik["pobrane"] += len(wiersze)

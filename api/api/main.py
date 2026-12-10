@@ -19,6 +19,15 @@ Endpointy:
   oczekiwanej straty i oznaczenia eksploracji: te są tylko w bazie operacyjnej. `GET /kolejka/dni`: dni z kolejką.
 - `POST /kolejka/{id_zdarzenia}/decyzja`: decyzja analityka (`oszustwo` albo `uczciwe`, powód) zapisana w
   `decyzje_analitykow` w `ryzyko_operacje.duckdb`; to etykiety do retreningu. Zajęta baza daje 503 z Retry-After.
+- `GET /kontroler/plytki?dzien=RRRR-MM-DD`: płytki dnia, które stacja na sortowni skierowała do kontrolera, z werdyktem
+  modelu i obowiązującą decyzją kontrolera (`jakosc_bc/kontroler.py`); `GET /kontroler/dni`: dni z płytkami;
+  `GET /kontroler/plytki/{stacja}/{id}/zdjecie` i `.../gradcam`: zdjęcie i zdjęcie z mapą uwagi.
+- `POST /kontroler/plytki/{stacja}/{id}/korekta`: kliknięcie kontrolera (`ok`, pięć wad z instrukcji albo
+  `inna_wada`) jako nowy wiersz `korekty_kontrolera` w `jakosc_operacje.duckdb`. Obowiązuje ostatnie kliknięcie
+  (widok `kolejka_dogrywania`, z którego douczanie modelu bierze etykiety).
+- `GET /jakosc/raport?dzien=…&dzien_audytu=…`: raport dla kierownika jakości. Zawiera płytki do kontrolera w każdej
+  godzinie zmiany wobec limitu z `zalozenia.yaml`, korekty kontrolerów oraz wady krytyczne zatrzymane na sortowni
+  według audytu wyjściowego MES (1, 7 i 30 dni).
 - `POST /score`: ocena zdarzenia ryzyka na żywo (`ryzyko_bc/ocena.py`): cechy z Redis (stan konsumenta strumienia
   i migawka grafu), p aktywnej wersji modelu nadużyć z `ai/fraud_model/current.yaml`, decyzja z `ryzyko_bc/decyzja.py`
   (blokada, kolejka albo przepuść) i trzy powody prostym językiem. Gdy odpowiedź nie powstanie w 100 ms albo ocena się
@@ -36,10 +45,12 @@ from typing import Annotated, Literal
 
 import duckdb
 import fastapi
+import fastapi.responses
 import inngest.fast_api
 from pydantic import BaseModel, Field
 
 from api import inngest_app
+from api.contexts_boundaries.jakosc_bc import kontroler
 from api.contexts_boundaries.marketing_bc import karty_segmentow as ks
 from api.contexts_boundaries.marketing_bc import segment_czlonka as sc
 from api.contexts_boundaries.ryzyko_bc import kolejka as kol
@@ -396,3 +407,241 @@ def decyzja_analityka(
         return zrodlo.zapisz(id_zdarzenia, nowa.analityk, nowa.decyzja, nowa.powod)
     except (kol.BrakKolejki, ValueError, duckdb.IOException) as blad:
         raise _blad_kolejki(blad) from blad
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Jakość: ekran kontrolera na sortowni i raport dla kierownika jakości (jakosc_bc/kontroler.py)
+# ----------------------------------------------------------------------------------------------------------------------
+
+DecyzjaKontrolera = Literal[
+    "ok", "pekniecie", "odprysk", "plama_szkliwa", "odchylka_odcienia", "wypaczenie", "inna_wada"
+]
+WZOR_STACJI = r"^[A-Za-z0-9_-]{1,64}$"
+WZOR_WYNIKU = r"^[0-9a-f]{32}$"
+
+
+class DecyzjaNaPlytce(BaseModel):
+    decyzja: DecyzjaKontrolera
+    kontroler: str
+    kiedy: datetime
+    klikniecia: int = Field(description="ile razy kliknięto na tej płytce; obowiązuje ostatnie kliknięcie")
+
+
+class Plytka(BaseModel):
+    stacja: str
+    id: str = Field(description="numer wyniku na stacji")
+    czas_przyjecia: datetime = Field(description="kiedy stacja oceniła zdjęcie (czas lokalny stacji)")
+    id_zdjecia: str | None
+    linia: int | None
+    id_partii: str | None
+    klasa: str = Field(description="werdykt modelu: najbardziej prawdopodobna klasa")
+    pewnosc: float = Field(description="p tej klasy")
+    p_ok: float
+    prawdopodobienstwa: dict[str, float]
+    klasa_gradcam: str | None = Field(description="wada, której dotyczy mapa uwagi")
+    prog_p_ok: float
+    prog_zatwierdzony: bool
+    wersja_modelu: str
+    ma_zdjecie: bool
+    ma_mape: bool
+    decyzja: DecyzjaNaPlytce | None = Field(description="obowiązująca decyzja kontrolera (ostatnie kliknięcie)")
+
+
+class PlytkiKontrolera(BaseModel):
+    dzien: date | None
+    plytki: list[Plytka]
+    sprawdzone: int
+    ostatni_odbior: datetime | None = Field(description="kiedy serwer ostatnio zabrał wyniki ze stacji")
+    kontrolerzy: list[str]
+
+
+class DzienKontrolera(BaseModel):
+    dzien: date
+    plytki: int
+    sprawdzone: int
+
+
+class NowaKorekta(BaseModel):
+    kontroler: str = Field(examples=["KT08"])
+    decyzja: DecyzjaKontrolera
+
+
+class ZapisanaKorekta(BaseModel):
+    id_korekty: int
+    stacja: str
+    id: str
+    kontroler: str
+    kiedy: datetime
+    decyzja: DecyzjaKontrolera
+    klasa_modelu: str
+    obowiazujaca: DecyzjaKontrolera
+    klikniecia: int
+    zgodna_z_modelem: bool
+
+
+class GodzinaZmiany(BaseModel):
+    zmiana: str
+    godzina_zmiany: int
+    od: str
+    do: str
+    plytki: int
+    do_kontrolera: int
+    odsetek: float
+
+
+class KolejkaDogrywania(BaseModel):
+    zdjecia: int
+    z_etykieta_do_uczenia: int
+
+
+class KorektyDnia(BaseModel):
+    do_kontrolera: int
+    sprawdzone: int
+    czeka: int
+    zgodne: int
+    korekty: int
+    nie_wada: int
+    inna_wada_z_listy: int
+    wada_spoza: int
+    zmiany_zdania: int
+    krytyczne_wg_kontrolera: int
+    kolejka_dogrywania: KolejkaDogrywania
+
+
+class AudytOkresu(BaseModel):
+    od: date
+    do: date
+    dni: int
+    linia: int | None
+    brak_danych: bool
+    plytki: int | None = None
+    zatrzymane: int | None = None
+    przeszly_sortownie: int | None = None
+    skontrolowane_w_audycie: int | None = None
+    krytyczne_w_audycie: int | None = None
+    co_ktora_plytka_w_audycie: float | None = None
+    przepuszczone_szacunek: float | None = None
+    zatrzymane_na_100: float | None = None
+
+
+class LimitKontrolera(BaseModel):
+    odsetek: float
+    podal: str
+    data: str
+
+
+class RaportJakosci(BaseModel):
+    dzien: date | None = Field(description="dzień danych stacji (czas lokalny)")
+    limit_kontrolera: LimitKontrolera | None = Field(description="najwyżej tyle płytek może sprawdzić kontroler")
+    wymog_krytycznych: LimitKontrolera | None = Field(description="co najmniej tyle wad krytycznych trzeba zatrzymać")
+    godziny: list[GodzinaZmiany]
+    korekty: KorektyDnia | None
+    dzien_audytu: date | None = Field(description="ostatni dzień danych audytu wyjściowego z MES")
+    audyt: list[AudytOkresu]
+    audyt_linie: list[AudytOkresu]
+
+
+def zrodlo_kontrolera() -> kontroler.ZrodloKontrolera:
+    return kontroler.ZrodloKontrolera()
+
+
+def _blad_kontrolera(blad: Exception) -> fastapi.HTTPException:
+    if isinstance(blad, kontroler.BrakPlytki):
+        return fastapi.HTTPException(status_code=404, detail=str(blad))
+    if isinstance(blad, ValueError):
+        return fastapi.HTTPException(status_code=422, detail=str(blad))
+    return fastapi.HTTPException(
+        status_code=503,
+        detail="Baza działu jakości jest chwilowo zajęta (zapis innego procesu). Spróbuj za kilka sekund.",
+        headers={"Retry-After": "5"},
+    )
+
+
+@app.get(
+    "/kontroler/plytki",
+    response_model=PlytkiKontrolera,
+    responses={503: {"model": Blad}},
+    summary="Płytki skierowane przez stację do kontrolera (jeden dzień)",
+    tags=["jakość"],
+)
+def plytki_kontrolera(
+    zrodlo: Annotated[kontroler.ZrodloKontrolera, fastapi.Depends(zrodlo_kontrolera)],
+    dzien: Annotated[date | None, fastapi.Query(description="dzień (czas lokalny); domyślnie najnowszy")] = None,
+    stacja: Annotated[str | None, fastapi.Query(pattern=WZOR_STACJI)] = None,
+) -> dict:
+    try:
+        return zrodlo.plytki(dzien, stacja)
+    except duckdb.IOException as blad:
+        raise _blad_kontrolera(blad) from blad
+
+
+@app.get(
+    "/kontroler/dni", response_model=list[DzienKontrolera], summary="Dni z płytkami do kontrolera", tags=["jakość"]
+)
+def dni_kontrolera(zrodlo: Annotated[kontroler.ZrodloKontrolera, fastapi.Depends(zrodlo_kontrolera)]) -> list[dict]:
+    try:
+        return zrodlo.dni()
+    except duckdb.IOException as blad:
+        raise _blad_kontrolera(blad) from blad
+
+
+@app.get(
+    "/kontroler/plytki/{stacja}/{id_wyniku}/{rodzaj}",
+    response_class=fastapi.responses.FileResponse,
+    responses={404: {"model": Blad}},
+    summary="Zdjęcie płytki (`zdjecie`) albo zdjęcie z mapą uwagi Grad-CAM (`gradcam`)",
+    tags=["jakość"],
+)
+def plik_plytki(
+    stacja: Annotated[str, fastapi.Path(pattern=WZOR_STACJI)],
+    id_wyniku: Annotated[str, fastapi.Path(pattern=WZOR_WYNIKU)],
+    rodzaj: Literal["zdjecie", "gradcam"],
+    zrodlo: Annotated[kontroler.ZrodloKontrolera, fastapi.Depends(zrodlo_kontrolera)],
+) -> fastapi.responses.FileResponse:
+    try:
+        sciezka = zrodlo.plik(stacja, id_wyniku, rodzaj)
+    except duckdb.IOException as blad:
+        raise _blad_kontrolera(blad) from blad
+    if sciezka is None:
+        raise fastapi.HTTPException(
+            status_code=404, detail="Serwer nie ma tego pliku (jeszcze nie zabrał go ze stacji)."
+        )
+    return fastapi.responses.FileResponse(sciezka, headers={"Cache-Control": "private, max-age=86400"})
+
+
+@app.post(
+    "/kontroler/plytki/{stacja}/{id_wyniku}/korekta",
+    response_model=ZapisanaKorekta,
+    status_code=201,
+    responses={404: {"model": Blad}, 422: {"model": Blad}, 503: {"model": Blad}},
+    summary="Decyzja kontrolera o płytce (każde kliknięcie to nowy wiersz; obowiązuje ostatnie)",
+    tags=["jakość"],
+)
+def korekta_kontrolera(
+    stacja: Annotated[str, fastapi.Path(pattern=WZOR_STACJI)],
+    id_wyniku: Annotated[str, fastapi.Path(pattern=WZOR_WYNIKU)],
+    nowa: NowaKorekta,
+    zrodlo: Annotated[kontroler.ZrodloKontrolera, fastapi.Depends(zrodlo_kontrolera)],
+) -> dict:
+    try:
+        return zrodlo.zapisz(stacja, id_wyniku, nowa.kontroler, nowa.decyzja)
+    except (kontroler.BrakPlytki, ValueError, duckdb.IOException) as blad:
+        raise _blad_kontrolera(blad) from blad
+
+
+@app.get(
+    "/jakosc/raport",
+    response_model=RaportJakosci,
+    responses={503: {"model": Blad}},
+    summary="Raport dla kierownika jakości: płytki do kontrolera, korekty, wady krytyczne z audytu wyjściowego",
+    tags=["jakość"],
+)
+def raport_jakosci(
+    zrodlo: Annotated[kontroler.ZrodloKontrolera, fastapi.Depends(zrodlo_kontrolera)],
+    dzien: Annotated[date | None, fastapi.Query(description="dzień danych stacji; domyślnie najnowszy")] = None,
+    dzien_audytu: Annotated[date | None, fastapi.Query(description="dzień audytu; domyślnie najnowszy w MES")] = None,
+) -> dict:
+    try:
+        return zrodlo.raport(dzien, dzien_audytu)
+    except duckdb.IOException as blad:
+        raise _blad_kontrolera(blad) from blad

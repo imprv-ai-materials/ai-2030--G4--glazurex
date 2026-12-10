@@ -84,6 +84,11 @@ api/
                                kontrolera (jakosc_operacje.duckdb, sortownia_zdjecia/), potwierdza je stacji i zakłada
                                zadania w projekcie Label Studio „Wady płytek: sortownia”; powtarzalne, brak sieci to
                                `brak_polaczenia` (funkcja Inngest `jakosc-synchronizacja-sortowni`)
+        kontroler.py           ekran kontrolera i raport jakości: płytki dnia do kontrolera z werdyktem modelu, każde
+                               kliknięcie jako nowy wiersz `korekty_kontrolera` (kto z MES, kiedy, zdjęcie, werdykt
+                               modelu, decyzja), widok `kolejka_dogrywania` (ostatnie kliknięcie, etykieta do douczania),
+                               raport: płytki do kontrolera na godzinę zmiany, korekty, wady krytyczne zatrzymane wg
+                               audytu wyjściowego MES (docs/c3_kontroler.md)
         zalozenia.yaml         wymagania Grzegorza Lisa (najwyżej 10% płytek do kontrolera, recall pęknięć i odprysków
                                ≥ 0,97) i niezatwierdzony próg P(ok) do kontrolera dla v3_al (wylicza i sprawdza go
                                ai/wady_model/evals/c3_prog.py, docs/c3_prog.md; nie wdrażać: na test_B nie spełnia wymogu)
@@ -175,7 +180,8 @@ api/
                                GLAZUREX_STACJE_SORTOWNI, GLAZUREX_SORTOWNIA_TOKEN), API modeli, systemy firmy
     main.py                    API FastAPI (`pypyr start_api`, port 8101): endpointy, np. GET /segment/{id_czlonka},
                                POST /score (decyzja o zdarzeniu ryzyka), GET /kolejka i POST /kolejka/{id}/decyzja
-                               (kolejka analityka), i funkcje Inngest pod /api/inngest
+                               (kolejka analityka), GET /kontroler/plytki, POST /kontroler/plytki/{stacja}/{id}/korekta
+                               i GET /jakosc/raport (sortownia), i funkcje Inngest pod /api/inngest
     inngest_app.py             funkcje Inngest (zadania w tle); serwuje je main.py, serwer Inngest woła
                                app:8101/api/inngest; segmenty co miesiąc, kolejka analityka codziennie o 00:30,
                                raport dojrzałości etykiet o 06:00, retrening nadużyć 1. dnia miesiąca o 03:00,
@@ -194,6 +200,9 @@ ui/                            panel Next.js (pnpm, `ui/package.json`, port 3100
   app/segmenty/                ekran kart segmentów; app/lista/[kod]/ pobiera listę do Mailo przez API
   app/kolejka/                 kolejka analityka ryzyka (100 zgłoszeń dnia, bez p i oznaczenia eksploracji);
                                app/kolejka/decyzja/ przekazuje decyzję analityka do API
+  app/kontroler/               ekran kontrolera sortowni: duże zdjęcie z mapą uwagi, werdykt i pewność modelu, przyciski
+                               decyzji (korekta/ zapisuje kliknięcie, zdjecie/ przekazuje zdjęcia z API)
+  app/jakosc/                  raport dla kierownika jakości i brygadzistki prostym językiem
   components/  lib/  tests/    komponenty, typy odpowiedzi API i formatowanie po polsku, testy vitest
 dev/                           pipeline'y pypyr (install, format, lint, test, precommit, start_mlflow, start_api,
                                start_strumien, stop_strumien, start_label_studio, stop_label_studio)
@@ -218,7 +227,8 @@ ryzyko_operacje.duckdb         dane pracy zespołu ryzyka, których nie da się 
 jakosc_operacje.duckdb         dane pracy działu jakości: oceny puli w rundach active learningu (al_oceny_puli), zdjęcia
                                wysłane do Label Studio (al_wybrane), oceny odczytane z Label Studio (al_anotacje) i
                                douczanie (al_rundy); wyniki stacji na sortowni zabrane przez serwer (sortownia_wyniki)
-                               i ich zadania Label Studio (sortownia_zadania_ls); poza gitem (`polacz_jakosc`, inny plik:
+                               i ich zadania Label Studio (sortownia_zadania_ls), kliknięcia kontrolerów
+                               (korekty_kontrolera, widok kolejka_dogrywania); poza gitem (`polacz_jakosc`, inny plik:
                                GLAZUREX_JAKOSC_OPERACJE)
 sortownia_zdjecia/             zdjęcia płytek do kontrolera zabrane ze stacji na sortowni (<stacja>/<id>.jpg); Label
                                Studio widzi je tylko do odczytu; poza gitem (GLAZUREX_SORTOWNIA_ZDJECIA)
@@ -397,7 +407,8 @@ z uzasadnieniem.
   bez niej szuka chmury Inngest i klucza podpisu. Przeliczenie segmentów ręcznie, bez Inngest:
   `PYTHONPATH=api poetry run python -m api.contexts_boundaries.marketing_bc.przeliczenie_miesieczne --miesiac RRRR-MM`.
 - Panel (`ui/`, Node ≥ 20.19, pnpm): `pnpm --dir ui install`, potem `pnpm --dir ui dev` (http://localhost:3100,
-  karty segmentów pod /segmenty, kolejka analityka pod /kolejka) albo `build` i `start`; testy `pnpm --dir ui test`, typy `pnpm --dir ui typecheck`.
+  karty segmentów pod /segmenty, kolejka analityka pod /kolejka, ekran kontrolera pod /kontroler, raport jakości pod
+  /jakosc) albo `build` i `start`; testy `pnpm --dir ui test`, typy `pnpm --dir ui typecheck`.
   Panel bierze dane z API (`GLAZUREX_API_URL`, domyślnie http://127.0.0.1:8101), więc najpierw `pypyr start_api`.
 - Strumień zdarzeń ryzyka: `poetry run pypyr start_strumien` stawia Redpandę (API Kafki, localhost:19092) i Redis
   (localhost:16379); porty hosta nie są domyślne, bo 6379 zajmują usługi innych projektów. Odtworzenie Q1 2026 i
