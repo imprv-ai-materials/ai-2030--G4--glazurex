@@ -1,0 +1,359 @@
+{
+ "rozmiary_bajty": {
+  "pytorch_v3_al (model.safetensors)": 16267212,
+  "onnx_fp32": 16567109,
+  "onnx_int8": 5194336
+ },
+ "kalibracja": {
+  "wg_warunkow": {
+   "L1_zimne": 100,
+   "L23_cieple": 100
+  },
+  "wg_klasy": {
+   "odchylka_odcienia": 21,
+   "odprysk": 24,
+   "ok": 110,
+   "pekniecie": 13,
+   "plama_szkliwa": 15,
+   "wypaczenie": 17
+  },
+  "ziarno": 2026
+ },
+ "kwantyzacja": {
+  "format": "QDQ",
+  "typ_aktywacji": "QInt8",
+  "typ_wag": "QInt8",
+  "wagi_per_kanal": true,
+  "reduce_range": false,
+  "metoda_kalibracji": "MinMax"
+ },
+ "walidacja": {
+  "pytorch_v3_al": {
+   "trafnosc": 0.8878787878787879,
+   "macro_f1": 0.859629862815731,
+   "recall_krytycznych": 1.0,
+   "odsetek_do_kontrolera": 0.044444444444444446,
+   "zdjecia": 330,
+   "trafione": 293,
+   "krytyczne_nazwane_wada": [
+    61,
+    61
+   ],
+   "ok_do_kontrolera": [
+    8,
+    180
+   ],
+   "swiatla": {
+    "zimne (linia 1)": {
+     "trafnosc": 0.8837209302325582,
+     "zdjecia": 172
+    },
+    "ciepłe (linie 2, 3)": {
+     "trafnosc": 0.8924050632911392,
+     "zdjecia": 158
+    }
+   }
+  },
+  "onnx_fp32": {
+   "trafnosc": 0.8878787878787879,
+   "macro_f1": 0.859629862815731,
+   "recall_krytycznych": 1.0,
+   "odsetek_do_kontrolera": 0.044444444444444446,
+   "zdjecia": 330,
+   "trafione": 293,
+   "krytyczne_nazwane_wada": [
+    61,
+    61
+   ],
+   "ok_do_kontrolera": [
+    8,
+    180
+   ],
+   "swiatla": {
+    "zimne (linia 1)": {
+     "trafnosc": 0.8837209302325582,
+     "zdjecia": 172
+    },
+    "ciepłe (linie 2, 3)": {
+     "trafnosc": 0.8924050632911392,
+     "zdjecia": 158
+    }
+   }
+  },
+  "onnx_int8": {
+   "trafnosc": 0.5272727272727272,
+   "macro_f1": 0.38804510451785407,
+   "recall_krytycznych": 0.9016393442622951,
+   "odsetek_do_kontrolera": 0.3888888888888889,
+   "zdjecia": 330,
+   "trafione": 174,
+   "krytyczne_nazwane_wada": [
+    55,
+    61
+   ],
+   "ok_do_kontrolera": [
+    70,
+    180
+   ],
+   "swiatla": {
+    "zimne (linia 1)": {
+     "trafnosc": 0.5290697674418605,
+     "zdjecia": 172
+    },
+    "ciepłe (linie 2, 3)": {
+     "trafnosc": 0.5253164556962026,
+     "zdjecia": 158
+    }
+   }
+  },
+  "wiernosc_fp32": {
+   "inne_klasy": 0,
+   "max_roznica_p": 1.2975914001511768e-05,
+   "zdjecia": 330
+  },
+  "int8_wobec_fp32": {
+   "spadek_accuracy_pp": 36.06060606060607,
+   "zgubione_krytyczne": [
+    "IMG-000356",
+    "IMG-000377",
+    "IMG-004496",
+    "IMG-005322",
+    "IMG-005900",
+    "IMG-008189"
+   ],
+   "odzyskane_krytyczne": [],
+   "zmienione_klasy": 140,
+   "max_roznica_p_ok": 0.9993020296096802,
+   "int8_spelnia_regule": false
+  }
+ },
+ "czasy": {
+  "zdjecia_wg_linii": {
+   "1": 171,
+   "2": 173,
+   "3": 156
+  },
+  "onnx_fp32": {
+   "przygotowanie": {
+    "mediana_ms": 1.51291664224118,
+    "p99_ms": 3.604896967299282,
+    "max_ms": 5.088833160698414
+   },
+   "siec": {
+    "mediana_ms": 8.828749530948699,
+    "p99_ms": 19.508022789377712,
+    "max_ms": 28.67045789025724
+   },
+   "razem": {
+    "mediana_ms": 10.435500065796077,
+    "p99_ms": 21.014891124796115,
+    "max_ms": 30.15349991619587
+   },
+   "zdjecia": 500,
+   "rozgrzewka": 20
+  },
+  "onnx_int8": {
+   "przygotowanie": {
+    "mediana_ms": 1.5145624056458473,
+    "p99_ms": 3.0199355073273173,
+    "max_ms": 6.02150009945035
+   },
+   "siec": {
+    "mediana_ms": 6.168833468109369,
+    "p99_ms": 11.748842562083153,
+    "max_ms": 17.30487495660782
+   },
+   "razem": {
+    "mediana_ms": 7.766541559249163,
+    "p99_ms": 13.920350107364351,
+    "max_ms": 18.87324987910688
+   },
+   "zdjecia": 500,
+   "rozgrzewka": 20
+  },
+  "pytorch_v3_al": {
+   "przygotowanie": {
+    "mediana_ms": 1.068291487172246,
+    "p99_ms": 1.7592226737178813,
+    "max_ms": 6.260208087041974
+   },
+   "siec": {
+    "mediana_ms": 87.2455834178254,
+    "p99_ms": 154.79482256108886,
+    "max_ms": 187.91645905002952
+   },
+   "razem": {
+    "mediana_ms": 88.31275044940412,
+    "p99_ms": 155.9566194098442,
+    "max_ms": 189.6702500525862
+   },
+   "zdjecia": 500,
+   "rozgrzewka": 20
+  },
+  "sprzet": {
+   "procesor": "Apple M4",
+   "architektura": "arm64",
+   "system": "macOS-26.6.2-arm64-arm-64bit",
+   "rdzenie": 10,
+   "watki_pomiaru": 4
+  }
+ },
+ "decyzja": "fp32",
+ "sprawdziany": [
+  {
+   "id": "E1",
+   "hipoteza": "ONNX fp32 daje na walidacji tę samą klasę co v3_al w PyTorch",
+   "sprawdzian": "klasa i p wszystkich 7 klas, 330 zdjęć walidacji, wobec zapisanych przewidywań v3_al",
+   "prog_obalenia": "inna klasa choć raz albo różnica p > 1,0e-04",
+   "wynik": "inne klasy: 0 z 330; największa różnica p: 1,3e-05",
+   "werdykt": "nie obalił"
+  },
+  {
+   "id": "E2",
+   "hipoteza": "Int8 jest na walidacji tak dobry jak fp32 (reguła z polecenia)",
+   "sprawdzian": "accuracy int8 wobec fp32 i pęknięcia lub odpryski nazwane wadą przez fp32, a `ok` przez int8",
+   "prog_obalenia": "spadek > 1 pp albo ≥ 1 zgubiona wada krytyczna",
+   "wynik": "spadek 36,06 pp; zgubione: 6 (IMG-000356, IMG-000377, IMG-004496, IMG-005322, IMG-005900, IMG-008189); klasa zmieniona przy 140 zdjęciach",
+   "werdykt": "obalił"
+  },
+  {
+   "id": "E3",
+   "hipoteza": "Int8 działa tak samo w obu oświetleniach",
+   "sprawdzian": "spadek accuracy int8 wobec fp32 na walidacji w każdym świetle",
+   "prog_obalenia": "spadek > 2 pp w którymkolwiek świetle",
+   "wynik": "zimne (linia 1): 35,47 pp; ciepłe (linie 2, 3): 36,71 pp",
+   "werdykt": "obalił"
+  },
+  {
+   "id": "E4",
+   "hipoteza": "Wybrany wariant (fp32) mieści się w budżecie 300 ms na zdjęcie",
+   "sprawdzian": "500 zdjęć z taśmy, jedno naraz, 4 wątki, przygotowanie + sieć + softmax",
+   "prog_obalenia": "mediana albo p99 > 300 ms",
+   "wynik": "mediana 10,4 ms; p99 21,0 ms",
+   "werdykt": "nie obalił"
+  },
+  {
+   "id": "E5",
+   "hipoteza": "Test_B potwierdza wniosek z walidacji (ten sam werdykt reguły)",
+   "sprawdzian": "reguła z polecenia na test_B (600 zdjęć)",
+   "prog_obalenia": "inny werdykt niż na walidacji",
+   "wynik": "spadek 29,83 pp; zgubione: 5; int8 spełnia regułę: nie (walidacja: nie)",
+   "werdykt": "nie obalił"
+  },
+  {
+   "id": "E6",
+   "hipoteza": "ONNX fp32 daje na test_B tę samą klasę co v3_al",
+   "sprawdzian": "klasa każdego z 600 zdjęć wobec zapisanych przewidywań v3_al",
+   "prog_obalenia": "inna klasa choć raz",
+   "wynik": "inne klasy: 0 z 600; największa różnica p: 2,0e-05",
+   "werdykt": "nie obalił"
+  }
+ ],
+ "test_B": {
+  "klucze": {
+   "fp32": "v4_onnx",
+   "int8": "v4_onnx_int8"
+  },
+  "pytorch_v3_al": {
+   "trafnosc": 0.7616666666666667,
+   "macro_f1": 0.6717760532415705,
+   "recall_krytycznych": 0.8916666666666667,
+   "odsetek_do_kontrolera": 0.06666666666666667,
+   "zdjecia": 600,
+   "trafione": 457,
+   "krytyczne_nazwane_wada": [
+    107,
+    120
+   ],
+   "ok_do_kontrolera": [
+    20,
+    300
+   ],
+   "swiatla": {
+    "ciepłe (linie 2, 3)": {
+     "trafnosc": 0.7616666666666667,
+     "zdjecia": 600
+    }
+   }
+  },
+  "onnx_fp32": {
+   "trafnosc": 0.7616666666666667,
+   "macro_f1": 0.6717760532415705,
+   "recall_krytycznych": 0.8916666666666667,
+   "odsetek_do_kontrolera": 0.06666666666666667,
+   "zdjecia": 600,
+   "trafione": 457,
+   "krytyczne_nazwane_wada": [
+    107,
+    120
+   ],
+   "ok_do_kontrolera": [
+    20,
+    300
+   ],
+   "swiatla": {
+    "ciepłe (linie 2, 3)": {
+     "trafnosc": 0.7616666666666667,
+     "zdjecia": 600
+    }
+   }
+  },
+  "onnx_int8": {
+   "trafnosc": 0.4633333333333333,
+   "macro_f1": 0.35333371932240804,
+   "recall_krytycznych": 0.9416666666666667,
+   "odsetek_do_kontrolera": 0.4766666666666667,
+   "zdjecia": 600,
+   "trafione": 278,
+   "krytyczne_nazwane_wada": [
+    113,
+    120
+   ],
+   "ok_do_kontrolera": [
+    143,
+    300
+   ],
+   "swiatla": {
+    "ciepłe (linie 2, 3)": {
+     "trafnosc": 0.4633333333333333,
+     "zdjecia": 600
+    }
+   }
+  },
+  "wiernosc_fp32": {
+   "inne_klasy": 0,
+   "max_roznica_p": 2.0000000000020002e-05,
+   "zdjecia": 600
+  },
+  "int8_wobec_fp32": {
+   "spadek_accuracy_pp": 29.83333333333334,
+   "zgubione_krytyczne": [
+    "IMG-000822",
+    "IMG-000930",
+    "IMG-001124",
+    "IMG-002052",
+    "IMG-007686"
+   ],
+   "odzyskane_krytyczne": [
+    "IMG-000142",
+    "IMG-001270",
+    "IMG-001620",
+    "IMG-002382",
+    "IMG-002907",
+    "IMG-005854",
+    "IMG-006969",
+    "IMG-007463",
+    "IMG-007466",
+    "IMG-007617",
+    "IMG-008653"
+   ],
+   "zmienione_klasy": 288,
+   "max_roznica_p_ok": 0.999789,
+   "int8_spelnia_regule": false
+  },
+  "zgodnosc_walidacji_z_porownaniem": {
+   "fp32": true,
+   "int8": true
+  }
+ }
+}

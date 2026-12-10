@@ -145,6 +145,12 @@ api/
                                klas, nowa na końcu): trening.py (kandydaci = `inna_wada` z linii 3 od 2026-08-01, 25%
                                partii do walidacji, stare klasy bez partii test_B i test_nowa, 3 epoki głowicy + 3 całej
                                sieci); ocena: evals/c3_nowa_wada.py (docs/c3_nowa_wada.md, protokół nowej klasy)
+        versions/v4_onnx/      (wady_model) v3_al (ziarno 0) w ONNX dla stacji przy linii: eksport.py (fp32 eksporterem
+                               dynamo i statyczna kwantyzacja int8 w ONNX Runtime, kalibracja 100 + 100 zdjęć części
+                               uczącej z obu oświetleń), model.py (przygotowanie zdjęcia w numpy przed modelem, bez
+                               PyTorch; `WYBRANY` = wariant na linię: fp32, bo int8 traci na walidacji 36 pp);
+                               artefakty/model_fp32.onnx i model_int8.onnx; ocena: evals/c3_edge.py (docs/c3_edge.md:
+                               rozmiar, czas na zdjęcie przy 4 wątkach, jakość; `porownanie.py`: v4_onnx i v4_onnx_int8)
         evals/porownanie.py    (wady_model) ocena wersji na zbiorach testowych, raz na wersję (`--zbior test_A`;
                                `--wersja` ogranicza ocenę do wskazanej wersji; próba kodu na walidacji: `--proba`),
                                wyniki w wyniki_porownanie.json, przewidywania w
@@ -347,6 +353,8 @@ z uzasadnieniem.
 
 - Python 3.12 i Poetry (`.venv` w katalogu projektu). Biblioteki do danych: DuckDB, pandas, pyarrow, scikit-learn
   (wersje w `poetry.lock`). Kolejną bibliotekę dodajesz `poetry add <pakiet>` dopiero wtedy, gdy jest potrzebna.
+- Model wad dla stacji przy linii działa w ONNX Runtime (`onnxruntime`, eksport z PyTorch: `onnx` i `onnxscript`).
+  Czas na zdjęcie mierzy `ai/wady_model/evals/c3_edge.py` na CPU tego komputera, a nie na stacji (docs/c3_edge.md).
 - PyTorch i LightGBM nie mogą liczyć w jednym procesie: każda przynosi własne `libomp.dylib` i na macOS proces kończy
   się błędem pamięci (kod 139) w obu kolejnościach importu. Moduły, które ładują obie, rozdzielasz na osobne procesy
   (tak robią `ai/fraud_model/evals/porownanie.py` i `versions/v3_lgbm`; opis w `ai/fraud_model/__init__.py`).

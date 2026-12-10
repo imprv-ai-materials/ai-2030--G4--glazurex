@@ -350,6 +350,57 @@ def zapis_v3_al() -> Zapis:
     )
 
 
+def zapis_v4_onnx() -> Zapis:
+    """Wady płytek v4 (`versions/v4_onnx`): v3_al w ONNX; wybrany wariant i (`<wariant>/…`) drugi wariant.
+
+    Metryki drugiego wariantu (klucz `v4_onnx_<wariant>` w `porownanie.py`) mają przedrostek `<wariant>/`, a rozmiar
+    pliku i czas na zdjęcie obu wariantów pochodzą z `wyniki_c3_edge.json` (przedrostki `rozmiar/` i `czas/`).
+    """
+    katalog = KATALOG_MODELU / "versions" / "v4_onnx"
+    opis = _czytaj(katalog / "artefakty.json")
+    edge = _czytaj(KATALOG / "wyniki_c3_edge.json")
+    wybrany = edge["decyzja"]
+    drugi = next(w for w in ("fp32", "int8") if w != wybrany)
+    metryki, tagi, pliki = _z_porownania("v4_onnx")
+    m2, t2, p2 = _z_porownania(f"v4_onnx_{drugi}")
+    metryki |= {f"{drugi}/{k}": v for k, v in m2.items()}
+    tagi |= {k.replace("sprawdzian/", f"sprawdzian/{drugi}/", 1): v for k, v in t2.items()}
+    for wariant in ("fp32", "int8"):
+        metryki[f"rozmiar/{wariant}_bajty"] = edge["rozmiary_bajty"][f"onnx_{wariant}"]
+        for czesc, c in edge["czasy"][f"onnx_{wariant}"].items():
+            if isinstance(c, dict):
+                metryki |= {f"czas/{wariant}/{czesc}/{k}": v for k, v in c.items()}
+    tagi |= {f"sprawdzian/edge/{s['id']}": s["werdykt"] for s in edge["sprawdziany"]}
+    tagi["wybrany_wariant"] = wybrany
+    parametry = {
+        "zrodlo": f"{opis['zrodlo']['wersja']}, ziarno {opis['zrodlo']['ziarno']}",
+        "wejscie": "x".join(map(str, opis["wejscie"]["ksztalt"])),
+        "przygotowanie": opis["wejscie"]["przygotowanie"],
+        "eksporter": opis["eksport"]["eksporter"],
+        "opset": opis["eksport"]["opset"][0]["wersja"],
+        **{f"kwantyzacja/{k}": v for k, v in opis["kwantyzacja"].items()},
+        **{f"kalibracja/{k}": v for k, v in opis["kalibracja"]["wg_warunkow"].items()},
+        **{f"biblioteki/{k}": v for k, v in opis["biblioteki"].items()},
+        "wybrany_wariant": wybrany,
+    }
+    return Zapis(
+        nazwa_w_porownaniu=f"{opis['nazwa']} (`{opis['wersja']}`)",
+        opis=opis["opis"],
+        raport="docs/c3_edge.md",
+        parametry=parametry,
+        metryki=metryki,
+        tagi=tagi,
+        pliki=[
+            KATALOG / "podzial_walidacji.json",
+            KATALOG / "wyniki_c3_edge.json",
+            KATALOG / "tabele_c3_edge.md",
+            KATALOG / "c3_edge_walidacja.csv",
+            *dict.fromkeys([*pliki, *p2]),
+        ],
+        model=[katalog / "artefakty.json", *sorted((katalog / "artefakty").glob("*.onnx"))],
+    )
+
+
 WERSJE = {
     "v1_transfer": zapis_v1_transfer,
     "v1_linear_probe": zapis_v1_linear_probe,
@@ -360,6 +411,7 @@ WERSJE = {
     },
     **{w: zapis_v3(w) for w in ("v3_aktywne_uczenie", "v3_kontrola_losowa")},
     "v3_al": zapis_v3_al,
+    "v4_onnx": zapis_v4_onnx,
 }
 
 

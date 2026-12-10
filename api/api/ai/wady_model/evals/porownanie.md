@@ -15,8 +15,8 @@ z nową klasą (`v3_al`). Na test_nowa (linia 3: dobre płytki i nakłucia szkli
 opisują tabele szczegółowe i `docs/c3_nowa_wada.md`.
 
 Raporty: `docs/c3_test_a.md` (v1, test_A), `docs/c3_skrot.md` (v1, test_B), `docs/c3_v2_augmentacja.md` (v2),
-`docs/c3_aktywne_uczenie.md` (v3 i kontrola losowa), `docs/c3_nowa_wada.md` (v3_al, test_nowa). Wiersze wszystkich
-produktów: `evals/porownanie.md` w katalogu głównym.
+`docs/c3_aktywne_uczenie.md` (v3 i kontrola losowa), `docs/c3_nowa_wada.md` (v3_al, test_nowa), `docs/c3_edge.md`
+(v4_onnx: v3_al w ONNX fp32 i int8). Wiersze wszystkich produktów: `evals/porownanie.md` w katalogu głównym.
 
 | Wersja | Zbiór testowy | Accuracy | Macro-F1 | Recall krytycznych | Odsetek do kontrolera |
 |---|---|---|---|---|---|
@@ -48,6 +48,8 @@ produktów: `evals/porownanie.md` w katalogu głównym.
 | Wady płytek v3, kontrola losowa, ziarno 1 (`v3_kontrola_losowa_ziarno_1`) | test_B (600 zdjęć) | 0,735 (0,702–0,770) | 0,640 (0,607–0,673) | 99 z 120: 82,5% (75,5%–89,2%) | 23 z 300: 7,7% (4,8%–10,8%) |
 | Wady płytek v3, nakłucie szkliwa (`v3_al`) | test_B (600 zdjęć) | 0,762 (0,727–0,793) | 0,672 (0,639–0,702) | 107 z 120: 89,2% (83,8%–94,3%) | 20 z 300: 6,7% (4,0%–10,1%) |
 | Wady płytek v3, nakłucie szkliwa, ziarno 1 (`v3_al_ziarno_1`) | test_B (600 zdjęć) | 0,762 (0,728–0,795) | 0,648 (0,612–0,681) | 96 z 120: 80,0% (72,6%–87,0%) | 3 z 300: 1,0% (0,0%–2,3%) |
+| Wady płytek v4, ONNX (fp32) (`v4_onnx`) | test_B (600 zdjęć) | 0,762 (0,727–0,793) | 0,672 (0,639–0,702) | 107 z 120: 89,2% (83,8%–94,3%) | 20 z 300: 6,7% (4,0%–10,1%) |
+| Wady płytek v4, ONNX, wariant int8 (`v4_onnx_int8`) | test_B (600 zdjęć) | 0,463 (0,425–0,507) | 0,353 (0,319–0,388) | 113 z 120: 94,2% (89,7%–98,2%) | 143 z 300: 47,7% (41,8%–53,0%) |
 | linia bazowa: zawsze `ok` | test_B (600 zdjęć) | 0,500 (0,460–0,538) | 0,111 (0,105–0,117) | 0 z 120: 0,0% (0,0%–0,0%) | 0 z 300: 0,0% (0,0%–0,0%) |
 | Wady płytek v3 (`v3_aktywne_uczenie`) | test_nowa (60 zdjęć) | 0,500 (0,383–0,633) | 0,111 (0,092–0,129) | 0 z 0: –% (–%––%) | 0 z 30: 0,0% (0,0%–0,0%) |
 | Wady płytek v3, nakłucie szkliwa (`v3_al`) | test_nowa (60 zdjęć) | 0,950 (0,883–1,000) | 0,158 (0,145–0,167) | 0 z 0: –% (–%––%) | 3 z 30: 10,0% (0,0%–22,6%) |

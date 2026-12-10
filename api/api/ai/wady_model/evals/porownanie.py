@@ -86,6 +86,7 @@ from api.ai.wady_model.versions.v2_augmentacja import model as v2_augmentacja
 from api.ai.wady_model.versions.v3_aktywne_uczenie import model as v3_aktywne_uczenie
 from api.ai.wady_model.versions.v3_al import model as v3_al
 from api.ai.wady_model.versions.v3_kontrola_losowa import model as v3_kontrola_losowa
+from api.ai.wady_model.versions.v4_onnx import model as v4_onnx
 
 KATALOG = Path(__file__).resolve().parent
 ZBIORY_TESTOWE = ("test_A", "test_B", "test_nowa")
@@ -139,6 +140,13 @@ ABLACJA = {
 AKTYWNE_UCZENIE = {"v3_aktywne_uczenie": v3_aktywne_uczenie, "v3_kontrola_losowa": v3_kontrola_losowa}
 # Nowa klasa naklucie_szkliwa (docs/c3_nowa_wada.md): v3_al z ziarnem 0 i 1, 7 klas (`model.klasy`).
 NOWA_KLASA = {"v3_al": v3_al}
+# v3_al w ONNX (docs/c3_edge.md): `v4_onnx` to wariant wybrany na walidacji (`v4_onnx.WYBRANY`), drugi wariant pod
+# kluczem `v4_onnx_<wariant>`; oba oceniane raz, ONNX Runtime na CPU.
+V4_DRUGI = next(w for w in v4_onnx.PLIKI if w != v4_onnx.WYBRANY)
+ONNX = {
+    "v4_onnx": (f"{v4_onnx.NAZWA} ({v4_onnx.WYBRANY})", lambda: v4_onnx.Model.wczytaj()),
+    f"v4_onnx_{V4_DRUGI}": (f"{v4_onnx.NAZWA}, wariant {V4_DRUGI}", lambda: v4_onnx.Model.wczytaj(wariant=V4_DRUGI)),
+}
 
 # wersja (katalog z versions/) → (nazwa w porównaniu, wczytanie modelu na CPU)
 WERSJE: dict[str, tuple[str, Callable[[], ModelWad]]] = {
@@ -158,6 +166,7 @@ WERSJE: dict[str, tuple[str, Callable[[], ModelWad]]] = {
             **NOWA_KLASA,
         }.items()
     },
+    **ONNX,
 }
 ZAWSZE_OK = "zawsze_ok"
 
@@ -612,8 +621,8 @@ z nową klasą (`v3_al`). Na test_nowa (linia 3: dobre płytki i nakłucia szkli
 opisują tabele szczegółowe i `docs/c3_nowa_wada.md`.
 
 Raporty: `docs/c3_test_a.md` (v1, test_A), `docs/c3_skrot.md` (v1, test_B), `docs/c3_v2_augmentacja.md` (v2),
-`docs/c3_aktywne_uczenie.md` (v3 i kontrola losowa), `docs/c3_nowa_wada.md` (v3_al, test_nowa). Wiersze wszystkich
-produktów: `evals/porownanie.md` w katalogu głównym.
+`docs/c3_aktywne_uczenie.md` (v3 i kontrola losowa), `docs/c3_nowa_wada.md` (v3_al, test_nowa), `docs/c3_edge.md`
+(v4_onnx: v3_al w ONNX fp32 i int8). Wiersze wszystkich produktów: `evals/porownanie.md` w katalogu głównym.
 """
 
 
