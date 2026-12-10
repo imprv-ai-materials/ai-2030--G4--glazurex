@@ -94,6 +94,10 @@ api/
                                ai/wady_model/evals/c3_prog.py, docs/c3_prog.md; nie wdrażać: na test_B nie spełnia wymogu)
       doki_bc/                 operacje PZ/WZ, spory z przewoźnikami          → model ai/detektor_dok
                                zalozenia.yaml: `progi_detektora` (wyliczone przez evals/c4_progi.py, niezatwierdzone)
+        licznik.py             licznik palet i kartonów w klipie (docs/c4_licznik.md): detektor przez base.py →
+                               ByteTrack (pakiet `trackers`) osobno na klasę → v3a: liczba torów, v3b: przejazdy środka
+                               dolnej krawędzi ramki przez linię z klipy_metadane, saldo wg typu (PZ do hali, WZ do
+                               naczepy), `min_dlugosc_toru`; nagranie MP4 z ramkami, id i linią (`--wideo`)
         zalozenia.yaml         (w każdym _bc) wartości od właściciela kontekstu, na start pusty
     ai/                        modele, jeden katalog na model
       segmentacja/  fraud_model/  wady_model/  detektor_dok/
@@ -210,6 +214,8 @@ api/
                                maksimum na klatce, średnia na klatkę) na 40 klipach walidacyjnych wobec liczenia
                                ręcznego i dokumentu WMS, sprawdziany L1-L4 (docs/c4_liczenie.md); ramki z każdej klatki
                                w data_work/liczenie/
+        evals/c4_licznik.py    (detektor_dok) licznik doki_bc/licznik.py (v3a, v3b) na 40 klipach walidacyjnych z ramek
+                               data_work/liczenie/, sprawdziany T0-T5, nagrania pokazowe docs/video/c4_licznik_*.mp4
     data_platform/             budowa glazurex.duckdb z data/ (budowa_bazy.py), wspólne zapytania i kontrole danych
     adapters/                  połączenia ze światem: baza DuckDB (db/polaczenie.py), MLflow (mlflow/sledzenie.py),
                                LLM (llm/openai_json.py: OpenAI przez endpoint UE, klucz z .env; tekst albo tekst
@@ -261,6 +267,7 @@ dev/                           pipeline'y pypyr (install, format, lint, test, pr
                                w label_studio/dane/, poza gitem
 docs/                          raporty (zasada 5)
   img/                         wykresy do raportów (np. mapa segmentów w HTML z Plotly)
+  video/                       nagrania do raportów (MP4 H.264 w Git LFS, np. licznik przy doku: c4_licznik_<klip>.mp4)
 evals/porownanie.md            porównanie wszystkich wersji wszystkich modeli (zasada 4)
 data/                          dane kursowe, tylko do odczytu (zasada 1)
 data_work/                     robocze wyniki na danych, poza data/ i poza gitem, odtwarzane kodem; prelabel/: szkic
@@ -449,6 +456,10 @@ z uzasadnieniem.
   `YOLO_CONFIG_DIR` na `data_work/ultralytics/ustawienia` i wyłącza synchronizację oraz wbudowany zapis do MLflow
   (bez tego założyłby bazę MLflow w bieżącym katalogu), a wagi i przebiegi trzyma w `data_work/ultralytics/`.
   Etykiet z `data/` nie podajesz Ultralytics wprost, bo zapisuje obok nich plik `.cache`.
+- Śledzenie obiektów przy doku: ByteTrack z pakietu `trackers` (Roboflow, Apache-2.0, `ByteTrackTracker`), bo od
+  `supervision` 0.32 nie ma go już w `supervision`; `supervision` (0.33) daje `sv.Detections` i rysowanie ramek, etykiet
+  i śladów. Nagrania w `docs/video/` przekodowuje do H.264 systemowy `ffmpeg` (bez niego zostaje MPEG-4 z OpenCV,
+  którego nie odtwarzają przeglądarki).
 - Model wad dla stacji przy linii działa w ONNX Runtime (`onnxruntime`, eksport z PyTorch: `onnx` i `onnxscript`).
   Czas na zdjęcie mierzy `ai/wady_model/evals/c3_edge.py` na CPU tego komputera, a nie na stacji (docs/c3_edge.md).
 - Stacja na sortowni (`edge/sortownia/`): lokalnie `PYTHONPATH=api poetry run python -m edge.sortownia`
