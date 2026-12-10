@@ -1,0 +1,304 @@
+{
+ "wersja": "v3_al",
+ "nazwa": "Wady płytek v3, nakłucie szkliwa",
+ "opis": "v3 (active learning, ziarno jak przebieg) z siódmą klasą naklucie_szkliwa (kandydat, czeka na zatwierdzenie): nowy wiersz głowicy, 3 epoki samej głowicy i 3 epoki całej sieci na części uczącej, ocenach z rund active learningu tego ziarna i ocenach z rund celowanych i kontrolnych (stare klasy bez partii test_B), nakłucia to `inna_wada` Haliny z linii 3 od 2026-08-01; bez partii test_nowa i partii walidacyjnych nakłucia.",
+ "klasy": [
+  "ok",
+  "pekniecie",
+  "odprysk",
+  "plama_szkliwa",
+  "odchylka_odcienia",
+  "wypaczenie",
+  "naklucie_szkliwa"
+ ],
+ "nowa_klasa": "naklucie_szkliwa",
+ "ziarno": 0,
+ "model_startowy": {
+  "wersja": "v3_aktywne_uczenie",
+  "ziarno": 0,
+  "sha256": "70b7cc41b4585a72bfa4391ab19fee77a14381d18585a37ef676a2b797486dd6"
+ },
+ "dane": {
+  "trening_czesc_uczaca": 1870,
+  "pula_stare_klasy": 673,
+  "pula_stare_wg_klasy": {
+   "odchylka_odcienia": 10,
+   "odprysk": 7,
+   "ok": 629,
+   "pekniecie": 6,
+   "plama_szkliwa": 8,
+   "wypaczenie": 13
+  },
+  "pula_nowa_klasa": 26,
+  "zdjecia_nowej_klasy": [
+   "IMG-000331",
+   "IMG-000867",
+   "IMG-001815",
+   "IMG-001900",
+   "IMG-002328",
+   "IMG-002457",
+   "IMG-002537",
+   "IMG-002694",
+   "IMG-004920",
+   "IMG-005120",
+   "IMG-005121",
+   "IMG-005481",
+   "IMG-005744",
+   "IMG-005787",
+   "IMG-006446",
+   "IMG-007284",
+   "IMG-007323",
+   "IMG-007457",
+   "IMG-007512",
+   "IMG-007640",
+   "IMG-007743",
+   "IMG-008445",
+   "IMG-008590",
+   "IMG-008763",
+   "IMG-008828",
+   "IMG-009007"
+  ],
+  "partie_walidacyjne_nowej": [
+   "P-260813-L3-A",
+   "P-260823-L3-C",
+   "P-260901-L3-B",
+   "P-260908-L3-C",
+   "P-260916-L3-B",
+   "P-260917-L3-B",
+   "P-260919-L3-C",
+   "P-260922-L3-B"
+  ],
+  "walidacja_nowej_wg_klasy": {
+   "naklucie_szkliwa": 8,
+   "ok": 26,
+   "plama_szkliwa": 1,
+   "wypaczenie": 1
+  },
+  "sprzeczne_oceny_pominiete": 0,
+  "oczekiwany_udzial_klas_w_losowaniu": {
+   "naklucie_szkliwa": 0.06569182158865457,
+   "odchylka_odcienia": 0.06613270629730325,
+   "odprysk": 0.06503049452568153,
+   "ok": 0.6058490704680726,
+   "pekniecie": 0.06429568667793371,
+   "plama_szkliwa": 0.06576530237342935,
+   "wypaczenie": 0.06723491806892498
+  },
+  "wylosowane": [
+   {
+    "klasa": "naklucie_szkliwa",
+    "swiatlo": "ciepłe (linie 2, 3)",
+    "losowania": 1056
+   },
+   {
+    "klasa": "odchylka_odcienia",
+    "swiatlo": "ciepłe (linie 2, 3)",
+    "losowania": 482
+   },
+   {
+    "klasa": "odchylka_odcienia",
+    "swiatlo": "zimne (linia 1)",
+    "losowania": 513
+   },
+   {
+    "klasa": "odprysk",
+    "swiatlo": "ciepłe (linie 2, 3)",
+    "losowania": 505
+   },
+   {
+    "klasa": "odprysk",
+    "swiatlo": "zimne (linia 1)",
+    "losowania": 479
+   },
+   {
+    "klasa": "ok",
+    "swiatlo": "ciepłe (linie 2, 3)",
+    "losowania": 4709
+   },
+   {
+    "klasa": "ok",
+    "swiatlo": "zimne (linia 1)",
+    "losowania": 4643
+   },
+   {
+    "klasa": "pekniecie",
+    "swiatlo": "ciepłe (linie 2, 3)",
+    "losowania": 480
+   },
+   {
+    "klasa": "pekniecie",
+    "swiatlo": "zimne (linia 1)",
+    "losowania": 469
+   },
+   {
+    "klasa": "plama_szkliwa",
+    "swiatlo": "ciepłe (linie 2, 3)",
+    "losowania": 534
+   },
+   {
+    "klasa": "plama_szkliwa",
+    "swiatlo": "zimne (linia 1)",
+    "losowania": 482
+   },
+   {
+    "klasa": "wypaczenie",
+    "swiatlo": "ciepłe (linie 2, 3)",
+    "losowania": 550
+   },
+   {
+    "klasa": "wypaczenie",
+    "swiatlo": "zimne (linia 1)",
+    "losowania": 512
+   }
+  ]
+ },
+ "uczenie": {
+  "fazy": [
+   {
+    "faza": "glowica",
+    "epoki": 3,
+    "lr": 0.001,
+    "reszta_sieci": "zamrożona, tryb eval"
+   },
+   {
+    "faza": "cala_siec",
+    "epoki": 3,
+    "lr": 0.0001
+   }
+  ],
+  "optymalizator": "AdamW",
+  "zanik_wag": 0.01,
+  "rozmiar_partii": 32,
+  "strata": "entropia krzyżowa, bez wag klas",
+  "ziarno_uczenia": 2026,
+  "zapisany_model": "po ostatniej epoce",
+  "urzadzenie": "mps",
+  "sekundy": 337.6
+ },
+ "podzial": {
+  "plik": "api/api/ai/wady_model/evals/podzial_walidacji.json"
+ },
+ "historia": [
+  {
+   "epoka": 0,
+   "faza": "start (nowy wiersz głowicy)",
+   "strata_walidacji": 0.5837317119945179,
+   "trafnosc_walidacji": 0.8575757575757575,
+   "macro_f1_walidacji": 0.8116756193542874,
+   "nakluc": 8,
+   "recall_nowej": 0.0,
+   "nakluc_nazwanych_wada": 0.0,
+   "pozostale": 28,
+   "pozostale_nazwane_nowa": 0.0
+  },
+  {
+   "epoka": 1,
+   "faza": "glowica",
+   "lr": 0.001,
+   "strata_uczaca": 0.4405919184430465,
+   "trafnosc_uczaca": 0.888283378746594,
+   "strata_walidacji": 0.5429582191236091,
+   "trafnosc_walidacji": 0.8545454545454545,
+   "macro_f1_walidacji": 0.816581357316581,
+   "nakluc": 8,
+   "recall_nowej": 1.0,
+   "nakluc_nazwanych_wada": 1.0,
+   "pozostale": 28,
+   "pozostale_nazwane_nowa": 0.0,
+   "sekundy": 28.2
+  },
+  {
+   "epoka": 2,
+   "faza": "glowica",
+   "lr": 0.001,
+   "strata_uczaca": 0.1933622867878238,
+   "trafnosc_uczaca": 0.9431685480731802,
+   "strata_walidacji": 0.5464831764047796,
+   "trafnosc_walidacji": 0.8606060606060606,
+   "macro_f1_walidacji": 0.8241115818416241,
+   "nakluc": 8,
+   "recall_nowej": 1.0,
+   "nakluc_nazwanych_wada": 1.0,
+   "pozostale": 28,
+   "pozostale_nazwane_nowa": 0.0,
+   "sekundy": 28.1
+  },
+  {
+   "epoka": 3,
+   "faza": "glowica",
+   "lr": 0.001,
+   "strata_uczaca": 0.19333526146126517,
+   "trafnosc_uczaca": 0.9478396263137407,
+   "strata_walidacji": 0.5515714645385742,
+   "trafnosc_walidacji": 0.8545454545454545,
+   "macro_f1_walidacji": 0.8126089758681778,
+   "nakluc": 8,
+   "recall_nowej": 1.0,
+   "nakluc_nazwanych_wada": 1.0,
+   "pozostale": 28,
+   "pozostale_nazwane_nowa": 0.0,
+   "sekundy": 27.7
+  },
+  {
+   "epoka": 4,
+   "faza": "cala_siec",
+   "lr": 0.0001,
+   "strata_uczaca": 0.21672152773375267,
+   "trafnosc_uczaca": 0.9342156481121059,
+   "strata_walidacji": 0.535249474734971,
+   "trafnosc_walidacji": 0.8818181818181818,
+   "macro_f1_walidacji": 0.8392995620640115,
+   "nakluc": 8,
+   "recall_nowej": 1.0,
+   "nakluc_nazwanych_wada": 1.0,
+   "pozostale": 28,
+   "pozostale_nazwane_nowa": 0.0,
+   "sekundy": 77.6
+  },
+  {
+   "epoka": 5,
+   "faza": "cala_siec",
+   "lr": 0.0001,
+   "strata_uczaca": 0.17992804326485362,
+   "trafnosc_uczaca": 0.9431685480731802,
+   "strata_walidacji": 0.6756265961762631,
+   "trafnosc_walidacji": 0.8727272727272727,
+   "macro_f1_walidacji": 0.821880077450273,
+   "nakluc": 8,
+   "recall_nowej": 1.0,
+   "nakluc_nazwanych_wada": 1.0,
+   "pozostale": 28,
+   "pozostale_nazwane_nowa": 0.0,
+   "sekundy": 76.1
+  },
+  {
+   "epoka": 6,
+   "faza": "cala_siec",
+   "lr": 0.0001,
+   "strata_uczaca": 0.15288423187958214,
+   "trafnosc_uczaca": 0.9540677306344881,
+   "strata_walidacji": 0.5195072414748596,
+   "trafnosc_walidacji": 0.8878787878787879,
+   "macro_f1_walidacji": 0.859629862815731,
+   "nakluc": 8,
+   "recall_nowej": 1.0,
+   "nakluc_nazwanych_wada": 1.0,
+   "pozostale": 28,
+   "pozostale_nazwane_nowa": 0.0,
+   "sekundy": 86.9
+  }
+ ],
+ "biblioteki": {
+  "torch": "2.15.0",
+  "timm": "1.0.32",
+  "numpy": "2.5.5",
+  "safetensors": "0.8.0",
+  "albumentations": "2.0.8"
+ },
+ "pliki": {
+  "model.safetensors": {
+   "bajty": 16267212,
+   "sha256": "54295d0e6394b7138fe2d1bc3ec45abc29bb472102e3323a51973e814132ccc2"
+  }
+ }
+}

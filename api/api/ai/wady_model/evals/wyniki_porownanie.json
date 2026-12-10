@@ -3605,6 +3605,358 @@
        0.1081103234381923
       ]
      }
+    },
+    "v3_al": {
+     "trafnosc": 0.7616666666666667,
+     "macro_f1": 0.6717760532415705,
+     "recall_krytycznych": 0.8916666666666667,
+     "odsetek_do_kontrolera": 0.06666666666666667,
+     "zdjecia": 600,
+     "recall_krytycznych_liczby": {
+      "trafione": 107,
+      "zdjecia": 120,
+      "wartosc": 0.8916666666666667
+     },
+     "odsetek_do_kontrolera_liczby": {
+      "trafione": 20,
+      "zdjecia": 300,
+      "wartosc": 0.06666666666666667
+     },
+     "oznaczone_jako_wada_wszystkie": {
+      "trafione": 200,
+      "zdjecia": 600,
+      "wartosc": 0.3333333333333333
+     },
+     "klasy": [
+      {
+       "klasa": "ok",
+       "zdjecia": 300,
+       "czulosc": 0.9333333333333333,
+       "precyzja": 0.7,
+       "f1": 0.8
+      },
+      {
+       "klasa": "pekniecie",
+       "zdjecia": 60,
+       "czulosc": 0.85,
+       "precyzja": 1.0,
+       "f1": 0.918918918918919
+      },
+      {
+       "klasa": "odprysk",
+       "zdjecia": 60,
+       "czulosc": 0.9166666666666666,
+       "precyzja": 0.9821428571428571,
+       "f1": 0.9482758620689655
+      },
+      {
+       "klasa": "plama_szkliwa",
+       "zdjecia": 60,
+       "czulosc": 0.85,
+       "precyzja": 0.9807692307692307,
+       "f1": 0.9107142857142857
+      },
+      {
+       "klasa": "odchylka_odcienia",
+       "zdjecia": 60,
+       "czulosc": 0.03333333333333333,
+       "precyzja": 0.2,
+       "f1": 0.05714285714285714
+      },
+      {
+       "klasa": "wypaczenie",
+       "zdjecia": 60,
+       "czulosc": 0.3,
+       "precyzja": 0.5806451612903226,
+       "f1": 0.3956043956043956
+      }
+     ],
+     "macierz_pomylek": [
+      [
+       280,
+       0,
+       1,
+       0,
+       7,
+       12
+      ],
+      [
+       8,
+       51,
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       5,
+       0,
+       55,
+       0,
+       0,
+       0
+      ],
+      [
+       9,
+       0,
+       0,
+       51,
+       0,
+       0
+      ],
+      [
+       57,
+       0,
+       0,
+       0,
+       2,
+       1
+      ],
+      [
+       41,
+       0,
+       0,
+       0,
+       1,
+       18
+      ]
+     ],
+     "swiatla": [
+      {
+       "swiatlo": "zimne (linia 1)",
+       "zdjecia": 0,
+       "trafnosc": null,
+       "wady_nazwane_wada": {
+        "trafione": 0,
+        "zdjecia": 0,
+        "wartosc": null
+       },
+       "krytyczne_nazwane_wada": {
+        "trafione": 0,
+        "zdjecia": 0,
+        "wartosc": null
+       },
+       "ok_do_kontrolera": {
+        "trafione": 0,
+        "zdjecia": 0,
+        "wartosc": null
+       }
+      },
+      {
+       "swiatlo": "ciepłe (linie 2, 3)",
+       "zdjecia": 600,
+       "trafnosc": 0.7616666666666667,
+       "wady_nazwane_wada": {
+        "trafione": 180,
+        "zdjecia": 300,
+        "wartosc": 0.6
+       },
+       "krytyczne_nazwane_wada": {
+        "trafione": 107,
+        "zdjecia": 120,
+        "wartosc": 0.8916666666666667
+       },
+       "ok_do_kontrolera": {
+        "trafione": 20,
+        "zdjecia": 300,
+        "wartosc": 0.06666666666666667
+       }
+      }
+     ],
+     "przedzialy_95": {
+      "trafnosc": [
+       0.7266666666666667,
+       0.7933333333333333
+      ],
+      "macro_f1": [
+       0.6388656126809528,
+       0.7022223219062905
+      ],
+      "recall_krytycznych": [
+       0.838445945945946,
+       0.9431103259630728
+      ],
+      "odsetek_do_kontrolera": [
+       0.0403939393939394,
+       0.10104529616724739
+      ]
+     }
+    },
+    "v3_al_ziarno_1": {
+     "trafnosc": 0.7616666666666667,
+     "macro_f1": 0.6480085393128872,
+     "recall_krytycznych": 0.8,
+     "odsetek_do_kontrolera": 0.01,
+     "zdjecia": 600,
+     "recall_krytycznych_liczby": {
+      "trafione": 96,
+      "zdjecia": 120,
+      "wartosc": 0.8
+     },
+     "odsetek_do_kontrolera_liczby": {
+      "trafione": 3,
+      "zdjecia": 300,
+      "wartosc": 0.01
+     },
+     "oznaczone_jako_wada_wszystkie": {
+      "trafione": 164,
+      "zdjecia": 600,
+      "wartosc": 0.2733333333333333
+     },
+     "klasy": [
+      {
+       "klasa": "ok",
+       "zdjecia": 300,
+       "czulosc": 0.99,
+       "precyzja": 0.6811926605504587,
+       "f1": 0.8070652173913043
+      },
+      {
+       "klasa": "pekniecie",
+       "zdjecia": 60,
+       "czulosc": 0.8333333333333334,
+       "precyzja": 1.0,
+       "f1": 0.9090909090909091
+      },
+      {
+       "klasa": "odprysk",
+       "zdjecia": 60,
+       "czulosc": 0.75,
+       "precyzja": 1.0,
+       "f1": 0.8571428571428571
+      },
+      {
+       "klasa": "plama_szkliwa",
+       "zdjecia": 60,
+       "czulosc": 0.8333333333333334,
+       "precyzja": 0.9803921568627451,
+       "f1": 0.9009009009009009
+      },
+      {
+       "klasa": "odchylka_odcienia",
+       "zdjecia": 60,
+       "czulosc": 0.03333333333333333,
+       "precyzja": 0.5,
+       "f1": 0.0625
+      },
+      {
+       "klasa": "wypaczenie",
+       "zdjecia": 60,
+       "czulosc": 0.21666666666666667,
+       "precyzja": 0.9285714285714286,
+       "f1": 0.35135135135135137
+      }
+     ],
+     "macierz_pomylek": [
+      [
+       297,
+       0,
+       0,
+       0,
+       2,
+       1
+      ],
+      [
+       9,
+       50,
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       15,
+       0,
+       45,
+       0,
+       0,
+       0
+      ],
+      [
+       10,
+       0,
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       58,
+       0,
+       0,
+       0,
+       2,
+       0
+      ],
+      [
+       47,
+       0,
+       0,
+       0,
+       0,
+       13
+      ]
+     ],
+     "swiatla": [
+      {
+       "swiatlo": "zimne (linia 1)",
+       "zdjecia": 0,
+       "trafnosc": null,
+       "wady_nazwane_wada": {
+        "trafione": 0,
+        "zdjecia": 0,
+        "wartosc": null
+       },
+       "krytyczne_nazwane_wada": {
+        "trafione": 0,
+        "zdjecia": 0,
+        "wartosc": null
+       },
+       "ok_do_kontrolera": {
+        "trafione": 0,
+        "zdjecia": 0,
+        "wartosc": null
+       }
+      },
+      {
+       "swiatlo": "ciepłe (linie 2, 3)",
+       "zdjecia": 600,
+       "trafnosc": 0.7616666666666667,
+       "wady_nazwane_wada": {
+        "trafione": 161,
+        "zdjecia": 300,
+        "wartosc": 0.5366666666666666
+       },
+       "krytyczne_nazwane_wada": {
+        "trafione": 96,
+        "zdjecia": 120,
+        "wartosc": 0.8
+       },
+       "ok_do_kontrolera": {
+        "trafione": 3,
+        "zdjecia": 300,
+        "wartosc": 0.01
+       }
+      }
+     ],
+     "przedzialy_95": {
+      "trafnosc": [
+       0.7283333333333334,
+       0.795
+      ],
+      "macro_f1": [
+       0.6120595401619925,
+       0.6808987243003253
+      ],
+      "recall_krytycznych": [
+       0.7258028832429346,
+       0.8699186991869918
+      ],
+      "odsetek_do_kontrolera": [
+       0.0,
+       0.02288147932440302
+      ]
+     }
     }
    },
    "zawsze_ok": {
@@ -4222,6 +4574,1499 @@
       "macro_f1_walidacja": 0.8248662621541599,
       "roznica": -0.18487074025295114,
       "werdykt": "obalił"
+     },
+     "T4": {
+      "roznica_pp": null,
+      "werdykt": "nie dotyczy",
+      "powod": "zbiór nie ma zdjęć wad w obu światłach"
+     },
+     "T5": {
+      "roznica_pp": null,
+      "werdykt": "nie dotyczy",
+      "powod": "zbiór nie ma zdjęć `ok` w obu światłach"
+     }
+    },
+    "v3_al": {
+     "T1": {
+      "macro_f1": 0.6717760532415705,
+      "macro_f1_zawsze_ok": 0.1111111111111111,
+      "werdykt": "nie obalił"
+     },
+     "T2": {
+      "macro_f1_test": 0.6717760532415705,
+      "macro_f1_walidacja": 0.859629862815731,
+      "roznica": -0.18785380957416042,
+      "werdykt": "obalił"
+     },
+     "T4": {
+      "roznica_pp": null,
+      "werdykt": "nie dotyczy",
+      "powod": "zbiór nie ma zdjęć wad w obu światłach"
+     },
+     "T5": {
+      "roznica_pp": null,
+      "werdykt": "nie dotyczy",
+      "powod": "zbiór nie ma zdjęć `ok` w obu światłach"
+     }
+    },
+    "v3_al_ziarno_1": {
+     "T1": {
+      "macro_f1": 0.6480085393128872,
+      "macro_f1_zawsze_ok": 0.1111111111111111,
+      "werdykt": "nie obalił"
+     },
+     "T2": {
+      "macro_f1_test": 0.6480085393128872,
+      "macro_f1_walidacja": 0.850757630039101,
+      "roznica": -0.20274909072621383,
+      "werdykt": "obalił"
+     },
+     "T4": {
+      "roznica_pp": null,
+      "werdykt": "nie dotyczy",
+      "powod": "zbiór nie ma zdjęć wad w obu światłach"
+     },
+     "T5": {
+      "roznica_pp": null,
+      "werdykt": "nie dotyczy",
+      "powod": "zbiór nie ma zdjęć `ok` w obu światłach"
+     }
+    }
+   }
+  },
+  "test_nowa": {
+   "zdjecia": 60,
+   "wersje": {
+    "v3_aktywne_uczenie": {
+     "trafnosc": 0.5,
+     "macro_f1": 0.1111111111111111,
+     "recall_krytycznych": NaN,
+     "odsetek_do_kontrolera": 0.0,
+     "zdjecia": 60,
+     "recall_krytycznych_liczby": {
+      "trafione": 0,
+      "zdjecia": 0,
+      "wartosc": null
+     },
+     "odsetek_do_kontrolera_liczby": {
+      "trafione": 0,
+      "zdjecia": 30,
+      "wartosc": 0.0
+     },
+     "oznaczone_jako_wada_wszystkie": {
+      "trafione": 0,
+      "zdjecia": 60,
+      "wartosc": 0.0
+     },
+     "klasy": [
+      {
+       "klasa": "ok",
+       "zdjecia": 30,
+       "czulosc": 1.0,
+       "precyzja": 0.5,
+       "f1": 0.6666666666666666
+      },
+      {
+       "klasa": "pekniecie",
+       "zdjecia": 0,
+       "czulosc": 0.0,
+       "precyzja": 0.0,
+       "f1": 0.0
+      },
+      {
+       "klasa": "odprysk",
+       "zdjecia": 0,
+       "czulosc": 0.0,
+       "precyzja": 0.0,
+       "f1": 0.0
+      },
+      {
+       "klasa": "plama_szkliwa",
+       "zdjecia": 0,
+       "czulosc": 0.0,
+       "precyzja": 0.0,
+       "f1": 0.0
+      },
+      {
+       "klasa": "odchylka_odcienia",
+       "zdjecia": 0,
+       "czulosc": 0.0,
+       "precyzja": 0.0,
+       "f1": 0.0
+      },
+      {
+       "klasa": "wypaczenie",
+       "zdjecia": 0,
+       "czulosc": 0.0,
+       "precyzja": 0.0,
+       "f1": 0.0
+      }
+     ],
+     "macierz_pomylek": [
+      [
+       30,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "swiatla": [
+      {
+       "swiatlo": "zimne (linia 1)",
+       "zdjecia": 0,
+       "trafnosc": null,
+       "wady_nazwane_wada": {
+        "trafione": 0,
+        "zdjecia": 0,
+        "wartosc": null
+       },
+       "krytyczne_nazwane_wada": {
+        "trafione": 0,
+        "zdjecia": 0,
+        "wartosc": null
+       },
+       "ok_do_kontrolera": {
+        "trafione": 0,
+        "zdjecia": 0,
+        "wartosc": null
+       }
+      },
+      {
+       "swiatlo": "ciepłe (linie 2, 3)",
+       "zdjecia": 60,
+       "trafnosc": 0.5,
+       "wady_nazwane_wada": {
+        "trafione": 0,
+        "zdjecia": 30,
+        "wartosc": 0.0
+       },
+       "krytyczne_nazwane_wada": {
+        "trafione": 0,
+        "zdjecia": 0,
+        "wartosc": null
+       },
+       "ok_do_kontrolera": {
+        "trafione": 0,
+        "zdjecia": 30,
+        "wartosc": 0.0
+       }
+      }
+     ],
+     "nowe_klasy": [
+      {
+       "klasa": "naklucie_szkliwa",
+       "zdjecia": 30,
+       "czulosc": 0.0,
+       "precyzja": 0.0,
+       "f1": 0.0,
+       "nazwane_wada": {
+        "trafione": 0,
+        "zdjecia": 30,
+        "wartosc": 0.0
+       },
+       "przewidziane": 0,
+       "przewidziane_przy_ok": {
+        "trafione": 0,
+        "zdjecia": 30,
+        "wartosc": 0.0
+       }
+      }
+     ],
+     "macierz_pomylek_pelna": {
+      "etykiety": [
+       "ok",
+       "pekniecie",
+       "odprysk",
+       "plama_szkliwa",
+       "odchylka_odcienia",
+       "wypaczenie",
+       "naklucie_szkliwa"
+      ],
+      "macierz": [
+       [
+        30,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        30,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     },
+     "przedzialy_95": {
+      "trafnosc": [
+       0.38291666666666674,
+       0.6333333333333333
+      ],
+      "macro_f1": [
+       0.092296013321579,
+       0.1292517006802721
+      ],
+      "recall_krytycznych": [
+       NaN,
+       NaN
+      ],
+      "odsetek_do_kontrolera": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "v3_al": {
+     "trafnosc": 0.95,
+     "macro_f1": 0.15789473684210525,
+     "recall_krytycznych": NaN,
+     "odsetek_do_kontrolera": 0.1,
+     "zdjecia": 60,
+     "recall_krytycznych_liczby": {
+      "trafione": 0,
+      "zdjecia": 0,
+      "wartosc": null
+     },
+     "odsetek_do_kontrolera_liczby": {
+      "trafione": 3,
+      "zdjecia": 30,
+      "wartosc": 0.1
+     },
+     "oznaczone_jako_wada_wszystkie": {
+      "trafione": 33,
+      "zdjecia": 60,
+      "wartosc": 0.55
+     },
+     "klasy": [
+      {
+       "klasa": "ok",
+       "zdjecia": 30,
+       "czulosc": 0.9,
+       "precyzja": 1.0,
+       "f1": 0.9473684210526315
+      },
+      {
+       "klasa": "pekniecie",
+       "zdjecia": 0,
+       "czulosc": 0.0,
+       "precyzja": 0.0,
+       "f1": 0.0
+      },
+      {
+       "klasa": "odprysk",
+       "zdjecia": 0,
+       "czulosc": 0.0,
+       "precyzja": 0.0,
+       "f1": 0.0
+      },
+      {
+       "klasa": "plama_szkliwa",
+       "zdjecia": 0,
+       "czulosc": 0.0,
+       "precyzja": 0.0,
+       "f1": 0.0
+      },
+      {
+       "klasa": "odchylka_odcienia",
+       "zdjecia": 0,
+       "czulosc": 0.0,
+       "precyzja": 0.0,
+       "f1": 0.0
+      },
+      {
+       "klasa": "wypaczenie",
+       "zdjecia": 0,
+       "czulosc": 0.0,
+       "precyzja": 0.0,
+       "f1": 0.0
+      }
+     ],
+     "macierz_pomylek": [
+      [
+       27,
+       0,
+       0,
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "swiatla": [
+      {
+       "swiatlo": "zimne (linia 1)",
+       "zdjecia": 0,
+       "trafnosc": null,
+       "wady_nazwane_wada": {
+        "trafione": 0,
+        "zdjecia": 0,
+        "wartosc": null
+       },
+       "krytyczne_nazwane_wada": {
+        "trafione": 0,
+        "zdjecia": 0,
+        "wartosc": null
+       },
+       "ok_do_kontrolera": {
+        "trafione": 0,
+        "zdjecia": 0,
+        "wartosc": null
+       }
+      },
+      {
+       "swiatlo": "ciepłe (linie 2, 3)",
+       "zdjecia": 60,
+       "trafnosc": 0.95,
+       "wady_nazwane_wada": {
+        "trafione": 30,
+        "zdjecia": 30,
+        "wartosc": 1.0
+       },
+       "krytyczne_nazwane_wada": {
+        "trafione": 0,
+        "zdjecia": 0,
+        "wartosc": null
+       },
+       "ok_do_kontrolera": {
+        "trafione": 3,
+        "zdjecia": 30,
+        "wartosc": 0.1
+       }
+      }
+     ],
+     "nowe_klasy": [
+      {
+       "klasa": "naklucie_szkliwa",
+       "zdjecia": 30,
+       "czulosc": 1.0,
+       "precyzja": 1.0,
+       "f1": 1.0,
+       "nazwane_wada": {
+        "trafione": 30,
+        "zdjecia": 30,
+        "wartosc": 1.0
+       },
+       "przewidziane": 30,
+       "przewidziane_przy_ok": {
+        "trafione": 0,
+        "zdjecia": 30,
+        "wartosc": 0.0
+       }
+      }
+     ],
+     "macierz_pomylek_pelna": {
+      "etykiety": [
+       "ok",
+       "pekniecie",
+       "odprysk",
+       "plama_szkliwa",
+       "odchylka_odcienia",
+       "wypaczenie",
+       "naklucie_szkliwa"
+      ],
+      "macierz": [
+       [
+        27,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        30
+       ]
+      ]
+     },
+     "przedzialy_95": {
+      "trafnosc": [
+       0.8833333333333333,
+       1.0
+      ],
+      "macro_f1": [
+       0.14545454545454545,
+       0.16666666666666666
+      ],
+      "recall_krytycznych": [
+       NaN,
+       NaN
+      ],
+      "odsetek_do_kontrolera": [
+       0.0,
+       0.22580645161290322
+      ]
+     }
+    },
+    "v3_aktywne_uczenie_ziarno_1": {
+     "trafnosc": 0.5,
+     "macro_f1": 0.1111111111111111,
+     "recall_krytycznych": NaN,
+     "odsetek_do_kontrolera": 0.0,
+     "zdjecia": 60,
+     "recall_krytycznych_liczby": {
+      "trafione": 0,
+      "zdjecia": 0,
+      "wartosc": null
+     },
+     "odsetek_do_kontrolera_liczby": {
+      "trafione": 0,
+      "zdjecia": 30,
+      "wartosc": 0.0
+     },
+     "oznaczone_jako_wada_wszystkie": {
+      "trafione": 0,
+      "zdjecia": 60,
+      "wartosc": 0.0
+     },
+     "klasy": [
+      {
+       "klasa": "ok",
+       "zdjecia": 30,
+       "czulosc": 1.0,
+       "precyzja": 0.5,
+       "f1": 0.6666666666666666
+      },
+      {
+       "klasa": "pekniecie",
+       "zdjecia": 0,
+       "czulosc": 0.0,
+       "precyzja": 0.0,
+       "f1": 0.0
+      },
+      {
+       "klasa": "odprysk",
+       "zdjecia": 0,
+       "czulosc": 0.0,
+       "precyzja": 0.0,
+       "f1": 0.0
+      },
+      {
+       "klasa": "plama_szkliwa",
+       "zdjecia": 0,
+       "czulosc": 0.0,
+       "precyzja": 0.0,
+       "f1": 0.0
+      },
+      {
+       "klasa": "odchylka_odcienia",
+       "zdjecia": 0,
+       "czulosc": 0.0,
+       "precyzja": 0.0,
+       "f1": 0.0
+      },
+      {
+       "klasa": "wypaczenie",
+       "zdjecia": 0,
+       "czulosc": 0.0,
+       "precyzja": 0.0,
+       "f1": 0.0
+      }
+     ],
+     "macierz_pomylek": [
+      [
+       30,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "swiatla": [
+      {
+       "swiatlo": "zimne (linia 1)",
+       "zdjecia": 0,
+       "trafnosc": null,
+       "wady_nazwane_wada": {
+        "trafione": 0,
+        "zdjecia": 0,
+        "wartosc": null
+       },
+       "krytyczne_nazwane_wada": {
+        "trafione": 0,
+        "zdjecia": 0,
+        "wartosc": null
+       },
+       "ok_do_kontrolera": {
+        "trafione": 0,
+        "zdjecia": 0,
+        "wartosc": null
+       }
+      },
+      {
+       "swiatlo": "ciepłe (linie 2, 3)",
+       "zdjecia": 60,
+       "trafnosc": 0.5,
+       "wady_nazwane_wada": {
+        "trafione": 0,
+        "zdjecia": 30,
+        "wartosc": 0.0
+       },
+       "krytyczne_nazwane_wada": {
+        "trafione": 0,
+        "zdjecia": 0,
+        "wartosc": null
+       },
+       "ok_do_kontrolera": {
+        "trafione": 0,
+        "zdjecia": 30,
+        "wartosc": 0.0
+       }
+      }
+     ],
+     "nowe_klasy": [
+      {
+       "klasa": "naklucie_szkliwa",
+       "zdjecia": 30,
+       "czulosc": 0.0,
+       "precyzja": 0.0,
+       "f1": 0.0,
+       "nazwane_wada": {
+        "trafione": 0,
+        "zdjecia": 30,
+        "wartosc": 0.0
+       },
+       "przewidziane": 0,
+       "przewidziane_przy_ok": {
+        "trafione": 0,
+        "zdjecia": 30,
+        "wartosc": 0.0
+       }
+      }
+     ],
+     "macierz_pomylek_pelna": {
+      "etykiety": [
+       "ok",
+       "pekniecie",
+       "odprysk",
+       "plama_szkliwa",
+       "odchylka_odcienia",
+       "wypaczenie",
+       "naklucie_szkliwa"
+      ],
+      "macierz": [
+       [
+        30,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        30,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     },
+     "przedzialy_95": {
+      "trafnosc": [
+       0.38291666666666674,
+       0.6333333333333333
+      ],
+      "macro_f1": [
+       0.092296013321579,
+       0.1292517006802721
+      ],
+      "recall_krytycznych": [
+       NaN,
+       NaN
+      ],
+      "odsetek_do_kontrolera": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "v3_al_ziarno_1": {
+     "trafnosc": 0.9833333333333333,
+     "macro_f1": 0.16393442622950818,
+     "recall_krytycznych": NaN,
+     "odsetek_do_kontrolera": 0.0,
+     "zdjecia": 60,
+     "recall_krytycznych_liczby": {
+      "trafione": 0,
+      "zdjecia": 0,
+      "wartosc": null
+     },
+     "odsetek_do_kontrolera_liczby": {
+      "trafione": 0,
+      "zdjecia": 30,
+      "wartosc": 0.0
+     },
+     "oznaczone_jako_wada_wszystkie": {
+      "trafione": 29,
+      "zdjecia": 60,
+      "wartosc": 0.48333333333333334
+     },
+     "klasy": [
+      {
+       "klasa": "ok",
+       "zdjecia": 30,
+       "czulosc": 1.0,
+       "precyzja": 0.967741935483871,
+       "f1": 0.9836065573770492
+      },
+      {
+       "klasa": "pekniecie",
+       "zdjecia": 0,
+       "czulosc": 0.0,
+       "precyzja": 0.0,
+       "f1": 0.0
+      },
+      {
+       "klasa": "odprysk",
+       "zdjecia": 0,
+       "czulosc": 0.0,
+       "precyzja": 0.0,
+       "f1": 0.0
+      },
+      {
+       "klasa": "plama_szkliwa",
+       "zdjecia": 0,
+       "czulosc": 0.0,
+       "precyzja": 0.0,
+       "f1": 0.0
+      },
+      {
+       "klasa": "odchylka_odcienia",
+       "zdjecia": 0,
+       "czulosc": 0.0,
+       "precyzja": 0.0,
+       "f1": 0.0
+      },
+      {
+       "klasa": "wypaczenie",
+       "zdjecia": 0,
+       "czulosc": 0.0,
+       "precyzja": 0.0,
+       "f1": 0.0
+      }
+     ],
+     "macierz_pomylek": [
+      [
+       30,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     "swiatla": [
+      {
+       "swiatlo": "zimne (linia 1)",
+       "zdjecia": 0,
+       "trafnosc": null,
+       "wady_nazwane_wada": {
+        "trafione": 0,
+        "zdjecia": 0,
+        "wartosc": null
+       },
+       "krytyczne_nazwane_wada": {
+        "trafione": 0,
+        "zdjecia": 0,
+        "wartosc": null
+       },
+       "ok_do_kontrolera": {
+        "trafione": 0,
+        "zdjecia": 0,
+        "wartosc": null
+       }
+      },
+      {
+       "swiatlo": "ciepłe (linie 2, 3)",
+       "zdjecia": 60,
+       "trafnosc": 0.9833333333333333,
+       "wady_nazwane_wada": {
+        "trafione": 29,
+        "zdjecia": 30,
+        "wartosc": 0.9666666666666667
+       },
+       "krytyczne_nazwane_wada": {
+        "trafione": 0,
+        "zdjecia": 0,
+        "wartosc": null
+       },
+       "ok_do_kontrolera": {
+        "trafione": 0,
+        "zdjecia": 30,
+        "wartosc": 0.0
+       }
+      }
+     ],
+     "nowe_klasy": [
+      {
+       "klasa": "naklucie_szkliwa",
+       "zdjecia": 30,
+       "czulosc": 0.9666666666666667,
+       "precyzja": 1.0,
+       "f1": 0.9830508474576272,
+       "nazwane_wada": {
+        "trafione": 29,
+        "zdjecia": 30,
+        "wartosc": 0.9666666666666667
+       },
+       "przewidziane": 29,
+       "przewidziane_przy_ok": {
+        "trafione": 0,
+        "zdjecia": 30,
+        "wartosc": 0.0
+       }
+      }
+     ],
+     "macierz_pomylek_pelna": {
+      "etykiety": [
+       "ok",
+       "pekniecie",
+       "odprysk",
+       "plama_szkliwa",
+       "odchylka_odcienia",
+       "wypaczenie",
+       "naklucie_szkliwa"
+      ],
+      "macierz": [
+       [
+        30,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        29
+       ]
+      ]
+     },
+     "przedzialy_95": {
+      "trafnosc": [
+       0.9333333333333333,
+       1.0
+      ],
+      "macro_f1": [
+       0.1564625850340136,
+       0.16666666666666666
+      ],
+      "recall_krytycznych": [
+       NaN,
+       NaN
+      ],
+      "odsetek_do_kontrolera": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "zawsze_ok": {
+    "trafnosc": 0.5,
+    "macro_f1": 0.1111111111111111,
+    "recall_krytycznych": NaN,
+    "odsetek_do_kontrolera": 0.0,
+    "zdjecia": 60,
+    "recall_krytycznych_liczby": {
+     "trafione": 0,
+     "zdjecia": 0,
+     "wartosc": null
+    },
+    "odsetek_do_kontrolera_liczby": {
+     "trafione": 0,
+     "zdjecia": 30,
+     "wartosc": 0.0
+    },
+    "oznaczone_jako_wada_wszystkie": {
+     "trafione": 0,
+     "zdjecia": 60,
+     "wartosc": 0.0
+    },
+    "klasy": [
+     {
+      "klasa": "ok",
+      "zdjecia": 30,
+      "czulosc": 1.0,
+      "precyzja": 0.5,
+      "f1": 0.6666666666666666
+     },
+     {
+      "klasa": "pekniecie",
+      "zdjecia": 0,
+      "czulosc": 0.0,
+      "precyzja": 0.0,
+      "f1": 0.0
+     },
+     {
+      "klasa": "odprysk",
+      "zdjecia": 0,
+      "czulosc": 0.0,
+      "precyzja": 0.0,
+      "f1": 0.0
+     },
+     {
+      "klasa": "plama_szkliwa",
+      "zdjecia": 0,
+      "czulosc": 0.0,
+      "precyzja": 0.0,
+      "f1": 0.0
+     },
+     {
+      "klasa": "odchylka_odcienia",
+      "zdjecia": 0,
+      "czulosc": 0.0,
+      "precyzja": 0.0,
+      "f1": 0.0
+     },
+     {
+      "klasa": "wypaczenie",
+      "zdjecia": 0,
+      "czulosc": 0.0,
+      "precyzja": 0.0,
+      "f1": 0.0
+     }
+    ],
+    "macierz_pomylek": [
+     [
+      30,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "swiatla": [
+     {
+      "swiatlo": "zimne (linia 1)",
+      "zdjecia": 0,
+      "trafnosc": null,
+      "wady_nazwane_wada": {
+       "trafione": 0,
+       "zdjecia": 0,
+       "wartosc": null
+      },
+      "krytyczne_nazwane_wada": {
+       "trafione": 0,
+       "zdjecia": 0,
+       "wartosc": null
+      },
+      "ok_do_kontrolera": {
+       "trafione": 0,
+       "zdjecia": 0,
+       "wartosc": null
+      }
+     },
+     {
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "zdjecia": 60,
+      "trafnosc": 0.5,
+      "wady_nazwane_wada": {
+       "trafione": 0,
+       "zdjecia": 30,
+       "wartosc": 0.0
+      },
+      "krytyczne_nazwane_wada": {
+       "trafione": 0,
+       "zdjecia": 0,
+       "wartosc": null
+      },
+      "ok_do_kontrolera": {
+       "trafione": 0,
+       "zdjecia": 30,
+       "wartosc": 0.0
+      }
+     }
+    ],
+    "nowe_klasy": [
+     {
+      "klasa": "naklucie_szkliwa",
+      "zdjecia": 30,
+      "czulosc": 0.0,
+      "precyzja": 0.0,
+      "f1": 0.0,
+      "nazwane_wada": {
+       "trafione": 0,
+       "zdjecia": 30,
+       "wartosc": 0.0
+      },
+      "przewidziane": 0,
+      "przewidziane_przy_ok": {
+       "trafione": 0,
+       "zdjecia": 30,
+       "wartosc": 0.0
+      }
+     }
+    ],
+    "macierz_pomylek_pelna": {
+     "etykiety": [
+      "ok",
+      "pekniecie",
+      "odprysk",
+      "plama_szkliwa",
+      "odchylka_odcienia",
+      "wypaczenie",
+      "naklucie_szkliwa"
+     ],
+     "macierz": [
+      [
+       30,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       30,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     ]
+    },
+    "przedzialy_95": {
+     "trafnosc": [
+      0.38291666666666674,
+      0.6333333333333333
+     ],
+     "macro_f1": [
+      0.092296013321579,
+      0.1292517006802721
+     ],
+     "recall_krytycznych": [
+      NaN,
+      NaN
+     ],
+     "odsetek_do_kontrolera": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "sprawdziany": {
+    "v3_aktywne_uczenie": {
+     "T1": {
+      "werdykt": "nie dotyczy",
+      "powod": "zbiór nowej klasy: macro-F1 sześciu klas nie dotyczy (evals/c3_nowa_wada.py)"
+     },
+     "T2": {
+      "werdykt": "nie dotyczy",
+      "powod": "zbiór nowej klasy: macro-F1 sześciu klas nie dotyczy (evals/c3_nowa_wada.py)"
+     },
+     "T4": {
+      "roznica_pp": null,
+      "werdykt": "nie dotyczy",
+      "powod": "zbiór nie ma zdjęć wad w obu światłach"
+     },
+     "T5": {
+      "roznica_pp": null,
+      "werdykt": "nie dotyczy",
+      "powod": "zbiór nie ma zdjęć `ok` w obu światłach"
+     }
+    },
+    "v3_al": {
+     "T1": {
+      "werdykt": "nie dotyczy",
+      "powod": "zbiór nowej klasy: macro-F1 sześciu klas nie dotyczy (evals/c3_nowa_wada.py)"
+     },
+     "T2": {
+      "werdykt": "nie dotyczy",
+      "powod": "zbiór nowej klasy: macro-F1 sześciu klas nie dotyczy (evals/c3_nowa_wada.py)"
+     },
+     "T4": {
+      "roznica_pp": null,
+      "werdykt": "nie dotyczy",
+      "powod": "zbiór nie ma zdjęć wad w obu światłach"
+     },
+     "T5": {
+      "roznica_pp": null,
+      "werdykt": "nie dotyczy",
+      "powod": "zbiór nie ma zdjęć `ok` w obu światłach"
+     }
+    },
+    "v3_aktywne_uczenie_ziarno_1": {
+     "T1": {
+      "werdykt": "nie dotyczy",
+      "powod": "zbiór nowej klasy: macro-F1 sześciu klas nie dotyczy (evals/c3_nowa_wada.py)"
+     },
+     "T2": {
+      "werdykt": "nie dotyczy",
+      "powod": "zbiór nowej klasy: macro-F1 sześciu klas nie dotyczy (evals/c3_nowa_wada.py)"
+     },
+     "T4": {
+      "roznica_pp": null,
+      "werdykt": "nie dotyczy",
+      "powod": "zbiór nie ma zdjęć wad w obu światłach"
+     },
+     "T5": {
+      "roznica_pp": null,
+      "werdykt": "nie dotyczy",
+      "powod": "zbiór nie ma zdjęć `ok` w obu światłach"
+     }
+    },
+    "v3_al_ziarno_1": {
+     "T1": {
+      "werdykt": "nie dotyczy",
+      "powod": "zbiór nowej klasy: macro-F1 sześciu klas nie dotyczy (evals/c3_nowa_wada.py)"
+     },
+     "T2": {
+      "werdykt": "nie dotyczy",
+      "powod": "zbiór nowej klasy: macro-F1 sześciu klas nie dotyczy (evals/c3_nowa_wada.py)"
      },
      "T4": {
       "roznica_pp": null,
@@ -7068,6 +8913,322 @@
       "trafione": 14,
       "zdjecia": 23,
       "wartosc": 0.6086956521739131
+     },
+     "krytyczne_nazwane_wada": {
+      "trafione": 8,
+      "zdjecia": 10,
+      "wartosc": 0.8
+     },
+     "ok_do_kontrolera": {
+      "trafione": 2,
+      "zdjecia": 135,
+      "wartosc": 0.014814814814814815
+     }
+    }
+   ]
+  },
+  "v3_al": {
+   "trafnosc": 0.8878787878787879,
+   "macro_f1": 0.859629862815731,
+   "recall_krytycznych": 1.0,
+   "odsetek_do_kontrolera": 0.044444444444444446,
+   "zdjecia": 330,
+   "recall_krytycznych_liczby": {
+    "trafione": 61,
+    "zdjecia": 61,
+    "wartosc": 1.0
+   },
+   "odsetek_do_kontrolera_liczby": {
+    "trafione": 8,
+    "zdjecia": 180,
+    "wartosc": 0.044444444444444446
+   },
+   "oznaczone_jako_wada_wszystkie": {
+    "trafione": 129,
+    "zdjecia": 330,
+    "wartosc": 0.39090909090909093
+   },
+   "klasy": [
+    {
+     "klasa": "ok",
+     "zdjecia": 180,
+     "czulosc": 0.9555555555555556,
+     "precyzja": 0.8557213930348259,
+     "f1": 0.9028871391076115
+    },
+    {
+     "klasa": "pekniecie",
+     "zdjecia": 31,
+     "czulosc": 1.0,
+     "precyzja": 1.0,
+     "f1": 1.0
+    },
+    {
+     "klasa": "odprysk",
+     "zdjecia": 30,
+     "czulosc": 1.0,
+     "precyzja": 1.0,
+     "f1": 1.0
+    },
+    {
+     "klasa": "plama_szkliwa",
+     "zdjecia": 29,
+     "czulosc": 0.9655172413793104,
+     "precyzja": 1.0,
+     "f1": 0.9824561403508771
+    },
+    {
+     "klasa": "odchylka_odcienia",
+     "zdjecia": 30,
+     "czulosc": 0.43333333333333335,
+     "precyzja": 0.7222222222222222,
+     "f1": 0.5416666666666666
+    },
+    {
+     "klasa": "wypaczenie",
+     "zdjecia": 30,
+     "czulosc": 0.6333333333333333,
+     "precyzja": 0.8636363636363636,
+     "f1": 0.7307692307692307
+    }
+   ],
+   "macierz_pomylek": [
+    [
+     172,
+     0,
+     0,
+     0,
+     5,
+     3
+    ],
+    [
+     0,
+     31,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     30,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     28,
+     0,
+     0
+    ],
+    [
+     17,
+     0,
+     0,
+     0,
+     13,
+     0
+    ],
+    [
+     11,
+     0,
+     0,
+     0,
+     0,
+     19
+    ]
+   ],
+   "swiatla": [
+    {
+     "swiatlo": "zimne (linia 1)",
+     "zdjecia": 172,
+     "trafnosc": 0.8837209302325582,
+     "wady_nazwane_wada": {
+      "trafione": 108,
+      "zdjecia": 127,
+      "wartosc": 0.8503937007874016
+     },
+     "krytyczne_nazwane_wada": {
+      "trafione": 51,
+      "zdjecia": 51,
+      "wartosc": 1.0
+     },
+     "ok_do_kontrolera": {
+      "trafione": 1,
+      "zdjecia": 45,
+      "wartosc": 0.022222222222222223
+     }
+    },
+    {
+     "swiatlo": "ciepłe (linie 2, 3)",
+     "zdjecia": 158,
+     "trafnosc": 0.8924050632911392,
+     "wady_nazwane_wada": {
+      "trafione": 13,
+      "zdjecia": 23,
+      "wartosc": 0.5652173913043478
+     },
+     "krytyczne_nazwane_wada": {
+      "trafione": 10,
+      "zdjecia": 10,
+      "wartosc": 1.0
+     },
+     "ok_do_kontrolera": {
+      "trafione": 7,
+      "zdjecia": 135,
+      "wartosc": 0.05185185185185185
+     }
+    }
+   ]
+  },
+  "v3_al_ziarno_1": {
+   "trafnosc": 0.8909090909090909,
+   "macro_f1": 0.850757630039101,
+   "recall_krytycznych": 0.9672131147540983,
+   "odsetek_do_kontrolera": 0.016666666666666666,
+   "zdjecia": 330,
+   "recall_krytycznych_liczby": {
+    "trafione": 59,
+    "zdjecia": 61,
+    "wartosc": 0.9672131147540983
+   },
+   "odsetek_do_kontrolera_liczby": {
+    "trafione": 3,
+    "zdjecia": 180,
+    "wartosc": 0.016666666666666666
+   },
+   "oznaczone_jako_wada_wszystkie": {
+    "trafione": 122,
+    "zdjecia": 330,
+    "wartosc": 0.3696969696969697
+   },
+   "klasy": [
+    {
+     "klasa": "ok",
+     "zdjecia": 180,
+     "czulosc": 0.9833333333333333,
+     "precyzja": 0.8509615384615384,
+     "f1": 0.9123711340206185
+    },
+    {
+     "klasa": "pekniecie",
+     "zdjecia": 31,
+     "czulosc": 0.967741935483871,
+     "precyzja": 1.0,
+     "f1": 0.9836065573770492
+    },
+    {
+     "klasa": "odprysk",
+     "zdjecia": 30,
+     "czulosc": 0.9666666666666667,
+     "precyzja": 1.0,
+     "f1": 0.9830508474576272
+    },
+    {
+     "klasa": "plama_szkliwa",
+     "zdjecia": 29,
+     "czulosc": 0.9655172413793104,
+     "precyzja": 0.9655172413793104,
+     "f1": 0.9655172413793104
+    },
+    {
+     "klasa": "odchylka_odcienia",
+     "zdjecia": 30,
+     "czulosc": 0.36666666666666664,
+     "precyzja": 0.7857142857142857,
+     "f1": 0.5
+    },
+    {
+     "klasa": "wypaczenie",
+     "zdjecia": 30,
+     "czulosc": 0.6333333333333333,
+     "precyzja": 0.95,
+     "f1": 0.76
+    }
+   ],
+   "macierz_pomylek": [
+    [
+     177,
+     0,
+     0,
+     0,
+     3,
+     0
+    ],
+    [
+     1,
+     30,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     29,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     28,
+     0,
+     0
+    ],
+    [
+     17,
+     0,
+     0,
+     1,
+     11,
+     1
+    ],
+    [
+     11,
+     0,
+     0,
+     0,
+     0,
+     19
+    ]
+   ],
+   "swiatla": [
+    {
+     "swiatlo": "zimne (linia 1)",
+     "zdjecia": 172,
+     "trafnosc": 0.8604651162790697,
+     "wady_nazwane_wada": {
+      "trafione": 106,
+      "zdjecia": 127,
+      "wartosc": 0.8346456692913385
+     },
+     "krytyczne_nazwane_wada": {
+      "trafione": 51,
+      "zdjecia": 51,
+      "wartosc": 1.0
+     },
+     "ok_do_kontrolera": {
+      "trafione": 1,
+      "zdjecia": 45,
+      "wartosc": 0.022222222222222223
+     }
+    },
+    {
+     "swiatlo": "ciepłe (linie 2, 3)",
+     "zdjecia": 158,
+     "trafnosc": 0.9240506329113924,
+     "wady_nazwane_wada": {
+      "trafione": 13,
+      "zdjecia": 23,
+      "wartosc": 0.5652173913043478
      },
      "krytyczne_nazwane_wada": {
       "trafione": 8,

@@ -185,8 +185,15 @@ def krok_wyboru(strategia: str, ziarno: int, runda: int) -> pd.DataFrame:
 
 def krok_zadan(klient: KlientLabelStudio, id_projektu: int, strategia: str, ziarno: int, runda: int) -> pd.DataFrame:
     """Krok 3: zadania w Label Studio dla wybranych zdjęć bez zadania; zwraca wybrane z numerami zadań."""
-    przebieg = nazwa_przebiegu(strategia, ziarno)
     model = opis_modelu(*model_oceniajacy(strategia, ziarno, runda))
+    return zadania_rundy(klient, id_projektu, nazwa_przebiegu(strategia, ziarno), runda, model)
+
+
+def zadania_rundy(klient: KlientLabelStudio, id_projektu: int, przebieg: str, runda: int, model: str) -> pd.DataFrame:
+    """Zadania Label Studio dla zdjęć rundy z `al_wybrane` bez zadania, z podpowiedzią z `al_oceny_puli` (`model`).
+
+    Wspólne dla pętli active learningu i rund celowanych (`rundy_celowane.py`).
+    """
     with polacz_tabele() as con:
         wybrane = _wybrane(con, przebieg, runda)
         bez_zadania = wybrane[wybrane["id_zadania_ls"].isna()]
@@ -224,12 +231,12 @@ def krok_oceny(
     """Kroki 4-5: (symulowana) ocena Haliny i odczyt ocen z Label Studio dla zadań rundy."""
     numery_zadan = set(wybrane["id_zadania_ls"].astype(int))
 
-    def zadania_rundy() -> list[dict]:
+    def pobierz() -> list[dict]:
         return [z for z in klient.zadania(numery["projekt"]) if z["id"] in numery_zadan]
 
-    zadania = zadania_rundy()
+    zadania = pobierz()
     if symulacja and ocen_w_label_studio(klient, zadania, numery["halina"]):
-        zadania = zadania_rundy()
+        zadania = pobierz()
     if len(zadania) != len(numery_zadan):
         raise RuntimeError(f"W Label Studio brakuje {len(numery_zadan) - len(zadania)} zadań rundy.")
     return {z["id"]: stanowisko.werdykt(z) for z in zadania}
@@ -287,6 +294,22 @@ def runda(
     if brak:
         print(f"{przebieg}, runda {r}: czeka na ocenę {len(brak)} z {len(oceny)} zadań w Label Studio.", flush=True)
         return "czeka na ocenę"
+    zapis = zapisz_oceny(klient, przebieg, r, wybrane, oceny)
+    licznik = zapis["werdykt"].value_counts().to_dict()
+    print(f"{przebieg}, runda {r}: oceny z Label Studio {licznik}", flush=True)
+    opis = krok_douczania(strategia, ziarno, r)
+    print(
+        f"{przebieg}, runda {r}: douczona, macro-F1 walidacji {opis['historia'][0]['macro_f1_walidacji']:.3f}"
+        f" → {opis['historia'][-1]['macro_f1_walidacji']:.3f}",
+        flush=True,
+    )
+    return "douczona"
+
+
+def zapisz_oceny(
+    klient: KlientLabelStudio, przebieg: str, r: int, wybrane: pd.DataFrame, oceny: dict[int, dict]
+) -> pd.DataFrame:
+    """Krok 5: oceny rundy odczytane z Label Studio do `al_anotacje` (z adresem e-mail oceniającego)."""
     uzytkownicy = {str(u["id"]): u["email"] for u in klient.uzytkownicy()}
     zapis = wybrane.assign(
         id_zadania_ls=wybrane["id_zadania_ls"].astype(int),
@@ -304,15 +327,7 @@ def runda(
             "INSERT INTO al_anotacje SELECT przebieg, runda, id_zdjecia, id_zadania_ls, id_anotacji_ls, werdykt,"
             " anotator, odczytano FROM zapis_df"
         )
-    licznik = zapis["werdykt"].value_counts().to_dict()
-    print(f"{przebieg}, runda {r}: oceny z Label Studio {licznik}", flush=True)
-    opis = krok_douczania(strategia, ziarno, r)
-    print(
-        f"{przebieg}, runda {r}: douczona, macro-F1 walidacji {opis['historia'][0]['macro_f1_walidacji']:.3f}"
-        f" → {opis['historia'][-1]['macro_f1_walidacji']:.3f}",
-        flush=True,
-    )
-    return "douczona"
+    return zapis
 
 
 def przebieg_rund(strategia: str, ziarno: int, symulacja: bool, klient: KlientLabelStudio | None = None) -> list[str]:

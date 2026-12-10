@@ -77,6 +77,9 @@ api/
                                3 rundy, przebiegi strategia × ziarno; każdy krok wznawialny; stan w jakosc_operacje.duckdb
         symulacja_haliny.py    Halina ocenia zadania rundy w Label Studio odpowiedziami z zamkniete.oceny_haliny_pula
                                (tylko zdjęcia rundy, filtr po id w zapytaniu; `--symulacja-haliny` w pętli)
+        rundy_celowane.py      rundy oceny zbioru wskazanego regułą (docs/c3_nowa_wada.md): linia 3 z pojemnika od
+                               2026-08-01 bez partii test_nowa (5 × 100) i kontrole K1 (linia 3, lipiec) i K2 (linie 1-2
+                               od sierpnia) po 100; oceny jak w pętli, tabele al_* z przebiegiem = nazwa zestawu
       doki_bc/                 operacje PZ/WZ, spory z przewoźnikami          → model ai/detektor_dok
         zalozenia.yaml         (w każdym _bc) wartości od właściciela kontekstu, na start pusty
     ai/                        modele, jeden katalog na model
@@ -134,12 +137,19 @@ api/
                                runda r startuje od modelu rundy r − 1 (runda 1: v2 z tym samym ziarnem), 3 epoki całej
                                sieci na części uczącej i ocenionych zdjęciach puli; artefakty/[ziarno_1/]runda_<r>/;
                                ocena: evals/c3_aktywne_uczenie.py (docs/c3_aktywne_uczenie.md)
+        versions/v3_al/        (wady_model) v3 (`v3_aktywne_uczenie`, to samo ziarno) z 7. klasą `naklucie_szkliwa`
+                               (kandydat z `base.NOWE_KLASY`, czeka na zatwierdzenie Grzegorza Lisa; `Model.klasy` ma 7
+                               klas, nowa na końcu): trening.py (kandydaci = `inna_wada` z linii 3 od 2026-08-01, 25%
+                               partii do walidacji, stare klasy bez partii test_B i test_nowa, 3 epoki głowicy + 3 całej
+                               sieci); ocena: evals/c3_nowa_wada.py (docs/c3_nowa_wada.md, protokół nowej klasy)
         evals/porownanie.py    (wady_model) ocena wersji na zbiorach testowych, raz na wersję (`--zbior test_A`;
                                `--wersja` ogranicza ocenę do wskazanej wersji; próba kodu na walidacji: `--proba`),
                                wyniki w wyniki_porownanie.json, przewidywania w
                                evals/predykcje/, tabela evals/porownanie.md (accuracy, macro-F1, recall wad krytycznych,
                                odsetek do kontrolera); klucz `<wersja>_ziarno_1` to drugi przebieg wersji
-                               (`artefakty/ziarno_1/`), oceniany jak osobna wersja
+                               (`artefakty/ziarno_1/`), oceniany jak osobna wersja; klasy przewidywań z `model.klasy`;
+                               macro-F1 zawsze na sześciu `KLASY`, nowe klasy w `nowe_klasy`; test_nowa (nakłucia):
+                               T1 i T2 „nie dotyczy”, nową klasę ocenia evals/c3_nowa_wada.py
     data_platform/             budowa glazurex.duckdb z data/ (budowa_bazy.py), wspólne zapytania i kontrole danych
     adapters/                  połączenia ze światem: baza DuckDB (db/polaczenie.py), MLflow (mlflow/sledzenie.py),
                                LLM (llm/openai_json.py: OpenAI przez endpoint UE, klucz z .env), Mailo
@@ -315,6 +325,10 @@ z uzasadnieniem.
 - **Persony z 2023** powstały na warsztacie z kilkunastoma klientami i ankiety, bez reguł przypisania. To hipoteza do
   sprawdzenia, a nie etykiety segmentów.
 - **RULES-22** od 2022-03-14 działają bez zmian, a ich uzasadnienia opisują oszustwa z lutego i marca 2022.
+- **Nowa wada na linii 3.** Od 2026-08-01 linia 3 ma szkliwo dostawcy SZ-3 (`erp_partie`) i nakłucie szkliwa (drobne
+  ciemne punkty), którego nie ma w instrukcji wad: Halina odpowiada wtedy `inna_wada`, MES liczy je jako
+  `odrzut_plama` (linia 3: 0,69% plam w lipcu, 0,94% w sierpniu), a test_nowa ma 30 takich zdjęć
+  (`naklucie_szkliwa`). Kontrakt ma ją jako kandydata (`base.NOWE_KLASY`; docs/c3_nowa_wada.md).
 - **Zdjęcia płytek.** Klasa jest tylko w `metadane_zdjec`, pula nie ma etykiet. W puli `strumien` rozróżnia zdjęcia
   losowe z taśmy od zdjęć z pojemnika „do decyzji”, a tych drugich nie wolno traktować jak próby losowej. Oceny Haliny
   mają pomyłki i wartości `nie_wiem` i `inna_wada`. W lewym dolnym rogu zdjęcia jest karta szarości 18% (wzorzec do

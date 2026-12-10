@@ -1,0 +1,1367 @@
+{
+ "dane": {
+  "sprawdziany": {
+   "D1": {
+    "celowane": {
+     "inna_wada": 34,
+     "zdjecia": 500
+    },
+    "kontrola_l3_lipiec": {
+     "inna_wada": 0,
+     "zdjecia": 100,
+     "p": 0.0016716208881325035
+    },
+    "kontrola_l12_od_2026-08-01": {
+     "inna_wada": 0,
+     "zdjecia": 100,
+     "p": 0.0016716208881325035
+    },
+    "werdykt": "nie obalił"
+   },
+   "D2": {
+    "dni_przed": 122,
+    "dni_po": 61,
+    "linie": {
+     "1": {
+      "plama_przed": 0.6998585506369153,
+      "plama_po": 0.6916654842182529,
+      "inne_przed": 2.776017019975263,
+      "inne_po": 2.774950683001004
+     },
+     "2": {
+      "plama_przed": 0.6933430040934965,
+      "plama_po": 0.7024952674580223,
+      "inne_przed": 2.770452879568873,
+      "inne_po": 2.7992576576200476
+     },
+     "3": {
+      "plama_przed": 0.6925119728345723,
+      "plama_po": 0.9374248664172289,
+      "inne_przed": 2.7731476620043862,
+      "inne_po": 2.780483302394982
+     }
+    },
+    "roznica_roznic_pp": 0.24443329510972495,
+    "przedzial_95": [
+     0.22701313984872748,
+     0.26197520953566356
+    ],
+    "odsetek_losowan_bez_wzrostu": 0.0,
+    "werdykt": "nie obalił",
+    "D2b": {
+     "zmiana_inne_linia_3_pp": 0.007335640390595977,
+     "werdykt": "nie obalił"
+    }
+   },
+   "D3": {
+    "chi2": 1.2865040840899042,
+    "p_permutacji": 0.753249350129974,
+    "kolekcje": [
+     {
+      "rodzina_kolekcji": "Carrara",
+      "zdjecia": 160,
+      "inna_wada": 13
+     },
+     {
+      "rodzina_kolekcji": "Dąb Natura",
+      "zdjecia": 106,
+      "inna_wada": 5
+     },
+     {
+      "rodzina_kolekcji": "Mono Biały",
+      "zdjecia": 122,
+      "inna_wada": 9
+     },
+     {
+      "rodzina_kolekcji": "Terra",
+      "zdjecia": 112,
+      "inna_wada": 7
+     }
+    ],
+    "werdykt": "nie obalił"
+   },
+   "D4": {
+    "sierpien": {
+     "inna_wada": 14,
+     "zdjecia": 247
+    },
+    "wrzesien": {
+     "inna_wada": 20,
+     "zdjecia": 253
+    },
+    "p": 0.8794378307772808,
+    "werdykt": "nie obalił"
+   },
+   "D5": {
+    "siatka_auc_strojenia": [
+     {
+      "prog": 18,
+      "wypelnienie": 0.0,
+      "auc": 0.9154554263565892
+     },
+     {
+      "prog": 18,
+      "wypelnienie": 0.5,
+      "auc": 0.9413759689922481
+     },
+     {
+      "prog": 18,
+      "wypelnienie": 0.6,
+      "auc": 0.9626937984496124
+     },
+     {
+      "prog": 25,
+      "wypelnienie": 0.0,
+      "auc": 0.9602713178294573
+     },
+     {
+      "prog": 25,
+      "wypelnienie": 0.5,
+      "auc": 0.9791666666666667
+     },
+     {
+      "prog": 25,
+      "wypelnienie": 0.6,
+      "auc": 0.9895833333333333
+     },
+     {
+      "prog": 32,
+      "wypelnienie": 0.0,
+      "auc": 0.9978197674418605
+     },
+     {
+      "prog": 32,
+      "wypelnienie": 0.5,
+      "auc": 0.9987887596899225
+     },
+     {
+      "prog": 32,
+      "wypelnienie": 0.6,
+      "auc": 1.0
+     },
+     {
+      "prog": 40,
+      "wypelnienie": 0.0,
+      "auc": 1.0
+     },
+     {
+      "prog": 40,
+      "wypelnienie": 0.5,
+      "auc": 1.0
+     },
+     {
+      "prog": 40,
+      "wypelnienie": 0.6,
+      "auc": 1.0
+     }
+    ],
+    "wybrane": {
+     "prog": 32,
+     "wypelnienie": 0.6
+    },
+    "auc_oceny": 0.9991978609625668,
+    "zdjecia_oceny": {
+     "inna_wada": 22,
+     "ok": 425
+    },
+    "punkty_wg_odpowiedzi": {
+     "inna_wada": {
+      "mediana": 20.5,
+      "min": 5,
+      "max": 36,
+      "zdjecia": 34
+     },
+     "nie_wiem": {
+      "mediana": 0.0,
+      "min": 0,
+      "max": 3,
+      "zdjecia": 16
+     },
+     "odchylka_odcienia": {
+      "mediana": 0.0,
+      "min": 0,
+      "max": 3,
+      "zdjecia": 11
+     },
+     "odprysk": {
+      "mediana": 0.0,
+      "min": 0,
+      "max": 1,
+      "zdjecia": 9
+     },
+     "ok": {
+      "mediana": 0.0,
+      "min": 0,
+      "max": 7,
+      "zdjecia": 597
+     },
+     "pekniecie": {
+      "mediana": 3.0,
+      "min": 2,
+      "max": 6,
+      "zdjecia": 4
+     },
+     "plama_szkliwa": {
+      "mediana": 0.0,
+      "min": 0,
+      "max": 6,
+      "zdjecia": 13
+     },
+     "wypaczenie": {
+      "mediana": 0.0,
+      "min": 0,
+      "max": 2,
+      "zdjecia": 16
+     }
+    },
+    "punkty_ok_wg_kolekcji": {
+     "Beton Loft": {
+      "mediana": 0.0,
+      "max": 6
+     },
+     "Carrara": {
+      "mediana": 0.0,
+      "max": 7
+     },
+     "Dąb Natura": {
+      "mediana": 0.0,
+      "max": 6
+     },
+     "Grafit": {
+      "mediana": 0.0,
+      "max": 0
+     },
+     "Mono Biały": {
+      "mediana": 0.0,
+      "max": 1
+     },
+     "Terra": {
+      "mediana": 0.0,
+      "max": 1
+     }
+    },
+    "prog_przegladu": 6,
+    "do_ponownego_przegladu": {
+     "ok": 6,
+     "pekniecie": 1,
+     "plama_szkliwa": 1
+    },
+    "do_ponownego_przegladu_zdjecia": [
+     {
+      "id_zdjecia": "IMG-005181",
+      "przebieg": "celowane_l3_od_2026-08-01",
+      "werdykt": "ok",
+      "punkty": 6
+     },
+     {
+      "id_zdjecia": "IMG-000706",
+      "przebieg": "kontrola_l3_lipiec",
+      "werdykt": "pekniecie",
+      "punkty": 6
+     },
+     {
+      "id_zdjecia": "IMG-009048",
+      "przebieg": "kontrola_l12_od_2026-08-01",
+      "werdykt": "ok",
+      "punkty": 7
+     },
+     {
+      "id_zdjecia": "IMG-002286",
+      "przebieg": "kontrola_l12_od_2026-08-01",
+      "werdykt": "ok",
+      "punkty": 7
+     },
+     {
+      "id_zdjecia": "IMG-003472",
+      "przebieg": "kontrola_l12_od_2026-08-01",
+      "werdykt": "plama_szkliwa",
+      "punkty": 6
+     },
+     {
+      "id_zdjecia": "IMG-008446",
+      "przebieg": "kontrola_l12_od_2026-08-01",
+      "werdykt": "ok",
+      "punkty": 6
+     },
+     {
+      "id_zdjecia": "IMG-001116",
+      "przebieg": "kontrola_l12_od_2026-08-01",
+      "werdykt": "ok",
+      "punkty": 7
+     },
+     {
+      "id_zdjecia": "IMG-004387",
+      "przebieg": "kontrola_l12_od_2026-08-01",
+      "werdykt": "ok",
+      "punkty": 6
+     }
+    ],
+    "werdykt": "nie obalił",
+    "uwaga": "dopisany po obejrzeniu zdjęć z inną wadą; progi dobrane na rundach 1-2, ocena na pozostałych"
+   }
+  },
+  "opis": {
+   "ocenione_zdjecia": 1675,
+   "inna_wada_zdjecia": 38,
+   "inna_wada_partie": 34,
+   "inna_wada_pierwsza": "2026-08-01 22:47:12",
+   "inna_wada_ostatnia": "2026-09-30 10:01:42",
+   "inna_wada_w_partiach_test_nowa": 4,
+   "inna_wada_w_partiach_test_b": 20,
+   "wg_linii_i_okresu": [
+    {
+     "linia": 1,
+     "okres": "od 2026-08-01",
+     "zdjecia": 463,
+     "inna_wada": 0
+    },
+    {
+     "linia": 1,
+     "okres": "przed 2026-08-01",
+     "zdjecia": 173,
+     "inna_wada": 0
+    },
+    {
+     "linia": 2,
+     "okres": "od 2026-08-01",
+     "zdjecia": 136,
+     "inna_wada": 0
+    },
+    {
+     "linia": 2,
+     "okres": "przed 2026-08-01",
+     "zdjecia": 121,
+     "inna_wada": 0
+    },
+    {
+     "linia": 3,
+     "okres": "od 2026-08-01",
+     "zdjecia": 579,
+     "inna_wada": 38
+    },
+    {
+     "linia": 3,
+     "okres": "przed 2026-08-01",
+     "zdjecia": 203,
+     "inna_wada": 0
+    }
+   ],
+   "wg_dostawcy": [
+    {
+     "dostawca_szkliwa": "SZ-1",
+     "zdjecia": 893,
+     "inna_wada": 0
+    },
+    {
+     "dostawca_szkliwa": "SZ-2",
+     "zdjecia": 204,
+     "inna_wada": 0
+    },
+    {
+     "dostawca_szkliwa": "SZ-3",
+     "zdjecia": 578,
+     "inna_wada": 38
+    }
+   ],
+   "celowane_wg_formatu": [
+    {
+     "format": "20x120",
+     "zdjecia": 67,
+     "inna_wada": 4
+    },
+    {
+     "format": "30x60",
+     "zdjecia": 125,
+     "inna_wada": 10
+    },
+    {
+     "format": "60x120",
+     "zdjecia": 115,
+     "inna_wada": 5
+    },
+    {
+     "format": "60x60",
+     "zdjecia": 193,
+     "inna_wada": 15
+    }
+   ],
+   "celowane_wg_miesiaca": [
+    {
+     "miesiac": "2026-08",
+     "zdjecia": 247,
+     "inna_wada": 14
+    },
+    {
+     "miesiac": "2026-09",
+     "zdjecia": 253,
+     "inna_wada": 20
+    }
+   ],
+   "celowane_wg_zmiany": [
+    {
+     "zmiana": "A",
+     "zdjecia": 168,
+     "inna_wada": 11
+    },
+    {
+     "zmiana": "B",
+     "zdjecia": 162,
+     "inna_wada": 10
+    },
+    {
+     "zmiana": "C",
+     "zdjecia": 170,
+     "inna_wada": 13
+    }
+   ],
+   "celowane_wg_strumienia": [
+    {
+     "strumien": "pojemnik_do_decyzji",
+     "zdjecia": 500,
+     "inna_wada": 34
+    }
+   ],
+   "odpowiedzi_wg_zestawu": {
+    "celowane_l3_od_2026-08-01": {
+     "inna_wada": 34,
+     "nie_wiem": 7,
+     "odchylka_odcienia": 9,
+     "odprysk": 5,
+     "ok": 422,
+     "pekniecie": 2,
+     "plama_szkliwa": 10,
+     "wypaczenie": 11
+    },
+    "kontrola_l3_lipiec": {
+     "nie_wiem": 4,
+     "odchylka_odcienia": 1,
+     "odprysk": 3,
+     "ok": 87,
+     "pekniecie": 2,
+     "plama_szkliwa": 1,
+     "wypaczenie": 2
+    },
+    "kontrola_l12_od_2026-08-01": {
+     "nie_wiem": 5,
+     "odchylka_odcienia": 1,
+     "odprysk": 1,
+     "ok": 88,
+     "plama_szkliwa": 2,
+     "wypaczenie": 3
+    }
+   }
+  },
+  "mes_miesiecznie": [
+   {
+    "linia": 1,
+    "miesiac": "2026-04",
+    "plytek": 1047893,
+    "plama_proc": 0.6946319900982256,
+    "inne_proc": 2.7753787839025548
+   },
+   {
+    "linia": 1,
+    "miesiac": "2026-05",
+    "plytek": 1082493,
+    "plama_proc": 0.7083648577866093,
+    "inne_proc": 2.790687791976484
+   },
+   {
+    "linia": 1,
+    "miesiac": "2026-06",
+    "plytek": 1047501,
+    "plama_proc": 0.6952737992612895,
+    "inne_proc": 2.7676345893703203
+   },
+   {
+    "linia": 1,
+    "miesiac": "2026-07",
+    "plytek": 1082540,
+    "plama_proc": 0.7008517006299998,
+    "inne_proc": 2.770059304967946
+   },
+   {
+    "linia": 1,
+    "miesiac": "2026-08",
+    "plytek": 1082738,
+    "plama_proc": 0.6985069333486033,
+    "inne_proc": 2.7692756696449186
+   },
+   {
+    "linia": 1,
+    "miesiac": "2026-09",
+    "plytek": 1047617,
+    "plama_proc": 0.6846013380844336,
+    "inne_proc": 2.7807872533569045
+   },
+   {
+    "linia": 2,
+    "miesiac": "2026-04",
+    "plytek": 1047239,
+    "plama_proc": 0.6991718222869852,
+    "inne_proc": 2.7403486692149546
+   },
+   {
+    "linia": 2,
+    "miesiac": "2026-05",
+    "plytek": 1082263,
+    "plama_proc": 0.6956719392606049,
+    "inne_proc": 2.795808412557761
+   },
+   {
+    "linia": 2,
+    "miesiac": "2026-06",
+    "plytek": 1047760,
+    "plama_proc": 0.6929067725433306,
+    "inne_proc": 2.7724860655111856
+   },
+   {
+    "linia": 2,
+    "miesiac": "2026-07",
+    "plytek": 1082945,
+    "plama_proc": 0.6858150690939984,
+    "inne_proc": 2.7722552853561355
+   },
+   {
+    "linia": 2,
+    "miesiac": "2026-08",
+    "plytek": 1082635,
+    "plama_proc": 0.71446055226369,
+    "inne_proc": 2.7938317161370176
+   },
+   {
+    "linia": 2,
+    "miesiac": "2026-09",
+    "plytek": 1047901,
+    "plama_proc": 0.6901415305453473,
+    "inne_proc": 2.804845114185405
+   },
+   {
+    "linia": 3,
+    "miesiac": "2026-04",
+    "plytek": 1047619,
+    "plama_proc": 0.7052182138735552,
+    "inne_proc": 2.751381943244634
+   },
+   {
+    "linia": 3,
+    "miesiac": "2026-05",
+    "plytek": 1082556,
+    "plama_proc": 0.6903107090995755,
+    "inne_proc": 2.789971142370464
+   },
+   {
+    "linia": 3,
+    "miesiac": "2026-06",
+    "plytek": 1047744,
+    "plama_proc": 0.6837548103353491,
+    "inne_proc": 2.7812137315985583
+   },
+   {
+    "linia": 3,
+    "miesiac": "2026-07",
+    "plytek": 1082356,
+    "plama_proc": 0.6909002213689396,
+    "inne_proc": 2.769606303286534
+   },
+   {
+    "linia": 3,
+    "miesiac": "2026-08",
+    "plytek": 1082435,
+    "plama_proc": 0.9425970150632601,
+    "inne_proc": 2.7906525565045475
+   },
+   {
+    "linia": 3,
+    "miesiac": "2026-09",
+    "plytek": 1047663,
+    "plama_proc": 0.9320745316003333,
+    "inne_proc": 2.7699746960616154
+   }
+  ],
+  "L1": {
+   "krzywa": [
+    {
+     "przyklady": 3,
+     "recall_mediana": 0.75,
+     "recall_kwartyle": [
+      0.625,
+      0.875
+     ],
+     "falszywe_mediana": 0.0
+    },
+    {
+     "przyklady": 5,
+     "recall_mediana": 0.875,
+     "recall_kwartyle": [
+      0.875,
+      1.0
+     ],
+     "falszywe_mediana": 0.0
+    },
+    {
+     "przyklady": 10,
+     "recall_mediana": 1.0,
+     "recall_kwartyle": [
+      1.0,
+      1.0
+     ],
+     "falszywe_mediana": 0.0
+    },
+    {
+     "przyklady": 15,
+     "recall_mediana": 1.0,
+     "recall_kwartyle": [
+      1.0,
+      1.0
+     ],
+     "falszywe_mediana": 0.0
+    },
+    {
+     "przyklady": 20,
+     "recall_mediana": 1.0,
+     "recall_kwartyle": [
+      1.0,
+      1.0
+     ],
+     "falszywe_mediana": 0.0
+    },
+    {
+     "przyklady": 26,
+     "recall_mediana": 1.0,
+     "recall_kwartyle": null,
+     "falszywe_mediana": 0.0
+    }
+   ],
+   "nakluc_uczacych": 26,
+   "nakluc_walidacyjnych": 8,
+   "pozostalych_walidacyjnych": 358,
+   "negatywow_uczacych": 2543,
+   "werdykt": "nie obalił"
+  },
+  "rysunek": [
+   {
+    "id_zdjecia": "IMG-001900",
+    "odpowiedz": "inna_wada",
+    "kolekcja": "Carrara"
+   },
+   {
+    "id_zdjecia": "IMG-007457",
+    "odpowiedz": "inna_wada",
+    "kolekcja": "Carrara"
+   },
+   {
+    "id_zdjecia": "IMG-008445",
+    "odpowiedz": "inna_wada",
+    "kolekcja": "Carrara"
+   },
+   {
+    "id_zdjecia": "IMG-004920",
+    "odpowiedz": "inna_wada",
+    "kolekcja": "Mono Biały"
+   },
+   {
+    "id_zdjecia": "IMG-005121",
+    "odpowiedz": "inna_wada",
+    "kolekcja": "Mono Biały"
+   },
+   {
+    "id_zdjecia": "IMG-007284",
+    "odpowiedz": "inna_wada",
+    "kolekcja": "Terra"
+   },
+   {
+    "id_zdjecia": "IMG-007323",
+    "odpowiedz": "inna_wada",
+    "kolekcja": "Terra"
+   },
+   {
+    "id_zdjecia": "IMG-008828",
+    "odpowiedz": "inna_wada",
+    "kolekcja": "Terra"
+   },
+   {
+    "id_zdjecia": "IMG-007529",
+    "odpowiedz": "ok",
+    "kolekcja": "Carrara"
+   },
+   {
+    "id_zdjecia": "IMG-000076",
+    "odpowiedz": "ok",
+    "kolekcja": "Dąb Natura"
+   },
+   {
+    "id_zdjecia": "IMG-001867",
+    "odpowiedz": "ok",
+    "kolekcja": "Mono Biały"
+   },
+   {
+    "id_zdjecia": "IMG-005180",
+    "odpowiedz": "ok",
+    "kolekcja": "Mono Biały"
+   }
+  ],
+  "uczenie_a_partie_testowe": {
+   "nakluc_uczacych": 26,
+   "nakluc_uczacych_z_partii_test_b": 14,
+   "nakluc_walidacyjnych": 8,
+   "model_startowy": {
+    "0": {
+     "zdjecia_puli": 287,
+     "z_partii_test_nowa": 7
+    },
+    "1": {
+     "zdjecia_puli": 293,
+     "z_partii_test_nowa": 2
+    }
+   }
+  }
+ },
+ "model": {
+  "modele": {
+   "v3_aktywne_uczenie": {
+    "rola": "start",
+    "ziarno": 0,
+    "test_nowa": {
+     "nakluc": 30,
+     "nakluc_nazwanych_nakluciem": 0,
+     "nakluc_nazwanych_wada": 0,
+     "ok": 30,
+     "ok_nazwanych_wada": 0,
+     "ok_nazwanych_nakluciem": 0,
+     "klasy_nakluc": {
+      "ok": 30
+     }
+    },
+    "test_B": {
+     "macro_f1": 0.6574592618517879,
+     "czulosc": {
+      "ok": 0.9933333333333333,
+      "pekniecie": 0.9166666666666666,
+      "odprysk": 0.9166666666666666,
+      "plama_szkliwa": 0.8166666666666667,
+      "odchylka_odcienia": 0.016666666666666666,
+      "wypaczenie": 0.16666666666666666
+     },
+     "ok_do_kontrolera": 0.006666666666666667,
+     "wady_nazwane_wada": 0.5666666666666667,
+     "przewidziane_nakluciem": 0
+    },
+    "walidacja_macro_f1": 0.8116756193542874
+   },
+   "v3_al": {
+    "rola": "v3_al",
+    "ziarno": 0,
+    "test_nowa": {
+     "nakluc": 30,
+     "nakluc_nazwanych_nakluciem": 30,
+     "nakluc_nazwanych_wada": 30,
+     "ok": 30,
+     "ok_nazwanych_wada": 3,
+     "ok_nazwanych_nakluciem": 0,
+     "klasy_nakluc": {
+      "naklucie_szkliwa": 30
+     }
+    },
+    "test_B": {
+     "macro_f1": 0.6717760532415705,
+     "czulosc": {
+      "ok": 0.9333333333333333,
+      "pekniecie": 0.85,
+      "odprysk": 0.9166666666666666,
+      "plama_szkliwa": 0.85,
+      "odchylka_odcienia": 0.03333333333333333,
+      "wypaczenie": 0.3
+     },
+     "ok_do_kontrolera": 0.06666666666666667,
+     "wady_nazwane_wada": 0.6,
+     "przewidziane_nakluciem": 0
+    },
+    "walidacja_macro_f1": 0.859629862815731
+   },
+   "v3_aktywne_uczenie_ziarno_1": {
+    "rola": "start",
+    "ziarno": 1,
+    "test_nowa": {
+     "nakluc": 30,
+     "nakluc_nazwanych_nakluciem": 0,
+     "nakluc_nazwanych_wada": 0,
+     "ok": 30,
+     "ok_nazwanych_wada": 0,
+     "ok_nazwanych_nakluciem": 0,
+     "klasy_nakluc": {
+      "ok": 30
+     }
+    },
+    "test_B": {
+     "macro_f1": 0.6463872430888882,
+     "czulosc": {
+      "ok": 1.0,
+      "pekniecie": 0.8666666666666667,
+      "odprysk": 0.9,
+      "plama_szkliwa": 0.7833333333333333,
+      "odchylka_odcienia": 0.03333333333333333,
+      "wypaczenie": 0.15
+     },
+     "ok_do_kontrolera": 0.0,
+     "wady_nazwane_wada": 0.5566666666666666,
+     "przewidziane_nakluciem": 0
+    },
+    "walidacja_macro_f1": 0.8899699324066153
+   },
+   "v3_al_ziarno_1": {
+    "rola": "v3_al",
+    "ziarno": 1,
+    "test_nowa": {
+     "nakluc": 30,
+     "nakluc_nazwanych_nakluciem": 29,
+     "nakluc_nazwanych_wada": 29,
+     "ok": 30,
+     "ok_nazwanych_wada": 0,
+     "ok_nazwanych_nakluciem": 0,
+     "klasy_nakluc": {
+      "naklucie_szkliwa": 29,
+      "ok": 1
+     }
+    },
+    "test_B": {
+     "macro_f1": 0.6480085393128872,
+     "czulosc": {
+      "ok": 0.99,
+      "pekniecie": 0.8333333333333334,
+      "odprysk": 0.75,
+      "plama_szkliwa": 0.8333333333333334,
+      "odchylka_odcienia": 0.03333333333333333,
+      "wypaczenie": 0.21666666666666667
+     },
+     "ok_do_kontrolera": 0.01,
+     "wady_nazwane_wada": 0.5366666666666666,
+     "przewidziane_nakluciem": 0
+    },
+    "walidacja_macro_f1": 0.850757630039101
+   }
+  },
+  "sprawdziany": {
+   "V1": {
+    "recall_walidacji_nowej": {
+     "0": 1.0,
+     "1": 1.0
+    },
+    "nakluc_walidacyjnych": 8,
+    "pozostale_nazwane_nakluciem": {
+     "0": 0.0,
+     "1": 0.0
+    },
+    "werdykt": "nie obalił"
+   },
+   "N1": {
+    "recall": {
+     "0": 1.0,
+     "1": 0.9666666666666667
+    },
+    "srednio": 0.9833333333333334,
+    "werdykt": "nie obalił"
+   },
+   "N2": {
+    "pary": {
+     "0": {
+      "roznica": 1.0,
+      "przedzial_95": [
+       1.0,
+       1.0
+      ],
+      "odsetek_losowan_bez_wzrostu": 0.0
+     },
+     "1": {
+      "roznica": 0.9666666666666667,
+      "przedzial_95": [
+       0.9,
+       1.0
+      ],
+      "odsetek_losowan_bez_wzrostu": 0.0
+     }
+    },
+    "srednia_roznica": 0.9833333333333334,
+    "werdykt": "nie obalił"
+   },
+   "N3": {
+    "zmiana_pp": 5.0,
+    "werdykt": "nie obalił"
+   },
+   "S1": {
+    "spadek_macro_f1": -0.007969043806890785,
+    "werdykt": "nie obalił"
+   },
+   "S2": {
+    "spadek_czulosci_pp": {
+     "ok": 3.499999999999998,
+     "pekniecie": 4.999999999999999,
+     "odprysk": 7.500000000000001,
+     "plama_szkliwa": -4.166666666666669,
+     "odchylka_odcienia": -0.8333333333333334,
+     "wypaczenie": -10.0
+    },
+    "werdykt": "nie obalił"
+   },
+   "S3": {
+    "zmiana_pp": 3.5,
+    "przewidziane_nakluciem": {
+     "0": 0,
+     "1": 0
+    },
+    "werdykt": "obalił"
+   },
+   "S4": {
+    "spadek_macro_f1_walidacji": {
+     "0": -0.0479542434614435,
+     "1": 0.03921230236751427
+    },
+    "werdykt": "nie obalił"
+   },
+   "Z1": {
+    "recall": {
+     "0": 1.0,
+     "1": 0.9666666666666667
+    },
+    "roznica": 0.033333333333333326,
+    "werdykt": "nie obalił"
+   }
+  },
+  "historia": {
+   "0": [
+    {
+     "epoka": 0,
+     "faza": "start (nowy wiersz głowicy)",
+     "strata_walidacji": 0.5837317119945179,
+     "trafnosc_walidacji": 0.8575757575757575,
+     "macro_f1_walidacji": 0.8116756193542874,
+     "nakluc": 8,
+     "recall_nowej": 0.0,
+     "nakluc_nazwanych_wada": 0.0,
+     "pozostale": 28,
+     "pozostale_nazwane_nowa": 0.0
+    },
+    {
+     "epoka": 1,
+     "faza": "glowica",
+     "lr": 0.001,
+     "strata_uczaca": 0.4405919184430465,
+     "trafnosc_uczaca": 0.888283378746594,
+     "strata_walidacji": 0.5429582191236091,
+     "trafnosc_walidacji": 0.8545454545454545,
+     "macro_f1_walidacji": 0.816581357316581,
+     "nakluc": 8,
+     "recall_nowej": 1.0,
+     "nakluc_nazwanych_wada": 1.0,
+     "pozostale": 28,
+     "pozostale_nazwane_nowa": 0.0,
+     "sekundy": 28.2
+    },
+    {
+     "epoka": 2,
+     "faza": "glowica",
+     "lr": 0.001,
+     "strata_uczaca": 0.1933622867878238,
+     "trafnosc_uczaca": 0.9431685480731802,
+     "strata_walidacji": 0.5464831764047796,
+     "trafnosc_walidacji": 0.8606060606060606,
+     "macro_f1_walidacji": 0.8241115818416241,
+     "nakluc": 8,
+     "recall_nowej": 1.0,
+     "nakluc_nazwanych_wada": 1.0,
+     "pozostale": 28,
+     "pozostale_nazwane_nowa": 0.0,
+     "sekundy": 28.1
+    },
+    {
+     "epoka": 3,
+     "faza": "glowica",
+     "lr": 0.001,
+     "strata_uczaca": 0.19333526146126517,
+     "trafnosc_uczaca": 0.9478396263137407,
+     "strata_walidacji": 0.5515714645385742,
+     "trafnosc_walidacji": 0.8545454545454545,
+     "macro_f1_walidacji": 0.8126089758681778,
+     "nakluc": 8,
+     "recall_nowej": 1.0,
+     "nakluc_nazwanych_wada": 1.0,
+     "pozostale": 28,
+     "pozostale_nazwane_nowa": 0.0,
+     "sekundy": 27.7
+    },
+    {
+     "epoka": 4,
+     "faza": "cala_siec",
+     "lr": 0.0001,
+     "strata_uczaca": 0.21672152773375267,
+     "trafnosc_uczaca": 0.9342156481121059,
+     "strata_walidacji": 0.535249474734971,
+     "trafnosc_walidacji": 0.8818181818181818,
+     "macro_f1_walidacji": 0.8392995620640115,
+     "nakluc": 8,
+     "recall_nowej": 1.0,
+     "nakluc_nazwanych_wada": 1.0,
+     "pozostale": 28,
+     "pozostale_nazwane_nowa": 0.0,
+     "sekundy": 77.6
+    },
+    {
+     "epoka": 5,
+     "faza": "cala_siec",
+     "lr": 0.0001,
+     "strata_uczaca": 0.17992804326485362,
+     "trafnosc_uczaca": 0.9431685480731802,
+     "strata_walidacji": 0.6756265961762631,
+     "trafnosc_walidacji": 0.8727272727272727,
+     "macro_f1_walidacji": 0.821880077450273,
+     "nakluc": 8,
+     "recall_nowej": 1.0,
+     "nakluc_nazwanych_wada": 1.0,
+     "pozostale": 28,
+     "pozostale_nazwane_nowa": 0.0,
+     "sekundy": 76.1
+    },
+    {
+     "epoka": 6,
+     "faza": "cala_siec",
+     "lr": 0.0001,
+     "strata_uczaca": 0.15288423187958214,
+     "trafnosc_uczaca": 0.9540677306344881,
+     "strata_walidacji": 0.5195072414748596,
+     "trafnosc_walidacji": 0.8878787878787879,
+     "macro_f1_walidacji": 0.859629862815731,
+     "nakluc": 8,
+     "recall_nowej": 1.0,
+     "nakluc_nazwanych_wada": 1.0,
+     "pozostale": 28,
+     "pozostale_nazwane_nowa": 0.0,
+     "sekundy": 86.9
+    }
+   ],
+   "1": [
+    {
+     "epoka": 0,
+     "faza": "start (nowy wiersz głowicy)",
+     "strata_walidacji": 0.43170743413043744,
+     "trafnosc_walidacji": 0.9181818181818182,
+     "macro_f1_walidacji": 0.8899699324066153,
+     "nakluc": 8,
+     "recall_nowej": 0.0,
+     "nakluc_nazwanych_wada": 0.0,
+     "pozostale": 28,
+     "pozostale_nazwane_nowa": 0.0
+    },
+    {
+     "epoka": 1,
+     "faza": "glowica",
+     "lr": 0.001,
+     "strata_uczaca": 0.3513663113117218,
+     "trafnosc_uczaca": 0.9109907120743034,
+     "strata_walidacji": 0.46923616149208763,
+     "trafnosc_walidacji": 0.8909090909090909,
+     "macro_f1_walidacji": 0.8619730478018469,
+     "nakluc": 8,
+     "recall_nowej": 0.875,
+     "nakluc_nazwanych_wada": 0.875,
+     "pozostale": 28,
+     "pozostale_nazwane_nowa": 0.0,
+     "sekundy": 27.8
+    },
+    {
+     "epoka": 2,
+     "faza": "glowica",
+     "lr": 0.001,
+     "strata_uczaca": 0.18747207995261939,
+     "trafnosc_uczaca": 0.9539473684210527,
+     "strata_walidacji": 0.4772752107995929,
+     "trafnosc_walidacji": 0.8939393939393939,
+     "macro_f1_walidacji": 0.8551272936815159,
+     "nakluc": 8,
+     "recall_nowej": 1.0,
+     "nakluc_nazwanych_wada": 1.0,
+     "pozostale": 28,
+     "pozostale_nazwane_nowa": 0.0,
+     "sekundy": 27.5
+    },
+    {
+     "epoka": 3,
+     "faza": "glowica",
+     "lr": 0.001,
+     "strata_uczaca": 0.1580046224566436,
+     "trafnosc_uczaca": 0.958204334365325,
+     "strata_walidacji": 0.4681845260388923,
+     "trafnosc_walidacji": 0.8878787878787879,
+     "macro_f1_walidacji": 0.8501360693660268,
+     "nakluc": 8,
+     "recall_nowej": 1.0,
+     "nakluc_nazwanych_wada": 1.0,
+     "pozostale": 28,
+     "pozostale_nazwane_nowa": 0.0,
+     "sekundy": 28.0
+    },
+    {
+     "epoka": 4,
+     "faza": "cala_siec",
+     "lr": 0.0001,
+     "strata_uczaca": 0.21891671935840287,
+     "trafnosc_uczaca": 0.9291795665634675,
+     "strata_walidacji": 0.5702673836187883,
+     "trafnosc_walidacji": 0.8696969696969697,
+     "macro_f1_walidacji": 0.8216721044571654,
+     "nakluc": 8,
+     "recall_nowej": 1.0,
+     "nakluc_nazwanych_wada": 1.0,
+     "pozostale": 28,
+     "pozostale_nazwane_nowa": 0.0,
+     "sekundy": 77.1
+    },
+    {
+     "epoka": 5,
+     "faza": "cala_siec",
+     "lr": 0.0001,
+     "strata_uczaca": 0.1810769677715774,
+     "trafnosc_uczaca": 0.9438854489164087,
+     "strata_walidacji": 0.557120597001278,
+     "trafnosc_walidacji": 0.8757575757575757,
+     "macro_f1_walidacji": 0.8247167386565774,
+     "nakluc": 8,
+     "recall_nowej": 1.0,
+     "nakluc_nazwanych_wada": 1.0,
+     "pozostale": 28,
+     "pozostale_nazwane_nowa": 0.0,
+     "sekundy": 75.8
+    },
+    {
+     "epoka": 6,
+     "faza": "cala_siec",
+     "lr": 0.0001,
+     "strata_uczaca": 0.18324018355124505,
+     "trafnosc_uczaca": 0.9384674922600619,
+     "strata_walidacji": 0.45532621416178615,
+     "trafnosc_walidacji": 0.8909090909090909,
+     "macro_f1_walidacji": 0.850757630039101,
+     "nakluc": 8,
+     "recall_nowej": 1.0,
+     "nakluc_nazwanych_wada": 1.0,
+     "pozostale": 28,
+     "pozostale_nazwane_nowa": 0.0,
+     "sekundy": 77.1
+    }
+   ]
+  },
+  "dane_uczenia": {
+   "0": {
+    "trening_czesc_uczaca": 1870,
+    "pula_stare_klasy": 673,
+    "pula_stare_wg_klasy": {
+     "odchylka_odcienia": 10,
+     "odprysk": 7,
+     "ok": 629,
+     "pekniecie": 6,
+     "plama_szkliwa": 8,
+     "wypaczenie": 13
+    },
+    "pula_nowa_klasa": 26,
+    "partie_walidacyjne_nowej": [
+     "P-260813-L3-A",
+     "P-260823-L3-C",
+     "P-260901-L3-B",
+     "P-260908-L3-C",
+     "P-260916-L3-B",
+     "P-260917-L3-B",
+     "P-260919-L3-C",
+     "P-260922-L3-B"
+    ],
+    "walidacja_nowej_wg_klasy": {
+     "naklucie_szkliwa": 8,
+     "ok": 26,
+     "plama_szkliwa": 1,
+     "wypaczenie": 1
+    },
+    "sprzeczne_oceny_pominiete": 0,
+    "oczekiwany_udzial_klas_w_losowaniu": {
+     "naklucie_szkliwa": 0.06569182158865457,
+     "odchylka_odcienia": 0.06613270629730325,
+     "odprysk": 0.06503049452568153,
+     "ok": 0.6058490704680726,
+     "pekniecie": 0.06429568667793371,
+     "plama_szkliwa": 0.06576530237342935,
+     "wypaczenie": 0.06723491806892498
+    },
+    "wylosowane": [
+     {
+      "klasa": "naklucie_szkliwa",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 1056
+     },
+     {
+      "klasa": "odchylka_odcienia",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 482
+     },
+     {
+      "klasa": "odchylka_odcienia",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 513
+     },
+     {
+      "klasa": "odprysk",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 505
+     },
+     {
+      "klasa": "odprysk",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 479
+     },
+     {
+      "klasa": "ok",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 4709
+     },
+     {
+      "klasa": "ok",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 4643
+     },
+     {
+      "klasa": "pekniecie",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 480
+     },
+     {
+      "klasa": "pekniecie",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 469
+     },
+     {
+      "klasa": "plama_szkliwa",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 534
+     },
+     {
+      "klasa": "plama_szkliwa",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 482
+     },
+     {
+      "klasa": "wypaczenie",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 550
+     },
+     {
+      "klasa": "wypaczenie",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 512
+     }
+    ]
+   },
+   "1": {
+    "trening_czesc_uczaca": 1870,
+    "pula_stare_klasy": 688,
+    "pula_stare_wg_klasy": {
+     "odchylka_odcienia": 9,
+     "odprysk": 9,
+     "ok": 644,
+     "pekniecie": 5,
+     "plama_szkliwa": 10,
+     "wypaczenie": 11
+    },
+    "pula_nowa_klasa": 26,
+    "partie_walidacyjne_nowej": [
+     "P-260813-L3-A",
+     "P-260823-L3-C",
+     "P-260901-L3-B",
+     "P-260908-L3-C",
+     "P-260916-L3-B",
+     "P-260917-L3-B",
+     "P-260919-L3-C",
+     "P-260922-L3-B"
+    ],
+    "walidacja_nowej_wg_klasy": {
+     "naklucie_szkliwa": 8,
+     "ok": 26,
+     "plama_szkliwa": 1,
+     "wypaczenie": 1
+    },
+    "sprzeczne_oceny_pominiete": 0,
+    "oczekiwany_udzial_klas_w_losowaniu": {
+     "naklucie_szkliwa": 0.06533177433498977,
+     "odchylka_odcienia": 0.06540485238234435,
+     "odprysk": 0.06540485238234435,
+     "ok": 0.6080093539900614,
+     "pekniecie": 0.06357790119847997,
+     "plama_szkliwa": 0.0661356328558901,
+     "wypaczenie": 0.06613563285589011
+    },
+    "wylosowane": [
+     {
+      "klasa": "naklucie_szkliwa",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 1003
+     },
+     {
+      "klasa": "odchylka_odcienia",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 516
+     },
+     {
+      "klasa": "odchylka_odcienia",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 502
+     },
+     {
+      "klasa": "odprysk",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 498
+     },
+     {
+      "klasa": "odprysk",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 484
+     },
+     {
+      "klasa": "ok",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 4754
+     },
+     {
+      "klasa": "ok",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 4783
+     },
+     {
+      "klasa": "pekniecie",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 473
+     },
+     {
+      "klasa": "pekniecie",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 497
+     },
+     {
+      "klasa": "plama_szkliwa",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 479
+     },
+     {
+      "klasa": "plama_szkliwa",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 504
+     },
+     {
+      "klasa": "wypaczenie",
+      "swiatlo": "ciepłe (linie 2, 3)",
+      "losowania": 512
+     },
+     {
+      "klasa": "wypaczenie",
+      "swiatlo": "zimne (linia 1)",
+      "losowania": 499
+     }
+    ]
+   }
+  }
+ }
+}

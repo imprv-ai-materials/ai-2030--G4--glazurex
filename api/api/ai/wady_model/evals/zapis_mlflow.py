@@ -69,6 +69,11 @@ def metryki_porownania(przedrostek: str, m: dict) -> dict[str, float]:
         nazwa = SWIATLA[s["swiatlo"]]
         for klucz in ("wady_nazwane_wada", "krytyczne_nazwane_wada", "ok_do_kontrolera"):
             metryki[f"{przedrostek}/{klucz}/{nazwa}"] = s[klucz]["wartosc"]
+    for k in m.get("nowe_klasy", []):
+        for miara in ("czulosc", "precyzja", "f1"):
+            metryki[f"{przedrostek}/nowa_klasa/{k['klasa']}/{miara}"] = k[miara]
+        metryki[f"{przedrostek}/nowa_klasa/{k['klasa']}/nazwane_wada"] = k["nazwane_wada"]["wartosc"]
+        metryki[f"{przedrostek}/nowa_klasa/{k['klasa']}/ok_nazwane_ta_klasa"] = k["przewidziane_przy_ok"]["wartosc"]
     for klucz, (dol, gora) in m.get("przedzialy_95", {}).items():
         metryki[f"{przedrostek}/{klucz}/przedzial_95_od"] = dol
         metryki[f"{przedrostek}/{klucz}/przedzial_95_do"] = gora
@@ -303,6 +308,48 @@ def zapis_v3(wersja: str) -> Callable[[], Zapis]:
     return zapis
 
 
+def zapis_v3_al() -> Zapis:
+    """Wady płytek v3 z nową klasą `naklucie_szkliwa` (`versions/v3_al`): ziarno 0 i (`ziarno_1/…`) ziarno 1."""
+    katalog = KATALOG_MODELU / "versions" / "v3_al"
+    opis = _czytaj(katalog / "artefakty.json")
+    metryki, tagi, pliki = _z_porownania("v3_al")
+    metryki_z1, tagi_z1, pliki_z1 = _z_ziarna_1("v3_al")
+    sciezka = KATALOG / "wyniki_c3_nowa_wada.json"
+    if sciezka.exists():
+        wyniki = _czytaj(sciezka)
+        tagi |= {f"sprawdzian/nowa_wada/{k}": v["werdykt"] for k, v in wyniki["dane"]["sprawdziany"].items()}
+        if wyniki.get("model"):
+            tagi |= {f"sprawdzian/nowa_wada/{k}": v["werdykt"] for k, v in wyniki["model"]["sprawdziany"].items()}
+        pliki += [sciezka, KATALOG / "tabele_c3_nowa_wada.md"]
+    parametry = {
+        "klasy": ", ".join(opis["klasy"]),
+        "nowa_klasa": opis["nowa_klasa"],
+        "model_startowy": opis["model_startowy"]["wersja"],
+        "pula_nowa_klasa": opis["dane"]["pula_nowa_klasa"],
+        "pula_stare_klasy": opis["dane"]["pula_stare_klasy"],
+        "partie_walidacyjne_nowej": len(opis["dane"]["partie_walidacyjne_nowej"]),
+        **{f"uczenie/{k}": v for k, v in opis["uczenie"].items() if k != "fazy"},
+        **{f"uczenie/{f['faza']}/{k}": v for f in opis["uczenie"]["fazy"] for k, v in f.items() if k != "faza"},
+    }
+    z1 = katalog / "artefakty" / "ziarno_1"
+    return Zapis(
+        nazwa_w_porownaniu=f"{opis['nazwa']} (`{opis['wersja']}`)",
+        opis=opis["opis"],
+        raport="docs/c3_nowa_wada.md",
+        parametry=parametry,
+        metryki=metryki | metryki_z1,
+        metryki_epok=opis["historia"],
+        tagi=tagi | tagi_z1,
+        pliki=[KATALOG / "podzial_walidacji.json", *pliki, *pliki_z1],
+        model=[
+            katalog / "artefakty.json",
+            *sorted((katalog / "artefakty").glob("*.safetensors")),
+            z1 / "artefakty.json",
+            *sorted(z1.glob("*.safetensors")),
+        ],
+    )
+
+
 WERSJE = {
     "v1_transfer": zapis_v1_transfer,
     "v1_linear_probe": zapis_v1_linear_probe,
@@ -312,6 +359,7 @@ WERSJE = {
         for w in ("v2_ablacja_1_normalizacja", "v2_ablacja_2_tlo", "v2_ablacja_3_barwa", "v2_ablacja_4_balans")
     },
     **{w: zapis_v3(w) for w in ("v3_aktywne_uczenie", "v3_kontrola_losowa")},
+    "v3_al": zapis_v3_al,
 }
 
 

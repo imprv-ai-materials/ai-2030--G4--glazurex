@@ -74,7 +74,7 @@ from sklearn.metrics import confusion_matrix, f1_score, precision_recall_fscore_
 
 from api.adapters.db.polaczenie import polacz
 from api.adapters.pliki import zdjecia
-from api.ai.wady_model.base import KLASY, KRYTYCZNE, ModelWad
+from api.ai.wady_model.base import KLASY, KRYTYCZNE, NOWE_KLASY, ModelWad
 from api.ai.wady_model.dane import metadane_zbioru, wczytaj_podzial
 from api.ai.wady_model.versions.v1_linear_probe import model as v1_linear_probe
 from api.ai.wady_model.versions.v1_transfer import model as v1_transfer
@@ -84,10 +84,11 @@ from api.ai.wady_model.versions.v2_ablacja_3_barwa import model as v2_ablacja_3_
 from api.ai.wady_model.versions.v2_ablacja_4_balans import model as v2_ablacja_4_balans
 from api.ai.wady_model.versions.v2_augmentacja import model as v2_augmentacja
 from api.ai.wady_model.versions.v3_aktywne_uczenie import model as v3_aktywne_uczenie
+from api.ai.wady_model.versions.v3_al import model as v3_al
 from api.ai.wady_model.versions.v3_kontrola_losowa import model as v3_kontrola_losowa
 
 KATALOG = Path(__file__).resolve().parent
-ZBIORY_TESTOWE = ("test_A", "test_B")
+ZBIORY_TESTOWE = ("test_A", "test_B", "test_nowa")
 LOSOWANIA = 1000
 ZIARNO = 2026
 PROG_T1 = 0.10
@@ -136,6 +137,8 @@ ABLACJA = {
 # Active learning (docs/c3_aktywne_uczenie.md, `evals/c3_aktywne_uczenie.py`): v3 i kontrola losowa, każda z ziarnem 0
 # (wersja) i 1 (`artefakty/ziarno_1/`); modele po ostatniej rundzie pętli z `contexts_boundaries/jakosc_bc/`.
 AKTYWNE_UCZENIE = {"v3_aktywne_uczenie": v3_aktywne_uczenie, "v3_kontrola_losowa": v3_kontrola_losowa}
+# Nowa klasa naklucie_szkliwa (docs/c3_nowa_wada.md): v3_al z ziarnem 0 i 1, 7 klas (`model.klasy`).
+NOWA_KLASA = {"v3_al": v3_al}
 
 # wersja (katalog z versions/) → (nazwa w porównaniu, wczytanie modelu na CPU)
 WERSJE: dict[str, tuple[str, Callable[[], ModelWad]]] = {
@@ -144,6 +147,7 @@ WERSJE: dict[str, tuple[str, Callable[[], ModelWad]]] = {
     "v2_augmentacja": (v2_augmentacja.NAZWA, _v2_augmentacja),
     **{k: (m.NAZWA, _wczytanie(m)) for k, m in ABLACJA.items()},
     **{k: (m.NAZWA, _wczytanie(m)) for k, m in AKTYWNE_UCZENIE.items()},
+    **{k: (m.NAZWA, _wczytanie(m)) for k, m in NOWA_KLASA.items()},
     **{
         f"{k}_ziarno_1": (f"{m.NAZWA}, ziarno 1", _wczytanie(m, 1))
         for k, m in {
@@ -151,6 +155,7 @@ WERSJE: dict[str, tuple[str, Callable[[], ModelWad]]] = {
             "v2_augmentacja": v2_augmentacja,
             **ABLACJA,
             **AKTYWNE_UCZENIE,
+            **NOWA_KLASA,
         }.items()
     },
 }
@@ -171,10 +176,12 @@ def _swiatlo(linia: int) -> str:
 
 
 def przewidywania(model: ModelWad, wiersze: pd.DataFrame, obrazy: list[np.ndarray]) -> pd.DataFrame:
+    """Klasa o najwyższym p i p każdej klasy modelu (`model.klasy`: `KLASY` albo `KLASY` z nowymi klasami)."""
     p = model.prawdopodobienstwa(obrazy)
+    klasy = tuple(getattr(model, "klasy", KLASY))
     wynik = wiersze[["id_zdjecia", "etykieta", "linia", "id_partii"]].copy()
-    wynik["przewidziana"] = [KLASY[i] for i in p.argmax(axis=1)]
-    for i, klasa in enumerate(KLASY):
+    wynik["przewidziana"] = [klasy[i] for i in p.argmax(axis=1)]
+    for i, klasa in enumerate(klasy):
         wynik[f"p_{klasa}"] = p[:, i].round(6)
     return wynik
 
@@ -230,6 +237,33 @@ def miary(pred: pd.DataFrame) -> dict:
         ],
         "macierz_pomylek": confusion_matrix(y, p, labels=list(KLASY)).tolist(),
         "swiatla": swiatla,
+    } | miary_nowych_klas(y, p)
+
+
+def miary_nowych_klas(y: np.ndarray, p: np.ndarray) -> dict:
+    """Klasy z `NOWE_KLASY` obecne w etykietach albo przewidywaniach: czułość, precyzja, F1, nazwane wadą, liczba
+    przewidywań, i macierz pomyłek z tymi klasami. Macro-F1 i pozostałe miary zostają liczone na sześciu `KLASY`."""
+    nowe = [k for k in NOWE_KLASY if (y == k).any() or (p == k).any()]
+    if not nowe:
+        return {}
+    etykiety = [*KLASY, *nowe]
+    precyzja, czulosc, f1, liczba = precision_recall_fscore_support(y, p, labels=etykiety, zero_division=0)
+    return {
+        "nowe_klasy": [
+            {
+                "klasa": k,
+                "zdjecia": int(liczba[i]),
+                "czulosc": float(czulosc[i]),
+                "precyzja": float(precyzja[i]),
+                "f1": float(f1[i]),
+                "nazwane_wada": _odsetek((p[y == k] != "ok").sum(), (y == k).sum()),
+                "przewidziane": int((p == k).sum()),
+                "przewidziane_przy_ok": _odsetek((p[y == "ok"] == k).sum(), (y == "ok").sum()),
+            }
+            for i, k in enumerate(etykiety)
+            if k in nowe
+        ],
+        "macierz_pomylek_pelna": {"etykiety": etykiety, "macierz": confusion_matrix(y, p, labels=etykiety).tolist()},
     }
 
 
@@ -299,16 +333,31 @@ def sprawdziany(
     pred_test: dict[str, pd.DataFrame],
     indeksy: np.ndarray,
     odniesienie: dict[str, dict] | None = None,
+    zbior_nowej_klasy: bool = False,
 ) -> dict:
-    """T1-T5 dla ocenianych wersji; T6 i T7, gdy `odniesienie` (wyniki wersji na `ZBIOR_ODNIESIENIA`) ma wersję."""
+    """T1-T5 dla ocenianych wersji; T6 i T7, gdy `odniesienie` (wyniki wersji na `ZBIOR_ODNIESIENIA`) ma wersję.
+
+    Na zbiorze nowej klasy (etykiety z `NOWE_KLASY`, np. test_nowa: tylko `ok` i nakłucia) macro-F1 sześciu `KLASY`
+    nic nie mierzy, więc T1, T2, T6 i T7 mają werdykt „nie dotyczy”; nową klasę oceniają sprawdziany z
+    `evals/c3_nowa_wada.py`.
+    """
     bazowa = test[ZAWSZE_OK]["macro_f1"]
     wynik: dict = {}
+    powod = "zbiór nowej klasy: macro-F1 sześciu klas nie dotyczy (evals/c3_nowa_wada.py)"
     for wersja in pred_test:
         m, w = test[wersja], walidacja[wersja]
         sw = {s["swiatlo"]: s for s in m["swiatla"]}
         zimne, cieple = sw[ZIMNE], sw[CIEPLE]
         roznica_t4 = _roznica_pp(zimne["wady_nazwane_wada"], cieple["wady_nazwane_wada"])
         roznica_t5 = _roznica_pp(zimne["ok_do_kontrolera"], cieple["ok_do_kontrolera"])
+        if zbior_nowej_klasy:
+            wynik[wersja] = {
+                "T1": {"werdykt": NIE_DOTYCZY, "powod": powod},
+                "T2": {"werdykt": NIE_DOTYCZY, "powod": powod},
+                "T4": _sprawdzian_roznicy(roznica_t4, PROG_T4_PP, "zbiór nie ma zdjęć wad w obu światłach"),
+                "T5": _sprawdzian_roznicy(roznica_t5, PROG_T5_PP, "zbiór nie ma zdjęć `ok` w obu światłach"),
+            }
+            continue
         wynik[wersja] = {
             "T1": {
                 "macro_f1": m["macro_f1"],
@@ -376,9 +425,10 @@ def ocen(zbior: str, katalog: Path = KATALOG, proba: bool = False, wersje: list[
     con = polacz()
     _, walidacja = wczytaj_podzial(con)
     test = walidacja if proba else metadane_zbioru(con, zbior)
-    nieznane = set(test["etykieta"]) - set(KLASY)
+    nieznane = set(test["etykieta"]) - set(KLASY) - set(NOWE_KLASY)
     if nieznane:
-        raise ValueError(f"Zbiór {zbior} ma klasy spoza KLASY ({sorted(nieznane)}); ta ocena ich nie obsługuje.")
+        raise ValueError(f"Zbiór {zbior} ma klasy spoza KLASY i NOWE_KLASY ({sorted(nieznane)}).")
+    zbior_nowej_klasy = bool(set(test["etykieta"]) & set(NOWE_KLASY))
     obrazy_testu = [zdjecia.wczytaj_rgb(s) for s in test["sciezka"]]
     obrazy_walidacji = [zdjecia.wczytaj_rgb(s) for s in walidacja["sciezka"]]
     (katalog / "predykcje").mkdir(parents=True, exist_ok=True)
@@ -402,6 +452,8 @@ def ocen(zbior: str, katalog: Path = KATALOG, proba: bool = False, wersje: list[
     wyniki_testu[ZAWSZE_OK] = miary(bazowa) | {"przedzialy_95": przedzialy(bazowa, indeksy)}
     wyniki_walidacji[ZAWSZE_OK] = miary(zawsze_ok(walidacja))
     odniesienie = None if zbior == ZBIOR_ODNIESIENIA else wyniki["zbiory"].get(ZBIOR_ODNIESIENIA, {}).get("wersje")
+    if zbior_nowej_klasy:
+        odniesienie = None
     wyniki_testu.setdefault("sprawdziany", {}).update(
         sprawdziany(
             wyniki_testu["wersje"] | {ZAWSZE_OK: wyniki_testu[ZAWSZE_OK]},
@@ -409,6 +461,7 @@ def ocen(zbior: str, katalog: Path = KATALOG, proba: bool = False, wersje: list[
             pred_test,
             indeksy,
             odniesienie,
+            zbior_nowej_klasy,
         )
     )
     sciezka.write_text(json.dumps(wyniki, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -503,6 +556,23 @@ def tabele_szczegolowe(wyniki: dict) -> dict[str, pd.DataFrame]:
                     }
                 )
         tabele[f"{zbior}: według światła"] = pd.DataFrame(wiersze)
+        nowe = [(w, k) for w in wersje for k in z["wersje"][w].get("nowe_klasy", [])]
+        if nowe:
+            tabele[f"{zbior}: nowe klasy (NOWE_KLASY w base.py)"] = pd.DataFrame(
+                [
+                    {
+                        "Wersja": w,
+                        "Klasa": k["klasa"],
+                        "Zdjęcia klasy": k["zdjecia"],
+                        "Czułość": _l(k["czulosc"]),
+                        "Precyzja": _l(k["precyzja"]),
+                        "Nazwane wadą": _ulamek(k["nazwane_wada"]) if k["zdjecia"] else "–",
+                        "Przewidziane jako ta klasa": k["przewidziane"],
+                        "Dobre płytki nazwane tą klasą": _ulamek(k["przewidziane_przy_ok"]),
+                    }
+                    for w, k in nowe
+                ]
+            )
         tabele[f"{zbior}: test a walidacja (te same miary, ten sam kod)"] = pd.DataFrame(
             [
                 {
@@ -537,9 +607,13 @@ przedział 95% z bootstrapu po zdjęciach (1000 losowań, ziarno 2026).
 - **Odsetek do kontrolera**: ile płytek dobrych (`ok`) model oznaczył jako wadę, czyli odesłał do kontrolera bez
   potrzeby. Na taśmie dobre płytki to zdecydowana większość, więc ta liczba wyznacza obciążenie kontrolera.
 
+Accuracy, macro-F1 i recall krytycznych liczymy zawsze na sześciu klasach z instrukcji (`KLASY`), także dla wersji
+z nową klasą (`v3_al`). Na test_nowa (linia 3: dobre płytki i nakłucia szkliwa) te miary nic nie mówią; nową klasę
+opisują tabele szczegółowe i `docs/c3_nowa_wada.md`.
+
 Raporty: `docs/c3_test_a.md` (v1, test_A), `docs/c3_skrot.md` (v1, test_B), `docs/c3_v2_augmentacja.md` (v2),
-`docs/c3_aktywne_uczenie.md` (v3 i kontrola losowa). Wiersze wszystkich produktów: `evals/porownanie.md` w katalogu
-głównym.
+`docs/c3_aktywne_uczenie.md` (v3 i kontrola losowa), `docs/c3_nowa_wada.md` (v3_al, test_nowa). Wiersze wszystkich
+produktów: `evals/porownanie.md` w katalogu głównym.
 """
 
 
