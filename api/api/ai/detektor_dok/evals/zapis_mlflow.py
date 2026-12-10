@@ -10,7 +10,9 @@ Liczby bierzemy z `wyniki_porownanie.json` i z `artefakty.json` wersji, więc ML
 (docs/c4_detektor_v2.md), `evals/porownanie.md` obok i `evals/porownanie.md` w katalogu głównym. Metryki
 `<zbiór oceny>/…` pochodzą z oceny na tym zbiorze (porównujemy tylko metryki z tym samym przedrostkiem), `walidacja/…`
 to najlepsza epoka na walidacji zbioru wersji, `ziarno_1/…` drugi przebieg uczenia, `epoka/…` przebieg uczenia (krok =
-numer epoki). Tag `sprawdzian/<nazwa>` to werdykt sprawdzianu. Kopia artefaktów wersji trafia pod `model/`. Tag
+numer epoki), `liczenie/…` progi pod liczbę obiektów (`wyniki_c4_progi.json`), `licznik_naiwny/…` naiwne liczniki
+na klipach walidacyjnych (`wyniki_c4_liczenie.json`, docs/c4_liczenie.md). Tag `sprawdzian/<nazwa>` to werdykt
+sprawdzianu. Kopia artefaktów wersji trafia pod `model/`. Tag
 `wyniki_sha256` (skrót plików wyników i modelu) sprawia, że ponowne uruchomienie z tymi samymi plikami niczego nie
 dubluje. Nowa wersja potrzebuje wpisu w `WERSJE` tutaj i w `OCENY` w `porownanie.py` (CLAUDE.md, zasada 4).
 """
@@ -41,6 +43,7 @@ SPRAWDZIANY_WERSJI = {
     "v2d_augmentacja": ("D4", "D6", "D7", "D8"),
 }
 WYNIKI_PROGOW = KATALOG / "wyniki_c4_progi.json"
+WYNIKI_LICZENIA = KATALOG / "wyniki_c4_liczenie.json"
 
 
 def z_progow(wersja: str) -> tuple[dict[str, float], dict[str, str], dict[str, object], list[Path]]:
@@ -64,6 +67,30 @@ def z_progow(wersja: str) -> tuple[dict[str, float], dict[str, str], dict[str, o
                     metryki[f"liczenie/{zbior}/{ustawienia}/mae_{miara}"] = v
     tagi = {f"sprawdzian/{s}": w[s]["werdykt"] for s in ("P1", "P2", "P3", "P4") if s in w}
     return metryki, tagi, parametry, [WYNIKI_PROGOW, KATALOG / "tabele_c4_progi.md"]
+
+
+def z_liczenia(wersja: str) -> tuple[dict[str, float], dict[str, str], list[Path]]:
+    """Naiwne liczniki na klipach walidacyjnych (metryki) i sprawdziany L1-L4 z `wyniki_c4_liczenie.json`."""
+    if not WYNIKI_LICZENIA.exists():
+        return {}, {}, []
+    w = _czytaj(WYNIKI_LICZENIA)
+    if w["wersja_detektora"] != wersja:
+        return {}, {}, []
+    metryki, tagi = {}, {}
+    for ustawienie, ocena in w["oceny"].items():
+        for klasa, liczniki in ocena["bledy"].items():
+            for licznik, b in liczniki.items():
+                for miara in ("mae", "mape", "sredni_blad_ze_znakiem"):
+                    metryki[f"licznik_naiwny/klipy_walidacja/{ustawienie}/{klasa}/{licznik}/{miara}"] = b[miara]
+        if ustawienie == "domyslne":
+            for test in ("L1", "L2"):
+                for klasa, liczniki in ocena[test].items():
+                    for licznik, r in liczniki.items():
+                        tagi[f"sprawdzian/{test}_{klasa}_{licznik}"] = "obalił" if r["obalil"] else "nie obalił"
+            for klasa, r in ocena["L3"].items():
+                tagi[f"sprawdzian/L3_{klasa}"] = "obalił" if r["obalil"] else "nie obalił"
+    tagi["sprawdzian/L4"] = "obalił" if w["L4"]["obalil"] else "nie obalił"
+    return metryki, tagi, [WYNIKI_LICZENIA, KATALOG / "tabele_c4_liczenie.md"]
 
 
 def _czytaj(sciezka: Path) -> dict:
@@ -100,11 +127,17 @@ def zapis_wersji(wersja: str) -> dict:
             metryki |= metryki_oceny(f"ziarno_1/{zbior_oceny}", o, wyniki["sprawdziany"]["przedzialy_95"].get(k))
     metryki_progow, tagi_progow, parametry_progow, pliki_progow = z_progow(wersja)
     metryki |= metryki_progow
-    tagi = tagi_progow | {
-        f"sprawdzian/{s}": wyniki["sprawdziany"][s]["werdykt"]
-        for s in SPRAWDZIANY_WERSJI[wersja]
-        if s in wyniki["sprawdziany"]
-    }
+    metryki_liczenia, tagi_liczenia, pliki_liczenia = z_liczenia(wersja)
+    metryki |= metryki_liczenia
+    tagi = (
+        tagi_progow
+        | tagi_liczenia
+        | {
+            f"sprawdzian/{s}": wyniki["sprawdziany"][s]["werdykt"]
+            for s in SPRAWDZIANY_WERSJI[wersja]
+            if s in wyniki["sprawdziany"]
+        }
+    )
     parametry = {
         "architektura": opis["architektura"],
         "wagi_startowe": opis["wagi_startowe"]["plik"],
@@ -135,7 +168,7 @@ def zapis_wersji(wersja: str) -> dict:
         "metryki": metryki,
         "historia": opis["historia"],
         "tagi": tagi,
-        "pliki": [WYNIKI_POROWNANIA, KATALOG / "porownanie.md", *pliki_progow],
+        "pliki": [WYNIKI_POROWNANIA, KATALOG / "porownanie.md", *pliki_progow, *pliki_liczenia],
         "model": model,
     }
 

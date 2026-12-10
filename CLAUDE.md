@@ -206,6 +206,10 @@ api/
         evals/c4_progi.py      (detektor_dok) progi pewności klas i tryb NMS (IoU 0,3-0,9 albo bez NMS) wybrane na
                                walidacji pod błąd liczby obiektów na klatkę (nie pod mAP), sprawdziany P1-P4 na teście;
                                zapisuje sekcję `progi_detektora` w contexts_boundaries/doki_bc/zalozenia.yaml
+        evals/c4_liczenie.py   (detektor_dok) naiwne liczniki z v2c bez śledzenia (suma ramek ze wszystkich klatek,
+                               maksimum na klatce, średnia na klatkę) na 40 klipach walidacyjnych wobec liczenia
+                               ręcznego i dokumentu WMS, sprawdziany L1-L4 (docs/c4_liczenie.md); ramki z każdej klatki
+                               w data_work/liczenie/
     data_platform/             budowa glazurex.duckdb z data/ (budowa_bazy.py), wspólne zapytania i kontrole danych
     adapters/                  połączenia ze światem: baza DuckDB (db/polaczenie.py), MLflow (mlflow/sledzenie.py),
                                LLM (llm/openai_json.py: OpenAI przez endpoint UE, klucz z .env; tekst albo tekst
@@ -265,7 +269,8 @@ data_work/                     robocze wyniki na danych, poza data/ i poza gitem
                                z data/, labels/<część>/, dataset.yaml bez `path`, zespol_coco_v2.json, zmiany.csv);
                                yolo/zbiory/: zbiory a, b, c i test_noc (tylko ocena) detektora (zbiory_yolo.py);
                                ultralytics/: ustawienia
-                               Ultralytics (YOLO_CONFIG_DIR), wagi startowe, przebiegi uczenia, wyniki zdjęć z oceny
+                               Ultralytics (YOLO_CONFIG_DIR), wagi startowe, przebiegi uczenia, wyniki zdjęć z oceny;
+                               liczenie/: ramki detektora z każdej klatki klipów walidacyjnych (c4_liczenie.py)
 eksport/mailo/                 listy segmentów dla Mailo (segmenty_RRRR-MM.csv); lokalnie, poza gitem
 glazurex.duckdb                tabela na każdy Parquet z data/ (schematy main i zamkniete) i tabele pochodne (np. cechy,
                                cechy_zdarzen, cechy_grafu, segmenty_historia); budowana lokalnie, poza gitem; budowa od zera usuwa

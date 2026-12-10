@@ -1,0 +1,1751 @@
+{
+ "data": "2026-12-10",
+ "wersja_detektora": "v2c_grupowy",
+ "model": "api/api/ai/detektor_dok/versions/v2c_grupowy/artefakty/best.pt",
+ "prawda": "data/wideo/klipy_walidacja_gt.parquet",
+ "ustawienia": {
+  "domyslne": {
+   "iou": 0.5,
+   "progi": {
+    "paleta": 0.25,
+    "karton": 0.25
+   },
+   "zrodlo": "Ultralytics 8.4, predict"
+  },
+  "progi_zalozen": {
+   "iou": 0.8,
+   "progi": {
+    "paleta": 0.4,
+    "karton": 0.45
+   },
+   "zrodlo": "doki_bc/zalozenia.yaml, progi_detektora.v2c_grupowy (podal: wyliczone z danych 2026-12-10 (c4_progi.py), nie przez właściciela; zatwierdzil: None)"
+  }
+ },
+ "klipy": 40,
+ "klatki_razem": 39133,
+ "klatki_zgodne_z_metadanymi": true,
+ "zero_kartonow": 2,
+ "typy": {
+  "PZ": 22,
+  "WZ": 18
+ },
+ "oswietlenie": {
+  "dzien": 17,
+  "noc": 13,
+  "pod_slonce": 5,
+  "mokra_posadzka": 5
+ },
+ "sekundy_detekcji": {
+  "domyslne": 230.2,
+  "progi_zalozen": 217.1
+ },
+ "oceny": {
+  "domyslne": {
+   "bledy": {
+    "paleta": {
+     "suma": {
+      "mae": 694.275,
+      "mape": 50.58977439484364,
+      "mediana_bledu_wzglednego": 50.53333333333333,
+      "sredni_blad_ze_znakiem": 694.275,
+      "klipy": 40,
+      "klipy_mape": 40
+     },
+     "maksimum": {
+      "mae": 10.95,
+      "mape": 0.702799897168042,
+      "mediana_bledu_wzglednego": 0.7777777777777778,
+      "sredni_blad_ze_znakiem": -10.95,
+      "klipy": 40,
+      "klipy_mape": 40
+     },
+     "srednia": {
+      "mae": 13.239049145212908,
+      "mape": 0.9373325347699124,
+      "mediana_bledu_wzglednego": 0.9456341646586695,
+      "sredni_blad_ze_znakiem": -13.239049145212908,
+      "klipy": 40,
+      "klipy_mape": 40
+     },
+     "suma_skalowana": {
+      "mae": 2.191298617619494,
+      "mape": 0.16854269971917332,
+      "mediana_bledu_wzglednego": 0.14529499709912083,
+      "sredni_blad_ze_znakiem": -0.17538952671040345,
+      "klipy": 40,
+      "klipy_mape": 40
+     },
+     "dokument": {
+      "mae": 0.25,
+      "mape": 0.05,
+      "mediana_bledu_wzglednego": 0.0,
+      "sredni_blad_ze_znakiem": 0.0,
+      "klipy": 40,
+      "klipy_mape": 40
+     },
+     "wpisane": {
+      "mae": 0.125,
+      "mape": 0.028749999999999998,
+      "mediana_bledu_wzglednego": 0.0,
+      "sredni_blad_ze_znakiem": 0.025,
+      "klipy": 40,
+      "klipy_mape": 40
+     },
+     "stala": {
+      "mae": 7.375,
+      "mape": 0.7384351335218434,
+      "mediana_bledu_wzglednego": 0.4782608695652174,
+      "sredni_blad_ze_znakiem": -1.425,
+      "klipy": 40,
+      "klipy_mape": 40
+     }
+    },
+    "karton": {
+     "suma": {
+      "mae": 1128.225,
+      "mape": 73.76674453835392,
+      "mediana_bledu_wzglednego": 54.095334685598374,
+      "sredni_blad_ze_znakiem": 1128.225,
+      "klipy": 40,
+      "klipy_mape": 38
+     },
+     "maksimum": {
+      "mae": 6.95,
+      "mape": 0.42804608997773835,
+      "mediana_bledu_wzglednego": 0.3484848484848485,
+      "sredni_blad_ze_znakiem": -5.4,
+      "klipy": 40,
+      "klipy_mape": 38
+     },
+     "srednia": {
+      "mae": 16.264640876965892,
+      "mape": 0.9086383993836801,
+      "mediana_bledu_wzglednego": 0.9227566628159913,
+      "sredni_blad_ze_znakiem": -16.26408532141034,
+      "klipy": 40,
+      "klipy_mape": 38
+     },
+     "suma_skalowana": {
+      "mae": 5.056743361623427,
+      "mape": 0.44631251906579933,
+      "mediana_bledu_wzglednego": 0.12156972807298905,
+      "sredni_blad_ze_znakiem": 3.277913574389383,
+      "klipy": 40,
+      "klipy_mape": 38
+     },
+     "dokument": {
+      "mae": 0.0,
+      "mape": 0.0,
+      "mediana_bledu_wzglednego": 0.0,
+      "sredni_blad_ze_znakiem": 0.0,
+      "klipy": 40,
+      "klipy_mape": 38
+     },
+     "wpisane": {
+      "mae": 0.05,
+      "mape": 0.003289473684210526,
+      "mediana_bledu_wzglednego": 0.0,
+      "sredni_blad_ze_znakiem": -0.05,
+      "klipy": 40,
+      "klipy_mape": 38
+     },
+     "stala": {
+      "mae": 8.275,
+      "mape": 0.7179382847663112,
+      "mediana_bledu_wzglednego": 0.3875,
+      "sredni_blad_ze_znakiem": -2.525,
+      "klipy": 40,
+      "klipy_mape": 38
+     }
+    }
+   },
+   "L1": {
+    "paleta": {
+     "suma": {
+      "roznica_mae": {
+       "wartosc": 686.9,
+       "od": 561.1931249999999,
+       "do": 816.583125
+      },
+      "obalil": true
+     },
+     "maksimum": {
+      "roznica_mae": {
+       "wartosc": 3.5749999999999993,
+       "od": 1.6493749999999996,
+       "do": 5.4750000000000005
+      },
+      "obalil": true
+     },
+     "srednia": {
+      "roznica_mae": {
+       "wartosc": 5.864049145212908,
+       "od": 3.898105061247446,
+       "do": 7.74255703296915
+      },
+      "obalil": true
+     }
+    },
+    "karton": {
+     "suma": {
+      "roznica_mae": {
+       "wartosc": 1119.9499999999998,
+       "od": 924.37,
+       "do": 1318.9806249999997
+      },
+      "obalil": true
+     },
+     "maksimum": {
+      "roznica_mae": {
+       "wartosc": -1.3250000000000002,
+       "od": -2.8499999999999996,
+       "do": 0.07500000000000018
+      },
+      "obalil": false
+     },
+     "srednia": {
+      "roznica_mae": {
+       "wartosc": 7.9896408769658915,
+       "od": 5.255974337525858,
+       "do": 10.569255348764154
+      },
+      "obalil": true
+     }
+    }
+   },
+   "L2": {
+    "paleta": {
+     "suma": {
+      "roznica_mae": {
+       "wartosc": 694.025,
+       "od": 567.929375,
+       "do": 824.6056249999999
+      },
+      "obalil": true
+     },
+     "maksimum": {
+      "roznica_mae": {
+       "wartosc": 10.7,
+       "od": 8.299999999999999,
+       "do": 13.275624999999996
+      },
+      "obalil": true
+     },
+     "srednia": {
+      "roznica_mae": {
+       "wartosc": 12.989049145212908,
+       "od": 10.54860317629186,
+       "do": 15.603601348924295
+      },
+      "obalil": true
+     }
+    },
+    "karton": {
+     "suma": {
+      "roznica_mae": {
+       "wartosc": 1128.225,
+       "od": 932.144375,
+       "do": 1328.2293749999997
+      },
+      "obalil": true
+     },
+     "maksimum": {
+      "roznica_mae": {
+       "wartosc": 6.95,
+       "od": 5.024375,
+       "do": 9.125624999999996
+      },
+      "obalil": true
+     },
+     "srednia": {
+      "roznica_mae": {
+       "wartosc": 16.264640876965892,
+       "od": 13.332206062407534,
+       "do": 19.40818287587208
+      },
+      "obalil": true
+     }
+    }
+   },
+   "L3": {
+    "paleta": {
+     "roznica_mae": {
+      "wartosc": 1.941298617619494,
+      "od": 1.305633524819253,
+      "do": 2.6260450277814966
+     },
+     "obalil": true
+    },
+    "karton": {
+     "roznica_mae": {
+      "wartosc": 5.056743361623427,
+      "od": 3.2145404342887636,
+      "do": 6.95140222732349
+     },
+     "obalil": true
+    }
+   },
+   "skala": {
+    "paleta": {
+     "k_min": 51.333333333333336,
+     "k_max": 51.733333333333334,
+     "iloraz_mediana": 51.53333333333333,
+     "iloraz_p10": 40.032,
+     "iloraz_p90": 62.617391304347834,
+     "iloraz_min": 35.5,
+     "iloraz_max": 85.75,
+     "iloraz_wg_typu": {
+      "PZ": 57.2020202020202,
+      "WZ": 41.819628647214856
+     },
+     "iloraz_wg_oswietlenia": {
+      "dzien": 49.75,
+      "mokra_posadzka": 41.793103448275865,
+      "noc": 56.75,
+      "pod_slonce": 55.94736842105263
+     },
+     "korelacja_spearmana_suma_prawda": 0.9349403268338706
+    },
+    "karton": {
+     "k_min": 54.89655172413793,
+     "k_max": 55.294117647058826,
+     "iloraz_mediana": 55.095334685598374,
+     "iloraz_p10": 47.48014285714286,
+     "iloraz_p90": 108.42470588235295,
+     "iloraz_min": 44.61538461538461,
+     "iloraz_max": 302.0,
+     "iloraz_wg_typu": {
+      "PZ": 57.19230769230769,
+      "WZ": 52.3125
+     },
+     "iloraz_wg_oswietlenia": {
+      "dzien": 51.920138888888886,
+      "mokra_posadzka": 54.166666666666664,
+      "noc": 98.18181818181819,
+      "pod_slonce": 50.29671717171717
+     },
+     "korelacja_spearmana_suma_prawda": 0.7764529054425895
+    }
+   }
+  },
+  "progi_zalozen": {
+   "bledy": {
+    "paleta": {
+     "suma": {
+      "mae": 687.05,
+      "mape": 49.92850307866263,
+      "mediana_bledu_wzglednego": 50.0625,
+      "sredni_blad_ze_znakiem": 687.05,
+      "klipy": 40,
+      "klipy_mape": 40
+     },
+     "maksimum": {
+      "mae": 10.85,
+      "mape": 0.6737777068743,
+      "mediana_bledu_wzglednego": 0.7735042735042735,
+      "sredni_blad_ze_znakiem": -10.85,
+      "klipy": 40,
+      "klipy_mape": 40
+     },
+     "srednia": {
+      "mae": 13.246981072123479,
+      "mape": 0.9382526221840098,
+      "mediana_bledu_wzglednego": 0.9451466844291477,
+      "sredni_blad_ze_znakiem": -13.246981072123479,
+      "klipy": 40,
+      "klipy_mape": 40
+     },
+     "suma_skalowana": {
+      "mae": 2.4144330576531225,
+      "mape": 0.18088061850158432,
+      "mediana_bledu_wzglednego": 0.1750329617643534,
+      "sredni_blad_ze_znakiem": -0.17974169962843117,
+      "klipy": 40,
+      "klipy_mape": 40
+     },
+     "dokument": {
+      "mae": 0.25,
+      "mape": 0.05,
+      "mediana_bledu_wzglednego": 0.0,
+      "sredni_blad_ze_znakiem": 0.0,
+      "klipy": 40,
+      "klipy_mape": 40
+     },
+     "wpisane": {
+      "mae": 0.125,
+      "mape": 0.028749999999999998,
+      "mediana_bledu_wzglednego": 0.0,
+      "sredni_blad_ze_znakiem": 0.025,
+      "klipy": 40,
+      "klipy_mape": 40
+     },
+     "stala": {
+      "mae": 7.375,
+      "mape": 0.7384351335218434,
+      "mediana_bledu_wzglednego": 0.4782608695652174,
+      "sredni_blad_ze_znakiem": -1.425,
+      "klipy": 40,
+      "klipy_mape": 40
+     }
+    },
+    "karton": {
+     "suma": {
+      "mae": 988.55,
+      "mape": 60.19130559580699,
+      "mediana_bledu_wzglednego": 55.0185676392573,
+      "sredni_blad_ze_znakiem": 988.55,
+      "klipy": 40,
+      "klipy_mape": 38
+     },
+     "maksimum": {
+      "mae": 6.3,
+      "mape": 0.3708541373294629,
+      "mediana_bledu_wzglednego": 0.3484848484848485,
+      "sredni_blad_ze_znakiem": -4.4,
+      "klipy": 40,
+      "klipy_mape": 38
+     },
+     "srednia": {
+      "mae": 16.425829450859204,
+      "mape": 0.9270106224126891,
+      "mediana_bledu_wzglednego": 0.9372947282760196,
+      "sredni_blad_ze_znakiem": -16.425718339748094,
+      "klipy": 40,
+      "klipy_mape": 38
+     },
+     "suma_skalowana": {
+      "mae": 2.390832336241244,
+      "mape": 0.18998010485730984,
+      "mediana_bledu_wzglednego": 0.09741577781663457,
+      "sredni_blad_ze_znakiem": 0.43388619181039917,
+      "klipy": 40,
+      "klipy_mape": 38
+     },
+     "dokument": {
+      "mae": 0.0,
+      "mape": 0.0,
+      "mediana_bledu_wzglednego": 0.0,
+      "sredni_blad_ze_znakiem": 0.0,
+      "klipy": 40,
+      "klipy_mape": 38
+     },
+     "wpisane": {
+      "mae": 0.05,
+      "mape": 0.003289473684210526,
+      "mediana_bledu_wzglednego": 0.0,
+      "sredni_blad_ze_znakiem": -0.05,
+      "klipy": 40,
+      "klipy_mape": 38
+     },
+     "stala": {
+      "mae": 8.275,
+      "mape": 0.7179382847663112,
+      "mediana_bledu_wzglednego": 0.3875,
+      "sredni_blad_ze_znakiem": -2.525,
+      "klipy": 40,
+      "klipy_mape": 38
+     }
+    }
+   },
+   "L1": {
+    "paleta": {
+     "suma": {
+      "roznica_mae": {
+       "wartosc": 679.675,
+       "od": 555.693125,
+       "do": 810.9812499999999
+      },
+      "obalil": true
+     },
+     "maksimum": {
+      "roznica_mae": {
+       "wartosc": 3.4749999999999996,
+       "od": 1.4750000000000005,
+       "do": 5.424999999999999
+      },
+      "obalil": true
+     },
+     "srednia": {
+      "roznica_mae": {
+       "wartosc": 5.871981072123479,
+       "od": 3.9068706965950617,
+       "do": 7.750253630866671
+      },
+      "obalil": true
+     }
+    },
+    "karton": {
+     "suma": {
+      "roznica_mae": {
+       "wartosc": 980.275,
+       "od": 819.621875,
+       "do": 1149.9787499999998
+      },
+      "obalil": true
+     },
+     "maksimum": {
+      "roznica_mae": {
+       "wartosc": -1.9750000000000005,
+       "od": -3.450625,
+       "do": -0.5993750000000031
+      },
+      "obalil": false
+     },
+     "srednia": {
+      "roznica_mae": {
+       "wartosc": 8.150829450859204,
+       "od": 5.421586688901133,
+       "do": 10.721099338818409
+      },
+      "obalil": true
+     }
+    }
+   },
+   "L2": {
+    "paleta": {
+     "suma": {
+      "roznica_mae": {
+       "wartosc": 686.8,
+       "od": 561.8475,
+       "do": 818.938125
+      },
+      "obalil": true
+     },
+     "maksimum": {
+      "roznica_mae": {
+       "wartosc": 10.6,
+       "od": 8.075000000000001,
+       "do": 13.275
+      },
+      "obalil": true
+     },
+     "srednia": {
+      "roznica_mae": {
+       "wartosc": 12.996981072123479,
+       "od": 10.559936641013516,
+       "do": 15.614221408697905
+      },
+      "obalil": true
+     }
+    },
+    "karton": {
+     "suma": {
+      "roznica_mae": {
+       "wartosc": 988.55,
+       "od": 827.1474999999999,
+       "do": 1158.9618749999997
+      },
+      "obalil": true
+     },
+     "maksimum": {
+      "roznica_mae": {
+       "wartosc": 6.3,
+       "od": 4.65,
+       "do": 8.250624999999996
+      },
+      "obalil": true
+     },
+     "srednia": {
+      "roznica_mae": {
+       "wartosc": 16.425829450859204,
+       "od": 13.507494374008436,
+       "do": 19.580833359080817
+      },
+      "obalil": true
+     }
+    }
+   },
+   "L3": {
+    "paleta": {
+     "roznica_mae": {
+      "wartosc": 2.1644330576531225,
+      "od": 1.482378446002637,
+      "do": 2.8883259768668337
+     },
+     "obalil": true
+    },
+    "karton": {
+     "roznica_mae": {
+      "wartosc": 2.390832336241244,
+      "od": 1.6842899685441861,
+      "do": 3.1939082148200044
+     },
+     "obalil": true
+    }
+   },
+   "skala": {
+    "paleta": {
+     "k_min": 50.625,
+     "k_max": 51.5,
+     "iloraz_mediana": 51.0625,
+     "iloraz_p10": 39.16738461538462,
+     "iloraz_p90": 62.47434782608696,
+     "iloraz_min": 35.75,
+     "iloraz_max": 81.75,
+     "iloraz_wg_typu": {
+      "PZ": 57.37301587301587,
+      "WZ": 40.84880636604775
+     },
+     "iloraz_wg_oswietlenia": {
+      "dzien": 50.370370370370374,
+      "mokra_posadzka": 40.62068965517241,
+      "noc": 52.733333333333334,
+      "pod_slonce": 55.54545454545455
+     },
+     "korelacja_spearmana_suma_prawda": 0.9272306419183056
+    },
+    "karton": {
+     "k_min": 55.69230769230769,
+     "k_max": 56.3448275862069,
+     "iloraz_mediana": 56.0185676392573,
+     "iloraz_p10": 48.51957142857143,
+     "iloraz_p90": 75.67454545454547,
+     "iloraz_min": 44.61538461538461,
+     "iloraz_max": 137.0,
+     "iloraz_wg_typu": {
+      "PZ": 56.80769230769231,
+      "WZ": 51.92307692307692
+     },
+     "iloraz_wg_oswietlenia": {
+      "dzien": 52.88368055555556,
+      "mokra_posadzka": 55.0,
+      "noc": 70.68181818181819,
+      "pod_slonce": 51.02020202020202
+     },
+     "korelacja_spearmana_suma_prawda": 0.9186256327734182
+    }
+   }
+  }
+ },
+ "L4": {
+  "werdyktow": 14,
+  "rozne": [],
+  "obalil": false
+ },
+ "klipy_szczegoly": {
+  "domyslne": [
+   {
+    "id_klipu": "KL-001",
+    "palety_gt": 25,
+    "kartony_gt": 12,
+    "klatki": 1549,
+    "paleta_suma": 1001.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.6462233699160749,
+    "paleta_klatki_z_ramka": 0.4448030987734022,
+    "karton_suma": 610.0,
+    "karton_maksimum": 8.0,
+    "karton_srednia": 0.3938024531956101,
+    "karton_klatki_z_ramka": 0.07682375726275016
+   },
+   {
+    "id_klipu": "KL-002",
+    "palety_gt": 8,
+    "kartony_gt": 2,
+    "klatki": 614,
+    "paleta_suma": 382.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.6221498371335505,
+    "paleta_klatki_z_ramka": 0.5,
+    "karton_suma": 604.0,
+    "karton_maksimum": 10.0,
+    "karton_srednia": 0.9837133550488599,
+    "karton_klatki_z_ramka": 0.498371335504886
+   },
+   {
+    "id_klipu": "KL-003",
+    "palety_gt": 12,
+    "kartony_gt": 9,
+    "klatki": 869,
+    "paleta_suma": 616.0,
+    "paleta_maksimum": 2.0,
+    "paleta_srednia": 0.7088607594936709,
+    "paleta_klatki_z_ramka": 0.5592635212888377,
+    "karton_suma": 1822.0,
+    "karton_maksimum": 12.0,
+    "karton_srednia": 2.096662830840046,
+    "karton_klatki_z_ramka": 0.5627157652474108
+   },
+   {
+    "id_klipu": "KL-004",
+    "palety_gt": 27,
+    "kartony_gt": 2,
+    "klatki": 1482,
+    "paleta_suma": 1636.0,
+    "paleta_maksimum": 4.0,
+    "paleta_srednia": 1.1039136302294197,
+    "paleta_klatki_z_ramka": 0.6491228070175439,
+    "karton_suma": 116.0,
+    "karton_maksimum": 3.0,
+    "karton_srednia": 0.07827260458839407,
+    "karton_klatki_z_ramka": 0.03913630229419703
+   },
+   {
+    "id_klipu": "KL-005",
+    "palety_gt": 20,
+    "kartony_gt": 10,
+    "klatki": 1186,
+    "paleta_suma": 1056.0,
+    "paleta_maksimum": 4.0,
+    "paleta_srednia": 0.8903878583473862,
+    "paleta_klatki_z_ramka": 0.5876897133220911,
+    "karton_suma": 585.0,
+    "karton_maksimum": 5.0,
+    "karton_srednia": 0.49325463743676223,
+    "karton_klatki_z_ramka": 0.16020236087689713
+   },
+   {
+    "id_klipu": "KL-006",
+    "palety_gt": 10,
+    "kartony_gt": 6,
+    "klatki": 580,
+    "paleta_suma": 571.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.9844827586206897,
+    "paleta_klatki_z_ramka": 0.49482758620689654,
+    "karton_suma": 368.0,
+    "karton_maksimum": 7.0,
+    "karton_srednia": 0.6344827586206897,
+    "karton_klatki_z_ramka": 0.1206896551724138
+   },
+   {
+    "id_klipu": "KL-007",
+    "palety_gt": 25,
+    "kartony_gt": 13,
+    "klatki": 1529,
+    "paleta_suma": 999.0,
+    "paleta_maksimum": 2.0,
+    "paleta_srednia": 0.6533682145192936,
+    "paleta_klatki_z_ramka": 0.4290385873119686,
+    "karton_suma": 603.0,
+    "karton_maksimum": 7.0,
+    "karton_srednia": 0.394375408763898,
+    "karton_klatki_z_ramka": 0.07194244604316546
+   },
+   {
+    "id_klipu": "KL-008",
+    "palety_gt": 7,
+    "kartony_gt": 15,
+    "klatki": 670,
+    "paleta_suma": 401.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.5985074626865672,
+    "paleta_klatki_z_ramka": 0.3701492537313433,
+    "karton_suma": 812.0,
+    "karton_maksimum": 13.0,
+    "karton_srednia": 1.2119402985074628,
+    "karton_klatki_z_ramka": 0.1925373134328358
+   },
+   {
+    "id_klipu": "KL-009",
+    "palety_gt": 4,
+    "kartony_gt": 11,
+    "klatki": 450,
+    "paleta_suma": 142.0,
+    "paleta_maksimum": 2.0,
+    "paleta_srednia": 0.31555555555555553,
+    "paleta_klatki_z_ramka": 0.23555555555555555,
+    "karton_suma": 555.0,
+    "karton_maksimum": 11.0,
+    "karton_srednia": 1.2333333333333334,
+    "karton_klatki_z_ramka": 0.14
+   },
+   {
+    "id_klipu": "KL-010",
+    "palety_gt": 15,
+    "kartony_gt": 15,
+    "klatki": 871,
+    "paleta_suma": 658.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.7554535017221584,
+    "paleta_klatki_z_ramka": 0.47416762342135477,
+    "karton_suma": 683.0,
+    "karton_maksimum": 16.0,
+    "karton_srednia": 0.7841561423650976,
+    "karton_klatki_z_ramka": 0.09644087256027555
+   },
+   {
+    "id_klipu": "KL-011",
+    "palety_gt": 4,
+    "kartony_gt": 36,
+    "klatki": 587,
+    "paleta_suma": 165.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.28109028960817717,
+    "paleta_klatki_z_ramka": 0.21635434412265758,
+    "karton_suma": 1855.0,
+    "karton_maksimum": 19.0,
+    "karton_srednia": 3.160136286201022,
+    "karton_klatki_z_ramka": 0.3679727427597956
+   },
+   {
+    "id_klipu": "KL-012",
+    "palety_gt": 13,
+    "kartony_gt": 18,
+    "klatki": 932,
+    "paleta_suma": 544.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.5836909871244635,
+    "paleta_klatki_z_ramka": 0.4560085836909871,
+    "karton_suma": 1246.0,
+    "karton_maksimum": 15.0,
+    "karton_srednia": 1.3369098712446352,
+    "karton_klatki_z_ramka": 0.3626609442060086
+   },
+   {
+    "id_klipu": "KL-013",
+    "palety_gt": 5,
+    "kartony_gt": 11,
+    "klatki": 499,
+    "paleta_suma": 236.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.4729458917835671,
+    "paleta_klatki_z_ramka": 0.37074148296593185,
+    "karton_suma": 802.0,
+    "karton_maksimum": 13.0,
+    "karton_srednia": 1.6072144288577155,
+    "karton_klatki_z_ramka": 0.4709418837675351
+   },
+   {
+    "id_klipu": "KL-014",
+    "palety_gt": 8,
+    "kartony_gt": 35,
+    "klatki": 734,
+    "paleta_suma": 398.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.5422343324250681,
+    "paleta_klatki_z_ramka": 0.38419618528610355,
+    "karton_suma": 1728.0,
+    "karton_maksimum": 11.0,
+    "karton_srednia": 2.354223433242507,
+    "karton_klatki_z_ramka": 0.3242506811989101
+   },
+   {
+    "id_klipu": "KL-015",
+    "palety_gt": 5,
+    "kartony_gt": 0,
+    "klatki": 450,
+    "paleta_suma": 267.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.5933333333333334,
+    "paleta_klatki_z_ramka": 0.44666666666666666,
+    "karton_suma": 5.0,
+    "karton_maksimum": 1.0,
+    "karton_srednia": 0.011111111111111112,
+    "karton_klatki_z_ramka": 0.011111111111111112
+   },
+   {
+    "id_klipu": "KL-016",
+    "palety_gt": 4,
+    "kartony_gt": 10,
+    "klatki": 501,
+    "paleta_suma": 227.0,
+    "paleta_maksimum": 2.0,
+    "paleta_srednia": 0.4530938123752495,
+    "paleta_klatki_z_ramka": 0.37924151696606784,
+    "karton_suma": 965.0,
+    "karton_maksimum": 13.0,
+    "karton_srednia": 1.9261477045908184,
+    "karton_klatki_z_ramka": 0.6926147704590818
+   },
+   {
+    "id_klipu": "KL-017",
+    "palety_gt": 6,
+    "kartony_gt": 13,
+    "klatki": 612,
+    "paleta_suma": 439.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.7173202614379085,
+    "paleta_klatki_z_ramka": 0.47875816993464054,
+    "karton_suma": 580.0,
+    "karton_maksimum": 10.0,
+    "karton_srednia": 0.9477124183006536,
+    "karton_klatki_z_ramka": 0.25980392156862747
+   },
+   {
+    "id_klipu": "KL-018",
+    "palety_gt": 22,
+    "kartony_gt": 26,
+    "klatki": 1306,
+    "paleta_suma": 1258.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.9632465543644717,
+    "paleta_klatki_z_ramka": 0.6485451761102603,
+    "karton_suma": 1487.0,
+    "karton_maksimum": 15.0,
+    "karton_srednia": 1.1385911179173047,
+    "karton_klatki_z_ramka": 0.166156202143951
+   },
+   {
+    "id_klipu": "KL-019",
+    "palety_gt": 5,
+    "kartony_gt": 11,
+    "klatki": 546,
+    "paleta_suma": 290.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.5311355311355311,
+    "paleta_klatki_z_ramka": 0.4468864468864469,
+    "karton_suma": 1080.0,
+    "karton_maksimum": 13.0,
+    "karton_srednia": 1.978021978021978,
+    "karton_klatki_z_ramka": 0.5366300366300366
+   },
+   {
+    "id_klipu": "KL-020",
+    "palety_gt": 9,
+    "kartony_gt": 6,
+    "klatki": 626,
+    "paleta_suma": 515.0,
+    "paleta_maksimum": 4.0,
+    "paleta_srednia": 0.8226837060702875,
+    "paleta_klatki_z_ramka": 0.4840255591054313,
+    "karton_suma": 325.0,
+    "karton_maksimum": 7.0,
+    "karton_srednia": 0.5191693290734825,
+    "karton_klatki_z_ramka": 0.10063897763578275
+   },
+   {
+    "id_klipu": "KL-021",
+    "palety_gt": 23,
+    "kartony_gt": 13,
+    "klatki": 1219,
+    "paleta_suma": 1429.0,
+    "paleta_maksimum": 4.0,
+    "paleta_srednia": 1.1722723543888434,
+    "paleta_klatki_z_ramka": 0.6890894175553732,
+    "karton_suma": 706.0,
+    "karton_maksimum": 12.0,
+    "karton_srednia": 0.579163248564397,
+    "karton_klatki_z_ramka": 0.0951599671862182
+   },
+   {
+    "id_klipu": "KL-022",
+    "palety_gt": 23,
+    "kartony_gt": 24,
+    "klatki": 1610,
+    "paleta_suma": 983.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.6105590062111801,
+    "paleta_klatki_z_ramka": 0.43540372670807453,
+    "karton_suma": 1160.0,
+    "karton_maksimum": 10.0,
+    "karton_srednia": 0.7204968944099379,
+    "karton_klatki_z_ramka": 0.13664596273291926
+   },
+   {
+    "id_klipu": "KL-023",
+    "palety_gt": 29,
+    "kartony_gt": 28,
+    "klatki": 1800,
+    "paleta_suma": 1212.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.6733333333333333,
+    "paleta_klatki_z_ramka": 0.48,
+    "karton_suma": 1319.0,
+    "karton_maksimum": 14.0,
+    "karton_srednia": 0.7327777777777778,
+    "karton_klatki_z_ramka": 0.09722222222222222
+   },
+   {
+    "id_klipu": "KL-024",
+    "palety_gt": 10,
+    "kartony_gt": 11,
+    "klatki": 727,
+    "paleta_suma": 699.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.9614855570839065,
+    "paleta_klatki_z_ramka": 0.5859697386519945,
+    "karton_suma": 1367.0,
+    "karton_maksimum": 17.0,
+    "karton_srednia": 1.8803301237964236,
+    "karton_klatki_z_ramka": 0.515818431911967
+   },
+   {
+    "id_klipu": "KL-025",
+    "palety_gt": 5,
+    "kartony_gt": 15,
+    "klatki": 492,
+    "paleta_suma": 203.0,
+    "paleta_maksimum": 2.0,
+    "paleta_srednia": 0.41260162601626016,
+    "paleta_klatki_z_ramka": 0.2804878048780488,
+    "karton_suma": 912.0,
+    "karton_maksimum": 11.0,
+    "karton_srednia": 1.853658536585366,
+    "karton_klatki_z_ramka": 0.29065040650406504
+   },
+   {
+    "id_klipu": "KL-026",
+    "palety_gt": 13,
+    "kartony_gt": 25,
+    "klatki": 995,
+    "paleta_suma": 504.0,
+    "paleta_maksimum": 2.0,
+    "paleta_srednia": 0.5065326633165829,
+    "paleta_klatki_z_ramka": 0.36683417085427134,
+    "karton_suma": 1191.0,
+    "karton_maksimum": 12.0,
+    "karton_srednia": 1.1969849246231157,
+    "karton_klatki_z_ramka": 0.17788944723618091
+   },
+   {
+    "id_klipu": "KL-027",
+    "palety_gt": 15,
+    "kartony_gt": 22,
+    "klatki": 964,
+    "paleta_suma": 776.0,
+    "paleta_maksimum": 4.0,
+    "paleta_srednia": 0.8049792531120332,
+    "paleta_klatki_z_ramka": 0.508298755186722,
+    "karton_suma": 1959.0,
+    "karton_maksimum": 19.0,
+    "karton_srednia": 2.0321576763485476,
+    "karton_klatki_z_ramka": 0.491701244813278
+   },
+   {
+    "id_klipu": "KL-028",
+    "palety_gt": 14,
+    "kartony_gt": 27,
+    "klatki": 1182,
+    "paleta_suma": 728.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.6159052453468697,
+    "paleta_klatki_z_ramka": 0.38155668358714045,
+    "karton_suma": 1382.0,
+    "karton_maksimum": 10.0,
+    "karton_srednia": 1.1692047377326564,
+    "karton_klatki_z_ramka": 0.2038917089678511
+   },
+   {
+    "id_klipu": "KL-029",
+    "palety_gt": 9,
+    "kartony_gt": 17,
+    "klatki": 688,
+    "paleta_suma": 362.0,
+    "paleta_maksimum": 2.0,
+    "paleta_srednia": 0.5261627906976745,
+    "paleta_klatki_z_ramka": 0.33575581395348836,
+    "karton_suma": 940.0,
+    "karton_maksimum": 15.0,
+    "karton_srednia": 1.3662790697674418,
+    "karton_klatki_z_ramka": 0.1933139534883721
+   },
+   {
+    "id_klipu": "KL-030",
+    "palety_gt": 9,
+    "kartony_gt": 16,
+    "klatki": 795,
+    "paleta_suma": 394.0,
+    "paleta_maksimum": 2.0,
+    "paleta_srednia": 0.49559748427672956,
+    "paleta_klatki_z_ramka": 0.3584905660377358,
+    "karton_suma": 837.0,
+    "karton_maksimum": 17.0,
+    "karton_srednia": 1.0528301886792453,
+    "karton_klatki_z_ramka": 0.12830188679245283
+   },
+   {
+    "id_klipu": "KL-031",
+    "palety_gt": 9,
+    "kartony_gt": 29,
+    "klatki": 936,
+    "paleta_suma": 526.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.561965811965812,
+    "paleta_klatki_z_ramka": 0.4412393162393162,
+    "karton_suma": 2438.0,
+    "karton_maksimum": 15.0,
+    "karton_srednia": 2.6047008547008548,
+    "karton_klatki_z_ramka": 0.6581196581196581
+   },
+   {
+    "id_klipu": "KL-032",
+    "palety_gt": 19,
+    "kartony_gt": 36,
+    "klatki": 1337,
+    "paleta_suma": 1063.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.7950635751682872,
+    "paleta_klatki_z_ramka": 0.5258040388930442,
+    "karton_suma": 1805.0,
+    "karton_maksimum": 15.0,
+    "karton_srednia": 1.350037397157816,
+    "karton_klatki_z_ramka": 0.14510097232610322
+   },
+   {
+    "id_klipu": "KL-033",
+    "palety_gt": 4,
+    "kartony_gt": 36,
+    "klatki": 819,
+    "paleta_suma": 343.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.4188034188034188,
+    "paleta_klatki_z_ramka": 0.24297924297924298,
+    "karton_suma": 2549.0,
+    "karton_maksimum": 21.0,
+    "karton_srednia": 3.1123321123321124,
+    "karton_klatki_z_ramka": 0.645909645909646
+   },
+   {
+    "id_klipu": "KL-034",
+    "palety_gt": 20,
+    "kartony_gt": 15,
+    "klatki": 1249,
+    "paleta_suma": 1340.0,
+    "paleta_maksimum": 4.0,
+    "paleta_srednia": 1.0728582866293035,
+    "paleta_klatki_z_ramka": 0.7381905524419535,
+    "karton_suma": 1668.0,
+    "karton_maksimum": 16.0,
+    "karton_srednia": 1.3354683746997598,
+    "karton_klatki_z_ramka": 0.41393114491593275
+   },
+   {
+    "id_klipu": "KL-035",
+    "palety_gt": 27,
+    "kartony_gt": 29,
+    "klatki": 1605,
+    "paleta_suma": 1366.0,
+    "paleta_maksimum": 4.0,
+    "paleta_srednia": 0.8510903426791278,
+    "paleta_klatki_z_ramka": 0.4654205607476635,
+    "karton_suma": 1592.0,
+    "karton_maksimum": 13.0,
+    "karton_srednia": 0.9919003115264797,
+    "karton_klatki_z_ramka": 0.129595015576324
+   },
+   {
+    "id_klipu": "KL-036",
+    "palety_gt": 8,
+    "kartony_gt": 0,
+    "klatki": 498,
+    "paleta_suma": 330.0,
+    "paleta_maksimum": 2.0,
+    "paleta_srednia": 0.6626506024096386,
+    "paleta_klatki_z_ramka": 0.4959839357429719,
+    "karton_suma": 0.0,
+    "karton_maksimum": 0.0,
+    "karton_srednia": 0.0,
+    "karton_klatki_z_ramka": 0.0
+   },
+   {
+    "id_klipu": "KL-037",
+    "palety_gt": 21,
+    "kartony_gt": 32,
+    "klatki": 1558,
+    "paleta_suma": 1208.0,
+    "paleta_maksimum": 4.0,
+    "paleta_srednia": 0.7753530166880617,
+    "paleta_klatki_z_ramka": 0.4563543003851091,
+    "karton_suma": 1742.0,
+    "karton_maksimum": 16.0,
+    "karton_srednia": 1.1181001283697047,
+    "karton_klatki_z_ramka": 0.2535301668806162
+   },
+   {
+    "id_klipu": "KL-038",
+    "palety_gt": 21,
+    "kartony_gt": 26,
+    "klatki": 1447,
+    "paleta_suma": 804.0,
+    "paleta_maksimum": 2.0,
+    "paleta_srednia": 0.5556323427781618,
+    "paleta_klatki_z_ramka": 0.4035936420179682,
+    "karton_suma": 1329.0,
+    "karton_maksimum": 13.0,
+    "karton_srednia": 0.9184519695922598,
+    "karton_klatki_z_ramka": 0.165860400829302
+   },
+   {
+    "id_klipu": "KL-039",
+    "palety_gt": 23,
+    "kartony_gt": 17,
+    "klatki": 1327,
+    "paleta_suma": 1048.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.7897513187641296,
+    "paleta_klatki_z_ramka": 0.5599095704596835,
+    "karton_suma": 1823.0,
+    "karton_maksimum": 16.0,
+    "karton_srednia": 1.373775433308214,
+    "karton_klatki_z_ramka": 0.3948756593820648
+   },
+   {
+    "id_klipu": "KL-040",
+    "palety_gt": 21,
+    "kartony_gt": 22,
+    "klatki": 1292,
+    "paleta_suma": 1209.0,
+    "paleta_maksimum": 4.0,
+    "paleta_srednia": 0.9357585139318886,
+    "paleta_klatki_z_ramka": 0.5773993808049536,
+    "karton_suma": 2280.0,
+    "karton_maksimum": 14.0,
+    "karton_srednia": 1.7647058823529411,
+    "karton_klatki_z_ramka": 0.6052631578947368
+   }
+  ],
+  "progi_zalozen": [
+   {
+    "id_klipu": "KL-001",
+    "palety_gt": 25,
+    "kartony_gt": 12,
+    "klatki": 1549,
+    "paleta_suma": 984.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.6352485474499677,
+    "paleta_klatki_z_ramka": 0.4370561652679148,
+    "karton_suma": 613.0,
+    "karton_maksimum": 11.0,
+    "karton_srednia": 0.3957391865719819,
+    "karton_klatki_z_ramka": 0.07488702388637831
+   },
+   {
+    "id_klipu": "KL-002",
+    "palety_gt": 8,
+    "kartony_gt": 2,
+    "klatki": 614,
+    "paleta_suma": 370.0,
+    "paleta_maksimum": 4.0,
+    "paleta_srednia": 0.6026058631921825,
+    "paleta_klatki_z_ramka": 0.48859934853420195,
+    "karton_suma": 251.0,
+    "karton_maksimum": 7.0,
+    "karton_srednia": 0.40879478827361565,
+    "karton_klatki_z_ramka": 0.24104234527687296
+   },
+   {
+    "id_klipu": "KL-003",
+    "palety_gt": 12,
+    "kartony_gt": 9,
+    "klatki": 869,
+    "paleta_suma": 574.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.6605293440736478,
+    "paleta_klatki_z_ramka": 0.5350978135788262,
+    "karton_suma": 1233.0,
+    "karton_maksimum": 13.0,
+    "karton_srednia": 1.4188722669735327,
+    "karton_klatki_z_ramka": 0.48216340621403914
+   },
+   {
+    "id_klipu": "KL-004",
+    "palety_gt": 27,
+    "kartony_gt": 2,
+    "klatki": 1482,
+    "paleta_suma": 1632.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 1.1012145748987854,
+    "paleta_klatki_z_ramka": 0.6491228070175439,
+    "karton_suma": 114.0,
+    "karton_maksimum": 3.0,
+    "karton_srednia": 0.07692307692307693,
+    "karton_klatki_z_ramka": 0.038461538461538464
+   },
+   {
+    "id_klipu": "KL-005",
+    "palety_gt": 20,
+    "kartony_gt": 10,
+    "klatki": 1186,
+    "paleta_suma": 1069.0,
+    "paleta_maksimum": 4.0,
+    "paleta_srednia": 0.9013490725126475,
+    "paleta_klatki_z_ramka": 0.5860033726812817,
+    "karton_suma": 592.0,
+    "karton_maksimum": 7.0,
+    "karton_srednia": 0.4991568296795953,
+    "karton_klatki_z_ramka": 0.1543001686340641
+   },
+   {
+    "id_klipu": "KL-006",
+    "palety_gt": 10,
+    "kartony_gt": 6,
+    "klatki": 580,
+    "paleta_suma": 579.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.9982758620689656,
+    "paleta_klatki_z_ramka": 0.49482758620689654,
+    "karton_suma": 373.0,
+    "karton_maksimum": 8.0,
+    "karton_srednia": 0.6431034482758621,
+    "karton_klatki_z_ramka": 0.11896551724137931
+   },
+   {
+    "id_klipu": "KL-007",
+    "palety_gt": 25,
+    "kartony_gt": 13,
+    "klatki": 1529,
+    "paleta_suma": 982.0,
+    "paleta_maksimum": 2.0,
+    "paleta_srednia": 0.6422498364944408,
+    "paleta_klatki_z_ramka": 0.4251144538914323,
+    "karton_suma": 611.0,
+    "karton_maksimum": 8.0,
+    "karton_srednia": 0.3996075866579464,
+    "karton_klatki_z_ramka": 0.07063440156965337
+   },
+   {
+    "id_klipu": "KL-008",
+    "palety_gt": 7,
+    "kartony_gt": 15,
+    "klatki": 670,
+    "paleta_suma": 395.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.5895522388059702,
+    "paleta_klatki_z_ramka": 0.3686567164179104,
+    "karton_suma": 821.0,
+    "karton_maksimum": 14.0,
+    "karton_srednia": 1.2253731343283583,
+    "karton_klatki_z_ramka": 0.191044776119403
+   },
+   {
+    "id_klipu": "KL-009",
+    "palety_gt": 4,
+    "kartony_gt": 11,
+    "klatki": 450,
+    "paleta_suma": 143.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.31777777777777777,
+    "paleta_klatki_z_ramka": 0.23333333333333334,
+    "karton_suma": 570.0,
+    "karton_maksimum": 14.0,
+    "karton_srednia": 1.2666666666666666,
+    "karton_klatki_z_ramka": 0.14
+   },
+   {
+    "id_klipu": "KL-010",
+    "palety_gt": 15,
+    "kartony_gt": 15,
+    "klatki": 871,
+    "paleta_suma": 634.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.7278989667049368,
+    "paleta_klatki_z_ramka": 0.4672789896670494,
+    "karton_suma": 694.0,
+    "karton_maksimum": 17.0,
+    "karton_srednia": 0.7967853042479908,
+    "karton_klatki_z_ramka": 0.09414466130884042
+   },
+   {
+    "id_klipu": "KL-011",
+    "palety_gt": 4,
+    "kartony_gt": 36,
+    "klatki": 587,
+    "paleta_suma": 170.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.28960817717206133,
+    "paleta_klatki_z_ramka": 0.21635434412265758,
+    "karton_suma": 1912.0,
+    "karton_maksimum": 19.0,
+    "karton_srednia": 3.2572402044293014,
+    "karton_klatki_z_ramka": 0.3679727427597956
+   },
+   {
+    "id_klipu": "KL-012",
+    "palety_gt": 13,
+    "kartony_gt": 18,
+    "klatki": 932,
+    "paleta_suma": 534.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.572961373390558,
+    "paleta_klatki_z_ramka": 0.44420600858369097,
+    "karton_suma": 920.0,
+    "karton_maksimum": 16.0,
+    "karton_srednia": 0.9871244635193133,
+    "karton_klatki_z_ramka": 0.1963519313304721
+   },
+   {
+    "id_klipu": "KL-013",
+    "palety_gt": 5,
+    "kartony_gt": 11,
+    "klatki": 499,
+    "paleta_suma": 227.0,
+    "paleta_maksimum": 4.0,
+    "paleta_srednia": 0.45490981963927857,
+    "paleta_klatki_z_ramka": 0.35671342685370744,
+    "karton_suma": 650.0,
+    "karton_maksimum": 17.0,
+    "karton_srednia": 1.3026052104208417,
+    "karton_klatki_z_ramka": 0.23046092184368738
+   },
+   {
+    "id_klipu": "KL-014",
+    "palety_gt": 8,
+    "kartony_gt": 35,
+    "klatki": 734,
+    "paleta_suma": 405.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.5517711171662125,
+    "paleta_klatki_z_ramka": 0.38283378746594005,
+    "karton_suma": 1772.0,
+    "karton_maksimum": 14.0,
+    "karton_srednia": 2.4141689373297,
+    "karton_klatki_z_ramka": 0.3201634877384196
+   },
+   {
+    "id_klipu": "KL-015",
+    "palety_gt": 5,
+    "kartony_gt": 0,
+    "klatki": 450,
+    "paleta_suma": 262.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.5822222222222222,
+    "paleta_klatki_z_ramka": 0.44222222222222224,
+    "karton_suma": 1.0,
+    "karton_maksimum": 1.0,
+    "karton_srednia": 0.0022222222222222222,
+    "karton_klatki_z_ramka": 0.0022222222222222222
+   },
+   {
+    "id_klipu": "KL-016",
+    "palety_gt": 4,
+    "kartony_gt": 10,
+    "klatki": 501,
+    "paleta_suma": 238.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.4750499001996008,
+    "paleta_klatki_z_ramka": 0.37325349301397204,
+    "karton_suma": 572.0,
+    "karton_maksimum": 12.0,
+    "karton_srednia": 1.1417165668662674,
+    "karton_klatki_z_ramka": 0.4870259481037924
+   },
+   {
+    "id_klipu": "KL-017",
+    "palety_gt": 6,
+    "kartony_gt": 13,
+    "klatki": 612,
+    "paleta_suma": 432.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.7058823529411765,
+    "paleta_klatki_z_ramka": 0.4738562091503268,
+    "karton_suma": 580.0,
+    "karton_maksimum": 11.0,
+    "karton_srednia": 0.9477124183006536,
+    "karton_klatki_z_ramka": 0.2434640522875817
+   },
+   {
+    "id_klipu": "KL-018",
+    "palety_gt": 22,
+    "kartony_gt": 26,
+    "klatki": 1306,
+    "paleta_suma": 1222.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.9356814701378254,
+    "paleta_klatki_z_ramka": 0.6255742725880551,
+    "karton_suma": 1477.0,
+    "karton_maksimum": 15.0,
+    "karton_srednia": 1.1309341500765697,
+    "karton_klatki_z_ramka": 0.1638591117917305
+   },
+   {
+    "id_klipu": "KL-019",
+    "palety_gt": 5,
+    "kartony_gt": 11,
+    "klatki": 546,
+    "paleta_suma": 260.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.47619047619047616,
+    "paleta_klatki_z_ramka": 0.4010989010989011,
+    "karton_suma": 860.0,
+    "karton_maksimum": 13.0,
+    "karton_srednia": 1.575091575091575,
+    "karton_klatki_z_ramka": 0.4432234432234432
+   },
+   {
+    "id_klipu": "KL-020",
+    "palety_gt": 9,
+    "kartony_gt": 6,
+    "klatki": 626,
+    "paleta_suma": 512.0,
+    "paleta_maksimum": 4.0,
+    "paleta_srednia": 0.8178913738019169,
+    "paleta_klatki_z_ramka": 0.48083067092651754,
+    "karton_suma": 330.0,
+    "karton_maksimum": 7.0,
+    "karton_srednia": 0.5271565495207667,
+    "karton_klatki_z_ramka": 0.10063897763578275
+   },
+   {
+    "id_klipu": "KL-021",
+    "palety_gt": 23,
+    "kartony_gt": 13,
+    "klatki": 1219,
+    "paleta_suma": 1421.0,
+    "paleta_maksimum": 4.0,
+    "paleta_srednia": 1.1657095980311731,
+    "paleta_klatki_z_ramka": 0.6890894175553732,
+    "karton_suma": 724.0,
+    "karton_maksimum": 14.0,
+    "karton_srednia": 0.593929450369155,
+    "karton_klatki_z_ramka": 0.09269893355209188
+   },
+   {
+    "id_klipu": "KL-022",
+    "palety_gt": 23,
+    "kartony_gt": 24,
+    "klatki": 1610,
+    "paleta_suma": 953.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.5919254658385094,
+    "paleta_klatki_z_ramka": 0.42422360248447205,
+    "karton_suma": 1179.0,
+    "karton_maksimum": 11.0,
+    "karton_srednia": 0.7322981366459628,
+    "karton_klatki_z_ramka": 0.13540372670807455
+   },
+   {
+    "id_klipu": "KL-023",
+    "palety_gt": 29,
+    "kartony_gt": 28,
+    "klatki": 1800,
+    "paleta_suma": 1178.0,
+    "paleta_maksimum": 2.0,
+    "paleta_srednia": 0.6544444444444445,
+    "paleta_klatki_z_ramka": 0.47333333333333333,
+    "karton_suma": 1335.0,
+    "karton_maksimum": 16.0,
+    "karton_srednia": 0.7416666666666667,
+    "karton_klatki_z_ramka": 0.0961111111111111
+   },
+   {
+    "id_klipu": "KL-024",
+    "palety_gt": 10,
+    "kartony_gt": 11,
+    "klatki": 727,
+    "paleta_suma": 690.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.9491059147180193,
+    "paleta_klatki_z_ramka": 0.5598349381017882,
+    "karton_suma": 956.0,
+    "karton_maksimum": 16.0,
+    "karton_srednia": 1.314993122420908,
+    "karton_klatki_z_ramka": 0.3535075653370014
+   },
+   {
+    "id_klipu": "KL-025",
+    "palety_gt": 5,
+    "kartony_gt": 15,
+    "klatki": 492,
+    "paleta_suma": 186.0,
+    "paleta_maksimum": 2.0,
+    "paleta_srednia": 0.3780487804878049,
+    "paleta_klatki_z_ramka": 0.2540650406504065,
+    "karton_suma": 928.0,
+    "karton_maksimum": 11.0,
+    "karton_srednia": 1.886178861788618,
+    "karton_klatki_z_ramka": 0.29065040650406504
+   },
+   {
+    "id_klipu": "KL-026",
+    "palety_gt": 13,
+    "kartony_gt": 25,
+    "klatki": 995,
+    "paleta_suma": 496.0,
+    "paleta_maksimum": 2.0,
+    "paleta_srednia": 0.4984924623115578,
+    "paleta_klatki_z_ramka": 0.3628140703517588,
+    "karton_suma": 1222.0,
+    "karton_maksimum": 14.0,
+    "karton_srednia": 1.228140703517588,
+    "karton_klatki_z_ramka": 0.17788944723618091
+   },
+   {
+    "id_klipu": "KL-027",
+    "palety_gt": 15,
+    "kartony_gt": 22,
+    "klatki": 964,
+    "paleta_suma": 791.0,
+    "paleta_maksimum": 4.0,
+    "paleta_srednia": 0.8205394190871369,
+    "paleta_klatki_z_ramka": 0.5031120331950207,
+    "karton_suma": 1393.0,
+    "karton_maksimum": 18.0,
+    "karton_srednia": 1.4450207468879668,
+    "karton_klatki_z_ramka": 0.36929460580912865
+   },
+   {
+    "id_klipu": "KL-028",
+    "palety_gt": 14,
+    "kartony_gt": 27,
+    "klatki": 1182,
+    "paleta_suma": 721.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.6099830795262268,
+    "paleta_klatki_z_ramka": 0.3790186125211506,
+    "karton_suma": 1405.0,
+    "karton_maksimum": 12.0,
+    "karton_srednia": 1.1886632825719121,
+    "karton_klatki_z_ramka": 0.20135363790186125
+   },
+   {
+    "id_klipu": "KL-029",
+    "palety_gt": 9,
+    "kartony_gt": 17,
+    "klatki": 688,
+    "paleta_suma": 355.0,
+    "paleta_maksimum": 2.0,
+    "paleta_srednia": 0.5159883720930233,
+    "paleta_klatki_z_ramka": 0.3313953488372093,
+    "karton_suma": 969.0,
+    "karton_maksimum": 16.0,
+    "karton_srednia": 1.4084302325581395,
+    "karton_klatki_z_ramka": 0.1933139534883721
+   },
+   {
+    "id_klipu": "KL-030",
+    "palety_gt": 9,
+    "kartony_gt": 16,
+    "klatki": 795,
+    "paleta_suma": 391.0,
+    "paleta_maksimum": 2.0,
+    "paleta_srednia": 0.4918238993710692,
+    "paleta_klatki_z_ramka": 0.3572327044025157,
+    "karton_suma": 858.0,
+    "karton_maksimum": 18.0,
+    "karton_srednia": 1.079245283018868,
+    "karton_klatki_z_ramka": 0.1270440251572327
+   },
+   {
+    "id_klipu": "KL-031",
+    "palety_gt": 9,
+    "kartony_gt": 29,
+    "klatki": 936,
+    "paleta_suma": 536.0,
+    "paleta_maksimum": 4.0,
+    "paleta_srednia": 0.5726495726495726,
+    "paleta_klatki_z_ramka": 0.4358974358974359,
+    "karton_suma": 1858.0,
+    "karton_maksimum": 16.0,
+    "karton_srednia": 1.985042735042735,
+    "karton_klatki_z_ramka": 0.4807692307692308
+   },
+   {
+    "id_klipu": "KL-032",
+    "palety_gt": 19,
+    "kartony_gt": 36,
+    "klatki": 1337,
+    "paleta_suma": 1059.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.7920718025430067,
+    "paleta_klatki_z_ramka": 0.5220643231114436,
+    "karton_suma": 1808.0,
+    "karton_maksimum": 15.0,
+    "karton_srednia": 1.3522812266267763,
+    "karton_klatki_z_ramka": 0.13986537023186238
+   },
+   {
+    "id_klipu": "KL-033",
+    "palety_gt": 4,
+    "kartony_gt": 36,
+    "klatki": 819,
+    "paleta_suma": 327.0,
+    "paleta_maksimum": 4.0,
+    "paleta_srednia": 0.3992673992673993,
+    "paleta_klatki_z_ramka": 0.21978021978021978,
+    "karton_suma": 2065.0,
+    "karton_maksimum": 26.0,
+    "karton_srednia": 2.5213675213675213,
+    "karton_klatki_z_ramka": 0.5128205128205128
+   },
+   {
+    "id_klipu": "KL-034",
+    "palety_gt": 20,
+    "kartony_gt": 15,
+    "klatki": 1249,
+    "paleta_suma": 1374.0,
+    "paleta_maksimum": 4.0,
+    "paleta_srednia": 1.100080064051241,
+    "paleta_klatki_z_ramka": 0.7357886309047238,
+    "karton_suma": 1119.0,
+    "karton_maksimum": 16.0,
+    "karton_srednia": 0.8959167333867094,
+    "karton_klatki_z_ramka": 0.2522017614091273
+   },
+   {
+    "id_klipu": "KL-035",
+    "palety_gt": 27,
+    "kartony_gt": 29,
+    "klatki": 1605,
+    "paleta_suma": 1360.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.8473520249221184,
+    "paleta_klatki_z_ramka": 0.46105919003115264,
+    "karton_suma": 1634.0,
+    "karton_maksimum": 15.0,
+    "karton_srednia": 1.0180685358255452,
+    "karton_klatki_z_ramka": 0.12087227414330218
+   },
+   {
+    "id_klipu": "KL-036",
+    "palety_gt": 8,
+    "kartony_gt": 0,
+    "klatki": 498,
+    "paleta_suma": 323.0,
+    "paleta_maksimum": 2.0,
+    "paleta_srednia": 0.6485943775100401,
+    "paleta_klatki_z_ramka": 0.4919678714859438,
+    "karton_suma": 0.0,
+    "karton_maksimum": 0.0,
+    "karton_srednia": 0.0,
+    "karton_klatki_z_ramka": 0.0
+   },
+   {
+    "id_klipu": "KL-037",
+    "palety_gt": 21,
+    "kartony_gt": 32,
+    "klatki": 1558,
+    "paleta_suma": 1215.0,
+    "paleta_maksimum": 4.0,
+    "paleta_srednia": 0.7798459563543004,
+    "paleta_klatki_z_ramka": 0.45378690629011553,
+    "karton_suma": 1685.0,
+    "karton_maksimum": 19.0,
+    "karton_srednia": 1.0815147625160462,
+    "karton_klatki_z_ramka": 0.2060333761232349
+   },
+   {
+    "id_klipu": "KL-038",
+    "palety_gt": 21,
+    "kartony_gt": 26,
+    "klatki": 1447,
+    "paleta_suma": 794.0,
+    "paleta_maksimum": 2.0,
+    "paleta_srednia": 0.5487214927436075,
+    "paleta_klatki_z_ramka": 0.39944713199723564,
+    "karton_suma": 1350.0,
+    "karton_maksimum": 14.0,
+    "karton_srednia": 0.9329647546648238,
+    "karton_klatki_z_ramka": 0.1630960608154803
+   },
+   {
+    "id_klipu": "KL-039",
+    "palety_gt": 23,
+    "kartony_gt": 17,
+    "klatki": 1327,
+    "paleta_suma": 998.0,
+    "paleta_maksimum": 3.0,
+    "paleta_srednia": 0.7520723436322532,
+    "paleta_klatki_z_ramka": 0.5373021853805576,
+    "karton_suma": 1254.0,
+    "karton_maksimum": 17.0,
+    "karton_srednia": 0.9449886963074604,
+    "karton_klatki_z_ramka": 0.2773172569706104
+   },
+   {
+    "id_klipu": "KL-040",
+    "palety_gt": 21,
+    "kartony_gt": 22,
+    "klatki": 1292,
+    "paleta_suma": 1247.0,
+    "paleta_maksimum": 4.0,
+    "paleta_srednia": 0.9651702786377709,
+    "paleta_klatki_z_ramka": 0.5712074303405573,
+    "karton_suma": 1555.0,
+    "karton_maksimum": 14.0,
+    "karton_srednia": 1.2035603715170278,
+    "karton_klatki_z_ramka": 0.35371517027863775
+   }
+  ]
+ }
+}
