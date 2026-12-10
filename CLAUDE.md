@@ -100,7 +100,9 @@ api/
                                dolnej krawędzi ramki przez linię z klipy_metadane, saldo wg typu (PZ do hali, WZ do
                                naczepy), linia bez kierunku, `min_dlugosc_toru`; ustawienia dobrane na walidacji:
                                `ustawienia_strojone()` / `--strojone` (zalozenia.yaml, `licznik_v3`); nagranie MP4
-                               z ramkami, id i linią (`--wideo`)
+                               z ramkami, id i linią (`--wideo`); detektor co N-tą klatkę (`co_ile_detekcja`,
+                               `--co-ile`): ByteTrack ze znacznikiem czasu, na klatkach bez detekcji ramka z filtru
+                               Kalmana (`krok_bez_detekcji`; docs/c4_edge.md)
         zalozenia.yaml         (w każdym _bc) wartości od właściciela kontekstu, na start pusty
     ai/                        modele, jeden katalog na model
       segmentacja/  fraud_model/  wady_model/  detektor_dok/
@@ -205,6 +207,11 @@ api/
         versions/v2d_augmentacja/  (detektor_dok) v2c (zbiór c, ten sam przepis) z augmentacją oświetlenia Albumentations
                                (augmentacja.py: jasność i kontrast, gamma, cienie, prześwietlenie, `OdbiciePosadzki`
                                dla mokrej posadzki; obok domyślnego zestawu Ultralytics); docs/c4_detektor_v2d.md
+        versions/v4_onnx/      (detektor_dok) v2c w ONNX dla modułu przy doku (docs/c4_edge.md): eksport.py (Ultralytics,
+                               wejście stałe 1 × 3 × 384 × 640, bez NMS w grafie; `--tensorrt`: FP16 na GPU NVIDIA,
+                               nieuruchomione), model.py (`DetektorOnnx`, kontrakt base.py bez PyTorch: dopełnienie
+                               klatki i NMS w numpy jak w Ultralytics, ONNX Runtime na CPU, `wczytaj(watki=4)`);
+                               artefakty/model.onnx
         evals/porownanie.py    (detektor_dok) ocena wersji na test_grupowy_v2, test_grupowy_zespol i test_losowy_v2
                                walidatorem Ultralytics z zachowaniem wyników zdjęć (bootstrap po nagraniach, sprawdziany
                                D1-D5); wyniki_porownanie.json i porownanie.md obok; zapis_mlflow.py: eksperyment
@@ -223,6 +230,10 @@ api/
                                walidacyjnych (sekcja `licznik_v3` w doki_bc/zalozenia.yaml), ocena końcowa raz na 160
                                klipach testowych (wszystkie liczniki, dzień/noc, wpis magazyniera; S1-S7; blokada
                                drugiego otwarcia klipy_test_gt), przyczyny błędów i ilustracje docs/img/c4_licznik_v3_*.jpg
+        evals/c4_edge.py       (detektor_dok) moduł przy doku: FPS całej ścieżki (dekodowanie + v4_onnx + ByteTrack +
+                               linia) na CPU z 4 wątkami, 1-2-4 wątki, 2 doki naraz, PyTorch na CPU jako linia bazowa,
+                               detekcja co 2. klatkę i błąd liczenia na 40 klipach walidacyjnych, wierność eksportu
+                               (E1-E9); czasy klatek i ramki ONNX w data_work/edge/
     data_platform/             budowa glazurex.duckdb z data/ (budowa_bazy.py), wspólne zapytania i kontrole danych
     adapters/                  połączenia ze światem: baza DuckDB (db/polaczenie.py), MLflow (mlflow/sledzenie.py),
                                LLM (llm/openai_json.py: OpenAI przez endpoint UE, klucz z .env; tekst albo tekst
@@ -230,7 +241,8 @@ api/
                                (mailo/lista_segmentow.py: CSV importu list), strumień (strumien/kafka.py: Redpanda przez
                                API Kafki, GLAZUREX_KAFKA; strumien/redis_cechy.py: Redis z cechami, GLAZUREX_REDIS),
                                pliki (pliki/zdjecia.py: zdjęcia płytek z data/obrazy/, tylko odczyt; pliki/wideo.py:
-                               klipy i klatki z data/wideo/, tylko odczyt, nie otwiera klipy_test_gt (wyjątek: jawne
+                               klipy i klatki z data/wideo/, tylko odczyt (`klatki_klipu`: co N-tą klatkę, pominięte jako
+                               `None`, liczba wątków dekodera), nie otwiera klipy_test_gt (wyjątek: jawne
                                `prawda_klipow_test_do_oceny_koncowej(ocena_koncowa=True)`) ani anotacji test_noc; `coco_zespolu` zwraca ramki zespołu bez części `test` klatki_anotacja, chyba
                                że jawnie `przenosze_test_do_nowej_instrukcji=True`),
                                Label Studio
@@ -285,7 +297,8 @@ data_work/                     robocze wyniki na danych, poza data/ i poza gitem
                                ultralytics/: ustawienia
                                Ultralytics (YOLO_CONFIG_DIR), wagi startowe, przebiegi uczenia, wyniki zdjęć z oceny;
                                liczenie/: ramki detektora z każdej klatki 200 klipów (c4_liczenie.ramki_klipu);
-                               licznik_v3/: logi i nagrania licznika dla ilustracji (c4_licznik_v3.py)
+                               licznik_v3/: logi i nagrania licznika dla ilustracji (c4_licznik_v3.py);
+                               edge/: czasy każdej klatki i ramki detektora ONNX z pomiaru modułu przy doku (c4_edge.py)
 eksport/mailo/                 listy segmentów dla Mailo (segmenty_RRRR-MM.csv); lokalnie, poza gitem
 glazurex.duckdb                tabela na każdy Parquet z data/ (schematy main i zamkniete) i tabele pochodne (np. cechy,
                                cechy_zdarzen, cechy_grafu, segmenty_historia); budowana lokalnie, poza gitem; budowa od zera usuwa
@@ -470,6 +483,9 @@ z uzasadnieniem.
   którego nie odtwarzają przeglądarki).
 - Model wad dla stacji przy linii działa w ONNX Runtime (`onnxruntime`, eksport z PyTorch: `onnx` i `onnxscript`).
   Czas na zdjęcie mierzy `ai/wady_model/evals/c3_edge.py` na CPU tego komputera, a nie na stacji (docs/c3_edge.md).
+  Detektor przy doku też (`ai/detektor_dok/versions/v4_onnx`, eksport przez Ultralytics bez `onnxslim`, bo
+  Ultralytics doinstalowałby go poza Poetry); FPS całej ścieżki mierzy `ai/detektor_dok/evals/c4_edge.py`. Na tym
+  komputerze nie ma GPU NVIDIA, więc TensorRT nie da się tu wyeksportować ani zmierzyć (docs/c4_edge.md).
 - Stacja na sortowni (`edge/sortownia/`): lokalnie `PYTHONPATH=api poetry run python -m edge.sortownia`
   (http://localhost:8104/docs), w Dockerze i na mini-PC: `edge/sortownia/README.md`. Obraz ma własne
   `requirements.txt` (bez PyTorch). Synchronizację ze stacjami robi serwer (`GLAZUREX_STACJE_SORTOWNI`), ręcznie:

@@ -14,6 +14,7 @@ tego samego zbioru oceny.
 | Liczenie palet v2c (`v2c_grupowy`, ziarno 1) | test_grupowy_v2 | 0,986 (0,969 do 0,996) | 0,882 (0,853 do 0,902) | 0,995 | 0,991 | 0,994 | 0,963 | 0,967 | 0,761 | 0,974 | 0,825 |
 | Liczenie palet v2d (`v2d_augmentacja`) | test_grupowy_v2 | 0,987 (0,973 do 0,997) | 0,879 (0,847 do 0,903) | 0,996 | 0,993 | 0,997 | 0,964 | 0,958 | 0,754 | 0,972 | 0,832 |
 | Liczenie palet v2d (`v2d_augmentacja`, ziarno 1) | test_grupowy_v2 | 0,987 (0,972 do 0,997) | 0,884 (0,856 do 0,905) | 0,994 | 0,991 | 0,997 | 0,966 | 0,957 | 0,753 | 0,980 | 0,845 |
+| Liczenie palet v4 (`v4_onnx`) | test_grupowy_v2 | 0,988 (0,973 do 0,997) | 0,881 (0,848 do 0,906) | 0,994 | 0,993 | 0,996 | 0,968 | 0,966 | 0,765 | 0,959 | 0,834 |
 
 ## test_grupowy_zespol: test podziału grupowego (90 klatek, 18 nagrań), ramki zespołu (v1)
 
@@ -65,6 +66,10 @@ tego samego zbioru oceny.
 | Liczenie palet v2d (`v2d_augmentacja`, ziarno 1) | noc | 15 | 3 | 0,999 | 0,894 | 0,924 | 0,773 | 0,972 | 0,908 |
 | Liczenie palet v2d (`v2d_augmentacja`, ziarno 1) | pod_slonce | 5 | 1 | 1,000 | 0,943 | 0,963 | 0,867 | 1,000 | – |
 | Liczenie palet v2d (`v2d_augmentacja`, ziarno 1) | mokra_posadzka | 10 | 2 | 1,000 | 0,888 | 0,976 | 0,784 | 0,953 | 0,841 |
+| Liczenie palet v4 (`v4_onnx`) | dzien | 60 | 12 | 0,985 | 0,886 | 0,964 | 0,751 | 0,981 | 0,846 |
+| Liczenie palet v4 (`v4_onnx`) | noc | 15 | 3 | 1,000 | 0,885 | 0,962 | 0,785 | 0,933 | 0,859 |
+| Liczenie palet v4 (`v4_onnx`) | pod_slonce | 5 | 1 | 0,997 | 0,927 | 0,960 | 0,831 | 0,991 | – |
+| Liczenie palet v4 (`v4_onnx`) | mokra_posadzka | 10 | 2 | 1,000 | 0,837 | 0,988 | 0,781 | 0,860 | 0,718 |
 
 ## Sprawdziany
 
@@ -145,6 +150,12 @@ tego samego zbioru oceny.
   "v2d": 0.9103210445325558,
   "roznica": -0.010710810609605326,
   "werdykt": "obalił"
+ },
+ "D9": {
+  "v2c": 0.8827503226412622,
+  "v4_onnx": 0.8810480492933135,
+  "roznica": -0.0017022733479487018,
+  "werdykt": "nie obalił"
  }
 }
 ```

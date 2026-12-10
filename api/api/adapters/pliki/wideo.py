@@ -82,8 +82,12 @@ def md5_pliku(sciezka: str, katalog_glowny: Path = KATALOG_GLOWNY) -> str:
     return hashlib.md5(wczytaj_bajty(sciezka, katalog_glowny)).hexdigest()
 
 
-def _otworz_klip(sciezka: str, katalog_glowny: Path) -> cv2.VideoCapture:
-    klip = cv2.VideoCapture(str(sciezka_pliku(sciezka, katalog_glowny)))
+def _otworz_klip(sciezka: str, katalog_glowny: Path, watki_dekodowania: int | None = None) -> cv2.VideoCapture:
+    pelna = str(sciezka_pliku(sciezka, katalog_glowny))
+    if watki_dekodowania is None:
+        klip = cv2.VideoCapture(pelna)
+    else:
+        klip = cv2.VideoCapture(pelna, cv2.CAP_FFMPEG, [cv2.CAP_PROP_N_THREADS, int(watki_dekodowania)])
     if not klip.isOpened():
         raise OSError(f"Nie da się otworzyć klipu: {sciezka}")
     return klip
@@ -120,10 +124,18 @@ def policz_klatki(sciezka: str, katalog_glowny: Path = KATALOG_GLOWNY) -> int:
 
 
 def klatki_klipu(
-    sciezka: str, co_ile: int = 1, katalog_glowny: Path = KATALOG_GLOWNY
-) -> Iterator[tuple[int, np.ndarray]]:
-    """Kolejne klatki klipu (numer od 0, obraz RGB uint8), co `co_ile` klatek, zaczynając od klatki 0."""
-    klip = _otworz_klip(sciezka, katalog_glowny)
+    sciezka: str,
+    co_ile: int = 1,
+    katalog_glowny: Path = KATALOG_GLOWNY,
+    zwracaj_pominiete: bool = False,
+    watki_dekodowania: int | None = None,
+) -> Iterator[tuple[int, np.ndarray | None]]:
+    """Kolejne klatki klipu (numer od 0, obraz RGB uint8), co `co_ile` klatek, zaczynając od klatki 0.
+
+    Klatki pomiędzy są zdekodowane (H.264 tego wymaga), ale bez konwersji na obraz; przy `zwracaj_pominiete` wracają
+    jako `(nr, None)`. `watki_dekodowania` ustawia liczbę wątków dekodera FFmpeg (domyślnie wybiera OpenCV).
+    """
+    klip = _otworz_klip(sciezka, katalog_glowny, watki_dekodowania)
     try:
         nr = 0
         while klip.grab():
@@ -132,6 +144,8 @@ def klatki_klipu(
                 if not ok:
                     break
                 yield nr, cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+            elif zwracaj_pominiete:
+                yield nr, None
             nr += 1
     finally:
         klip.release()

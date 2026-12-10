@@ -129,3 +129,45 @@ def test_ustawienia_strojone_nieznany_licznik():
 
     with pytest.raises(ValueError):
         ustawienia_strojone("cos_innego")
+
+
+# --- detekcja co 2. klatkę (docs/c4_edge.md) ---
+
+
+def _przejazd_co_ile(licznik: Licznik, ys, co_ile: int, x: float = 320.0) -> None:
+    for nr, y in enumerate(ys):
+        if nr % co_ile == 0:
+            licznik.krok(nr, [_ramka("paleta", x, y)])
+        else:
+            licznik.krok_bez_detekcji(nr)
+
+
+@pytest.mark.parametrize("typ, saldo", [("PZ", 1), ("WZ", -1)])
+def test_co_2_przejazd_liczy_sie_jak_przy_kazdej_klatce(typ, saldo):
+    licznik = Licznik(typ, LINIA, 15.0, co_ile_detekcja=2)
+    _przejazd_co_ile(licznik, np.linspace(100, 260, 30), 2)
+    wynik = licznik.stan()["paleta"]
+    assert wynik["unikalne_id"] == 1 and wynik["saldo"] == saldo
+
+
+def test_co_2_klatki_bez_detekcji_dostaja_przewidziany_punkt():
+    licznik = Licznik("PZ", LINIA, 15.0, co_ile_detekcja=2)
+    ys = np.linspace(100, 260, 30)
+    _przejazd_co_ile(licznik, ys, 2)
+    tor = next(iter(licznik.tory["paleta"].values()))
+    nieparzyste = [nr for nr in tor.klatki if nr % 2 == 1]
+    assert nieparzyste, "tor powinien mieć punkty z klatek bez detekcji"
+    # ruch jednostajny: punkt przewidziany leży blisko prawdziwego położenia w tej klatce
+    for nr, (_, y) in zip(tor.klatki, tor.punkty):
+        if nr % 2 == 1 and nr > 10:
+            assert abs(y - ys[nr]) < 3.0
+
+
+def test_bez_detekcji_przed_pierwsza_ramka_nic_nie_psuje():
+    licznik = Licznik("PZ", LINIA, 15.0, co_ile_detekcja=2)
+    assert len(licznik.krok_bez_detekcji(0)) == 0
+    licznik.krok(1, [_ramka("paleta", 320, 100)])
+    with pytest.raises(ValueError):
+        licznik.krok_bez_detekcji(1)
+    with pytest.raises(ValueError):
+        Licznik("PZ", LINIA, 15.0, co_ile_detekcja=0)

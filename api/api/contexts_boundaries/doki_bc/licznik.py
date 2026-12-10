@@ -22,9 +22,19 @@ nadaje się do liczenia na bieżąco przy kamerze. Uruchomienie z katalogu głó
     PYTHONPATH=api poetry run python -m api.contexts_boundaries.doki_bc.licznik KL-011 --wersja v2c_grupowy
     PYTHONPATH=api poetry run python -m api.contexts_boundaries.doki_bc.licznik KL-011 --wersja v2c_grupowy \
         --wideo docs/video/c4_licznik_KL-011.mp4
+    PYTHONPATH=api poetry run python -m api.contexts_boundaries.doki_bc.licznik KL-011 --wersja v4_onnx --co-ile 2
+
+**Detekcja co `co_ile_detekcja` klatek** (docs/c4_edge.md). Detektor liczy tylko na co N-tej klatce (0, N, 2N, …),
+a ByteTrack dostaje ramki ze znacznikiem czasu klatki (`timestamp = nr / fps`), więc jego filtr Kalmana przewiduje
+ruch na odstęp N klatek, a bufor zgubionego toru liczy się w sekundach, jak przy każdej klatce. Na klatkach bez
+detekcji (`krok_bez_detekcji`) tory potwierdzone i dopasowane na ostatniej klatce z detekcją dostają ramkę
+przewidzianą przez ich filtr Kalmana (kopia stanu, tracker się nie zmienia). Ta ramka trafia do toru jak zwykła:
+liczy się do długości toru i do przecięcia linii. Przy `co_ile_detekcja = 1` licznik działa dokładnie jak wcześniej
+(ByteTrack bez znaczników czasu).
 """
 
 import argparse
+import copy
 import importlib
 import shutil
 import subprocess
@@ -166,12 +176,24 @@ def detekcje(ramki: Iterable[Ramka], prog: float) -> dict[str, sv.Detections]:
 
 
 class Licznik:
-    """ByteTrack na klasę i liczniki v3a i v3b dla jednego klipu; klatki podaje się po kolei przez `krok`."""
+    """ByteTrack na klasę i liczniki v3a i v3b dla jednego klipu; klatki podaje się po kolei przez `krok`
+    (klatka z ramkami detektora) albo `krok_bez_detekcji` (przy `co_ile_detekcja` > 1)."""
 
-    def __init__(self, typ: str, linia: Linia | None, fps: float, ustawienia: Ustawienia = Ustawienia()):
+    def __init__(
+        self,
+        typ: str,
+        linia: Linia | None,
+        fps: float,
+        ustawienia: Ustawienia = Ustawienia(),
+        co_ile_detekcja: int = 1,
+    ):
         if typ not in KIERUNEK_OCZEKIWANY:
             raise ValueError(f"Nieznany typ operacji {typ!r}: oczekuję PZ albo WZ")
+        if co_ile_detekcja < 1:
+            raise ValueError("co_ile_detekcja musi być ≥ 1")
         self.typ, self.linia, self.ustawienia = typ, linia, ustawienia
+        self.fps, self.co_ile_detekcja = float(fps), int(co_ile_detekcja)
+        self.ostatnia_detekcja = -1
         u = ustawienia
         self.trackery = {
             klasa: ByteTrackTracker(
@@ -192,17 +214,49 @@ class Licznik:
         if nr_klatki <= self.ostatnia_klatka:
             raise ValueError("Klatki trzeba podawać po kolei")
         self.ostatnia_klatka = nr_klatki
+        self.ostatnia_detekcja = nr_klatki
+        znacznik = nr_klatki / self.fps if self.co_ile_detekcja > 1 else None
         ramki = list(ramki)
         sledzone = []
         for klasa, det in detekcje(ramki, self.ustawienia.prog_detekcji).items():
-            wynik = self.trackery[klasa].update(det)
+            wynik = self.trackery[klasa].update(det, timestamp=znacznik)
             wynik = wynik[wynik.tracker_id != -1]
-            punkty = wynik.get_anchors_coordinates(sv.Position.BOTTOM_CENTER)
-            for identyfikator, punkt in zip(wynik.tracker_id.tolist(), punkty):
-                tor = self.tory[klasa].setdefault(identyfikator, Tor(klasa, identyfikator))
-                tor.dodaj(nr_klatki, np.asarray(punkt, dtype=float), self.linia)
+            self._dodaj_do_torow(klasa, nr_klatki, wynik)
             sledzone.append(wynik)
         return sv.Detections.merge(sledzone)
+
+    def krok_bez_detekcji(self, nr_klatki: int) -> sv.Detections:
+        """Klatka bez detekcji: ramki przewidziane filtrem Kalmana dla torów potwierdzonych i dopasowanych na ostatniej
+        klatce z detekcją (stan trackera się nie zmienia)."""
+        if nr_klatki <= self.ostatnia_klatka:
+            raise ValueError("Klatki trzeba podawać po kolei")
+        self.ostatnia_klatka = nr_klatki
+        przewidziane = []
+        for klasa, tracker in self.trackery.items():
+            ramki, identyfikatory = [], []
+            if self.ostatnia_detekcja >= 0:
+                for t in tracker.tracks:
+                    if t.tracker_id == -1 or t.time_since_update > 0:
+                        continue
+                    stan = copy.deepcopy(t.state_estimator)
+                    stan.predict(float(nr_klatki - self.ostatnia_detekcja), self.fps)
+                    ramki.append(stan.state_to_bbox())
+                    identyfikatory.append(t.tracker_id)
+            wynik = sv.Detections(
+                xyxy=np.array(ramki, dtype=float).reshape(-1, 4),
+                confidence=np.zeros(len(ramki), dtype=float),
+                class_id=np.full(len(ramki), KLASY.index(klasa), dtype=int),
+                tracker_id=np.array(identyfikatory, dtype=int),
+            )
+            self._dodaj_do_torow(klasa, nr_klatki, wynik)
+            przewidziane.append(wynik)
+        return sv.Detections.merge(przewidziane)
+
+    def _dodaj_do_torow(self, klasa: str, nr_klatki: int, sledzone: sv.Detections) -> None:
+        punkty = sledzone.get_anchors_coordinates(sv.Position.BOTTOM_CENTER)
+        for identyfikator, punkt in zip(sledzone.tracker_id.tolist(), punkty):
+            tor = self.tory[klasa].setdefault(identyfikator, Tor(klasa, identyfikator))
+            tor.dodaj(nr_klatki, np.asarray(punkt, dtype=float), self.linia)
 
     def stan(self, do_klatki: int | None = None, min_dlugosc_toru: int | None = None) -> dict:
         """Liczniki v3a i v3b z klatek do `do_klatki` (domyślnie wszystkich) dla każdej klasy."""
@@ -314,11 +368,13 @@ def policz_klip(
     ustawienia: Ustawienia = Ustawienia(),
     wideo_wyjscie: Path | None = None,
     napisy_stale: list[str] | None = None,
+    co_ile_detekcja: int = 1,
 ) -> dict:
-    """Licznik na wszystkich klatkach klipu; opcjonalnie MP4 z ramkami, identyfikatorami, linią i licznikami."""
+    """Licznik na wszystkich klatkach klipu (detektor na co `co_ile_detekcja`-tej); opcjonalnie MP4 z ramkami,
+    identyfikatorami, linią i licznikami."""
     meta = wczytaj_metadane_klipu(id_klipu)
     linia = Linia.z_metadanych(meta)
-    licznik = Licznik(meta["typ"], linia, float(meta["fps"]), ustawienia)
+    licznik = Licznik(meta["typ"], linia, float(meta["fps"]), ustawienia, co_ile_detekcja)
     rysownik, zapis, katalog_tmp = None, None, None
     if wideo_wyjscie is not None:
         rysownik = Rysownik(linia)
@@ -326,9 +382,12 @@ def policz_klip(
     ramki_klatek = []
     poprzednie_saldo = None
     for nr, rgb in wideo.klatki_klipu(f"data/wideo/klipy/{id_klipu}.mp4"):
-        ramki = detektor.wykryj(rgb, prog_pewnosci=ustawienia.prog_detekcji)
-        ramki_klatek.append((nr, ramki))
-        sledzone = licznik.krok(nr, ramki)
+        if nr % co_ile_detekcja == 0:
+            ramki = detektor.wykryj(rgb, prog_pewnosci=ustawienia.prog_detekcji)
+            ramki_klatek.append((nr, ramki))
+            sledzone = licznik.krok(nr, ramki)
+        else:
+            sledzone = licznik.krok_bez_detekcji(nr)
         if rysownik is None:
             continue
         if zapis is None:
@@ -358,7 +417,9 @@ def policz_klip(
     return {
         "id_klipu": id_klipu,
         "typ": meta["typ"],
-        "klatki": len(ramki_klatek),
+        "klatki": licznik.ostatnia_klatka + 1,
+        "klatki_z_detekcja": len(ramki_klatek),
+        "co_ile_detekcja": co_ile_detekcja,
         "ustawienia": asdict(ustawienia),
         "wynik": licznik.stan(),
         "licznik": licznik,
@@ -378,12 +439,16 @@ def main() -> None:
         help="ustawienia dobrane na walidacji dla tego licznika (doki_bc/zalozenia.yaml, licznik_v3)",
     )
     parser.add_argument("--wideo", type=Path, default=None, help="ścieżka MP4 z ramkami, identyfikatorami i linią")
+    parser.add_argument("--co-ile", type=int, default=1, help="detektor na co N-tej klatce (docs/c4_edge.md)")
     args = parser.parse_args()
     ustawienia = ustawienia_strojone(args.strojone) if args.strojone else Ustawienia()
     if args.min_dlugosc_toru is not None:
         ustawienia = replace(ustawienia, min_dlugosc_toru=args.min_dlugosc_toru)
-    wynik = policz_klip(wczytaj_detektor(args.wersja), args.klip, ustawienia, wideo_wyjscie=args.wideo)
-    print(yaml.safe_dump({k: v for k, v in wynik.items() if k in ("id_klipu", "typ", "klatki", "wynik")}))
+    wynik = policz_klip(
+        wczytaj_detektor(args.wersja), args.klip, ustawienia, wideo_wyjscie=args.wideo, co_ile_detekcja=args.co_ile
+    )
+    klucze = ("id_klipu", "typ", "klatki", "klatki_z_detekcja", "wynik")
+    print(yaml.safe_dump({k: v for k, v in wynik.items() if k in klucze}))
 
 
 if __name__ == "__main__":

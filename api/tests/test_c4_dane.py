@@ -121,3 +121,10 @@ def test_w13_test_dwumianowy():
 def test_prawda_klipow_test_wymaga_jawnej_oceny_koncowej(katalog):
     with pytest.raises(ValueError):
         wideo.prawda_klipow_test_do_oceny_koncowej(katalog_glowny=katalog)
+
+
+def test_klatki_klipu_zwraca_pominiete_bez_obrazu(katalog):
+    sciezka = "data/wideo/klipy/KL-001.mp4"
+    lista = list(wideo.klatki_klipu(sciezka, 2, katalog, zwracaj_pominiete=True, watki_dekodowania=1))
+    assert [nr for nr, _ in lista] == list(range(30))
+    assert all((obraz is None) == (nr % 2 == 1) for nr, obraz in lista)

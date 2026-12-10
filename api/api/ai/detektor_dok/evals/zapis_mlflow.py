@@ -12,7 +12,8 @@ Liczby bierzemy z `wyniki_porownanie.json` i z `artefakty.json` wersji, więc ML
 to najlepsza epoka na walidacji zbioru wersji, `ziarno_1/…` drugi przebieg uczenia, `epoka/…` przebieg uczenia (krok =
 numer epoki), `liczenie/…` progi pod liczbę obiektów (`wyniki_c4_progi.json`), `licznik_naiwny/…` naiwne liczniki
 na klipach walidacyjnych (`wyniki_c4_liczenie.json`, docs/c4_liczenie.md), `licznik/…` licznik ze śledzeniem v3a i v3b
-(`wyniki_c4_licznik.json`, docs/c4_licznik.md). Tag `sprawdzian/<nazwa>` to werdykt
+(`wyniki_c4_licznik.json`, docs/c4_licznik.md), `edge/…` moduł przy doku (v4_onnx: FPS całej ścieżki, błąd
+liczenia co 1 i co 2 klatkę, `wyniki_c4_edge.json`, docs/c4_edge.md). Tag `sprawdzian/<nazwa>` to werdykt
 sprawdzianu. Kopia artefaktów wersji trafia pod `model/`. Tag
 `wyniki_sha256` (skrót plików wyników i modelu) sprawia, że ponowne uruchomienie z tymi samymi plikami niczego nie
 dubluje. Nowa wersja potrzebuje wpisu w `WERSJE` tutaj i w `OCENY` w `porownanie.py` (CLAUDE.md, zasada 4).
@@ -31,18 +32,22 @@ KATALOG = Path(__file__).resolve().parent
 KATALOG_MODELU = KATALOG.parent
 WYNIKI_POROWNANIA = KATALOG / "wyniki_porownanie.json"
 RAPORT = "docs/c4_detektor_v2.md"
+RAPORTY = {"v4_onnx": "docs/c4_edge.md"}
 WERSJE = {
     "v2a_zespol": "Liczenie palet v2a",
     "v2b_losowy": "Liczenie palet v2b",
     "v2c_grupowy": "Liczenie palet v2c",
     "v2d_augmentacja": "Liczenie palet v2d",
+    "v4_onnx": "Liczenie palet v4",
 }
 SPRAWDZIANY_WERSJI = {
     "v2a_zespol": ("D1", "D2", "D3", "D4"),
     "v2b_losowy": ("D4", "D5"),
     "v2c_grupowy": ("D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8"),
     "v2d_augmentacja": ("D4", "D6", "D7", "D8"),
+    "v4_onnx": ("D4", "D9"),
 }
+WYNIKI_EDGE = KATALOG / "wyniki_c4_edge.json"
 WYNIKI_PROGOW = KATALOG / "wyniki_c4_progi.json"
 WYNIKI_LICZENIA = KATALOG / "wyniki_c4_liczenie.json"
 WYNIKI_LICZNIKA = KATALOG / "wyniki_c4_licznik.json"
@@ -166,9 +171,87 @@ def metryki_oceny(przedrostek: str, o: dict, przedzialy: dict | None) -> dict[st
     return {k: float(v) for k, v in metryki.items() if v == v}
 
 
+def z_edge() -> tuple[dict[str, float], dict[str, str], dict[str, object], list[Path]]:
+    """Moduł przy doku (v4_onnx): FPS całej ścieżki, błąd liczenia i sprawdziany E1-E9 z `wyniki_c4_edge.json`."""
+    if not WYNIKI_EDGE.exists():
+        return {}, {}, {}, []
+    w = _czytaj(WYNIKI_EDGE)
+    metryki, tagi = {}, {}
+    przebiegi = {}
+    if "sciezka" in w:
+        przebiegi |= {f"sciezka/co_{c}": w["sciezka"][f"co_{c}"]["podsumowanie"] for c in (1, 2)}
+    if "watki" in w:
+        przebiegi |= {f"watki/{k}": v["podsumowanie"] for k, v in w["watki"].items()}
+    if "dwa_doki" in w:
+        przebiegi |= {
+            f"dwa_doki/co_{c}/{x['strumien']}": x["podsumowanie"] for c in (1, 2) for x in w["dwa_doki"][f"co_{c}"]
+        }
+    if "pytorch" in w:
+        przebiegi["pytorch_cpu/co_1"] = w["pytorch"]["podsumowanie"]
+    for nazwa, p in przebiegi.items():
+        metryki[f"edge/{nazwa}/fps"] = p["fps"]
+        metryki[f"edge/{nazwa}/fps_najwolniejszego_klipu"] = p["fps_najwolniejszego_klipu"]
+        metryki[f"edge/{nazwa}/ms_klatki_p99"] = p["ms_klatki"]["p99"]
+    for nazwa, m in w.get("wiernosc", {}).get("liczenie", {}).items():
+        for kl in ("paleta", "karton"):
+            metryki[f"edge/liczenie/{nazwa}/{kl}/mae"] = m[kl]["mae"]
+        metryki[f"edge/liczenie/{nazwa}/blad_operacji"] = m["blad_operacji"]
+    spr = {
+        **w.get("sprawdziany_czasu", {}),
+        **{k: w["wiernosc"][k] for k in ("E1", "E2", "E5", "E6") if "wiernosc" in w},
+    }
+    for nazwa, v in spr.items():
+        tagi[f"sprawdzian/{nazwa}"] = "obalił" if v["obalil"] else "nie obalił"
+    tagi["sprawdzian/tensorrt_fp16"] = "nie policzono: brak GPU NVIDIA"
+    parametry = {f"edge/srodowisko/{k}": v for k, v in w.get("srodowisko", {}).items()}
+    return metryki, tagi, parametry, [WYNIKI_EDGE, KATALOG / "tabele_c4_edge.md"]
+
+
+def zapis_wersji_onnx(wersja: str) -> dict:
+    """Wersja wyeksportowana (bez uczenia): opis eksportu, ocena na teście i pomiary modułu przy doku."""
+    katalog = KATALOG_MODELU / "versions" / wersja
+    opis = _czytaj(katalog / "artefakty.json")
+    wyniki = _czytaj(WYNIKI_POROWNANIA)
+    metryki: dict[str, float] = {"model/rozmiar_bajtow": float(sum(opis["rozmiar_bajtow"].values()))}
+    for k, o in wyniki["oceny"].items():
+        nazwa_wersji, zbior_oceny = k.split("/")
+        if nazwa_wersji == wersja:
+            metryki |= metryki_oceny(zbior_oceny, o, wyniki["sprawdziany"]["przedzialy_95"].get(k))
+    metryki_edge, tagi_edge, parametry_edge, pliki_edge = z_edge()
+    metryki |= metryki_edge
+    tagi = tagi_edge | {
+        f"sprawdzian/{s}": wyniki["sprawdziany"][s]["werdykt"]
+        for s in SPRAWDZIANY_WERSJI[wersja]
+        if s in wyniki["sprawdziany"]
+    }
+    parametry = {
+        "zrodlo": opis["zrodlo"]["wersja"],
+        "zrodlo_sha256": opis["zrodlo"]["sha256"],
+        "wejscie": "x".join(str(d) for d in opis["wejscie"]["ksztalt"]),
+        "wyjscie": "x".join(str(d) for d in opis["wyjscie"]["ksztalt"]),
+        "nms": f"IoU {opis['nms']['iou']}, najwyżej {opis['nms']['maks_ramek']} ramek, {opis['nms']['gdzie']}",
+        "eksport": opis["eksport"]["narzedzie"],
+        "opset": ", ".join(f"{o['domena']} {o['wersja']}" for o in opis["eksport"]["opset"]),
+        **{f"biblioteki/{k}": v for k, v in opis["biblioteki"].items()},
+        **parametry_edge,
+    }
+    return {
+        "nazwa_w_porownaniu": f"{WERSJE[wersja]} (`{wersja}`)",
+        "opis": opis["opis"],
+        "parametry": parametry,
+        "metryki": metryki,
+        "historia": [],
+        "tagi": tagi,
+        "pliki": [WYNIKI_POROWNANIA, KATALOG / "porownanie.md", *pliki_edge],
+        "model": [katalog / "artefakty.json", *(katalog / "artefakty" / p for p in opis["pliki"])],
+    }
+
+
 def zapis_wersji(wersja: str) -> dict:
     katalog = KATALOG_MODELU / "versions" / wersja
     opis = _czytaj(katalog / "artefakty.json")
+    if "uczenie" not in opis:
+        return zapis_wersji_onnx(wersja)
     wyniki = _czytaj(WYNIKI_POROWNANIA)
     metryki: dict[str, float] = {
         "walidacja/map50": opis["uczenie"]["map50_walidacji_najlepszej"],
@@ -293,7 +376,7 @@ def zapisz(wersja: str, adres: str | None = None, katalog_artefaktow: Path | Non
     tagi = {
         "wersja": wersja,
         "nazwa_w_porownaniu": zapis["nazwa_w_porownaniu"],
-        "raport": RAPORT,
+        "raport": RAPORTY.get(wersja, RAPORT),
         "aktywna_w_current_yaml": "tak" if _aktywna_wersja() == wersja else "nie",
         "wyniki_sha256": skrot,
         "git_commit": _git_commit(),

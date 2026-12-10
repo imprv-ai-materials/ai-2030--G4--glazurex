@@ -50,6 +50,10 @@ Sprawdziany v2d (augmentacja oświetlenia), zapisane przed pierwszą oceną v2c 
   v2d − v2c, bootstrap parami po nagraniach. Próg obalenia: górna granica przedziału < 0.
 - D8. Wynik D6 nie zależy od ziarna uczenia. Sprawdzian: ta sama różnica dla modeli z ziarnem 1. Próg obalenia:
   różnica mAP50-95 v2d − v2c na `test_noc` przy ziarnie 1 ≤ 0.
+
+Sprawdzian v4 (v2c w ONNX, docs/c4_edge.md), zapisany przed oceną v4_onnx na teście:
+- D9. Eksport do ONNX nie zmienia jakości detekcji. Sprawdzian: mAP50-95 na `test_grupowy_v2`, v4_onnx − v2c (walidator
+  Ultralytics; v4_onnx na CPU z wejściem 384 × 640 z metadanych ONNX). Próg obalenia: |różnica| > 0,005.
 """
 
 import argparse
@@ -74,6 +78,7 @@ ZIARNO = 2026
 LOSOWANIA = 2000
 PROG_D4 = 0.001
 PROG_D5_PRZECIEK = 0.5
+PROG_D9 = 0.005
 
 # zbiór oceny: (zbiór z zbiory_yolo, część zbioru)
 ZBIORY_OCENY = {
@@ -106,12 +111,19 @@ OCENY = [
     ("v2d_augmentacja", 0, "test_noc"),
     ("v2d_augmentacja", 1, "test_grupowy_v2"),
     ("v2d_augmentacja", 1, "test_noc"),
+    ("v4_onnx", 0, "test_grupowy_v2"),
 ]
 NAZWY_WERSJI = {
     "v2a_zespol": "Liczenie palet v2a",
     "v2b_losowy": "Liczenie palet v2b",
     "v2c_grupowy": "Liczenie palet v2c",
     "v2d_augmentacja": "Liczenie palet v2d",
+    "v4_onnx": "Liczenie palet v4",
+}
+# Wersje, których model nie jest plikiem `best.pt` Ultralytics: ścieżka modelu i urządzenie oceny.
+# v4_onnx: v2c w ONNX (docs/c4_edge.md); walidator Ultralytics bierze rozmiar wejścia 384 × 640 z metadanych ONNX.
+MODELE_INNE = {
+    "v4_onnx": (zbiory_yolo.KATALOG_GLOWNY / "api/api/ai/detektor_dok/versions/v4_onnx/artefakty/model.onnx", "cpu"),
 }
 OSWIETLENIA = ["dzien", "noc", "pod_slonce", "mokra_posadzka"]
 
@@ -155,14 +167,15 @@ def walidator_zapisujacy():
 def ocen(wersja: str, ziarno: int, zbior_oceny: str) -> dict:
     """Jedna ocena: miary walidatora Ultralytics i wyniki zdjęć (zapisane w `data_work/ultralytics/ocena/`)."""
     zbior, czesc = ZBIORY_OCENY[zbior_oceny]
-    model = YOLO(str(sciezka_modelu(wersja, ziarno)))
+    sciezka, urzadzenie = MODELE_INNE.get(wersja, (sciezka_modelu(wersja, ziarno), URZADZENIE))
+    model = YOLO(str(sciezka), task="detect")
     nazwa = klucz(wersja, ziarno, zbior_oceny).replace("/", "__")
     metryki = model.val(
         data=zbiory_yolo.sciezka_yaml(zbior),
         split=zbiory_yolo.KLUCZE_YOLO[czesc],
         imgsz=PRZEPIS["imgsz"],
         batch=PRZEPIS["batch"],
-        device=URZADZENIE,
+        device=urzadzenie,
         plots=False,
         verbose=False,
         project=str(KATALOG_OCENY),
@@ -456,6 +469,15 @@ def sprawdziany(oceny: dict[str, dict]) -> dict:
             }
         else:
             wynik["D8"] = {"werdykt": "nie policzono: brak modeli z ziarnem 1"}
+    k_c, k_o = klucz("v2c_grupowy", 0, "test_grupowy_v2"), klucz("v4_onnx", 0, "test_grupowy_v2")
+    if k_c in oceny and k_o in oceny:
+        r = oceny[k_o]["map50_95"] - oceny[k_c]["map50_95"]
+        wynik["D9"] = {
+            "v2c": oceny[k_c]["map50_95"],
+            "v4_onnx": oceny[k_o]["map50_95"],
+            "roznica": r,
+            "werdykt": _werdykt(abs(r) > PROG_D9),
+        }
     wynik["oswietlenie"] = oceny_oswietlen(oceny)
     wynik["przedzialy_95"] = {
         k: bootstrap_par([], wyniki_zdjec(*_rozbierz(k)), nagranie, klasy_miar) for k in oceny if "walidacja" not in k
@@ -547,7 +569,7 @@ def tabela_md_wynikow(oceny: dict, spr: dict) -> str:
                 }
                 | {"para_map50_95": spr["D5"]["para_v2b_minus_v2c"]["map50_95"]}
             }
-            | {k: {m: v for m, v in spr[k].items() if m != "klasy"} for k in ("D6", "D7", "D8") if k in spr},
+            | {k: {m: v for m, v in spr[k].items() if m != "klasy"} for k in ("D6", "D7", "D8", "D9") if k in spr},
             ensure_ascii=False,
             indent=1,
             default=str,
@@ -576,7 +598,7 @@ def main() -> None:
             if k in zapisane and plik.exists():
                 oceny[k] = zapisane[k]
                 continue
-            if not sciezka_modelu(wersja, ziarno).exists():
+            if not MODELE_INNE.get(wersja, (sciezka_modelu(wersja, ziarno),))[0].exists():
                 print(f"pomijam {k}: brak modelu")
                 continue
             print(f"oceniam {k}")
@@ -592,7 +614,7 @@ def main() -> None:
     }
     SCIEZKA_WYNIKOW.write_text(json.dumps(wyniki, ensure_ascii=False, indent=1, default=float) + "\n", encoding="utf-8")
     SCIEZKA_TABELI.write_text(tabela_md_wynikow(oceny, spr), encoding="utf-8")
-    for nazwa in ("D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8"):
+    for nazwa in ("D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9"):
         if nazwa in spr:
             print(nazwa, spr[nazwa]["werdykt"])
 

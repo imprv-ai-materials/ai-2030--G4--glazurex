@@ -1,0 +1,3314 @@
+{
+ "sciezka": {
+  "watki": 4,
+  "ustawienia_licznika": {
+   "prog_detekcji": 0.1,
+   "min_dlugosc_toru": 8,
+   "lost_track_buffer": 15,
+   "track_activation_threshold": 0.4,
+   "minimum_consecutive_frames": 2,
+   "minimum_iou_threshold": 0.3,
+   "high_conf_det_threshold": 0.45
+  },
+  "co_1": {
+   "podsumowanie": {
+    "klipy": 40,
+    "klatki": 39133,
+    "sekundy": 354.1217930831481,
+    "fps": 110.5071779381043,
+    "fps_najwolniejszego_klipu": 101.86596384320488,
+    "klip_najwolniejszy": "KL-019",
+    "ms_klatki": {
+     "mediana": 8.519166149199009,
+     "p99": 18.710034796968102,
+     "maks": 55.647291941568255
+    },
+    "ms_klatki_z_detekcja_mediana": 8.519166149199009,
+    "ms_etapu_na_klatke": {
+     "dekodowanie": 0.2598791879461625,
+     "przygotowanie": 0.28023468094060383,
+     "siec": 8.157731539790673,
+     "nms": 0.1161741674208359,
+     "licznik": 0.2215096345790818
+    },
+    "ms_poza_etapami_na_klatke": 0.0010040066219553843,
+    "klatki_z_detekcja": 39133
+   },
+   "klipy": [
+    {
+     "id_klipu": "KL-001",
+     "co_ile": 1,
+     "klatki": 1549,
+     "sekundy": 13.754392334027216,
+     "fps": 112.61857029975098,
+     "paleta_v3b": 25.0,
+     "karton_v3b": 12.0
+    },
+    {
+     "id_klipu": "KL-002",
+     "co_ile": 1,
+     "klatki": 614,
+     "sekundy": 5.67175537487492,
+     "fps": 108.25572674024939,
+     "paleta_v3b": 8.0,
+     "karton_v3b": 2.0
+    },
+    {
+     "id_klipu": "KL-003",
+     "co_ile": 1,
+     "klatki": 869,
+     "sekundy": 8.205826417077333,
+     "fps": 105.90036345291246,
+     "paleta_v3b": 12.0,
+     "karton_v3b": 9.0
+    },
+    {
+     "id_klipu": "KL-004",
+     "co_ile": 1,
+     "klatki": 1482,
+     "sekundy": 13.375319042010233,
+     "fps": 110.80109531183669,
+     "paleta_v3b": 27.0,
+     "karton_v3b": 2.0
+    },
+    {
+     "id_klipu": "KL-005",
+     "co_ile": 1,
+     "klatki": 1186,
+     "sekundy": 10.846933415858075,
+     "fps": 109.3396589183523,
+     "paleta_v3b": 20.0,
+     "karton_v3b": 10.0
+    },
+    {
+     "id_klipu": "KL-006",
+     "co_ile": 1,
+     "klatki": 580,
+     "sekundy": 5.174784832866862,
+     "fps": 112.08195485080226,
+     "paleta_v3b": 10.0,
+     "karton_v3b": 6.0
+    },
+    {
+     "id_klipu": "KL-007",
+     "co_ile": 1,
+     "klatki": 1529,
+     "sekundy": 14.152092499891296,
+     "fps": 108.04056008054954,
+     "paleta_v3b": 25.0,
+     "karton_v3b": 13.0
+    },
+    {
+     "id_klipu": "KL-008",
+     "co_ile": 1,
+     "klatki": 670,
+     "sekundy": 5.957334875129163,
+     "fps": 112.4663988249399,
+     "paleta_v3b": 7.0,
+     "karton_v3b": 15.0
+    },
+    {
+     "id_klipu": "KL-009",
+     "co_ile": 1,
+     "klatki": 450,
+     "sekundy": 4.00022220890969,
+     "fps": 112.49375072157629,
+     "paleta_v3b": 4.0,
+     "karton_v3b": 11.0
+    },
+    {
+     "id_klipu": "KL-010",
+     "co_ile": 1,
+     "klatki": 871,
+     "sekundy": 7.911851291079074,
+     "fps": 110.08801454371203,
+     "paleta_v3b": 15.0,
+     "karton_v3b": 15.0
+    },
+    {
+     "id_klipu": "KL-011",
+     "co_ile": 1,
+     "klatki": 587,
+     "sekundy": 5.311454707989469,
+     "fps": 110.51586284206414,
+     "paleta_v3b": 4.0,
+     "karton_v3b": 36.0
+    },
+    {
+     "id_klipu": "KL-012",
+     "co_ile": 1,
+     "klatki": 932,
+     "sekundy": 8.5492796250619,
+     "fps": 109.01503294708904,
+     "paleta_v3b": 13.0,
+     "karton_v3b": 18.0
+    },
+    {
+     "id_klipu": "KL-013",
+     "co_ile": 1,
+     "klatki": 499,
+     "sekundy": 4.5426132499706,
+     "fps": 109.84866475331783,
+     "paleta_v3b": 5.0,
+     "karton_v3b": 11.0
+    },
+    {
+     "id_klipu": "KL-014",
+     "co_ile": 1,
+     "klatki": 734,
+     "sekundy": 6.626771708019078,
+     "fps": 110.76283178908733,
+     "paleta_v3b": 8.0,
+     "karton_v3b": 35.0
+    },
+    {
+     "id_klipu": "KL-015",
+     "co_ile": 1,
+     "klatki": 450,
+     "sekundy": 4.01411954103969,
+     "fps": 112.10428473773013,
+     "paleta_v3b": 5.0,
+     "karton_v3b": 0.0
+    },
+    {
+     "id_klipu": "KL-016",
+     "co_ile": 1,
+     "klatki": 501,
+     "sekundy": 4.438574000028893,
+     "fps": 112.87408974070021,
+     "paleta_v3b": 4.0,
+     "karton_v3b": 10.0
+    },
+    {
+     "id_klipu": "KL-017",
+     "co_ile": 1,
+     "klatki": 612,
+     "sekundy": 5.48840770800598,
+     "fps": 111.50775098345395,
+     "paleta_v3b": 6.0,
+     "karton_v3b": 13.0
+    },
+    {
+     "id_klipu": "KL-018",
+     "co_ile": 1,
+     "klatki": 1306,
+     "sekundy": 11.725729458965361,
+     "fps": 111.37899817409202,
+     "paleta_v3b": 20.0,
+     "karton_v3b": 26.0
+    },
+    {
+     "id_klipu": "KL-019",
+     "co_ile": 1,
+     "klatki": 546,
+     "sekundy": 5.359984624898061,
+     "fps": 101.86596384320488,
+     "paleta_v3b": 5.0,
+     "karton_v3b": 10.0
+    },
+    {
+     "id_klipu": "KL-020",
+     "co_ile": 1,
+     "klatki": 626,
+     "sekundy": 5.687889875145629,
+     "fps": 110.05838962097913,
+     "paleta_v3b": 9.0,
+     "karton_v3b": 6.0
+    },
+    {
+     "id_klipu": "KL-021",
+     "co_ile": 1,
+     "klatki": 1219,
+     "sekundy": 10.885653749806806,
+     "fps": 111.98225003451302,
+     "paleta_v3b": 23.0,
+     "karton_v3b": 13.0
+    },
+    {
+     "id_klipu": "KL-022",
+     "co_ile": 1,
+     "klatki": 1610,
+     "sekundy": 14.554501208011061,
+     "fps": 110.61869980908908,
+     "paleta_v3b": 23.0,
+     "karton_v3b": 24.0
+    },
+    {
+     "id_klipu": "KL-023",
+     "co_ile": 1,
+     "klatki": 1800,
+     "sekundy": 16.13720712508075,
+     "fps": 111.54346511438193,
+     "paleta_v3b": 29.0,
+     "karton_v3b": 28.0
+    },
+    {
+     "id_klipu": "KL-024",
+     "co_ile": 1,
+     "klatki": 727,
+     "sekundy": 6.569516625022516,
+     "fps": 110.66263189455105,
+     "paleta_v3b": 10.0,
+     "karton_v3b": 11.0
+    },
+    {
+     "id_klipu": "KL-025",
+     "co_ile": 1,
+     "klatki": 492,
+     "sekundy": 4.396407417021692,
+     "fps": 111.90955553734852,
+     "paleta_v3b": 5.0,
+     "karton_v3b": 15.0
+    },
+    {
+     "id_klipu": "KL-026",
+     "co_ile": 1,
+     "klatki": 995,
+     "sekundy": 8.976006124867126,
+     "fps": 110.85108300488479,
+     "paleta_v3b": 13.0,
+     "karton_v3b": 25.0
+    },
+    {
+     "id_klipu": "KL-027",
+     "co_ile": 1,
+     "klatki": 964,
+     "sekundy": 8.739838915877044,
+     "fps": 110.29951573235174,
+     "paleta_v3b": 15.0,
+     "karton_v3b": 22.0
+    },
+    {
+     "id_klipu": "KL-028",
+     "co_ile": 1,
+     "klatki": 1182,
+     "sekundy": 10.646077125100419,
+     "fps": 111.0268116706745,
+     "paleta_v3b": 14.0,
+     "karton_v3b": 27.0
+    },
+    {
+     "id_klipu": "KL-029",
+     "co_ile": 1,
+     "klatki": 688,
+     "sekundy": 6.092786708846688,
+     "fps": 112.92041439773828,
+     "paleta_v3b": 9.0,
+     "karton_v3b": 17.0
+    },
+    {
+     "id_klipu": "KL-030",
+     "co_ile": 1,
+     "klatki": 795,
+     "sekundy": 7.125481625087559,
+     "fps": 111.57140553151464,
+     "paleta_v3b": 9.0,
+     "karton_v3b": 16.0
+    },
+    {
+     "id_klipu": "KL-031",
+     "co_ile": 1,
+     "klatki": 936,
+     "sekundy": 8.540922207990661,
+     "fps": 109.59003924942708,
+     "paleta_v3b": 9.0,
+     "karton_v3b": 29.0
+    },
+    {
+     "id_klipu": "KL-032",
+     "co_ile": 1,
+     "klatki": 1337,
+     "sekundy": 12.3709962090943,
+     "fps": 108.0753706008842,
+     "paleta_v3b": 19.0,
+     "karton_v3b": 36.0
+    },
+    {
+     "id_klipu": "KL-033",
+     "co_ile": 1,
+     "klatki": 819,
+     "sekundy": 7.398140124976635,
+     "fps": 110.70349928017707,
+     "paleta_v3b": 4.0,
+     "karton_v3b": 36.0
+    },
+    {
+     "id_klipu": "KL-034",
+     "co_ile": 1,
+     "klatki": 1249,
+     "sekundy": 11.277644499903545,
+     "fps": 110.7500772888064,
+     "paleta_v3b": 20.0,
+     "karton_v3b": 15.0
+    },
+    {
+     "id_klipu": "KL-035",
+     "co_ile": 1,
+     "klatki": 1605,
+     "sekundy": 14.353652040939778,
+     "fps": 111.81823242072376,
+     "paleta_v3b": 27.0,
+     "karton_v3b": 29.0
+    },
+    {
+     "id_klipu": "KL-036",
+     "co_ile": 1,
+     "klatki": 498,
+     "sekundy": 4.4427081670146435,
+     "fps": 112.09379083178446,
+     "paleta_v3b": 8.0,
+     "karton_v3b": 0.0
+    },
+    {
+     "id_klipu": "KL-037",
+     "co_ile": 1,
+     "klatki": 1558,
+     "sekundy": 13.970419666962698,
+     "fps": 111.52134561028001,
+     "paleta_v3b": 20.0,
+     "karton_v3b": 32.0
+    },
+    {
+     "id_klipu": "KL-038",
+     "co_ile": 1,
+     "klatki": 1447,
+     "sekundy": 13.086314166896045,
+     "fps": 110.57353365857755,
+     "paleta_v3b": 21.0,
+     "karton_v3b": 26.0
+    },
+    {
+     "id_klipu": "KL-039",
+     "co_ile": 1,
+     "klatki": 1327,
+     "sekundy": 12.012873999774456,
+     "fps": 110.46482299114389,
+     "paleta_v3b": 23.0,
+     "karton_v3b": 17.0
+    },
+    {
+     "id_klipu": "KL-040",
+     "co_ile": 1,
+     "klatki": 1292,
+     "sekundy": 11.74930858402513,
+     "fps": 109.96391751567911,
+     "paleta_v3b": 21.0,
+     "karton_v3b": 22.0
+    }
+   ]
+  },
+  "co_2": {
+   "podsumowanie": {
+    "klipy": 40,
+    "klatki": 39133,
+    "sekundy": 183.10378716816194,
+    "fps": 213.72032007213687,
+    "fps_najwolniejszego_klipu": 199.59298849929738,
+    "klip_najwolniejszy": "KL-005",
+    "ms_klatki": {
+     "mediana": 7.7127080876380205,
+     "p99": 15.12460516765714,
+     "maks": 64.3592500127852
+    },
+    "ms_klatki_z_detekcja_mediana": 8.504207944497466,
+    "ms_etapu_na_klatke": {
+     "dekodowanie": 0.2059833697171802,
+     "przygotowanie": 0.1399740126052304,
+     "siec": 4.084954638786103,
+     "nms": 0.0594383632912297,
+     "licznik": 0.18152697048597732
+    },
+    "ms_poza_etapami_na_klatke": 0.0007655513627904962,
+    "klatki_z_detekcja": 19575
+   },
+   "klipy": [
+    {
+     "id_klipu": "KL-001",
+     "co_ile": 2,
+     "klatki": 1549,
+     "sekundy": 7.233418833930045,
+     "fps": 214.14493416778973,
+     "paleta_v3b": 25.0,
+     "karton_v3b": 12.0
+    },
+    {
+     "id_klipu": "KL-002",
+     "co_ile": 2,
+     "klatki": 614,
+     "sekundy": 2.85798987490125,
+     "fps": 214.83631044046825,
+     "paleta_v3b": 8.0,
+     "karton_v3b": 2.0
+    },
+    {
+     "id_klipu": "KL-003",
+     "co_ile": 2,
+     "klatki": 869,
+     "sekundy": 4.110211207997054,
+     "fps": 211.4246582533826,
+     "paleta_v3b": 12.0,
+     "karton_v3b": 9.0
+    },
+    {
+     "id_klipu": "KL-004",
+     "co_ile": 2,
+     "klatki": 1482,
+     "sekundy": 6.885235874913633,
+     "fps": 215.24317059342428,
+     "paleta_v3b": 26.0,
+     "karton_v3b": 2.0
+    },
+    {
+     "id_klipu": "KL-005",
+     "co_ile": 2,
+     "klatki": 1186,
+     "sekundy": 5.942092499928549,
+     "fps": 199.59298849929738,
+     "paleta_v3b": 19.0,
+     "karton_v3b": 10.0
+    },
+    {
+     "id_klipu": "KL-006",
+     "co_ile": 2,
+     "klatki": 580,
+     "sekundy": 2.746982458047569,
+     "fps": 211.1407731421182,
+     "paleta_v3b": 10.0,
+     "karton_v3b": 6.0
+    },
+    {
+     "id_klipu": "KL-007",
+     "co_ile": 2,
+     "klatki": 1529,
+     "sekundy": 7.215071541955695,
+     "fps": 211.9175106038594,
+     "paleta_v3b": 25.0,
+     "karton_v3b": 10.0
+    },
+    {
+     "id_klipu": "KL-008",
+     "co_ile": 2,
+     "klatki": 670,
+     "sekundy": 3.1389636658132076,
+     "fps": 213.4462425599386,
+     "paleta_v3b": 7.0,
+     "karton_v3b": 15.0
+    },
+    {
+     "id_klipu": "KL-009",
+     "co_ile": 2,
+     "klatki": 450,
+     "sekundy": 2.033018291927874,
+     "fps": 221.34577036848657,
+     "paleta_v3b": 4.0,
+     "karton_v3b": 11.0
+    },
+    {
+     "id_klipu": "KL-010",
+     "co_ile": 2,
+     "klatki": 871,
+     "sekundy": 4.08484841696918,
+     "fps": 213.2270065106241,
+     "paleta_v3b": 15.0,
+     "karton_v3b": 3.0
+    },
+    {
+     "id_klipu": "KL-011",
+     "co_ile": 2,
+     "klatki": 587,
+     "sekundy": 2.725146458018571,
+     "fps": 215.40126706687255,
+     "paleta_v3b": 4.0,
+     "karton_v3b": 35.0
+    },
+    {
+     "id_klipu": "KL-012",
+     "co_ile": 2,
+     "klatki": 932,
+     "sekundy": 4.486919000046328,
+     "fps": 207.71491528828068,
+     "paleta_v3b": 13.0,
+     "karton_v3b": 11.0
+    },
+    {
+     "id_klipu": "KL-013",
+     "co_ile": 2,
+     "klatki": 499,
+     "sekundy": 2.3416620830539614,
+     "fps": 213.09650252747463,
+     "paleta_v3b": 5.0,
+     "karton_v3b": 11.0
+    },
+    {
+     "id_klipu": "KL-014",
+     "co_ile": 2,
+     "klatki": 734,
+     "sekundy": 3.419114291900769,
+     "fps": 214.6754794768652,
+     "paleta_v3b": 6.0,
+     "karton_v3b": 34.0
+    },
+    {
+     "id_klipu": "KL-015",
+     "co_ile": 2,
+     "klatki": 450,
+     "sekundy": 2.0191879998892546,
+     "fps": 222.8618632958798,
+     "paleta_v3b": 5.0,
+     "karton_v3b": 0.0
+    },
+    {
+     "id_klipu": "KL-016",
+     "co_ile": 2,
+     "klatki": 501,
+     "sekundy": 2.331776832928881,
+     "fps": 214.8576111251211,
+     "paleta_v3b": 3.0,
+     "karton_v3b": 10.0
+    },
+    {
+     "id_klipu": "KL-017",
+     "co_ile": 2,
+     "klatki": 612,
+     "sekundy": 2.842840249883011,
+     "fps": 215.27766114370482,
+     "paleta_v3b": 6.0,
+     "karton_v3b": 5.0
+    },
+    {
+     "id_klipu": "KL-018",
+     "co_ile": 2,
+     "klatki": 1306,
+     "sekundy": 6.207748917164281,
+     "fps": 210.38222025844834,
+     "paleta_v3b": 20.0,
+     "karton_v3b": 25.0
+    },
+    {
+     "id_klipu": "KL-019",
+     "co_ile": 2,
+     "klatki": 546,
+     "sekundy": 2.544899209169671,
+     "fps": 214.54680721054743,
+     "paleta_v3b": 6.0,
+     "karton_v3b": 11.0
+    },
+    {
+     "id_klipu": "KL-020",
+     "co_ile": 2,
+     "klatki": 626,
+     "sekundy": 2.808548582950607,
+     "fps": 222.89092800464803,
+     "paleta_v3b": 9.0,
+     "karton_v3b": 6.0
+    },
+    {
+     "id_klipu": "KL-021",
+     "co_ile": 2,
+     "klatki": 1219,
+     "sekundy": 5.6593718328513205,
+     "fps": 215.39493003870007,
+     "paleta_v3b": 23.0,
+     "karton_v3b": 13.0
+    },
+    {
+     "id_klipu": "KL-022",
+     "co_ile": 2,
+     "klatki": 1610,
+     "sekundy": 7.339674584101886,
+     "fps": 219.35577409485472,
+     "paleta_v3b": 23.0,
+     "karton_v3b": 14.0
+    },
+    {
+     "id_klipu": "KL-023",
+     "co_ile": 2,
+     "klatki": 1800,
+     "sekundy": 8.403906708117574,
+     "fps": 214.18609969353045,
+     "paleta_v3b": 29.0,
+     "karton_v3b": 18.0
+    },
+    {
+     "id_klipu": "KL-024",
+     "co_ile": 2,
+     "klatki": 727,
+     "sekundy": 3.4101793749723583,
+     "fps": 213.18526683245005,
+     "paleta_v3b": 10.0,
+     "karton_v3b": 11.0
+    },
+    {
+     "id_klipu": "KL-025",
+     "co_ile": 2,
+     "klatki": 492,
+     "sekundy": 2.306790834059939,
+     "fps": 213.2833166906957,
+     "paleta_v3b": 5.0,
+     "karton_v3b": 15.0
+    },
+    {
+     "id_klipu": "KL-026",
+     "co_ile": 2,
+     "klatki": 995,
+     "sekundy": 4.494466125033796,
+     "fps": 221.38335729307965,
+     "paleta_v3b": 13.0,
+     "karton_v3b": 19.0
+    },
+    {
+     "id_klipu": "KL-027",
+     "co_ile": 2,
+     "klatki": 964,
+     "sekundy": 4.78785195806995,
+     "fps": 201.34290041595224,
+     "paleta_v3b": 15.0,
+     "karton_v3b": 20.0
+    },
+    {
+     "id_klipu": "KL-028",
+     "co_ile": 2,
+     "klatki": 1182,
+     "sekundy": 5.438635875005275,
+     "fps": 217.33391004023662,
+     "paleta_v3b": 14.0,
+     "karton_v3b": 27.0
+    },
+    {
+     "id_klipu": "KL-029",
+     "co_ile": 2,
+     "klatki": 688,
+     "sekundy": 3.111968875164166,
+     "fps": 221.08190267928236,
+     "paleta_v3b": 9.0,
+     "karton_v3b": 13.0
+    },
+    {
+     "id_klipu": "KL-030",
+     "co_ile": 2,
+     "klatki": 795,
+     "sekundy": 3.604071000125259,
+     "fps": 220.58388971037746,
+     "paleta_v3b": 9.0,
+     "karton_v3b": 16.0
+    },
+    {
+     "id_klipu": "KL-031",
+     "co_ile": 2,
+     "klatki": 936,
+     "sekundy": 4.509560625068843,
+     "fps": 207.5590235546974,
+     "paleta_v3b": 9.0,
+     "karton_v3b": 28.0
+    },
+    {
+     "id_klipu": "KL-032",
+     "co_ile": 2,
+     "klatki": 1337,
+     "sekundy": 6.201669208006933,
+     "fps": 215.58711939582466,
+     "paleta_v3b": 18.0,
+     "karton_v3b": 35.0
+    },
+    {
+     "id_klipu": "KL-033",
+     "co_ile": 2,
+     "klatki": 819,
+     "sekundy": 3.8793364169541746,
+     "fps": 211.11858111110413,
+     "paleta_v3b": 4.0,
+     "karton_v3b": 32.0
+    },
+    {
+     "id_klipu": "KL-034",
+     "co_ile": 2,
+     "klatki": 1249,
+     "sekundy": 5.853899542009458,
+     "fps": 213.36204884227615,
+     "paleta_v3b": 20.0,
+     "karton_v3b": 14.0
+    },
+    {
+     "id_klipu": "KL-035",
+     "co_ile": 2,
+     "klatki": 1605,
+     "sekundy": 7.398092000046745,
+     "fps": 216.94782924973882,
+     "paleta_v3b": 26.0,
+     "karton_v3b": 20.0
+    },
+    {
+     "id_klipu": "KL-036",
+     "co_ile": 2,
+     "klatki": 498,
+     "sekundy": 2.4321023751981556,
+     "fps": 204.76111740955207,
+     "paleta_v3b": 8.0,
+     "karton_v3b": 0.0
+    },
+    {
+     "id_klipu": "KL-037",
+     "co_ile": 2,
+     "klatki": 1558,
+     "sekundy": 7.244477416854352,
+     "fps": 215.06037086612994,
+     "paleta_v3b": 20.0,
+     "karton_v3b": 32.0
+    },
+    {
+     "id_klipu": "KL-038",
+     "co_ile": 2,
+     "klatki": 1447,
+     "sekundy": 6.566778082866222,
+     "fps": 220.3515912583456,
+     "paleta_v3b": 21.0,
+     "karton_v3b": 26.0
+    },
+    {
+     "id_klipu": "KL-039",
+     "co_ile": 2,
+     "klatki": 1327,
+     "sekundy": 6.414202625164762,
+     "fps": 206.8846398449898,
+     "paleta_v3b": 23.0,
+     "karton_v3b": 11.0
+    },
+    {
+     "id_klipu": "KL-040",
+     "co_ile": 2,
+     "klatki": 1292,
+     "sekundy": 6.071075417101383,
+     "fps": 212.81237857144947,
+     "paleta_v3b": 21.0,
+     "karton_v3b": 19.0
+    }
+   ]
+  }
+ },
+ "data": "2026-12-10",
+ "srodowisko": {
+  "procesor": "Apple M4",
+  "rdzenie": 10,
+  "rdzenie_wydajne": "4",
+  "rdzenie_energooszczedne": "6",
+  "pamiec_gb": 34.4,
+  "system": "Darwin 25.6.0 arm64",
+  "python": "3.12.11",
+  "onnxruntime": "1.32.0",
+  "opencv": "5.1.0",
+  "numpy": "2.5.5"
+ },
+ "sprawdziany_czasu": {
+  "E3": {
+   "fps": 110.5071779381043,
+   "fps_najwolniejszego_klipu": 101.86596384320488,
+   "obalil": false
+  },
+  "E7": {
+   "iloraz": 1.9339949138131356,
+   "obalil": false
+  },
+  "E4": {
+   "fps": {
+    "dok_A": 73.39003691077325,
+    "dok_B": 73.57155155272298
+   },
+   "fps_najwolniejszego_klipu": {
+    "dok_A": 70.4429610493444,
+    "dok_B": 72.22054193163984
+   },
+   "obalil": false
+  },
+  "E8": {
+   "co_1": {
+    "sciezka": 110.04990030709557,
+    "watki": 109.75621706724594,
+    "roznica_wzgledna": -0.002668637036745136
+   },
+   "co_2": {
+    "sciezka": 211.90182187982356,
+    "watki": 213.4393006703164,
+    "roznica_wzgledna": 0.007255618554166121
+   },
+   "obalil": false
+  },
+  "E9": {
+   "fps_onnx": 109.9235371061442,
+   "fps_pytorch": 53.03602590233263,
+   "iloraz": 2.072620171589997,
+   "obalil": false
+  }
+ },
+ "watki": {
+  "watki_1_co_1": {
+   "podsumowanie": {
+    "klipy": 10,
+    "klatki": 9800,
+    "sekundy": 124.29716554330662,
+    "fps": 78.84331036161531,
+    "fps_najwolniejszego_klipu": 77.77121339450923,
+    "klip_najwolniejszy": "KL-002",
+    "ms_klatki": {
+     "mediana": 12.274000560864806,
+     "p99": 22.7796126715839,
+     "maks": 51.7986249178648
+    },
+    "ms_klatki_z_detekcja_mediana": 12.274000560864806,
+    "ms_etapu_na_klatke": {
+     "dekodowanie": 0.25269281354314665,
+     "przygotowanie": 0.26666374995886366,
+     "siec": 11.845782685678033,
+     "nms": 0.10790342781027513,
+     "licznik": 0.1979355546835886
+    },
+    "ms_poza_etapami_na_klatke": 0.0009662708106013585,
+    "klatki_z_detekcja": 9800
+   },
+   "klipy": [
+    {
+     "id_klipu": "KL-001",
+     "co_ile": 1,
+     "klatki": 1549,
+     "sekundy": 19.564096541842446,
+     "fps": 79.17564691459671,
+     "paleta_v3b": 25.0,
+     "karton_v3b": 12.0
+    },
+    {
+     "id_klipu": "KL-002",
+     "co_ile": 1,
+     "klatki": 614,
+     "sekundy": 7.894952042028308,
+     "fps": 77.77121339450923,
+     "paleta_v3b": 8.0,
+     "karton_v3b": 2.0
+    },
+    {
+     "id_klipu": "KL-003",
+     "co_ile": 1,
+     "klatki": 869,
+     "sekundy": 11.124399834079668,
+     "fps": 78.11657374430332,
+     "paleta_v3b": 12.0,
+     "karton_v3b": 9.0
+    },
+    {
+     "id_klipu": "KL-004",
+     "co_ile": 1,
+     "klatki": 1482,
+     "sekundy": 18.678258875152096,
+     "fps": 79.34358389108321,
+     "paleta_v3b": 27.0,
+     "karton_v3b": 2.0
+    },
+    {
+     "id_klipu": "KL-005",
+     "co_ile": 1,
+     "klatki": 1186,
+     "sekundy": 15.121249667135999,
+     "fps": 78.43267098337854,
+     "paleta_v3b": 20.0,
+     "karton_v3b": 10.0
+    },
+    {
+     "id_klipu": "KL-006",
+     "co_ile": 1,
+     "klatki": 580,
+     "sekundy": 7.356120791984722,
+     "fps": 78.84590484593073,
+     "paleta_v3b": 10.0,
+     "karton_v3b": 6.0
+    },
+    {
+     "id_klipu": "KL-007",
+     "co_ile": 1,
+     "klatki": 1529,
+     "sekundy": 19.456953292014077,
+     "fps": 78.58373184395542,
+     "paleta_v3b": 25.0,
+     "karton_v3b": 13.0
+    },
+    {
+     "id_klipu": "KL-008",
+     "co_ile": 1,
+     "klatki": 670,
+     "sekundy": 8.41293704113923,
+     "fps": 79.63925044532041,
+     "paleta_v3b": 7.0,
+     "karton_v3b": 15.0
+    },
+    {
+     "id_klipu": "KL-009",
+     "co_ile": 1,
+     "klatki": 450,
+     "sekundy": 5.643213666975498,
+     "fps": 79.74179723752675,
+     "paleta_v3b": 4.0,
+     "karton_v3b": 11.0
+    },
+    {
+     "id_klipu": "KL-010",
+     "co_ile": 1,
+     "klatki": 871,
+     "sekundy": 11.044983790954575,
+     "fps": 78.85932804295432,
+     "paleta_v3b": 15.0,
+     "karton_v3b": 15.0
+    }
+   ]
+  },
+  "watki_1_co_2": {
+   "podsumowanie": {
+    "klipy": 10,
+    "klatki": 9800,
+    "sekundy": 63.3857600830961,
+    "fps": 154.60885831695646,
+    "fps_najwolniejszego_klipu": 149.78483728401653,
+    "klip_najwolniejszy": "KL-003",
+    "ms_klatki": {
+     "mediana": 11.742312461137772,
+     "p99": 16.108225332573063,
+     "maks": 47.09295812062919
+    },
+    "ms_klatki_z_detekcja_mediana": 12.245020945556462,
+    "ms_etapu_na_klatke": {
+     "dekodowanie": 0.20039946401529773,
+     "przygotowanie": 0.13349190252186843,
+     "siec": 5.915119545059088,
+     "nms": 0.054902774186766874,
+     "licznik": 0.15745798750704496
+    },
+    "ms_poza_etapami_na_klatke": 0.00072850026095248,
+    "klatki_z_detekcja": 4902
+   },
+   "klipy": [
+    {
+     "id_klipu": "KL-001",
+     "co_ile": 2,
+     "klatki": 1549,
+     "sekundy": 10.008219041163102,
+     "fps": 154.77279160548665,
+     "paleta_v3b": 25.0,
+     "karton_v3b": 12.0
+    },
+    {
+     "id_klipu": "KL-002",
+     "co_ile": 2,
+     "klatki": 614,
+     "sekundy": 3.970371540868655,
+     "fps": 154.64547679728392,
+     "paleta_v3b": 8.0,
+     "karton_v3b": 2.0
+    },
+    {
+     "id_klipu": "KL-003",
+     "co_ile": 2,
+     "klatki": 869,
+     "sekundy": 5.801655332790688,
+     "fps": 149.78483728401653,
+     "paleta_v3b": 12.0,
+     "karton_v3b": 9.0
+    },
+    {
+     "id_klipu": "KL-004",
+     "co_ile": 2,
+     "klatki": 1482,
+     "sekundy": 9.53896087501198,
+     "fps": 155.36283452867593,
+     "paleta_v3b": 26.0,
+     "karton_v3b": 2.0
+    },
+    {
+     "id_klipu": "KL-005",
+     "co_ile": 2,
+     "klatki": 1186,
+     "sekundy": 7.653972417116165,
+     "fps": 154.95221766775802,
+     "paleta_v3b": 19.0,
+     "karton_v3b": 10.0
+    },
+    {
+     "id_klipu": "KL-006",
+     "co_ile": 2,
+     "klatki": 580,
+     "sekundy": 3.7377311249729246,
+     "fps": 155.17435059061435,
+     "paleta_v3b": 10.0,
+     "karton_v3b": 6.0
+    },
+    {
+     "id_klipu": "KL-007",
+     "co_ile": 2,
+     "klatki": 1529,
+     "sekundy": 9.822511374950409,
+     "fps": 155.6628383143735,
+     "paleta_v3b": 25.0,
+     "karton_v3b": 10.0
+    },
+    {
+     "id_klipu": "KL-008",
+     "co_ile": 2,
+     "klatki": 670,
+     "sekundy": 4.270852042129263,
+     "fps": 156.8773615641264,
+     "paleta_v3b": 7.0,
+     "karton_v3b": 15.0
+    },
+    {
+     "id_klipu": "KL-009",
+     "co_ile": 2,
+     "klatki": 450,
+     "sekundy": 2.8852195001672953,
+     "fps": 155.96733627161032,
+     "paleta_v3b": 4.0,
+     "karton_v3b": 11.0
+    },
+    {
+     "id_klipu": "KL-010",
+     "co_ile": 2,
+     "klatki": 871,
+     "sekundy": 5.69626683392562,
+     "fps": 152.9071627776511,
+     "paleta_v3b": 15.0,
+     "karton_v3b": 3.0
+    }
+   ]
+  },
+  "watki_2_co_1": {
+   "podsumowanie": {
+    "klipy": 10,
+    "klatki": 9800,
+    "sekundy": 99.76216554036364,
+    "fps": 98.23363343125239,
+    "fps_najwolniejszego_klipu": 97.13359713879358,
+    "klip_najwolniejszy": "KL-003",
+    "ms_klatki": {
+     "mediana": 9.838562458753586,
+     "p99": 18.1548667373136,
+     "maks": 49.62741700001061
+    },
+    "ms_klatki_z_detekcja_mediana": 9.838562458753586,
+    "ms_etapu_na_klatke": {
+     "dekodowanie": 0.25445249029055084,
+     "przygotowanie": 0.2698944590757696,
+     "siec": 9.33780572327253,
+     "nms": 0.10818802694580992,
+     "licznik": 0.19692369042990768
+    },
+    "ms_poza_etapami_na_klatke": 0.0009658810806137567,
+    "klatki_z_detekcja": 9800
+   },
+   "klipy": [
+    {
+     "id_klipu": "KL-001",
+     "co_ile": 1,
+     "klatki": 1549,
+     "sekundy": 15.813693665899336,
+     "fps": 97.95307995248858,
+     "paleta_v3b": 25.0,
+     "karton_v3b": 12.0
+    },
+    {
+     "id_klipu": "KL-002",
+     "co_ile": 1,
+     "klatki": 614,
+     "sekundy": 6.285859499825165,
+     "fps": 97.67956156466397,
+     "paleta_v3b": 8.0,
+     "karton_v3b": 2.0
+    },
+    {
+     "id_klipu": "KL-003",
+     "co_ile": 1,
+     "klatki": 869,
+     "sekundy": 8.946441042004153,
+     "fps": 97.13359713879358,
+     "paleta_v3b": 12.0,
+     "karton_v3b": 9.0
+    },
+    {
+     "id_klipu": "KL-004",
+     "co_ile": 1,
+     "klatki": 1482,
+     "sekundy": 15.018260791897774,
+     "fps": 98.67986849712496,
+     "paleta_v3b": 27.0,
+     "karton_v3b": 2.0
+    },
+    {
+     "id_klipu": "KL-005",
+     "co_ile": 1,
+     "klatki": 1186,
+     "sekundy": 12.133202416822314,
+     "fps": 97.74830743412367,
+     "paleta_v3b": 20.0,
+     "karton_v3b": 10.0
+    },
+    {
+     "id_klipu": "KL-006",
+     "co_ile": 1,
+     "klatki": 580,
+     "sekundy": 5.874370374949649,
+     "fps": 98.73398559840915,
+     "paleta_v3b": 10.0,
+     "karton_v3b": 6.0
+    },
+    {
+     "id_klipu": "KL-007",
+     "co_ile": 1,
+     "klatki": 1529,
+     "sekundy": 15.616357499966398,
+     "fps": 97.91015606573364,
+     "paleta_v3b": 25.0,
+     "karton_v3b": 13.0
+    },
+    {
+     "id_klipu": "KL-008",
+     "co_ile": 1,
+     "klatki": 670,
+     "sekundy": 6.717613667016849,
+     "fps": 99.73779874982493,
+     "paleta_v3b": 7.0,
+     "karton_v3b": 15.0
+    },
+    {
+     "id_klipu": "KL-009",
+     "co_ile": 1,
+     "klatki": 450,
+     "sekundy": 4.516476040938869,
+     "fps": 99.63520140947223,
+     "paleta_v3b": 4.0,
+     "karton_v3b": 11.0
+    },
+    {
+     "id_klipu": "KL-010",
+     "co_ile": 1,
+     "klatki": 871,
+     "sekundy": 8.839890541043133,
+     "fps": 98.53063179413752,
+     "paleta_v3b": 15.0,
+     "karton_v3b": 15.0
+    }
+   ]
+  },
+  "watki_2_co_2": {
+   "podsumowanie": {
+    "klipy": 10,
+    "klatki": 9800,
+    "sekundy": 51.181726917624474,
+    "fps": 191.47458654087268,
+    "fps_najwolniejszego_klipu": 185.70382570484946,
+    "klip_najwolniejszy": "KL-003",
+    "ms_klatki": {
+     "mediana": 9.079686948098242,
+     "p99": 13.745173688512299,
+     "maks": 47.85075015388429
+    },
+    "ms_klatki_z_detekcja_mediana": 9.811541414819658,
+    "ms_etapu_na_klatke": {
+     "dekodowanie": 0.20069433416582036,
+     "przygotowanie": 0.13531632904362464,
+     "siec": 4.666818740863201,
+     "nms": 0.05523078307528429,
+     "licznik": 0.15799143128287124
+    },
+    "ms_poza_etapami_na_klatke": 0.0007316771400522213,
+    "klatki_z_detekcja": 4902
+   },
+   "klipy": [
+    {
+     "id_klipu": "KL-001",
+     "co_ile": 2,
+     "klatki": 1549,
+     "sekundy": 8.043110166909173,
+     "fps": 192.5871917523733,
+     "paleta_v3b": 25.0,
+     "karton_v3b": 12.0
+    },
+    {
+     "id_klipu": "KL-002",
+     "co_ile": 2,
+     "klatki": 614,
+     "sekundy": 3.152063166955486,
+     "fps": 194.79305060788175,
+     "paleta_v3b": 8.0,
+     "karton_v3b": 2.0
+    },
+    {
+     "id_klipu": "KL-003",
+     "co_ile": 2,
+     "klatki": 869,
+     "sekundy": 4.679494332987815,
+     "fps": 185.70382570484946,
+     "paleta_v3b": 12.0,
+     "karton_v3b": 9.0
+    },
+    {
+     "id_klipu": "KL-004",
+     "co_ile": 2,
+     "klatki": 1482,
+     "sekundy": 7.625713957939297,
+     "fps": 194.34245870933273,
+     "paleta_v3b": 26.0,
+     "karton_v3b": 2.0
+    },
+    {
+     "id_klipu": "KL-005",
+     "co_ile": 2,
+     "klatki": 1186,
+     "sekundy": 6.235453624976799,
+     "fps": 190.20268152574272,
+     "paleta_v3b": 19.0,
+     "karton_v3b": 10.0
+    },
+    {
+     "id_klipu": "KL-006",
+     "co_ile": 2,
+     "klatki": 580,
+     "sekundy": 3.0145977498032153,
+     "fps": 192.39714487210136,
+     "paleta_v3b": 10.0,
+     "karton_v3b": 6.0
+    },
+    {
+     "id_klipu": "KL-007",
+     "co_ile": 2,
+     "klatki": 1529,
+     "sekundy": 8.101569124963135,
+     "fps": 188.72887170569658,
+     "paleta_v3b": 25.0,
+     "karton_v3b": 10.0
+    },
+    {
+     "id_klipu": "KL-008",
+     "co_ile": 2,
+     "klatki": 670,
+     "sekundy": 3.450510541908443,
+     "fps": 194.17416404397642,
+     "paleta_v3b": 7.0,
+     "karton_v3b": 15.0
+    },
+    {
+     "id_klipu": "KL-009",
+     "co_ile": 2,
+     "klatki": 450,
+     "sekundy": 2.322544167051092,
+     "fps": 193.75304305681297,
+     "paleta_v3b": 4.0,
+     "karton_v3b": 11.0
+    },
+    {
+     "id_klipu": "KL-010",
+     "co_ile": 2,
+     "klatki": 871,
+     "sekundy": 4.556670084130019,
+     "fps": 191.14835700603405,
+     "paleta_v3b": 15.0,
+     "karton_v3b": 3.0
+    }
+   ]
+  },
+  "watki_4_co_1": {
+   "podsumowanie": {
+    "klipy": 10,
+    "klatki": 9800,
+    "sekundy": 89.28879166813567,
+    "fps": 109.75621706724594,
+    "fps_najwolniejszego_klipu": 106.41343017835867,
+    "klip_najwolniejszy": "KL-003",
+    "ms_klatki": {
+     "mediana": 8.625854505226016,
+     "p99": 17.738396953791383,
+     "maks": 55.12237502261996
+    },
+    "ms_klatki_z_detekcja_mediana": 8.625854505226016,
+    "ms_etapu_na_klatke": {
+     "dekodowanie": 0.26286304529224125,
+     "przygotowanie": 0.28227393674588175,
+     "siec": 8.240075683297247,
+     "nms": 0.10978530569724282,
+     "licznik": 0.20334947685597046
+    },
+    "ms_poza_etapami_na_klatke": 0.0009728474447465673,
+    "klatki_z_detekcja": 9800
+   },
+   "klipy": [
+    {
+     "id_klipu": "KL-001",
+     "co_ile": 1,
+     "klatki": 1549,
+     "sekundy": 14.148335749981925,
+     "fps": 109.48284147144153,
+     "paleta_v3b": 25.0,
+     "karton_v3b": 12.0
+    },
+    {
+     "id_klipu": "KL-002",
+     "co_ile": 1,
+     "klatki": 614,
+     "sekundy": 5.664904291974381,
+     "fps": 108.38665021576269,
+     "paleta_v3b": 8.0,
+     "karton_v3b": 2.0
+    },
+    {
+     "id_klipu": "KL-003",
+     "co_ile": 1,
+     "klatki": 869,
+     "sekundy": 8.166262459009886,
+     "fps": 106.41343017835867,
+     "paleta_v3b": 12.0,
+     "karton_v3b": 9.0
+    },
+    {
+     "id_klipu": "KL-004",
+     "co_ile": 1,
+     "klatki": 1482,
+     "sekundy": 13.49322499986738,
+     "fps": 109.83289762192257,
+     "paleta_v3b": 27.0,
+     "karton_v3b": 2.0
+    },
+    {
+     "id_klipu": "KL-005",
+     "co_ile": 1,
+     "klatki": 1186,
+     "sekundy": 11.073971583042294,
+     "fps": 107.09798116297644,
+     "paleta_v3b": 20.0,
+     "karton_v3b": 10.0
+    },
+    {
+     "id_klipu": "KL-006",
+     "co_ile": 1,
+     "klatki": 580,
+     "sekundy": 5.282483583083376,
+     "fps": 109.79683909617661,
+     "paleta_v3b": 10.0,
+     "karton_v3b": 6.0
+    },
+    {
+     "id_klipu": "KL-007",
+     "co_ile": 1,
+     "klatki": 1529,
+     "sekundy": 13.695432750042528,
+     "fps": 111.64305852221078,
+     "paleta_v3b": 25.0,
+     "karton_v3b": 13.0
+    },
+    {
+     "id_klipu": "KL-008",
+     "co_ile": 1,
+     "klatki": 670,
+     "sekundy": 5.951292417012155,
+     "fps": 112.58058805592573,
+     "paleta_v3b": 7.0,
+     "karton_v3b": 15.0
+    },
+    {
+     "id_klipu": "KL-009",
+     "co_ile": 1,
+     "klatki": 450,
+     "sekundy": 3.9444127921015024,
+     "fps": 114.08542252502158,
+     "paleta_v3b": 4.0,
+     "karton_v3b": 11.0
+    },
+    {
+     "id_klipu": "KL-010",
+     "co_ile": 1,
+     "klatki": 871,
+     "sekundy": 7.868471042020246,
+     "fps": 110.69494891047714,
+     "paleta_v3b": 15.0,
+     "karton_v3b": 15.0
+    }
+   ]
+  },
+  "watki_4_co_2": {
+   "podsumowanie": {
+    "klipy": 10,
+    "klatki": 9800,
+    "sekundy": 45.91469316673465,
+    "fps": 213.4393006703164,
+    "fps_najwolniejszego_klipu": 205.92712432473678,
+    "klip_najwolniejszy": "KL-004",
+    "ms_klatki": {
+     "mediana": 7.750896038487554,
+     "p99": 14.758548287209127,
+     "maks": 55.0000409130007
+    },
+    "ms_klatki_z_detekcja_mediana": 8.534270455129445,
+    "ms_etapu_na_klatke": {
+     "dekodowanie": 0.2070636630333884,
+     "przygotowanie": 0.13981179483900114,
+     "siec": 4.110203500770565,
+     "nms": 0.05907811236339716,
+     "licznik": 0.16208183082124714
+    },
+    "ms_poza_etapami_na_klatke": 0.0007458461676629223,
+    "klatki_z_detekcja": 4902
+   },
+   "klipy": [
+    {
+     "id_klipu": "KL-001",
+     "co_ile": 2,
+     "klatki": 1549,
+     "sekundy": 7.283134749857709,
+     "fps": 212.68314444275015,
+     "paleta_v3b": 25.0,
+     "karton_v3b": 12.0
+    },
+    {
+     "id_klipu": "KL-002",
+     "co_ile": 2,
+     "klatki": 614,
+     "sekundy": 2.787627749843523,
+     "fps": 220.2589639289053,
+     "paleta_v3b": 8.0,
+     "karton_v3b": 2.0
+    },
+    {
+     "id_klipu": "KL-003",
+     "co_ile": 2,
+     "klatki": 869,
+     "sekundy": 4.111328499857336,
+     "fps": 211.36720163084863,
+     "paleta_v3b": 12.0,
+     "karton_v3b": 9.0
+    },
+    {
+     "id_klipu": "KL-004",
+     "co_ile": 2,
+     "klatki": 1482,
+     "sekundy": 7.1967207081615925,
+     "fps": 205.92712432473678,
+     "paleta_v3b": 26.0,
+     "karton_v3b": 2.0
+    },
+    {
+     "id_klipu": "KL-005",
+     "co_ile": 2,
+     "klatki": 1186,
+     "sekundy": 5.499596209032461,
+     "fps": 215.6521960743463,
+     "paleta_v3b": 19.0,
+     "karton_v3b": 10.0
+    },
+    {
+     "id_klipu": "KL-006",
+     "co_ile": 2,
+     "klatki": 580,
+     "sekundy": 2.7577044169884175,
+     "fps": 210.31985749705387,
+     "paleta_v3b": 10.0,
+     "karton_v3b": 6.0
+    },
+    {
+     "id_klipu": "KL-007",
+     "co_ile": 2,
+     "klatki": 1529,
+     "sekundy": 7.139571625040844,
+     "fps": 214.1585070226469,
+     "paleta_v3b": 25.0,
+     "karton_v3b": 10.0
+    },
+    {
+     "id_klipu": "KL-008",
+     "co_ile": 2,
+     "klatki": 670,
+     "sekundy": 3.0705817909911275,
+     "fps": 218.19969165639333,
+     "paleta_v3b": 7.0,
+     "karton_v3b": 15.0
+    },
+    {
+     "id_klipu": "KL-009",
+     "co_ile": 2,
+     "klatki": 450,
+     "sekundy": 2.026448667049408,
+     "fps": 222.0633600629116,
+     "paleta_v3b": 4.0,
+     "karton_v3b": 11.0
+    },
+    {
+     "id_klipu": "KL-010",
+     "co_ile": 2,
+     "klatki": 871,
+     "sekundy": 4.041978749912232,
+     "fps": 215.488515376018,
+     "paleta_v3b": 15.0,
+     "karton_v3b": 3.0
+    }
+   ]
+  }
+ },
+ "dwa_doki": {
+  "watki_na_strumien": 2,
+  "klipy": [
+   "KL-001",
+   "KL-002",
+   "KL-003",
+   "KL-004",
+   "KL-005",
+   "KL-006",
+   "KL-007",
+   "KL-008",
+   "KL-009",
+   "KL-010"
+  ],
+  "co_1": [
+   {
+    "strumien": "dok_A",
+    "podsumowanie": {
+     "klipy": 10,
+     "klatki": 9800,
+     "sekundy": 133.53311174805276,
+     "fps": 73.39003691077325,
+     "fps_najwolniejszego_klipu": 70.4429610493444,
+     "klip_najwolniejszy": "KL-003",
+     "ms_klatki": {
+      "mediana": 12.709062546491623,
+      "p99": 32.00443102046848,
+      "maks": 59.96300000697374
+     },
+     "ms_klatki_z_detekcja_mediana": 12.709062546491623,
+     "ms_etapu_na_klatke": {
+      "dekodowanie": 0.2904814525212788,
+      "przygotowanie": 0.31398679448139605,
+      "siec": 12.636886113560854,
+      "nms": 0.1306002914705979,
+      "licznik": 0.23738592342777673
+     },
+     "ms_poza_etapami_na_klatke": 0.0013482585853459884,
+     "klatki_z_detekcja": 9800
+    },
+    "klipy": [
+     {
+      "id_klipu": "KL-001",
+      "co_ile": 1,
+      "klatki": 1549,
+      "sekundy": 21.053855707868934,
+      "fps": 73.57322200232697,
+      "paleta_v3b": 25.0,
+      "karton_v3b": 12.0
+     },
+     {
+      "id_klipu": "KL-002",
+      "co_ile": 1,
+      "klatki": 614,
+      "sekundy": 8.605860915966332,
+      "fps": 71.34672591104214,
+      "paleta_v3b": 8.0,
+      "karton_v3b": 2.0
+     },
+     {
+      "id_klipu": "KL-003",
+      "co_ile": 1,
+      "klatki": 869,
+      "sekundy": 12.336221917066723,
+      "fps": 70.4429610493444,
+      "paleta_v3b": 12.0,
+      "karton_v3b": 9.0
+     },
+     {
+      "id_klipu": "KL-004",
+      "co_ile": 1,
+      "klatki": 1482,
+      "sekundy": 20.34229787508957,
+      "fps": 72.8531264806029,
+      "paleta_v3b": 27.0,
+      "karton_v3b": 2.0
+     },
+     {
+      "id_klipu": "KL-005",
+      "co_ile": 1,
+      "klatki": 1186,
+      "sekundy": 16.213225041050464,
+      "fps": 73.15015963802094,
+      "paleta_v3b": 20.0,
+      "karton_v3b": 10.0
+     },
+     {
+      "id_klipu": "KL-006",
+      "co_ile": 1,
+      "klatki": 580,
+      "sekundy": 7.76589774992317,
+      "fps": 74.68550561404676,
+      "paleta_v3b": 10.0,
+      "karton_v3b": 6.0
+     },
+     {
+      "id_klipu": "KL-007",
+      "co_ile": 1,
+      "klatki": 1529,
+      "sekundy": 20.691214290913194,
+      "fps": 73.89609804928072,
+      "paleta_v3b": 25.0,
+      "karton_v3b": 13.0
+     },
+     {
+      "id_klipu": "KL-008",
+      "co_ile": 1,
+      "klatki": 670,
+      "sekundy": 8.880962583003566,
+      "fps": 75.44227258453375,
+      "paleta_v3b": 7.0,
+      "karton_v3b": 15.0
+     },
+     {
+      "id_klipu": "KL-009",
+      "co_ile": 1,
+      "klatki": 450,
+      "sekundy": 6.001318500144407,
+      "fps": 74.98352236915468,
+      "paleta_v3b": 4.0,
+      "karton_v3b": 11.0
+     },
+     {
+      "id_klipu": "KL-010",
+      "co_ile": 1,
+      "klatki": 871,
+      "sekundy": 11.6422571670264,
+      "fps": 74.81367122407123,
+      "paleta_v3b": 15.0,
+      "karton_v3b": 15.0
+     }
+    ],
+    "pamiec_szczytowa_mb": 353.206272
+   },
+   {
+    "strumien": "dok_B",
+    "podsumowanie": {
+     "klipy": 10,
+     "klatki": 9800,
+     "sekundy": 133.20366083318368,
+     "fps": 73.57155155272298,
+     "fps_najwolniejszego_klipu": 72.22054193163984,
+     "klip_najwolniejszy": "KL-007",
+     "ms_klatki": {
+      "mediana": 12.688062968663871,
+      "p99": 31.235662028193488,
+      "maks": 62.03329190611839
+     },
+     "ms_klatki_z_detekcja_mediana": 12.688062968663871,
+     "ms_etapu_na_klatke": {
+      "dekodowanie": 0.29485834992908855,
+      "przygotowanie": 0.31869811108050755,
+      "siec": 12.60136251582536,
+      "nms": 0.12814485387192392,
+      "licznik": 0.23331106250763547
+     },
+     "ms_poza_etapami_na_klatke": 0.0013084489643117603,
+     "klatki_z_detekcja": 9800
+    },
+    "klipy": [
+     {
+      "id_klipu": "KL-010",
+      "co_ile": 1,
+      "klatki": 871,
+      "sekundy": 11.769716250011697,
+      "fps": 74.00348330395258,
+      "paleta_v3b": 15.0,
+      "karton_v3b": 15.0
+     },
+     {
+      "id_klipu": "KL-009",
+      "co_ile": 1,
+      "klatki": 450,
+      "sekundy": 6.009261250030249,
+      "fps": 74.88441278829985,
+      "paleta_v3b": 4.0,
+      "karton_v3b": 11.0
+     },
+     {
+      "id_klipu": "KL-008",
+      "co_ile": 1,
+      "klatki": 670,
+      "sekundy": 9.168071958003566,
+      "fps": 73.07970564248264,
+      "paleta_v3b": 7.0,
+      "karton_v3b": 15.0
+     },
+     {
+      "id_klipu": "KL-007",
+      "co_ile": 1,
+      "klatki": 1529,
+      "sekundy": 21.171261792071164,
+      "fps": 72.22054193163984,
+      "paleta_v3b": 25.0,
+      "karton_v3b": 13.0
+     },
+     {
+      "id_klipu": "KL-006",
+      "co_ile": 1,
+      "klatki": 580,
+      "sekundy": 7.979925249936059,
+      "fps": 72.68238508933995,
+      "paleta_v3b": 10.0,
+      "karton_v3b": 6.0
+     },
+     {
+      "id_klipu": "KL-005",
+      "co_ile": 1,
+      "klatki": 1186,
+      "sekundy": 16.047271750168875,
+      "fps": 73.90664397438891,
+      "paleta_v3b": 20.0,
+      "karton_v3b": 10.0
+     },
+     {
+      "id_klipu": "KL-004",
+      "co_ile": 1,
+      "klatki": 1482,
+      "sekundy": 20.127971292007715,
+      "fps": 73.62888084943081,
+      "paleta_v3b": 27.0,
+      "karton_v3b": 2.0
+     },
+     {
+      "id_klipu": "KL-003",
+      "co_ile": 1,
+      "klatki": 869,
+      "sekundy": 11.8809723330196,
+      "fps": 73.14216173914278,
+      "paleta_v3b": 12.0,
+      "karton_v3b": 9.0
+     },
+     {
+      "id_klipu": "KL-002",
+      "co_ile": 1,
+      "klatki": 614,
+      "sekundy": 8.26372570800595,
+      "fps": 74.30062682322006,
+      "paleta_v3b": 8.0,
+      "karton_v3b": 2.0
+     },
+     {
+      "id_klipu": "KL-001",
+      "co_ile": 1,
+      "klatki": 1549,
+      "sekundy": 20.785483249928802,
+      "fps": 74.5231651039581,
+      "paleta_v3b": 25.0,
+      "karton_v3b": 12.0
+     }
+    ],
+    "pamiec_szczytowa_mb": 353.878016
+   }
+  ],
+  "co_2": [
+   {
+    "strumien": "dok_A",
+    "podsumowanie": {
+     "klipy": 10,
+     "klatki": 9800,
+     "sekundy": 67.56336895818822,
+     "fps": 145.04901326138366,
+     "fps_najwolniejszego_klipu": 135.50774839881532,
+     "klip_najwolniejszy": "KL-002",
+     "ms_klatki": {
+      "mediana": 10.784458601847291,
+      "p99": 23.205418512225187,
+      "maks": 51.739166025072336
+     },
+     "ms_klatki_z_detekcja_mediana": 12.62456236872822,
+     "ms_etapu_na_klatke": {
+      "dekodowanie": 0.22657103667852982,
+      "przygotowanie": 0.1566921678200668,
+      "siec": 6.253598184296291,
+      "nms": 0.06404122527764768,
+      "licznik": 0.18522143285550483
+     },
+     "ms_poza_etapami_na_klatke": 0.0009321888946757025,
+     "klatki_z_detekcja": 4902
+    },
+    "klipy": [
+     {
+      "id_klipu": "KL-001",
+      "co_ile": 2,
+      "klatki": 1549,
+      "sekundy": 10.781039125053212,
+      "fps": 143.6781725798954,
+      "paleta_v3b": 25.0,
+      "karton_v3b": 12.0
+     },
+     {
+      "id_klipu": "KL-002",
+      "co_ile": 2,
+      "klatki": 614,
+      "sekundy": 4.531106207985431,
+      "fps": 135.50774839881532,
+      "paleta_v3b": 8.0,
+      "karton_v3b": 2.0
+     },
+     {
+      "id_klipu": "KL-003",
+      "co_ile": 2,
+      "klatki": 869,
+      "sekundy": 5.982757040997967,
+      "fps": 145.25075881320504,
+      "paleta_v3b": 12.0,
+      "karton_v3b": 9.0
+     },
+     {
+      "id_klipu": "KL-004",
+      "co_ile": 2,
+      "klatki": 1482,
+      "sekundy": 10.245871416991577,
+      "fps": 144.64362665554017,
+      "paleta_v3b": 26.0,
+      "karton_v3b": 2.0
+     },
+     {
+      "id_klipu": "KL-005",
+      "co_ile": 2,
+      "klatki": 1186,
+      "sekundy": 7.997394667007029,
+      "fps": 148.2982958053579,
+      "paleta_v3b": 19.0,
+      "karton_v3b": 10.0
+     },
+     {
+      "id_klipu": "KL-006",
+      "co_ile": 2,
+      "klatki": 580,
+      "sekundy": 3.93202779116109,
+      "fps": 147.50658713648906,
+      "paleta_v3b": 10.0,
+      "karton_v3b": 6.0
+     },
+     {
+      "id_klipu": "KL-007",
+      "co_ile": 2,
+      "klatki": 1529,
+      "sekundy": 10.437165084062144,
+      "fps": 146.49571868273193,
+      "paleta_v3b": 25.0,
+      "karton_v3b": 10.0
+     },
+     {
+      "id_klipu": "KL-008",
+      "co_ile": 2,
+      "klatki": 670,
+      "sekundy": 4.531584542011842,
+      "fps": 147.85115312061393,
+      "paleta_v3b": 7.0,
+      "karton_v3b": 15.0
+     },
+     {
+      "id_klipu": "KL-009",
+      "co_ile": 2,
+      "klatki": 450,
+      "sekundy": 3.2103433329612017,
+      "fps": 140.17192347614815,
+      "paleta_v3b": 4.0,
+      "karton_v3b": 11.0
+     },
+     {
+      "id_klipu": "KL-010",
+      "co_ile": 2,
+      "klatki": 871,
+      "sekundy": 5.914079749956727,
+      "fps": 147.27566025912537,
+      "paleta_v3b": 15.0,
+      "karton_v3b": 3.0
+     }
+    ],
+    "pamiec_szczytowa_mb": 354.828288
+   },
+   {
+    "strumien": "dok_B",
+    "podsumowanie": {
+     "klipy": 10,
+     "klatki": 9800,
+     "sekundy": 67.84573499904945,
+     "fps": 144.44533617532926,
+     "fps_najwolniejszego_klipu": 136.2510871066681,
+     "klip_najwolniejszy": "KL-008",
+     "ms_klatki": {
+      "mediana": 9.694124921225011,
+      "p99": 24.450377824250637,
+      "maks": 51.547166891396046
+     },
+     "ms_klatki_z_detekcja_mediana": 12.619500514119864,
+     "ms_etapu_na_klatke": {
+      "dekodowanie": 0.2303736734356047,
+      "przygotowanie": 0.15773801672348411,
+      "siec": 6.273400476558742,
+      "nms": 0.06640267988419807,
+      "licznik": 0.18694952629240497
+     },
+     "ms_poza_etapami_na_klatke": 0.000960953433864883,
+     "klatki_z_detekcja": 4902
+    },
+    "klipy": [
+     {
+      "id_klipu": "KL-010",
+      "co_ile": 2,
+      "klatki": 871,
+      "sekundy": 6.346568166976795,
+      "fps": 137.23952490293715,
+      "paleta_v3b": 15.0,
+      "karton_v3b": 3.0
+     },
+     {
+      "id_klipu": "KL-009",
+      "co_ile": 2,
+      "klatki": 450,
+      "sekundy": 2.974187209038064,
+      "fps": 151.30184093070008,
+      "paleta_v3b": 4.0,
+      "karton_v3b": 11.0
+     },
+     {
+      "id_klipu": "KL-008",
+      "co_ile": 2,
+      "klatki": 670,
+      "sekundy": 4.917391957947984,
+      "fps": 136.2510871066681,
+      "paleta_v3b": 7.0,
+      "karton_v3b": 15.0
+     },
+     {
+      "id_klipu": "KL-007",
+      "co_ile": 2,
+      "klatki": 1529,
+      "sekundy": 10.4075313329231,
+      "fps": 146.91284139238417,
+      "paleta_v3b": 25.0,
+      "karton_v3b": 10.0
+     },
+     {
+      "id_klipu": "KL-006",
+      "co_ile": 2,
+      "klatki": 580,
+      "sekundy": 3.962802750058472,
+      "fps": 146.36105720665554,
+      "paleta_v3b": 10.0,
+      "karton_v3b": 6.0
+     },
+     {
+      "id_klipu": "KL-005",
+      "co_ile": 2,
+      "klatki": 1186,
+      "sekundy": 8.140679707983509,
+      "fps": 145.6880804236651,
+      "paleta_v3b": 19.0,
+      "karton_v3b": 10.0
+     },
+     {
+      "id_klipu": "KL-004",
+      "co_ile": 2,
+      "klatki": 1482,
+      "sekundy": 10.02072941698134,
+      "fps": 147.89342555129485,
+      "paleta_v3b": 26.0,
+      "karton_v3b": 2.0
+     },
+     {
+      "id_klipu": "KL-003",
+      "co_ile": 2,
+      "klatki": 869,
+      "sekundy": 6.132518041180447,
+      "fps": 141.703618997055,
+      "paleta_v3b": 12.0,
+      "karton_v3b": 9.0
+     },
+     {
+      "id_klipu": "KL-002",
+      "co_ile": 2,
+      "klatki": 614,
+      "sekundy": 4.272818458033726,
+      "fps": 143.69906094314894,
+      "paleta_v3b": 8.0,
+      "karton_v3b": 2.0
+     },
+     {
+      "id_klipu": "KL-001",
+      "co_ile": 2,
+      "klatki": 1549,
+      "sekundy": 10.67050795792602,
+      "fps": 145.16647249669194,
+      "paleta_v3b": 25.0,
+      "karton_v3b": 12.0
+     }
+    ],
+    "pamiec_szczytowa_mb": 353.763328
+   }
+  ]
+ },
+ "pytorch": {
+  "podsumowanie": {
+   "klipy": 5,
+   "klatki": 5700,
+   "sekundy": 107.47411599988118,
+   "fps": 53.03602590233263,
+   "fps_najwolniejszego_klipu": 52.675250114202605,
+   "klip_najwolniejszy": "KL-004",
+   "ms_klatki": {
+    "mediana": 17.598229460418224,
+    "p99": 40.31093790428713,
+    "maks": 64.22095885500312
+   },
+   "ms_klatki_z_detekcja_mediana": 17.598229460418224,
+   "ms_etapu_na_klatke": {
+    "dekodowanie": 0.2693020339989871,
+    "przygotowanie": 0.0,
+    "siec": 18.317273328807858,
+    "nms": 0.0,
+    "licznik": 0.26746956790846427
+   },
+   "ms_poza_etapami_na_klatke": 0.00106313943928271,
+   "klatki_z_detekcja": 5700
+  },
+  "klipy": [
+   {
+    "id_klipu": "KL-001",
+    "co_ile": 1,
+    "klatki": 1549,
+    "sekundy": 29.253562375204638,
+    "fps": 52.95081604532837,
+    "paleta_v3b": 25.0,
+    "karton_v3b": 12.0
+   },
+   {
+    "id_klipu": "KL-002",
+    "co_ile": 1,
+    "klatki": 614,
+    "sekundy": 11.578465207945555,
+    "fps": 53.02948093488689,
+    "paleta_v3b": 8.0,
+    "karton_v3b": 2.0
+   },
+   {
+    "id_klipu": "KL-003",
+    "co_ile": 1,
+    "klatki": 869,
+    "sekundy": 16.28272366593592,
+    "fps": 53.3694495975499,
+    "paleta_v3b": 12.0,
+    "karton_v3b": 9.0
+   },
+   {
+    "id_klipu": "KL-004",
+    "co_ile": 1,
+    "klatki": 1482,
+    "sekundy": 28.134655208792537,
+    "fps": 52.675250114202605,
+    "paleta_v3b": 27.0,
+    "karton_v3b": 2.0
+   },
+   {
+    "id_klipu": "KL-005",
+    "co_ile": 1,
+    "klatki": 1186,
+    "sekundy": 22.22470954200253,
+    "fps": 53.36402699700421,
+    "paleta_v3b": 20.0,
+    "karton_v3b": 10.0
+   }
+  ],
+  "klipy_lista": [
+   "KL-001",
+   "KL-002",
+   "KL-003",
+   "KL-004",
+   "KL-005"
+  ]
+ },
+ "wiernosc": {
+  "E1": {
+   "pary": 91352,
+   "ramki_pt": 91352,
+   "ramki_onnx": 91352,
+   "udzial_pt": 1.0,
+   "udzial_onnx": 1.0,
+   "roznica_pewnosci_mediana": 1.7881393432617188e-07,
+   "roznica_pewnosci_maks": 2.7120113372802734e-05,
+   "klipy_z_brakami": [],
+   "obalil": false
+  },
+  "E2": {
+   "klipy_z_inna_liczba": [],
+   "obalil": false
+  },
+  "E5": {
+   "roznica": {
+    "wartosc": 2.425,
+    "od": 1.4000000000000001,
+    "do": 3.5999999999999996
+   },
+   "obalil": true
+  },
+  "E6": {
+   "roznica": {
+    "wartosc": 2.425,
+    "od": 1.4000000000000001,
+    "do": 3.5999999999999996
+   },
+   "obalil_pt": true,
+   "obalil": false
+  },
+  "liczenie": {
+   "onnx_co_1": {
+    "paleta": {
+     "mae": 0.075,
+     "dokladnie": 38,
+     "zawyzone": 0,
+     "zanizone": 2
+    },
+    "karton": {
+     "mae": 0.025,
+     "dokladnie": 39,
+     "zawyzone": 0,
+     "zanizone": 1
+    },
+    "blad_operacji": 0.1
+   },
+   "onnx_co_2": {
+    "paleta": {
+     "mae": 0.275,
+     "dokladnie": 31,
+     "zawyzone": 1,
+     "zanizone": 8
+    },
+    "karton": {
+     "mae": 2.25,
+     "dokladnie": 21,
+     "zawyzone": 0,
+     "zanizone": 19
+    },
+    "blad_operacji": 2.525
+   },
+   "pt_co_1": {
+    "paleta": {
+     "mae": 0.075,
+     "dokladnie": 38,
+     "zawyzone": 0,
+     "zanizone": 2
+    },
+    "karton": {
+     "mae": 0.025,
+     "dokladnie": 39,
+     "zawyzone": 0,
+     "zanizone": 1
+    },
+    "blad_operacji": 0.1
+   },
+   "pt_co_2": {
+    "paleta": {
+     "mae": 0.275,
+     "dokladnie": 31,
+     "zawyzone": 1,
+     "zanizone": 8
+    },
+    "karton": {
+     "mae": 2.25,
+     "dokladnie": 21,
+     "zawyzone": 0,
+     "zanizone": 19
+    },
+    "blad_operacji": 2.525
+   },
+   "wpisane": {
+    "paleta": {
+     "mae": 0.125,
+     "dokladnie": 38,
+     "zawyzone": 1,
+     "zanizone": 1
+    },
+    "karton": {
+     "mae": 0.05,
+     "dokladnie": 39,
+     "zawyzone": 0,
+     "zanizone": 1
+    },
+    "blad_operacji": 0.175
+   },
+   "dokument": {
+    "paleta": {
+     "mae": 0.25,
+     "dokladnie": 36,
+     "zawyzone": 2,
+     "zanizone": 2
+    },
+    "karton": {
+     "mae": 0.0,
+     "dokladnie": 40,
+     "zawyzone": 0,
+     "zanizone": 0
+    },
+    "blad_operacji": 0.25
+   }
+  },
+  "klipy_co_2_inne_niz_co_1": [
+   {
+    "id_klipu": "KL-004",
+    "typ": "PZ",
+    "oswietlenie": "dzien",
+    "palety_gt": 27,
+    "kartony_gt": 2,
+    "paleta_onnx_co_1": 27.0,
+    "karton_onnx_co_1": 2.0,
+    "paleta_onnx_co_2": 26.0,
+    "karton_onnx_co_2": 2.0
+   },
+   {
+    "id_klipu": "KL-005",
+    "typ": "PZ",
+    "oswietlenie": "dzien",
+    "palety_gt": 20,
+    "kartony_gt": 10,
+    "paleta_onnx_co_1": 20.0,
+    "karton_onnx_co_1": 10.0,
+    "paleta_onnx_co_2": 19.0,
+    "karton_onnx_co_2": 10.0
+   },
+   {
+    "id_klipu": "KL-007",
+    "typ": "WZ",
+    "oswietlenie": "dzien",
+    "palety_gt": 25,
+    "kartony_gt": 13,
+    "paleta_onnx_co_1": 25.0,
+    "karton_onnx_co_1": 13.0,
+    "paleta_onnx_co_2": 25.0,
+    "karton_onnx_co_2": 10.0
+   },
+   {
+    "id_klipu": "KL-010",
+    "typ": "WZ",
+    "oswietlenie": "dzien",
+    "palety_gt": 15,
+    "kartony_gt": 15,
+    "paleta_onnx_co_1": 15.0,
+    "karton_onnx_co_1": 15.0,
+    "paleta_onnx_co_2": 15.0,
+    "karton_onnx_co_2": 3.0
+   },
+   {
+    "id_klipu": "KL-011",
+    "typ": "PZ",
+    "oswietlenie": "dzien",
+    "palety_gt": 4,
+    "kartony_gt": 36,
+    "paleta_onnx_co_1": 4.0,
+    "karton_onnx_co_1": 36.0,
+    "paleta_onnx_co_2": 4.0,
+    "karton_onnx_co_2": 35.0
+   },
+   {
+    "id_klipu": "KL-012",
+    "typ": "WZ",
+    "oswietlenie": "noc",
+    "palety_gt": 13,
+    "kartony_gt": 18,
+    "paleta_onnx_co_1": 13.0,
+    "karton_onnx_co_1": 18.0,
+    "paleta_onnx_co_2": 13.0,
+    "karton_onnx_co_2": 11.0
+   },
+   {
+    "id_klipu": "KL-014",
+    "typ": "PZ",
+    "oswietlenie": "dzien",
+    "palety_gt": 8,
+    "kartony_gt": 35,
+    "paleta_onnx_co_1": 8.0,
+    "karton_onnx_co_1": 35.0,
+    "paleta_onnx_co_2": 6.0,
+    "karton_onnx_co_2": 34.0
+   },
+   {
+    "id_klipu": "KL-016",
+    "typ": "PZ",
+    "oswietlenie": "noc",
+    "palety_gt": 4,
+    "kartony_gt": 10,
+    "paleta_onnx_co_1": 4.0,
+    "karton_onnx_co_1": 10.0,
+    "paleta_onnx_co_2": 3.0,
+    "karton_onnx_co_2": 10.0
+   },
+   {
+    "id_klipu": "KL-017",
+    "typ": "PZ",
+    "oswietlenie": "pod_slonce",
+    "palety_gt": 6,
+    "kartony_gt": 13,
+    "paleta_onnx_co_1": 6.0,
+    "karton_onnx_co_1": 13.0,
+    "paleta_onnx_co_2": 6.0,
+    "karton_onnx_co_2": 5.0
+   },
+   {
+    "id_klipu": "KL-018",
+    "typ": "PZ",
+    "oswietlenie": "pod_slonce",
+    "palety_gt": 22,
+    "kartony_gt": 26,
+    "paleta_onnx_co_1": 20.0,
+    "karton_onnx_co_1": 26.0,
+    "paleta_onnx_co_2": 20.0,
+    "karton_onnx_co_2": 25.0
+   },
+   {
+    "id_klipu": "KL-019",
+    "typ": "WZ",
+    "oswietlenie": "noc",
+    "palety_gt": 5,
+    "kartony_gt": 11,
+    "paleta_onnx_co_1": 5.0,
+    "karton_onnx_co_1": 10.0,
+    "paleta_onnx_co_2": 6.0,
+    "karton_onnx_co_2": 11.0
+   },
+   {
+    "id_klipu": "KL-022",
+    "typ": "WZ",
+    "oswietlenie": "mokra_posadzka",
+    "palety_gt": 23,
+    "kartony_gt": 24,
+    "paleta_onnx_co_1": 23.0,
+    "karton_onnx_co_1": 24.0,
+    "paleta_onnx_co_2": 23.0,
+    "karton_onnx_co_2": 14.0
+   },
+   {
+    "id_klipu": "KL-023",
+    "typ": "WZ",
+    "oswietlenie": "mokra_posadzka",
+    "palety_gt": 29,
+    "kartony_gt": 28,
+    "paleta_onnx_co_1": 29.0,
+    "karton_onnx_co_1": 28.0,
+    "paleta_onnx_co_2": 29.0,
+    "karton_onnx_co_2": 18.0
+   },
+   {
+    "id_klipu": "KL-026",
+    "typ": "WZ",
+    "oswietlenie": "dzien",
+    "palety_gt": 13,
+    "kartony_gt": 25,
+    "paleta_onnx_co_1": 13.0,
+    "karton_onnx_co_1": 25.0,
+    "paleta_onnx_co_2": 13.0,
+    "karton_onnx_co_2": 19.0
+   },
+   {
+    "id_klipu": "KL-027",
+    "typ": "PZ",
+    "oswietlenie": "noc",
+    "palety_gt": 15,
+    "kartony_gt": 22,
+    "paleta_onnx_co_1": 15.0,
+    "karton_onnx_co_1": 22.0,
+    "paleta_onnx_co_2": 15.0,
+    "karton_onnx_co_2": 20.0
+   },
+   {
+    "id_klipu": "KL-029",
+    "typ": "WZ",
+    "oswietlenie": "mokra_posadzka",
+    "palety_gt": 9,
+    "kartony_gt": 17,
+    "paleta_onnx_co_1": 9.0,
+    "karton_onnx_co_1": 17.0,
+    "paleta_onnx_co_2": 9.0,
+    "karton_onnx_co_2": 13.0
+   },
+   {
+    "id_klipu": "KL-031",
+    "typ": "PZ",
+    "oswietlenie": "noc",
+    "palety_gt": 9,
+    "kartony_gt": 29,
+    "paleta_onnx_co_1": 9.0,
+    "karton_onnx_co_1": 29.0,
+    "paleta_onnx_co_2": 9.0,
+    "karton_onnx_co_2": 28.0
+   },
+   {
+    "id_klipu": "KL-032",
+    "typ": "PZ",
+    "oswietlenie": "pod_slonce",
+    "palety_gt": 19,
+    "kartony_gt": 36,
+    "paleta_onnx_co_1": 19.0,
+    "karton_onnx_co_1": 36.0,
+    "paleta_onnx_co_2": 18.0,
+    "karton_onnx_co_2": 35.0
+   },
+   {
+    "id_klipu": "KL-033",
+    "typ": "PZ",
+    "oswietlenie": "noc",
+    "palety_gt": 4,
+    "kartony_gt": 36,
+    "paleta_onnx_co_1": 4.0,
+    "karton_onnx_co_1": 36.0,
+    "paleta_onnx_co_2": 4.0,
+    "karton_onnx_co_2": 32.0
+   },
+   {
+    "id_klipu": "KL-034",
+    "typ": "PZ",
+    "oswietlenie": "noc",
+    "palety_gt": 20,
+    "kartony_gt": 15,
+    "paleta_onnx_co_1": 20.0,
+    "karton_onnx_co_1": 15.0,
+    "paleta_onnx_co_2": 20.0,
+    "karton_onnx_co_2": 14.0
+   },
+   {
+    "id_klipu": "KL-035",
+    "typ": "PZ",
+    "oswietlenie": "dzien",
+    "palety_gt": 27,
+    "kartony_gt": 29,
+    "paleta_onnx_co_1": 27.0,
+    "karton_onnx_co_1": 29.0,
+    "paleta_onnx_co_2": 26.0,
+    "karton_onnx_co_2": 20.0
+   },
+   {
+    "id_klipu": "KL-039",
+    "typ": "WZ",
+    "oswietlenie": "noc",
+    "palety_gt": 23,
+    "kartony_gt": 17,
+    "paleta_onnx_co_1": 23.0,
+    "karton_onnx_co_1": 17.0,
+    "paleta_onnx_co_2": 23.0,
+    "karton_onnx_co_2": 11.0
+   },
+   {
+    "id_klipu": "KL-040",
+    "typ": "PZ",
+    "oswietlenie": "noc",
+    "palety_gt": 21,
+    "kartony_gt": 22,
+    "paleta_onnx_co_1": 21.0,
+    "karton_onnx_co_1": 22.0,
+    "paleta_onnx_co_2": 21.0,
+    "karton_onnx_co_2": 19.0
+   }
+  ],
+  "operacje": [
+   {
+    "id_klipu": "KL-001",
+    "typ": "WZ",
+    "oswietlenie": "dzien",
+    "palety_gt": 25,
+    "kartony_gt": 12,
+    "paleta_onnx_co_1": 25.0,
+    "karton_onnx_co_1": 12.0,
+    "paleta_onnx_co_2": 25.0,
+    "karton_onnx_co_2": 12.0,
+    "paleta_pt_co_1": 25.0,
+    "karton_pt_co_1": 12.0,
+    "paleta_pt_co_2": 25.0,
+    "karton_pt_co_2": 12.0,
+    "paleta_wpisane": 25.0,
+    "karton_wpisane": 12.0,
+    "paleta_dokument": 25.0,
+    "karton_dokument": 12.0
+   },
+   {
+    "id_klipu": "KL-002",
+    "typ": "WZ",
+    "oswietlenie": "noc",
+    "palety_gt": 8,
+    "kartony_gt": 2,
+    "paleta_onnx_co_1": 8.0,
+    "karton_onnx_co_1": 2.0,
+    "paleta_onnx_co_2": 8.0,
+    "karton_onnx_co_2": 2.0,
+    "paleta_pt_co_1": 8.0,
+    "karton_pt_co_1": 2.0,
+    "paleta_pt_co_2": 8.0,
+    "karton_pt_co_2": 2.0,
+    "paleta_wpisane": 8.0,
+    "karton_wpisane": 2.0,
+    "paleta_dokument": 8.0,
+    "karton_dokument": 2.0
+   },
+   {
+    "id_klipu": "KL-003",
+    "typ": "WZ",
+    "oswietlenie": "noc",
+    "palety_gt": 12,
+    "kartony_gt": 9,
+    "paleta_onnx_co_1": 12.0,
+    "karton_onnx_co_1": 9.0,
+    "paleta_onnx_co_2": 12.0,
+    "karton_onnx_co_2": 9.0,
+    "paleta_pt_co_1": 12.0,
+    "karton_pt_co_1": 9.0,
+    "paleta_pt_co_2": 12.0,
+    "karton_pt_co_2": 9.0,
+    "paleta_wpisane": 12.0,
+    "karton_wpisane": 9.0,
+    "paleta_dokument": 12.0,
+    "karton_dokument": 9.0
+   },
+   {
+    "id_klipu": "KL-004",
+    "typ": "PZ",
+    "oswietlenie": "dzien",
+    "palety_gt": 27,
+    "kartony_gt": 2,
+    "paleta_onnx_co_1": 27.0,
+    "karton_onnx_co_1": 2.0,
+    "paleta_onnx_co_2": 26.0,
+    "karton_onnx_co_2": 2.0,
+    "paleta_pt_co_1": 27.0,
+    "karton_pt_co_1": 2.0,
+    "paleta_pt_co_2": 26.0,
+    "karton_pt_co_2": 2.0,
+    "paleta_wpisane": 27.0,
+    "karton_wpisane": 2.0,
+    "paleta_dokument": 27.0,
+    "karton_dokument": 2.0
+   },
+   {
+    "id_klipu": "KL-005",
+    "typ": "PZ",
+    "oswietlenie": "dzien",
+    "palety_gt": 20,
+    "kartony_gt": 10,
+    "paleta_onnx_co_1": 20.0,
+    "karton_onnx_co_1": 10.0,
+    "paleta_onnx_co_2": 19.0,
+    "karton_onnx_co_2": 10.0,
+    "paleta_pt_co_1": 20.0,
+    "karton_pt_co_1": 10.0,
+    "paleta_pt_co_2": 19.0,
+    "karton_pt_co_2": 10.0,
+    "paleta_wpisane": 20.0,
+    "karton_wpisane": 10.0,
+    "paleta_dokument": 20.0,
+    "karton_dokument": 10.0
+   },
+   {
+    "id_klipu": "KL-006",
+    "typ": "PZ",
+    "oswietlenie": "dzien",
+    "palety_gt": 10,
+    "kartony_gt": 6,
+    "paleta_onnx_co_1": 10.0,
+    "karton_onnx_co_1": 6.0,
+    "paleta_onnx_co_2": 10.0,
+    "karton_onnx_co_2": 6.0,
+    "paleta_pt_co_1": 10.0,
+    "karton_pt_co_1": 6.0,
+    "paleta_pt_co_2": 10.0,
+    "karton_pt_co_2": 6.0,
+    "paleta_wpisane": 10.0,
+    "karton_wpisane": 6.0,
+    "paleta_dokument": 10.0,
+    "karton_dokument": 6.0
+   },
+   {
+    "id_klipu": "KL-007",
+    "typ": "WZ",
+    "oswietlenie": "dzien",
+    "palety_gt": 25,
+    "kartony_gt": 13,
+    "paleta_onnx_co_1": 25.0,
+    "karton_onnx_co_1": 13.0,
+    "paleta_onnx_co_2": 25.0,
+    "karton_onnx_co_2": 10.0,
+    "paleta_pt_co_1": 25.0,
+    "karton_pt_co_1": 13.0,
+    "paleta_pt_co_2": 25.0,
+    "karton_pt_co_2": 10.0,
+    "paleta_wpisane": 25.0,
+    "karton_wpisane": 13.0,
+    "paleta_dokument": 25.0,
+    "karton_dokument": 13.0
+   },
+   {
+    "id_klipu": "KL-008",
+    "typ": "PZ",
+    "oswietlenie": "dzien",
+    "palety_gt": 7,
+    "kartony_gt": 15,
+    "paleta_onnx_co_1": 7.0,
+    "karton_onnx_co_1": 15.0,
+    "paleta_onnx_co_2": 7.0,
+    "karton_onnx_co_2": 15.0,
+    "paleta_pt_co_1": 7.0,
+    "karton_pt_co_1": 15.0,
+    "paleta_pt_co_2": 7.0,
+    "karton_pt_co_2": 15.0,
+    "paleta_wpisane": 7.0,
+    "karton_wpisane": 15.0,
+    "paleta_dokument": 7.0,
+    "karton_dokument": 15.0
+   },
+   {
+    "id_klipu": "KL-009",
+    "typ": "WZ",
+    "oswietlenie": "pod_slonce",
+    "palety_gt": 4,
+    "kartony_gt": 11,
+    "paleta_onnx_co_1": 4.0,
+    "karton_onnx_co_1": 11.0,
+    "paleta_onnx_co_2": 4.0,
+    "karton_onnx_co_2": 11.0,
+    "paleta_pt_co_1": 4.0,
+    "karton_pt_co_1": 11.0,
+    "paleta_pt_co_2": 4.0,
+    "karton_pt_co_2": 11.0,
+    "paleta_wpisane": 4.0,
+    "karton_wpisane": 11.0,
+    "paleta_dokument": 4.0,
+    "karton_dokument": 11.0
+   },
+   {
+    "id_klipu": "KL-010",
+    "typ": "WZ",
+    "oswietlenie": "dzien",
+    "palety_gt": 15,
+    "kartony_gt": 15,
+    "paleta_onnx_co_1": 15.0,
+    "karton_onnx_co_1": 15.0,
+    "paleta_onnx_co_2": 15.0,
+    "karton_onnx_co_2": 3.0,
+    "paleta_pt_co_1": 15.0,
+    "karton_pt_co_1": 15.0,
+    "paleta_pt_co_2": 15.0,
+    "karton_pt_co_2": 3.0,
+    "paleta_wpisane": 15.0,
+    "karton_wpisane": 15.0,
+    "paleta_dokument": 15.0,
+    "karton_dokument": 15.0
+   },
+   {
+    "id_klipu": "KL-011",
+    "typ": "PZ",
+    "oswietlenie": "dzien",
+    "palety_gt": 4,
+    "kartony_gt": 36,
+    "paleta_onnx_co_1": 4.0,
+    "karton_onnx_co_1": 36.0,
+    "paleta_onnx_co_2": 4.0,
+    "karton_onnx_co_2": 35.0,
+    "paleta_pt_co_1": 4.0,
+    "karton_pt_co_1": 36.0,
+    "paleta_pt_co_2": 4.0,
+    "karton_pt_co_2": 35.0,
+    "paleta_wpisane": 7.0,
+    "karton_wpisane": 36.0,
+    "paleta_dokument": 7.0,
+    "karton_dokument": 36.0
+   },
+   {
+    "id_klipu": "KL-012",
+    "typ": "WZ",
+    "oswietlenie": "noc",
+    "palety_gt": 13,
+    "kartony_gt": 18,
+    "paleta_onnx_co_1": 13.0,
+    "karton_onnx_co_1": 18.0,
+    "paleta_onnx_co_2": 13.0,
+    "karton_onnx_co_2": 11.0,
+    "paleta_pt_co_1": 13.0,
+    "karton_pt_co_1": 18.0,
+    "paleta_pt_co_2": 13.0,
+    "karton_pt_co_2": 11.0,
+    "paleta_wpisane": 13.0,
+    "karton_wpisane": 18.0,
+    "paleta_dokument": 13.0,
+    "karton_dokument": 18.0
+   },
+   {
+    "id_klipu": "KL-013",
+    "typ": "WZ",
+    "oswietlenie": "noc",
+    "palety_gt": 5,
+    "kartony_gt": 11,
+    "paleta_onnx_co_1": 5.0,
+    "karton_onnx_co_1": 11.0,
+    "paleta_onnx_co_2": 5.0,
+    "karton_onnx_co_2": 11.0,
+    "paleta_pt_co_1": 5.0,
+    "karton_pt_co_1": 11.0,
+    "paleta_pt_co_2": 5.0,
+    "karton_pt_co_2": 11.0,
+    "paleta_wpisane": 3.0,
+    "karton_wpisane": 11.0,
+    "paleta_dokument": 3.0,
+    "karton_dokument": 11.0
+   },
+   {
+    "id_klipu": "KL-014",
+    "typ": "PZ",
+    "oswietlenie": "dzien",
+    "palety_gt": 8,
+    "kartony_gt": 35,
+    "paleta_onnx_co_1": 8.0,
+    "karton_onnx_co_1": 35.0,
+    "paleta_onnx_co_2": 6.0,
+    "karton_onnx_co_2": 34.0,
+    "paleta_pt_co_1": 8.0,
+    "karton_pt_co_1": 35.0,
+    "paleta_pt_co_2": 6.0,
+    "karton_pt_co_2": 34.0,
+    "paleta_wpisane": 8.0,
+    "karton_wpisane": 35.0,
+    "paleta_dokument": 8.0,
+    "karton_dokument": 35.0
+   },
+   {
+    "id_klipu": "KL-015",
+    "typ": "PZ",
+    "oswietlenie": "pod_slonce",
+    "palety_gt": 5,
+    "kartony_gt": 0,
+    "paleta_onnx_co_1": 5.0,
+    "karton_onnx_co_1": 0.0,
+    "paleta_onnx_co_2": 5.0,
+    "karton_onnx_co_2": 0.0,
+    "paleta_pt_co_1": 5.0,
+    "karton_pt_co_1": 0.0,
+    "paleta_pt_co_2": 5.0,
+    "karton_pt_co_2": 0.0,
+    "paleta_wpisane": 5.0,
+    "karton_wpisane": 0.0,
+    "paleta_dokument": 2.0,
+    "karton_dokument": 0.0
+   },
+   {
+    "id_klipu": "KL-016",
+    "typ": "PZ",
+    "oswietlenie": "noc",
+    "palety_gt": 4,
+    "kartony_gt": 10,
+    "paleta_onnx_co_1": 4.0,
+    "karton_onnx_co_1": 10.0,
+    "paleta_onnx_co_2": 3.0,
+    "karton_onnx_co_2": 10.0,
+    "paleta_pt_co_1": 4.0,
+    "karton_pt_co_1": 10.0,
+    "paleta_pt_co_2": 3.0,
+    "karton_pt_co_2": 10.0,
+    "paleta_wpisane": 4.0,
+    "karton_wpisane": 10.0,
+    "paleta_dokument": 4.0,
+    "karton_dokument": 10.0
+   },
+   {
+    "id_klipu": "KL-017",
+    "typ": "PZ",
+    "oswietlenie": "pod_slonce",
+    "palety_gt": 6,
+    "kartony_gt": 13,
+    "paleta_onnx_co_1": 6.0,
+    "karton_onnx_co_1": 13.0,
+    "paleta_onnx_co_2": 6.0,
+    "karton_onnx_co_2": 5.0,
+    "paleta_pt_co_1": 6.0,
+    "karton_pt_co_1": 13.0,
+    "paleta_pt_co_2": 6.0,
+    "karton_pt_co_2": 5.0,
+    "paleta_wpisane": 6.0,
+    "karton_wpisane": 13.0,
+    "paleta_dokument": 6.0,
+    "karton_dokument": 13.0
+   },
+   {
+    "id_klipu": "KL-018",
+    "typ": "PZ",
+    "oswietlenie": "pod_slonce",
+    "palety_gt": 22,
+    "kartony_gt": 26,
+    "paleta_onnx_co_1": 20.0,
+    "karton_onnx_co_1": 26.0,
+    "paleta_onnx_co_2": 20.0,
+    "karton_onnx_co_2": 25.0,
+    "paleta_pt_co_1": 20.0,
+    "karton_pt_co_1": 26.0,
+    "paleta_pt_co_2": 20.0,
+    "karton_pt_co_2": 25.0,
+    "paleta_wpisane": 22.0,
+    "karton_wpisane": 26.0,
+    "paleta_dokument": 22.0,
+    "karton_dokument": 26.0
+   },
+   {
+    "id_klipu": "KL-019",
+    "typ": "WZ",
+    "oswietlenie": "noc",
+    "palety_gt": 5,
+    "kartony_gt": 11,
+    "paleta_onnx_co_1": 5.0,
+    "karton_onnx_co_1": 10.0,
+    "paleta_onnx_co_2": 6.0,
+    "karton_onnx_co_2": 11.0,
+    "paleta_pt_co_1": 5.0,
+    "karton_pt_co_1": 10.0,
+    "paleta_pt_co_2": 6.0,
+    "karton_pt_co_2": 11.0,
+    "paleta_wpisane": 5.0,
+    "karton_wpisane": 11.0,
+    "paleta_dokument": 5.0,
+    "karton_dokument": 11.0
+   },
+   {
+    "id_klipu": "KL-020",
+    "typ": "PZ",
+    "oswietlenie": "mokra_posadzka",
+    "palety_gt": 9,
+    "kartony_gt": 6,
+    "paleta_onnx_co_1": 9.0,
+    "karton_onnx_co_1": 6.0,
+    "paleta_onnx_co_2": 9.0,
+    "karton_onnx_co_2": 6.0,
+    "paleta_pt_co_1": 9.0,
+    "karton_pt_co_1": 6.0,
+    "paleta_pt_co_2": 9.0,
+    "karton_pt_co_2": 6.0,
+    "paleta_wpisane": 9.0,
+    "karton_wpisane": 6.0,
+    "paleta_dokument": 9.0,
+    "karton_dokument": 6.0
+   },
+   {
+    "id_klipu": "KL-021",
+    "typ": "PZ",
+    "oswietlenie": "dzien",
+    "palety_gt": 23,
+    "kartony_gt": 13,
+    "paleta_onnx_co_1": 23.0,
+    "karton_onnx_co_1": 13.0,
+    "paleta_onnx_co_2": 23.0,
+    "karton_onnx_co_2": 13.0,
+    "paleta_pt_co_1": 23.0,
+    "karton_pt_co_1": 13.0,
+    "paleta_pt_co_2": 23.0,
+    "karton_pt_co_2": 13.0,
+    "paleta_wpisane": 23.0,
+    "karton_wpisane": 13.0,
+    "paleta_dokument": 23.0,
+    "karton_dokument": 13.0
+   },
+   {
+    "id_klipu": "KL-022",
+    "typ": "WZ",
+    "oswietlenie": "mokra_posadzka",
+    "palety_gt": 23,
+    "kartony_gt": 24,
+    "paleta_onnx_co_1": 23.0,
+    "karton_onnx_co_1": 24.0,
+    "paleta_onnx_co_2": 23.0,
+    "karton_onnx_co_2": 14.0,
+    "paleta_pt_co_1": 23.0,
+    "karton_pt_co_1": 24.0,
+    "paleta_pt_co_2": 23.0,
+    "karton_pt_co_2": 14.0,
+    "paleta_wpisane": 23.0,
+    "karton_wpisane": 24.0,
+    "paleta_dokument": 23.0,
+    "karton_dokument": 24.0
+   },
+   {
+    "id_klipu": "KL-023",
+    "typ": "WZ",
+    "oswietlenie": "mokra_posadzka",
+    "palety_gt": 29,
+    "kartony_gt": 28,
+    "paleta_onnx_co_1": 29.0,
+    "karton_onnx_co_1": 28.0,
+    "paleta_onnx_co_2": 29.0,
+    "karton_onnx_co_2": 18.0,
+    "paleta_pt_co_1": 29.0,
+    "karton_pt_co_1": 28.0,
+    "paleta_pt_co_2": 29.0,
+    "karton_pt_co_2": 18.0,
+    "paleta_wpisane": 29.0,
+    "karton_wpisane": 28.0,
+    "paleta_dokument": 29.0,
+    "karton_dokument": 28.0
+   },
+   {
+    "id_klipu": "KL-024",
+    "typ": "PZ",
+    "oswietlenie": "noc",
+    "palety_gt": 10,
+    "kartony_gt": 11,
+    "paleta_onnx_co_1": 10.0,
+    "karton_onnx_co_1": 11.0,
+    "paleta_onnx_co_2": 10.0,
+    "karton_onnx_co_2": 11.0,
+    "paleta_pt_co_1": 10.0,
+    "karton_pt_co_1": 11.0,
+    "paleta_pt_co_2": 10.0,
+    "karton_pt_co_2": 11.0,
+    "paleta_wpisane": 10.0,
+    "karton_wpisane": 11.0,
+    "paleta_dokument": 10.0,
+    "karton_dokument": 11.0
+   },
+   {
+    "id_klipu": "KL-025",
+    "typ": "WZ",
+    "oswietlenie": "mokra_posadzka",
+    "palety_gt": 5,
+    "kartony_gt": 15,
+    "paleta_onnx_co_1": 5.0,
+    "karton_onnx_co_1": 15.0,
+    "paleta_onnx_co_2": 5.0,
+    "karton_onnx_co_2": 15.0,
+    "paleta_pt_co_1": 5.0,
+    "karton_pt_co_1": 15.0,
+    "paleta_pt_co_2": 5.0,
+    "karton_pt_co_2": 15.0,
+    "paleta_wpisane": 5.0,
+    "karton_wpisane": 15.0,
+    "paleta_dokument": 5.0,
+    "karton_dokument": 15.0
+   },
+   {
+    "id_klipu": "KL-026",
+    "typ": "WZ",
+    "oswietlenie": "dzien",
+    "palety_gt": 13,
+    "kartony_gt": 25,
+    "paleta_onnx_co_1": 13.0,
+    "karton_onnx_co_1": 25.0,
+    "paleta_onnx_co_2": 13.0,
+    "karton_onnx_co_2": 19.0,
+    "paleta_pt_co_1": 13.0,
+    "karton_pt_co_1": 25.0,
+    "paleta_pt_co_2": 13.0,
+    "karton_pt_co_2": 19.0,
+    "paleta_wpisane": 13.0,
+    "karton_wpisane": 25.0,
+    "paleta_dokument": 13.0,
+    "karton_dokument": 25.0
+   },
+   {
+    "id_klipu": "KL-027",
+    "typ": "PZ",
+    "oswietlenie": "noc",
+    "palety_gt": 15,
+    "kartony_gt": 22,
+    "paleta_onnx_co_1": 15.0,
+    "karton_onnx_co_1": 22.0,
+    "paleta_onnx_co_2": 15.0,
+    "karton_onnx_co_2": 20.0,
+    "paleta_pt_co_1": 15.0,
+    "karton_pt_co_1": 22.0,
+    "paleta_pt_co_2": 15.0,
+    "karton_pt_co_2": 20.0,
+    "paleta_wpisane": 15.0,
+    "karton_wpisane": 22.0,
+    "paleta_dokument": 15.0,
+    "karton_dokument": 22.0
+   },
+   {
+    "id_klipu": "KL-028",
+    "typ": "PZ",
+    "oswietlenie": "dzien",
+    "palety_gt": 14,
+    "kartony_gt": 27,
+    "paleta_onnx_co_1": 14.0,
+    "karton_onnx_co_1": 27.0,
+    "paleta_onnx_co_2": 14.0,
+    "karton_onnx_co_2": 27.0,
+    "paleta_pt_co_1": 14.0,
+    "karton_pt_co_1": 27.0,
+    "paleta_pt_co_2": 14.0,
+    "karton_pt_co_2": 27.0,
+    "paleta_wpisane": 14.0,
+    "karton_wpisane": 27.0,
+    "paleta_dokument": 14.0,
+    "karton_dokument": 27.0
+   },
+   {
+    "id_klipu": "KL-029",
+    "typ": "WZ",
+    "oswietlenie": "mokra_posadzka",
+    "palety_gt": 9,
+    "kartony_gt": 17,
+    "paleta_onnx_co_1": 9.0,
+    "karton_onnx_co_1": 17.0,
+    "paleta_onnx_co_2": 9.0,
+    "karton_onnx_co_2": 13.0,
+    "paleta_pt_co_1": 9.0,
+    "karton_pt_co_1": 17.0,
+    "paleta_pt_co_2": 9.0,
+    "karton_pt_co_2": 13.0,
+    "paleta_wpisane": 9.0,
+    "karton_wpisane": 17.0,
+    "paleta_dokument": 9.0,
+    "karton_dokument": 17.0
+   },
+   {
+    "id_klipu": "KL-030",
+    "typ": "WZ",
+    "oswietlenie": "dzien",
+    "palety_gt": 9,
+    "kartony_gt": 16,
+    "paleta_onnx_co_1": 9.0,
+    "karton_onnx_co_1": 16.0,
+    "paleta_onnx_co_2": 9.0,
+    "karton_onnx_co_2": 16.0,
+    "paleta_pt_co_1": 9.0,
+    "karton_pt_co_1": 16.0,
+    "paleta_pt_co_2": 9.0,
+    "karton_pt_co_2": 16.0,
+    "paleta_wpisane": 9.0,
+    "karton_wpisane": 14.0,
+    "paleta_dokument": 9.0,
+    "karton_dokument": 16.0
+   },
+   {
+    "id_klipu": "KL-031",
+    "typ": "PZ",
+    "oswietlenie": "noc",
+    "palety_gt": 9,
+    "kartony_gt": 29,
+    "paleta_onnx_co_1": 9.0,
+    "karton_onnx_co_1": 29.0,
+    "paleta_onnx_co_2": 9.0,
+    "karton_onnx_co_2": 28.0,
+    "paleta_pt_co_1": 9.0,
+    "karton_pt_co_1": 29.0,
+    "paleta_pt_co_2": 9.0,
+    "karton_pt_co_2": 28.0,
+    "paleta_wpisane": 9.0,
+    "karton_wpisane": 29.0,
+    "paleta_dokument": 9.0,
+    "karton_dokument": 29.0
+   },
+   {
+    "id_klipu": "KL-032",
+    "typ": "PZ",
+    "oswietlenie": "pod_slonce",
+    "palety_gt": 19,
+    "kartony_gt": 36,
+    "paleta_onnx_co_1": 19.0,
+    "karton_onnx_co_1": 36.0,
+    "paleta_onnx_co_2": 18.0,
+    "karton_onnx_co_2": 35.0,
+    "paleta_pt_co_1": 19.0,
+    "karton_pt_co_1": 36.0,
+    "paleta_pt_co_2": 18.0,
+    "karton_pt_co_2": 35.0,
+    "paleta_wpisane": 19.0,
+    "karton_wpisane": 36.0,
+    "paleta_dokument": 19.0,
+    "karton_dokument": 36.0
+   },
+   {
+    "id_klipu": "KL-033",
+    "typ": "PZ",
+    "oswietlenie": "noc",
+    "palety_gt": 4,
+    "kartony_gt": 36,
+    "paleta_onnx_co_1": 4.0,
+    "karton_onnx_co_1": 36.0,
+    "paleta_onnx_co_2": 4.0,
+    "karton_onnx_co_2": 32.0,
+    "paleta_pt_co_1": 4.0,
+    "karton_pt_co_1": 36.0,
+    "paleta_pt_co_2": 4.0,
+    "karton_pt_co_2": 32.0,
+    "paleta_wpisane": 4.0,
+    "karton_wpisane": 36.0,
+    "paleta_dokument": 4.0,
+    "karton_dokument": 36.0
+   },
+   {
+    "id_klipu": "KL-034",
+    "typ": "PZ",
+    "oswietlenie": "noc",
+    "palety_gt": 20,
+    "kartony_gt": 15,
+    "paleta_onnx_co_1": 20.0,
+    "karton_onnx_co_1": 15.0,
+    "paleta_onnx_co_2": 20.0,
+    "karton_onnx_co_2": 14.0,
+    "paleta_pt_co_1": 20.0,
+    "karton_pt_co_1": 15.0,
+    "paleta_pt_co_2": 20.0,
+    "karton_pt_co_2": 14.0,
+    "paleta_wpisane": 20.0,
+    "karton_wpisane": 15.0,
+    "paleta_dokument": 20.0,
+    "karton_dokument": 15.0
+   },
+   {
+    "id_klipu": "KL-035",
+    "typ": "PZ",
+    "oswietlenie": "dzien",
+    "palety_gt": 27,
+    "kartony_gt": 29,
+    "paleta_onnx_co_1": 27.0,
+    "karton_onnx_co_1": 29.0,
+    "paleta_onnx_co_2": 26.0,
+    "karton_onnx_co_2": 20.0,
+    "paleta_pt_co_1": 27.0,
+    "karton_pt_co_1": 29.0,
+    "paleta_pt_co_2": 26.0,
+    "karton_pt_co_2": 20.0,
+    "paleta_wpisane": 27.0,
+    "karton_wpisane": 29.0,
+    "paleta_dokument": 27.0,
+    "karton_dokument": 29.0
+   },
+   {
+    "id_klipu": "KL-036",
+    "typ": "WZ",
+    "oswietlenie": "dzien",
+    "palety_gt": 8,
+    "kartony_gt": 0,
+    "paleta_onnx_co_1": 8.0,
+    "karton_onnx_co_1": 0.0,
+    "paleta_onnx_co_2": 8.0,
+    "karton_onnx_co_2": 0.0,
+    "paleta_pt_co_1": 8.0,
+    "karton_pt_co_1": 0.0,
+    "paleta_pt_co_2": 8.0,
+    "karton_pt_co_2": 0.0,
+    "paleta_wpisane": 8.0,
+    "karton_wpisane": 0.0,
+    "paleta_dokument": 10.0,
+    "karton_dokument": 0.0
+   },
+   {
+    "id_klipu": "KL-037",
+    "typ": "PZ",
+    "oswietlenie": "dzien",
+    "palety_gt": 21,
+    "kartony_gt": 32,
+    "paleta_onnx_co_1": 20.0,
+    "karton_onnx_co_1": 32.0,
+    "paleta_onnx_co_2": 20.0,
+    "karton_onnx_co_2": 32.0,
+    "paleta_pt_co_1": 20.0,
+    "karton_pt_co_1": 32.0,
+    "paleta_pt_co_2": 20.0,
+    "karton_pt_co_2": 32.0,
+    "paleta_wpisane": 21.0,
+    "karton_wpisane": 32.0,
+    "paleta_dokument": 21.0,
+    "karton_dokument": 32.0
+   },
+   {
+    "id_klipu": "KL-038",
+    "typ": "WZ",
+    "oswietlenie": "dzien",
+    "palety_gt": 21,
+    "kartony_gt": 26,
+    "paleta_onnx_co_1": 21.0,
+    "karton_onnx_co_1": 26.0,
+    "paleta_onnx_co_2": 21.0,
+    "karton_onnx_co_2": 26.0,
+    "paleta_pt_co_1": 21.0,
+    "karton_pt_co_1": 26.0,
+    "paleta_pt_co_2": 21.0,
+    "karton_pt_co_2": 26.0,
+    "paleta_wpisane": 21.0,
+    "karton_wpisane": 26.0,
+    "paleta_dokument": 21.0,
+    "karton_dokument": 26.0
+   },
+   {
+    "id_klipu": "KL-039",
+    "typ": "WZ",
+    "oswietlenie": "noc",
+    "palety_gt": 23,
+    "kartony_gt": 17,
+    "paleta_onnx_co_1": 23.0,
+    "karton_onnx_co_1": 17.0,
+    "paleta_onnx_co_2": 23.0,
+    "karton_onnx_co_2": 11.0,
+    "paleta_pt_co_1": 23.0,
+    "karton_pt_co_1": 17.0,
+    "paleta_pt_co_2": 23.0,
+    "karton_pt_co_2": 11.0,
+    "paleta_wpisane": 23.0,
+    "karton_wpisane": 17.0,
+    "paleta_dokument": 23.0,
+    "karton_dokument": 17.0
+   },
+   {
+    "id_klipu": "KL-040",
+    "typ": "PZ",
+    "oswietlenie": "noc",
+    "palety_gt": 21,
+    "kartony_gt": 22,
+    "paleta_onnx_co_1": 21.0,
+    "karton_onnx_co_1": 22.0,
+    "paleta_onnx_co_2": 21.0,
+    "karton_onnx_co_2": 19.0,
+    "paleta_pt_co_1": 21.0,
+    "karton_pt_co_1": 22.0,
+    "paleta_pt_co_2": 21.0,
+    "karton_pt_co_2": 19.0,
+    "paleta_wpisane": 21.0,
+    "karton_wpisane": 22.0,
+    "paleta_dokument": 21.0,
+    "karton_dokument": 22.0
+   }
+  ]
+ },
+ "przyczyny": {
+  "minimum_iou_threshold": 0.3,
+  "iou_toru": {
+   "paleta": {
+    "odstep_1": {
+     "pary": 26709,
+     "mediana": 0.894242940536434,
+     "ponizej_progu": 0.0
+    },
+    "odstep_2": {
+     "pary": 26056,
+     "mediana": 0.8029924870379205,
+     "ponizej_progu": 0.0004989253914645379
+    }
+   },
+   "karton": {
+    "odstep_1": {
+     "pary": 39968,
+     "mediana": 0.683513597488221,
+     "ponizej_progu": 0.001301040832666133
+    },
+    "odstep_2": {
+     "pary": 38449,
+     "mediana": 0.45762340938513035,
+     "ponizej_progu": 0.06567140887929465
+    }
+   }
+  },
+  "tory": {
+   "paleta_co_1": {
+    "tory": 678,
+    "tory_dlugie": 608,
+    "suma_salda": 554
+   },
+   "paleta_co_2": {
+    "tory": 651,
+    "tory_dlugie": 603,
+    "suma_salda": 548
+   },
+   "karton_co_1": {
+    "tory": 1529,
+    "tory_dlugie": 1103,
+    "suma_salda": 700
+   },
+   "karton_co_2": {
+    "tory": 1750,
+    "tory_dlugie": 1063,
+    "suma_salda": 611
+   }
+  }
+ }
+}

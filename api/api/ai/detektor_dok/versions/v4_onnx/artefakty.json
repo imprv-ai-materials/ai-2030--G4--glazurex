@@ -1,0 +1,70 @@
+{
+ "wersja": "v4_onnx",
+ "nazwa": "Liczenie palet v4, detektor v2c w ONNX",
+ "opis": "v2c_grupowy (YOLO26n, ziarno 0) wyeksportowany do ONNX przez Ultralytics bez zmian w sieci; przygotowanie klatki (dopełnienie do 640 × 384, /255) i NMS w numpy, poza ONNX",
+ "klasy": [
+  "paleta",
+  "karton",
+  "wozek_widlowy",
+  "osoba"
+ ],
+ "zrodlo": {
+  "wersja": "v2c_grupowy",
+  "plik": "api/api/ai/detektor_dok/versions/v2c_grupowy/artefakty/best.pt",
+  "sha256": "7320a3fb341e0a096d2462faaad6a3c994e04d645e9371599ba608b88ff3194a"
+ },
+ "wejscie": {
+  "nazwa": "images",
+  "ksztalt": [
+   1,
+   3,
+   384,
+   640
+  ]
+ },
+ "wyjscie": {
+  "nazwa": "output0",
+  "ksztalt": [
+   1,
+   8,
+   5040
+  ]
+ },
+ "nms": {
+  "iou": 0.5,
+  "maks_ramek": 300,
+  "z_klasa": true,
+  "gdzie": "model.py, numpy"
+ },
+ "eksport": {
+  "narzedzie": "Ultralytics 8.4.232, YOLO.export(format='onnx')",
+  "ustawienia": {
+   "imgsz": [
+    384,
+    640
+   ],
+   "dynamic": false,
+   "simplify": false,
+   "half": false
+  },
+  "opset": [
+   {
+    "domena": "ai.onnx",
+    "wersja": 18
+   }
+  ]
+ },
+ "biblioteki": {
+  "ultralytics": "8.4.232",
+  "torch": "2.15.0",
+  "onnx": "1.23.2",
+  "python": "3.12.11",
+  "system": "Darwin 25.6.0 arm64"
+ },
+ "pliki": {
+  "model.onnx": "727fbfc73e395fe526c30bc685a8a8819889730cc2ad63b85884e7a47cfc7570"
+ },
+ "rozmiar_bajtow": {
+  "model.onnx": 9742101
+ }
+}
