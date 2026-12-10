@@ -174,7 +174,9 @@ api/
                                LLM (llm/openai_json.py: OpenAI przez endpoint UE, klucz z .env), Mailo
                                (mailo/lista_segmentow.py: CSV importu list), strumień (strumien/kafka.py: Redpanda przez
                                API Kafki, GLAZUREX_KAFKA; strumien/redis_cechy.py: Redis z cechami, GLAZUREX_REDIS),
-                               pliki (pliki/zdjecia.py: zdjęcia płytek z data/obrazy/, tylko odczyt), Label Studio
+                               pliki (pliki/zdjecia.py: zdjęcia płytek z data/obrazy/, tylko odczyt; pliki/wideo.py:
+                               klipy i klatki z data/wideo/, tylko odczyt, nie otwiera klipy_test_gt ani anotacji
+                               test_noc), Label Studio
                                (label_studio/klient.py: REST przez urllib, GLAZUREX_LABEL_STUDIO, token LABEL_STUDIO_TOKEN
                                z .env), stacje na sortowni (sortownia/klient.py: /health i /sync/* stacji,
                                GLAZUREX_STACJE_SORTOWNI, GLAZUREX_SORTOWNIA_TOKEN), API modeli, systemy firmy

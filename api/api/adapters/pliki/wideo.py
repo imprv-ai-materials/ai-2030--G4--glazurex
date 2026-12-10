@@ -1,0 +1,155 @@
+"""Klipy i klatki z kamer nad dokami w `data/wideo/`, tylko do odczytu.
+
+Klip wskazuje kolumna `klipy_metadane.sciezka` (np. `data/wideo/klipy/KL-001.mp4`), klatkę jej ścieżka względem
+katalogu głównego repozytorium (np. `data/wideo/klatki_v1/V1-001.jpg`). Moduł niczego nie zapisuje w `data/`
+(CLAUDE.md, zasada 1) i nie otwiera plików spoza `data/wideo/`.
+
+Prawdy do oceny końcowej moduł nie otwiera: `klipy_test_gt.parquet` oraz anotacji klatek nocnych (`test_noc/labels/`,
+`test_noc/coco.json`). Nazwy tych plików wolno wypisać (`pliki`), a zdjęcia `test_noc/images/` wolno otworzyć, żeby
+odczytać nagłówek JPEG; ich zawartość służy tylko do oceny wersji.
+"""
+
+import hashlib
+import json
+from collections.abc import Iterator
+from pathlib import Path
+
+import cv2
+import numpy as np
+from PIL import Image
+
+from api.adapters.db.polaczenie import KATALOG_GLOWNY
+
+# Pliki i katalogi z prawdą do oceny końcowej, względem `data/wideo/` (CLAUDE.md, zasada 1).
+ZAMKNIETE = ("klipy_test_gt.parquet", "test_noc/labels", "test_noc/coco.json")
+COCO_ZESPOLU = "klatki_anotacja/labels_zespol/zespol_coco.json"
+
+
+def _katalog_wideo(katalog_glowny: Path) -> Path:
+    return (katalog_glowny / "data" / "wideo").resolve()
+
+
+def sciezka_pliku(sciezka: str, katalog_glowny: Path = KATALOG_GLOWNY) -> Path:
+    """Pełna ścieżka pliku; błąd, gdy wskazuje poza `data/wideo/` albo na prawdę do oceny końcowej."""
+    pelna = (katalog_glowny / sciezka).resolve()
+    katalog = _katalog_wideo(katalog_glowny)
+    if not pelna.is_relative_to(katalog):
+        raise ValueError(f"Ścieżka poza data/wideo/: {sciezka}")
+    if any(pelna == katalog / z or pelna.is_relative_to(katalog / z) for z in ZAMKNIETE):
+        raise ValueError(f"Plik zamknięty do oceny końcowej (CLAUDE.md, zasada 1): {sciezka}")
+    return pelna
+
+
+def pliki(podkatalog: str, wzorzec: str, katalog_glowny: Path = KATALOG_GLOWNY) -> list[str]:
+    """Nazwy plików w podkatalogu `data/wideo/` (względem katalogu głównego), bez otwierania plików."""
+    katalog = _katalog_wideo(katalog_glowny)
+    znalezione = (katalog / podkatalog).glob(wzorzec)
+    return sorted(p.relative_to(katalog_glowny.resolve()).as_posix() for p in znalezione if p.is_file())
+
+
+def rozmiar_pliku(sciezka: str, katalog_glowny: Path = KATALOG_GLOWNY) -> int:
+    return sciezka_pliku(sciezka, katalog_glowny).stat().st_size
+
+
+def md5_pliku(sciezka: str, katalog_glowny: Path = KATALOG_GLOWNY) -> str:
+    """Skrót MD5 zawartości pliku (do szukania kopii bajt w bajt)."""
+    return hashlib.md5(sciezka_pliku(sciezka, katalog_glowny).read_bytes()).hexdigest()
+
+
+def _otworz_klip(sciezka: str, katalog_glowny: Path) -> cv2.VideoCapture:
+    klip = cv2.VideoCapture(str(sciezka_pliku(sciezka, katalog_glowny)))
+    if not klip.isOpened():
+        raise OSError(f"Nie da się otworzyć klipu: {sciezka}")
+    return klip
+
+
+def naglowek_klipu(sciezka: str, katalog_glowny: Path = KATALOG_GLOWNY) -> dict:
+    """Kodek, wymiary, fps i liczba klatek zapisane w nagłówku pliku MP4 (bez dekodowania)."""
+    klip = _otworz_klip(sciezka, katalog_glowny)
+    try:
+        fourcc = int(klip.get(cv2.CAP_PROP_FOURCC))
+        return {
+            "sciezka": sciezka,
+            "kodek": fourcc.to_bytes(4, "little").decode("ascii", errors="replace").strip(),
+            "szerokosc": int(klip.get(cv2.CAP_PROP_FRAME_WIDTH)),
+            "wysokosc": int(klip.get(cv2.CAP_PROP_FRAME_HEIGHT)),
+            "fps": float(klip.get(cv2.CAP_PROP_FPS)),
+            "klatek_w_naglowku": int(klip.get(cv2.CAP_PROP_FRAME_COUNT)),
+            "bajty": rozmiar_pliku(sciezka, katalog_glowny),
+        }
+    finally:
+        klip.release()
+
+
+def policz_klatki(sciezka: str, katalog_glowny: Path = KATALOG_GLOWNY) -> int:
+    """Liczba klatek, które da się odczytać z pliku po kolei, od pierwszej do ostatniej."""
+    klip = _otworz_klip(sciezka, katalog_glowny)
+    try:
+        n = 0
+        while klip.grab():
+            n += 1
+        return n
+    finally:
+        klip.release()
+
+
+def klatki_klipu(
+    sciezka: str, co_ile: int = 1, katalog_glowny: Path = KATALOG_GLOWNY
+) -> Iterator[tuple[int, np.ndarray]]:
+    """Kolejne klatki klipu (numer od 0, obraz RGB uint8), co `co_ile` klatek, zaczynając od klatki 0."""
+    klip = _otworz_klip(sciezka, katalog_glowny)
+    try:
+        nr = 0
+        while klip.grab():
+            if nr % co_ile == 0:
+                ok, bgr = klip.retrieve()
+                if not ok:
+                    break
+                yield nr, cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+            nr += 1
+    finally:
+        klip.release()
+
+
+def klatka_klipu(sciezka: str, nr: int, katalog_glowny: Path = KATALOG_GLOWNY) -> np.ndarray:
+    """Klatka o numerze `nr` (od 0) jako obraz RGB uint8; czyta klip po kolei, więc trafia dokładnie w tę klatkę."""
+    for numer, obraz in klatki_klipu(sciezka, 1, katalog_glowny):
+        if numer == nr:
+            return obraz
+    raise IndexError(f"Klip {sciezka} nie ma klatki {nr}")
+
+
+def jasnosc(rgb: np.ndarray) -> float:
+    """Średnia jasność obrazu RGB (0 = czerń, 255 = biel; wagi kanałów 0,299, 0,587 i 0,114)."""
+    return float((rgb[..., :3].astype(np.float64) @ np.array([0.299, 0.587, 0.114])).mean())
+
+
+def opis_jpeg(sciezka: str, katalog_glowny: Path = KATALOG_GLOWNY) -> dict:
+    """Format, wymiary, tryb kolorów, rozmiar i skrót MD5 zawartości pliku obrazu."""
+    pelna = sciezka_pliku(sciezka, katalog_glowny)
+    zawartosc = pelna.read_bytes()
+    with Image.open(pelna) as obraz:
+        return {
+            "sciezka": sciezka,
+            "format": obraz.format,
+            "szerokosc": obraz.size[0],
+            "wysokosc": obraz.size[1],
+            "tryb": obraz.mode,
+            "bajty": len(zawartosc),
+            "md5": hashlib.md5(zawartosc).hexdigest(),
+        }
+
+
+def wczytaj_rgb(sciezka: str, katalog_glowny: Path = KATALOG_GLOWNY) -> np.ndarray:
+    """Klatka JPEG jako tablica (wysokość, szerokość, 3) uint8 w RGB."""
+    with Image.open(sciezka_pliku(sciezka, katalog_glowny)) as obraz:
+        return np.asarray(obraz.convert("RGB"))
+
+
+def obrazy_coco_zespolu(katalog_glowny: Path = KATALOG_GLOWNY) -> list[dict]:
+    """Opisy klatek (`images`) z COCO zespołu anotacji `klatki_anotacja`: plik, klip, oświetlenie, wymiary, anotator.
+
+    Same opisy klatek, bez ramek (`annotations`), bo w tym pliku są też klatki z części testowej podziału grupowego.
+    """
+    with sciezka_pliku(f"data/wideo/{COCO_ZESPOLU}", katalog_glowny).open(encoding="utf-8") as plik:
+        return json.load(plik)["images"]
