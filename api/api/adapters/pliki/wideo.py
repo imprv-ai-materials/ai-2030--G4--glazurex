@@ -181,14 +181,22 @@ def obrazy_coco_zespolu(katalog_glowny: Path = KATALOG_GLOWNY) -> list[dict]:
         return json.load(plik)["images"]
 
 
-def coco_zespolu(czesci: tuple[str, ...] = ("trening", "walidacja"), katalog_glowny: Path = KATALOG_GLOWNY) -> dict:
+def coco_zespolu(
+    czesci: tuple[str, ...] = ("trening", "walidacja"),
+    katalog_glowny: Path = KATALOG_GLOWNY,
+    *,
+    przenosze_test_do_nowej_instrukcji: bool = False,
+) -> dict:
     """COCO zespołu anotacji tylko dla nagrań z podanych części podziału grupowego `klatki_anotacja`.
 
-    Zwraca `{"images", "annotations", "categories"}`; opis klatki ma dodatkowo `podzial`. Części `test` funkcja nie
-    zwraca i odmawia, gdy się o nią poprosi: jej ramki służą tylko do oceny wersji detektora (CLAUDE.md, zasada 1).
+    Zwraca `{"images", "annotations", "categories"}`; opis klatki ma dodatkowo `podzial`. Części `test` funkcja
+    domyślnie nie zwraca i odmawia, gdy się o nią poprosi: jej ramki służą tylko do oceny wersji detektora (CLAUDE.md,
+    zasada 1).
+    Jedyny wyjątek to jawne `przenosze_test_do_nowej_instrukcji=True`: przeniesienie prawdy testowej regułą ustaloną na
+    treningu i walidacji do nowej wersji instrukcji anotacji (bez oglądania ramek i bez strojenia na nich).
     Plik COCO jest jeden na wszystkie części, więc ramki części testowej odrzuca zaraz po odczycie.
     """
-    if CZESC_TESTOWA in czesci:
+    if CZESC_TESTOWA in czesci and not przenosze_test_do_nowej_instrukcji:
         raise ValueError("Ramki części testowej klatki_anotacja służą tylko do oceny końcowej (CLAUDE.md, zasada 1)")
     podzial = wczytaj_parquet(PODZIAL_KLATEK, katalog_glowny)
     czesc_nagrania = dict(zip(podzial["id_klipu"], podzial["podzial"]))

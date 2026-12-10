@@ -179,6 +179,10 @@ api/
                                szkic.py liczy Grounding DINO (transformers, wagi przypięte rewizją, MPS albo CPU) na 400
                                klatkach klatki_anotacja (trening i walidacja, lista docs/c4_prelabel_lista.txt) i zapisuje
                                YOLO w data_work/prelabel/; ocena.py porównuje z labels_zespol (ocena.json, tabele.md obok)
+        anotacje_v2.py         (detektor_dok) ramki zespołu według instrukcji anotacji v2 (docs/c4_anotacje_v2.md): usuwa
+                               z klatek anotatora B kartony z ≥ 50% pola w ramce palety (wiersze YOLO przepisane bez
+                               zmian), wszystkie części z podzial_grupowy (test bez oglądania, jawny parametr adaptera)
+                               i zapisuje zbiór YOLO w data_work/labels_v2/; sprawdziany: evals/c4_anotacje_v2.py
     data_platform/             budowa glazurex.duckdb z data/ (budowa_bazy.py), wspólne zapytania i kontrole danych
     adapters/                  połączenia ze światem: baza DuckDB (db/polaczenie.py), MLflow (mlflow/sledzenie.py),
                                LLM (llm/openai_json.py: OpenAI przez endpoint UE, klucz z .env; tekst albo tekst
@@ -187,7 +191,8 @@ api/
                                API Kafki, GLAZUREX_KAFKA; strumien/redis_cechy.py: Redis z cechami, GLAZUREX_REDIS),
                                pliki (pliki/zdjecia.py: zdjęcia płytek z data/obrazy/, tylko odczyt; pliki/wideo.py:
                                klipy i klatki z data/wideo/, tylko odczyt, nie otwiera klipy_test_gt ani anotacji
-                               test_noc; `coco_zespolu` zwraca ramki zespołu bez części `test` klatki_anotacja),
+                               test_noc; `coco_zespolu` zwraca ramki zespołu bez części `test` klatki_anotacja, chyba
+                               że jawnie `przenosze_test_do_nowej_instrukcji=True`),
                                Label Studio
                                (label_studio/klient.py: REST przez urllib, GLAZUREX_LABEL_STUDIO, token LABEL_STUDIO_TOKEN
                                z .env), stacje na sortowni (sortownia/klient.py: /health i /sync/* stacji,
@@ -232,7 +237,9 @@ docs/                          raporty (zasada 5)
 evals/porownanie.md            porównanie wszystkich wersji wszystkich modeli (zasada 4)
 data/                          dane kursowe, tylko do odczytu (zasada 1)
 data_work/                     robocze wyniki na danych, poza data/ i poza gitem, odtwarzane kodem; prelabel/: szkic
-                               ramek YOLO Grounding DINO dla zespołu anotacji (labels/, ramki.csv, czasy.csv, podglad/)
+                               ramek YOLO Grounding DINO dla zespołu anotacji (labels/, ramki.csv, czasy.csv, podglad/);
+                               labels_v2/: zbiór YOLO według instrukcji v2 (images/<część>/ to dowiązania do klatek
+                               z data/, labels/<część>/, dataset.yaml bez `path`, zespol_coco_v2.json, zmiany.csv)
 eksport/mailo/                 listy segmentów dla Mailo (segmenty_RRRR-MM.csv); lokalnie, poza gitem
 glazurex.duckdb                tabela na każdy Parquet z data/ (schematy main i zamkniete) i tabele pochodne (np. cechy,
                                cechy_zdarzen, cechy_grafu, segmenty_historia); budowana lokalnie, poza gitem; budowa od zera usuwa
@@ -392,8 +399,9 @@ z uzasadnieniem.
   1280 × 720. Klatki do anotacji dzielisz według klipów (`podzial_grupowy`), nie według klatek.
 - **Ramki zespołu (`labels_zespol`) nie są spójne.** Każde nagranie oznaczał jeden anotator (A albo B). B rysuje też
   kartony stojące na paletach (62,8% jego kartonów ma ≥ 50% pola w ramce palety), a A nigdy. Ręczne liczenie
-  z nagrań i dokument WMS takich kartonów nie liczą. Przed treningiem detektora kartonów trzeba wybrać konwencję
-  (docs/c4_anotacje.md, projekt instrukcji v2 czeka na decyzję).
+  z nagrań i dokument WMS takich kartonów nie liczą (docs/c4_anotacje.md). Instrukcja v2 (karton na palecie bez ramki)
+  jest zatwierdzona: do treningu bierzesz `data_work/labels_v2/` (`anotacje_v2.py`, docs/c4_anotacje_v2.md), a nie
+  `labels_zespol`. Inne zasady v2 (ładunek na widłach, obiekty ucięte kadrem) czekają na ręczny przegląd.
 - **Dane osobowe.** Nie ma ich: telefony, nazwiska i adresy ulic występują jako skróty SHA-256 z solą, karty jako skróty
   PAN. Nie próbuj ich odwracać.
 

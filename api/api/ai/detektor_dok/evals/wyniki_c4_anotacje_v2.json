@@ -1,0 +1,648 @@
+{
+ "sprawdziany": {
+  "L1": {
+   "klatki_z_innymi_wierszami_niz_plan": 0,
+   "usuniete_spoza_reguly": 0,
+   "wiersze_v2_spoza_zespolu": 0,
+   "kartony_B_na_paletach_po_poprawce": 0,
+   "werdykt": "nie obalił"
+  },
+  "L2": {
+   "klatki_A": 360,
+   "pliki_rozne": 0,
+   "werdykt": "nie obalił",
+   "kartony_A_spelniajace_regule": 0
+  },
+  "L3": {
+   "ramki_coco": 4069,
+   "ramki_yolo": 4069,
+   "klatki_niezgodne": 0,
+   "najwieksza_roznica_px": 0.09888000000006514,
+   "wersje_instrukcji_w_coco": [
+    "v2"
+   ],
+   "werdykt": "nie obalił"
+  },
+  "L4": {
+   "niezgodnosci": [],
+   "werdykt": "nie obalił"
+  },
+  "L5": {
+   "A": 2.9457627118644067,
+   "B": 3.2744186046511627,
+   "roznica": 0.328655892786756,
+   "p": 0.42755724427557246,
+   "nagrania_A": 59,
+   "nagrania_B": 43,
+   "werdykt": "nie obalił"
+  },
+  "L6": {
+   "max_pole_A": 11887.351006003184,
+   "kartony_B_po_wieksze_niz_max_A": 0,
+   "werdykt": "nie obalił"
+  },
+  "L7": {
+   "werdykt": "ocena wzrokowa w raporcie"
+  },
+  "L8": {
+   "max_udzial_kartonu_ktory_zostaje": 0.11980406679679538,
+   "min_udzial_kartonu_usunietego": 0.8669694862209854,
+   "przerwa_pp": 74.716541942419,
+   "kartony_testu_w_przerwie": 1,
+   "do_recznego_sprawdzenia": [
+    {
+     "klatka": "KA-008_f0083.jpg",
+     "anotator": "A",
+     "udzial_w_palecie": 0.3791631805419294,
+     "decyzja_reguly": "zostaje"
+    }
+   ],
+   "werdykt": "obalił"
+  }
+ },
+ "testy_kartonow_na_klatke": {
+  "przed": {
+   "A": 2.9457627118644067,
+   "B": 8.790697674418604,
+   "roznica": 5.8449349625541975,
+   "p": 9.999000099990002e-05,
+   "nagrania_A": 59,
+   "nagrania_B": 43
+  },
+  "po": {
+   "A": 2.9457627118644067,
+   "B": 3.2744186046511627,
+   "roznica": 0.328655892786756,
+   "p": 0.42755724427557246,
+   "nagrania_A": 59,
+   "nagrania_B": 43
+  }
+ },
+ "przyklady": [
+  {
+   "nr": 1,
+   "klatka": "KA-006_f0357.jpg",
+   "nagranie": "KA-006",
+   "podzial": "trening",
+   "oswietlenie": "dzien",
+   "powod": "usunięty karton najbardziej wystaje poza paletę",
+   "kartony_przed": 12,
+   "usuniete": 12,
+   "wycinek": [
+    300,
+    0,
+    720,
+    472
+   ],
+   "karton": {
+    "nr_wiersza": 10,
+    "udzial_w_palecie": 0.8669694862209854,
+    "wysuniecie_px": 11.752320000000054,
+    "usuniety": true
+   },
+   "plik": "docs/img/c4_anotacje_v2_01.jpg"
+  },
+  {
+   "nr": 2,
+   "klatka": "KA-045_f0150.jpg",
+   "nagranie": "KA-045",
+   "podzial": "trening",
+   "oswietlenie": "mokra_posadzka",
+   "powod": "usunięty karton najbardziej wystaje poza paletę",
+   "kartony_przed": 12,
+   "usuniete": 12,
+   "wycinek": [
+    300,
+    0,
+    720,
+    439
+   ],
+   "karton": {
+    "nr_wiersza": 4,
+    "udzial_w_palecie": 0.9535286498367816,
+    "wysuniecie_px": 10.229400000000055,
+    "usuniety": true
+   },
+   "plik": "docs/img/c4_anotacje_v2_02.jpg"
+  },
+  {
+   "nr": 3,
+   "klatka": "KA-076_f0413.jpg",
+   "nagranie": "KA-076",
+   "podzial": "trening",
+   "oswietlenie": "dzien",
+   "powod": "usunięty karton najbliżej progu 50% pola",
+   "kartony_przed": 17,
+   "usuniete": 15,
+   "wycinek": [
+    568,
+    105,
+    988,
+    551
+   ],
+   "karton": {
+    "nr_wiersza": 6,
+    "udzial_w_palecie": 0.8741230062230178,
+    "wysuniecie_px": 9.136000000000081,
+    "usuniety": true
+   },
+   "plik": "docs/img/c4_anotacje_v2_03.jpg"
+  },
+  {
+   "nr": 4,
+   "klatka": "KA-077_f0225.jpg",
+   "nagranie": "KA-077",
+   "podzial": "trening",
+   "oswietlenie": "dzien",
+   "powod": "usunięty karton najbliżej progu 50% pola",
+   "kartony_przed": 16,
+   "usuniete": 15,
+   "wycinek": [
+    299,
+    20,
+    719,
+    498
+   ],
+   "karton": {
+    "nr_wiersza": 14,
+    "udzial_w_palecie": 0.8758865248226948,
+    "wysuniecie_px": 8.37760000000003,
+    "usuniety": true
+   },
+   "plik": "docs/img/c4_anotacje_v2_04.jpg"
+  },
+  {
+   "nr": 5,
+   "klatka": "KA-114_f0529.jpg",
+   "nagranie": "KA-114",
+   "podzial": "walidacja",
+   "oswietlenie": "dzien",
+   "powod": "karton graniczny zostaje",
+   "kartony_przed": 19,
+   "usuniete": 15,
+   "wycinek": [
+    423,
+    90,
+    853,
+    544
+   ],
+   "karton": {
+    "nr_wiersza": 0,
+    "udzial_w_palecie": 0.11980406679679538,
+    "wysuniecie_px": 66.66176000000007,
+    "usuniety": false
+   },
+   "plik": "docs/img/c4_anotacje_v2_05.jpg"
+  },
+  {
+   "nr": 6,
+   "klatka": "KA-045_f0089.jpg",
+   "nagranie": "KA-045",
+   "podzial": "trening",
+   "oswietlenie": "mokra_posadzka",
+   "powod": "karton graniczny zostaje",
+   "kartony_przed": 19,
+   "usuniete": 13,
+   "wycinek": [
+    548,
+    101,
+    968,
+    642
+   ],
+   "karton": {
+    "nr_wiersza": 1,
+    "udzial_w_palecie": 0.060447540867868826,
+    "wysuniecie_px": 67.88592000000006,
+    "usuniety": false
+   },
+   "plik": "docs/img/c4_anotacje_v2_06.jpg"
+  },
+  {
+   "nr": 7,
+   "klatka": "KA-109_f0445.jpg",
+   "nagranie": "KA-109",
+   "podzial": "walidacja",
+   "oswietlenie": "dzien",
+   "powod": "najwięcej usuniętych kartonów na klatce",
+   "kartony_przed": 37,
+   "usuniete": 37,
+   "wycinek": null,
+   "karton": null,
+   "plik": "docs/img/c4_anotacje_v2_07.jpg"
+  },
+  {
+   "nr": 8,
+   "klatka": "KA-115_f0288.jpg",
+   "nagranie": "KA-115",
+   "podzial": "trening",
+   "oswietlenie": "pod_slonce",
+   "powod": "losowa klatka z poprawką",
+   "kartony_przed": 10,
+   "usuniete": 10,
+   "wycinek": null,
+   "karton": null,
+   "plik": "docs/img/c4_anotacje_v2_08.jpg"
+  },
+  {
+   "nr": 9,
+   "klatka": "KA-031_f0100.jpg",
+   "nagranie": "KA-031",
+   "podzial": "trening",
+   "oswietlenie": "dzien",
+   "powod": "losowa klatka z poprawką",
+   "kartony_przed": 19,
+   "usuniete": 16,
+   "wycinek": null,
+   "karton": null,
+   "plik": "docs/img/c4_anotacje_v2_09.jpg"
+  },
+  {
+   "nr": 10,
+   "klatka": "KA-082_f0190.jpg",
+   "nagranie": "KA-082",
+   "podzial": "trening",
+   "oswietlenie": "mokra_posadzka",
+   "powod": "losowa klatka z poprawką",
+   "kartony_przed": 21,
+   "usuniete": 18,
+   "wycinek": null,
+   "karton": null,
+   "plik": "docs/img/c4_anotacje_v2_10.jpg"
+  }
+ ],
+ "tabele": {
+  "Tabela 2. Ramki przed i po poprawce": [
+   {
+    "Część": "trening",
+    "Anotator": "A",
+    "Nagrania": 48,
+    "Klatki": 240,
+    "Ramki przed": 1604,
+    "Ramki po": 1604,
+    "Usunięte kartony": 0,
+    "Klatki z usuniętym kartonem": 0,
+    "Kartony przed": 693,
+    "Kartony po": 693,
+    "Palety, wózki, osoby (bez zmian)": 911
+   },
+   {
+    "Część": "trening",
+    "Anotator": "B",
+    "Nagrania": 36,
+    "Klatki": 180,
+    "Ramki przed": 2235,
+    "Ramki po": 1293,
+    "Usunięte kartony": 942,
+    "Klatki z usuniętym kartonem": 68,
+    "Kartony przed": 1572,
+    "Kartony po": 630,
+    "Palety, wózki, osoby (bez zmian)": 663
+   },
+   {
+    "Część": "walidacja",
+    "Anotator": "A",
+    "Nagrania": 11,
+    "Klatki": 55,
+    "Ramki przed": 368,
+    "Ramki po": 368,
+    "Usunięte kartony": 0,
+    "Klatki z usuniętym kartonem": 0,
+    "Kartony przed": 176,
+    "Kartony po": 176,
+    "Palety, wózki, osoby (bez zmian)": 192
+   },
+   {
+    "Część": "walidacja",
+    "Anotator": "B",
+    "Nagrania": 7,
+    "Klatki": 35,
+    "Ramki przed": 464,
+    "Ramki po": 220,
+    "Usunięte kartony": 244,
+    "Klatki z usuniętym kartonem": 13,
+    "Kartony przed": 318,
+    "Kartony po": 74,
+    "Palety, wózki, osoby (bez zmian)": 146
+   },
+   {
+    "Część": "test",
+    "Anotator": "A",
+    "Nagrania": 13,
+    "Klatki": 65,
+    "Ramki przed": 419,
+    "Ramki po": 419,
+    "Usunięte kartony": 0,
+    "Klatki z usuniętym kartonem": 0,
+    "Kartony przed": "–",
+    "Kartony po": "–",
+    "Palety, wózki, osoby (bez zmian)": "–"
+   },
+   {
+    "Część": "test",
+    "Anotator": "B",
+    "Nagrania": 5,
+    "Klatki": 25,
+    "Ramki przed": 382,
+    "Ramki po": 165,
+    "Usunięte kartony": 217,
+    "Klatki z usuniętym kartonem": 15,
+    "Kartony przed": "–",
+    "Kartony po": "–",
+    "Palety, wózki, osoby (bez zmian)": "–"
+   }
+  ],
+  "Tabela 3. Usunięte kartony: udział pola w palecie i wysunięcie poza nią (trening i walidacja)": [
+   {
+    "Udział pola w ramce palety": "50-90%",
+    "Usunięte kartony": 7,
+    "Wysunięcie 0 px (w całości)": 0,
+    "Wysunięcie do 2 px": 0,
+    "Wysunięcie 2-5 px": 0,
+    "Wysunięcie ponad 5 px": 7,
+    "Wysunięcie max (px)": "11,8"
+   },
+   {
+    "Udział pola w ramce palety": "90-99,9%",
+    "Usunięte kartony": 498,
+    "Wysunięcie 0 px (w całości)": 0,
+    "Wysunięcie do 2 px": 270,
+    "Wysunięcie 2-5 px": 191,
+    "Wysunięcie ponad 5 px": 37,
+    "Wysunięcie max (px)": "10,2"
+   },
+   {
+    "Udział pola w ramce palety": "99,9-100%",
+    "Usunięte kartony": 681,
+    "Wysunięcie 0 px (w całości)": 596,
+    "Wysunięcie do 2 px": 85,
+    "Wysunięcie 2-5 px": 0,
+    "Wysunięcie ponad 5 px": 0,
+    "Wysunięcie max (px)": "0,2"
+   },
+   {
+    "Udział pola w ramce palety": "razem",
+    "Usunięte kartony": 1186,
+    "Wysunięcie 0 px (w całości)": 596,
+    "Wysunięcie do 2 px": 355,
+    "Wysunięcie 2-5 px": 191,
+    "Wysunięcie ponad 5 px": 44,
+    "Wysunięcie max (px)": "11,8"
+   }
+  ],
+  "Tabela 4. Kartony graniczne: mniej niż połowa pola w ramce palety (trening i walidacja)": [
+   {
+    "Klatka": "KA-044_f0507",
+    "Część": "trening",
+    "Anotator": "A",
+    "Udział pola w ramce palety": "2,9%",
+    "Ramka (x0, y0, x1, y1 px)": "517, 107, 594, 165",
+    "Decyzja reguły": "zostaje"
+   },
+   {
+    "Klatka": "KA-044_f0507",
+    "Część": "trening",
+    "Anotator": "A",
+    "Udział pola w ramce palety": "2,9%",
+    "Ramka (x0, y0, x1, y1 px)": "593, 147, 664, 225",
+    "Decyzja reguły": "zostaje"
+   },
+   {
+    "Klatka": "KA-044_f0507",
+    "Część": "trening",
+    "Anotator": "A",
+    "Udział pola w ramce palety": "0,0%",
+    "Ramka (x0, y0, x1, y1 px)": "592, 100, 662, 163",
+    "Decyzja reguły": "zostaje"
+   },
+   {
+    "Klatka": "KA-114_f0529",
+    "Część": "walidacja",
+    "Anotator": "B",
+    "Udział pola w ramce palety": "12,0%",
+    "Ramka (x0, y0, x1, y1 px)": "513, 181, 590, 259",
+    "Decyzja reguły": "zostaje"
+   },
+   {
+    "Klatka": "KA-045_f0089",
+    "Część": "trening",
+    "Anotator": "B",
+    "Udział pola w ramce palety": "6,0%",
+    "Ramka (x0, y0, x1, y1 px)": "638, 191, 716, 270",
+    "Decyzja reguły": "zostaje"
+   },
+   {
+    "Klatka": "KA-045_f0089",
+    "Część": "trening",
+    "Anotator": "B",
+    "Udział pola w ramce palety": "3,8%",
+    "Ramka (x0, y0, x1, y1 px)": "712, 195, 794, 262",
+    "Decyzja reguły": "zostaje"
+   }
+  ],
+  "Tabela 5. Kartony na klatkę u A i B przed i po poprawce (sprawdzian L5)": [
+   {
+    "Kartony na klatkę": "przed poprawką (labels_zespol)",
+    "A": "2,95",
+    "B": "8,79",
+    "B − A": "+5,84",
+    "p (permutacja nagrań)": "< 0,001"
+   },
+   {
+    "Kartony na klatkę": "po poprawce (labels_v2)",
+    "A": "2,95",
+    "B": "3,27",
+    "B − A": "+0,33",
+    "p (permutacja nagrań)": "0,428"
+   }
+  ],
+  "Tabela 6. Wielkość ramek kartonów (sprawdzian L6)": [
+   {
+    "Kartony": "A (bez zmian)",
+    "Ramki": 869,
+    "Pole min (px²)": "1 957",
+    "Mediana (px²)": "6 225",
+    "Max (px²)": "11 887"
+   },
+   {
+    "Kartony": "B po poprawce (zostają)",
+    "Ramki": 704,
+    "Pole min (px²)": "2 029",
+    "Mediana (px²)": "6 409",
+    "Max (px²)": "10 812"
+   },
+   {
+    "Kartony": "B usunięte (na paletach)",
+    "Ramki": 1186,
+    "Pole min (px²)": "2 347",
+    "Mediana (px²)": "19 063",
+    "Max (px²)": "55 650"
+   }
+  ],
+  "Tabela 7. Zbiór YOLO w data_work/labels_v2 (sprawdzian L4)": [
+   {
+    "Część": "trening",
+    "Klucz w dataset.yaml": "train",
+    "Nagrania": 84,
+    "Klatki w podziale": 420,
+    "Dowiązania w images/": 420,
+    "Pliki w labels/": 420,
+    "Puste pliki etykiet": 0
+   },
+   {
+    "Część": "walidacja",
+    "Klucz w dataset.yaml": "val",
+    "Nagrania": 18,
+    "Klatki w podziale": 90,
+    "Dowiązania w images/": 90,
+    "Pliki w labels/": 90,
+    "Puste pliki etykiet": 0
+   },
+   {
+    "Część": "test",
+    "Klucz w dataset.yaml": "test",
+    "Nagrania": 18,
+    "Klatki w podziale": 90,
+    "Dowiązania w images/": 90,
+    "Pliki w labels/": 90,
+    "Puste pliki etykiet": 0
+   }
+  ],
+  "Tabela 8. Przykłady na rysunkach 1-10": [
+   {
+    "Przykład": 1,
+    "Klatka": "KA-006_f0357",
+    "Część": "trening",
+    "Oświetlenie": "dzień",
+    "Dlaczego wybrana": "usunięty karton najbardziej wystaje poza paletę",
+    "Kartony przed": 12,
+    "Usunięte": 12,
+    "Kartony po": 0,
+    "Karton z wyboru: udział pola w palecie": "86,7%",
+    "wysunięcie (px)": "11,8",
+    "Rysunek": "img/c4_anotacje_v2_01.jpg"
+   },
+   {
+    "Przykład": 2,
+    "Klatka": "KA-045_f0150",
+    "Część": "trening",
+    "Oświetlenie": "mokra posadzka",
+    "Dlaczego wybrana": "usunięty karton najbardziej wystaje poza paletę",
+    "Kartony przed": 12,
+    "Usunięte": 12,
+    "Kartony po": 0,
+    "Karton z wyboru: udział pola w palecie": "95,4%",
+    "wysunięcie (px)": "10,2",
+    "Rysunek": "img/c4_anotacje_v2_02.jpg"
+   },
+   {
+    "Przykład": 3,
+    "Klatka": "KA-076_f0413",
+    "Część": "trening",
+    "Oświetlenie": "dzień",
+    "Dlaczego wybrana": "usunięty karton najbliżej progu 50% pola",
+    "Kartony przed": 17,
+    "Usunięte": 15,
+    "Kartony po": 2,
+    "Karton z wyboru: udział pola w palecie": "87,4%",
+    "wysunięcie (px)": "9,1",
+    "Rysunek": "img/c4_anotacje_v2_03.jpg"
+   },
+   {
+    "Przykład": 4,
+    "Klatka": "KA-077_f0225",
+    "Część": "trening",
+    "Oświetlenie": "dzień",
+    "Dlaczego wybrana": "usunięty karton najbliżej progu 50% pola",
+    "Kartony przed": 16,
+    "Usunięte": 15,
+    "Kartony po": 1,
+    "Karton z wyboru: udział pola w palecie": "87,6%",
+    "wysunięcie (px)": "8,4",
+    "Rysunek": "img/c4_anotacje_v2_04.jpg"
+   },
+   {
+    "Przykład": 5,
+    "Klatka": "KA-114_f0529",
+    "Część": "walidacja",
+    "Oświetlenie": "dzień",
+    "Dlaczego wybrana": "karton graniczny zostaje",
+    "Kartony przed": 19,
+    "Usunięte": 15,
+    "Kartony po": 4,
+    "Karton z wyboru: udział pola w palecie": "12,0%",
+    "wysunięcie (px)": "66,7",
+    "Rysunek": "img/c4_anotacje_v2_05.jpg"
+   },
+   {
+    "Przykład": 6,
+    "Klatka": "KA-045_f0089",
+    "Część": "trening",
+    "Oświetlenie": "mokra posadzka",
+    "Dlaczego wybrana": "karton graniczny zostaje",
+    "Kartony przed": 19,
+    "Usunięte": 13,
+    "Kartony po": 6,
+    "Karton z wyboru: udział pola w palecie": "6,0%",
+    "wysunięcie (px)": "67,9",
+    "Rysunek": "img/c4_anotacje_v2_06.jpg"
+   },
+   {
+    "Przykład": 7,
+    "Klatka": "KA-109_f0445",
+    "Część": "walidacja",
+    "Oświetlenie": "dzień",
+    "Dlaczego wybrana": "najwięcej usuniętych kartonów na klatce",
+    "Kartony przed": 37,
+    "Usunięte": 37,
+    "Kartony po": 0,
+    "Karton z wyboru: udział pola w palecie": "–",
+    "wysunięcie (px)": "–",
+    "Rysunek": "img/c4_anotacje_v2_07.jpg"
+   },
+   {
+    "Przykład": 8,
+    "Klatka": "KA-115_f0288",
+    "Część": "trening",
+    "Oświetlenie": "pod słońce",
+    "Dlaczego wybrana": "losowa klatka z poprawką",
+    "Kartony przed": 10,
+    "Usunięte": 10,
+    "Kartony po": 0,
+    "Karton z wyboru: udział pola w palecie": "–",
+    "wysunięcie (px)": "–",
+    "Rysunek": "img/c4_anotacje_v2_08.jpg"
+   },
+   {
+    "Przykład": 9,
+    "Klatka": "KA-031_f0100",
+    "Część": "trening",
+    "Oświetlenie": "dzień",
+    "Dlaczego wybrana": "losowa klatka z poprawką",
+    "Kartony przed": 19,
+    "Usunięte": 16,
+    "Kartony po": 3,
+    "Karton z wyboru: udział pola w palecie": "–",
+    "wysunięcie (px)": "–",
+    "Rysunek": "img/c4_anotacje_v2_09.jpg"
+   },
+   {
+    "Przykład": 10,
+    "Klatka": "KA-082_f0190",
+    "Część": "trening",
+    "Oświetlenie": "mokra posadzka",
+    "Dlaczego wybrana": "losowa klatka z poprawką",
+    "Kartony przed": 21,
+    "Usunięte": 18,
+    "Kartony po": 3,
+    "Karton z wyboru: udział pola w palecie": "–",
+    "wysunięcie (px)": "–",
+    "Rysunek": "img/c4_anotacje_v2_10.jpg"
+   }
+  ]
+ },
+ "usuniete_w_czesciach": {
+  "test": 217,
+  "trening": 942,
+  "walidacja": 244
+ }
+}
