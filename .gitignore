@@ -52,6 +52,10 @@ node_modules/
 # Stacja na sortowni (edge/sortownia/): lokalna baza SQLite i zdjęcia płytek do kontrolera, gdy serwis działa poza
 # Dockerem; na serwerze zdjęcia zabrane ze stacji (jakosc_bc/synchronizacja_sortowni.py, podpięte w Label Studio)
 /edge/sortownia/dane/
+# Moduł przy doku (edge/dok/): lokalna baza SQLite, klatki dowodowe i kolaże, gdy serwis działa poza Dockerem
+/edge/dok/dane/
+# Dowody liczeń przy dokach zabrane z modułów przez serwer (contexts_boundaries/doki_bc/synchronizacja_dokow.py)
+/doki_dowody/
 /sortownia_zdjecia/
 
 # Robocze wyniki poza data/ (np. szkic ramek Grounding DINO dla zespołu anotacji): odtwarza je kod, zob. docs/c4_prelabel.md

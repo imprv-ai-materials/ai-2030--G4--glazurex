@@ -12,6 +12,11 @@
 # trzech liczników torów dobrał api/api/ai/detektor_dok/evals/c4_licznik_v3.py na 40 klipach walidacyjnych
 # pod sumę MAE palet i kartonów (docs/c4_licznik_v3.md). Skrypt nadpisuje tylko tę sekcję; czeka na decyzję
 # kierownika centrum dystrybucyjnego. Licznik czyta ją przez `licznik.ustawienia_strojone(...)`.
+#
+# Sekcja `niezgodnosc_z_dokumentem` to wartość z polecenia prowadzącego projekt (2026-12-11), a nie z danych:
+# moduł przy doku (edge/dok/) zgłasza niezgodność do potwierdzenia, gdy liczba palet albo kartonów z licznika różni
+# się od dokumentu WMS o co najmniej `prog_sztuk`. Czeka na potwierdzenie kierownika centrum dystrybucyjnego
+# (docs/c4_dok_serwis.md).
 progi_detektora:
   v2c_grupowy:
     model: api/api/ai/detektor_dok/versions/v2c_grupowy/artefakty/best.pt
@@ -107,3 +112,10 @@ licznik_v3:
     data: '2026-12-10'
     zatwierdzil: null
     stan: Niezatwierdzone (docs/c4_licznik_v3.md)
+niezgodnosc_z_dokumentem:
+  prog_sztuk: 2
+  zasada: niezgodność do potwierdzenia, gdy |licznik − dokument WMS| ≥ prog_sztuk dla palet albo dla kartonów
+  podal: prowadzący projekt (polecenie budowy edge/dok/)
+  data: '2026-12-11'
+  zatwierdzil: null
+  stan: Czeka na potwierdzenie kierownika centrum dystrybucyjnego (docs/c4_dok_serwis.md)

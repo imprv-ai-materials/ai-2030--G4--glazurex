@@ -94,7 +94,8 @@ api/
                                ai/wady_model/evals/c3_prog.py, docs/c3_prog.md; nie wdrażać: na test_B nie spełnia wymogu)
       doki_bc/                 operacje PZ/WZ, spory z przewoźnikami          → model ai/detektor_dok
                                zalozenia.yaml: `progi_detektora` (wyliczone przez evals/c4_progi.py) i `licznik_v3`
-                               (evals/c4_licznik_v3.py); obie wyliczone z danych, niezatwierdzone
+                               (evals/c4_licznik_v3.py); obie wyliczone z danych, niezatwierdzone;
+                               `niezgodnosc_z_dokumentem.prog_sztuk` (2, od prowadzącego, niezatwierdzony)
         licznik.py             licznik palet i kartonów w klipie (docs/c4_licznik.md): detektor przez base.py →
                                ByteTrack (pakiet `trackers`) osobno na klasę → v3a: liczba torów, v3b: przejazdy środka
                                dolnej krawędzi ramki przez linię z klipy_metadane, saldo wg typu (PZ do hali, WZ do
@@ -103,6 +104,10 @@ api/
                                z ramkami, id i linią (`--wideo`); detektor co N-tą klatkę (`co_ile_detekcja`,
                                `--co-ile`): ByteTrack ze znacznikiem czasu, na klatkach bez detekcji ramka z filtru
                                Kalmana (`krok_bez_detekcji`; docs/c4_edge.md)
+        synchronizacja_dokow.py  serwer zabiera z modułów przy dokach (edge/dok/) zamknięte liczenia, kolaże i klatki
+                               dowodowe (sprawdza SHA-256; doki_dowody/), zapisuje `liczenia_dok` i
+                               `liczenia_dok_przekroczenia` w glazurex.duckdb (symulacja WMS) i potwierdza modułowi;
+                               brak sieci to `brak_polaczenia` (funkcja Inngest `doki-synchronizacja-liczen`)
         zalozenia.yaml         (w każdym _bc) wartości od właściciela kontekstu, na start pusty
     ai/                        modele, jeden katalog na model
       segmentacja/  fraud_model/  wady_model/  detektor_dok/
@@ -234,8 +239,16 @@ api/
                                linia) na CPU z 4 wątkami, 1-2-4 wątki, 2 doki naraz, PyTorch na CPU jako linia bazowa,
                                detekcja co 2. klatkę i błąd liczenia na 40 klipach walidacyjnych, wierność eksportu
                                (E1-E9); czasy klatek i ramki ONNX w data_work/edge/
+        evals/c4_dok_serwis.py (detektor_dok) ocena serwisu edge/dok/ przez HTTP: 40 operacji walidacyjnych po 2 naraz,
+                               dwa strumienie na żywo (ffmpeg HTTP), synchronizacja do liczenia_dok, reguła niezgodności
+                               wobec liczenia ręcznego (walidacja i zapisane przewidywania testu), K1-K7
+                               (docs/c4_dok_serwis.md)
     data_platform/             budowa glazurex.duckdb z data/ (budowa_bazy.py), wspólne zapytania i kontrole danych
     adapters/                  połączenia ze światem: baza DuckDB (db/polaczenie.py), MLflow (mlflow/sledzenie.py),
+                               kamera (kamera/strumien.py: obraz z rtsp:// albo pliku MP4 klatka po klatce, tempo
+                               nagrania na życzenie), WMS (pliki/wms.py: operacja z wms_operacje, tylko odczyt;
+                               GLAZUREX_WMS_OPERACJE), moduły przy dokach (dok/klient.py: GLAZUREX_MODULY_DOKOW,
+                               GLAZUREX_DOK_TOKEN),
                                LLM (llm/openai_json.py: OpenAI przez endpoint UE, klucz z .env; tekst albo tekst
                                z obrazem JPEG, `wiadomosc_z_obrazem`), Mailo
                                (mailo/lista_segmentow.py: CSV importu list), strumień (strumien/kafka.py: Redpanda przez
@@ -256,7 +269,8 @@ api/
     inngest_app.py             funkcje Inngest (zadania w tle); serwuje je main.py, serwer Inngest woła
                                app:8101/api/inngest; segmenty co miesiąc, kolejka analityka codziennie o 00:30,
                                raport dojrzałości etykiet o 06:00, retrening nadużyć 1. dnia miesiąca o 03:00,
-                               synchronizacja stacji na sortowni i kolejki Label Studio co 5 minut
+                               synchronizacja stacji na sortowni i kolejki Label Studio co 5 minut, liczeń z modułów
+                               przy dokach co 5 minut
   tests/                       testy pytest (`pypyr test`); `from api.…` działa dzięki `pythonpath` w pyproject.toml
 edge/                          kod przy urządzeniach, poza API
   sortownia/                   stacja wizyjna na sortowni                     → model ai/wady_model
@@ -266,7 +280,14 @@ edge/                          kod przy urządzeniach, poza API
                                versions/v4_onnx z Grad-CAM bez gradientów); działa bez sieci: wyniki w SQLite, zdjęcia
                                do kontrolera w katalogu (magazyn.py; poza Dockerem w sortownia/dane/, poza gitem),
                                /sync/* dla serwera; pomiar.py mierzy czas odpowiedzi (docs/c3_sortownia.md)
-  dok/                         kamera nad dokiem                              → model ai/detektor_dok
+  dok/                         moduł przy doku (kamera nad dokiem)            → model ai/detektor_dok
+                               serwis FastAPI (`python -m edge.dok`, port 8105; README.md): POST /operacje (plik MP4
+                               albo rtsp:// i numer operacji; dane z lokalnej kopii WMS, linia z żądania, klipu albo
+                               pliku linii doków) liczy na żywo (operacja.py: v4_onnx, licznik v3b strojony), przy
+                               każdym przekroczeniu linii zapisuje klatkę dowodową (dowody.py), po zamknięciu kolaż,
+                               SHA-256 i porównanie z dokumentem (niezgodność od progu z doki_bc/zalozenia.yaml);
+                               POST /count (klatka albo klip); działa bez sieci: SQLite i pliki w magazyn.py
+                               (edge/dok/dane/, poza gitem), /sync/* dla serwera; bez Dockera
 ui/                            panel Next.js (pnpm, `ui/package.json`, port 3100); dane tylko z API
   app/segmenty/                ekran kart segmentów; app/lista/[kod]/ pobiera listę do Mailo przez API
   app/kolejka/                 kolejka analityka ryzyka (100 zgłoszeń dnia, bez p i oznaczenia eksploracji);
@@ -298,11 +319,14 @@ data_work/                     robocze wyniki na danych, poza data/ i poza gitem
                                Ultralytics (YOLO_CONFIG_DIR), wagi startowe, przebiegi uczenia, wyniki zdjęć z oceny;
                                liczenie/: ramki detektora z każdej klatki 200 klipów (c4_liczenie.ramki_klipu);
                                licznik_v3/: logi i nagrania licznika dla ilustracji (c4_licznik_v3.py);
-                               edge/: czasy każdej klatki i ramki detektora ONNX z pomiaru modułu przy doku (c4_edge.py)
+                               edge/: czasy każdej klatki i ramki detektora ONNX z pomiaru modułu przy doku (c4_edge.py);
+                               dok_serwis/: dane modułu `dok-symulacja` i logi z oceny serwisu (c4_dok_serwis.py)
 eksport/mailo/                 listy segmentów dla Mailo (segmenty_RRRR-MM.csv); lokalnie, poza gitem
 glazurex.duckdb                tabela na każdy Parquet z data/ (schematy main i zamkniete) i tabele pochodne (np. cechy,
-                               cechy_zdarzen, cechy_grafu, segmenty_historia); budowana lokalnie, poza gitem; budowa od zera usuwa
-                               tabele pochodne
+                               cechy_zdarzen, cechy_grafu, segmenty_historia, liczenia_dok i liczenia_dok_przekroczenia
+                               z modułów przy dokach); budowana lokalnie, poza gitem; budowa od zera usuwa tabele pochodne
+doki_dowody/                   kolaże i klatki dowodowe zabrane z modułów przy dokach (<moduł>/<id liczenia>/); poza
+                               gitem (GLAZUREX_DOKI_DOWODY)
 ryzyko_operacje.duckdb         dane pracy zespołu ryzyka, których nie da się odtworzyć z data/: kolejka_analityka,
                                decyzje_analitykow (etykiety do retreningu), dojrzalosc_*; poza gitem, budowa
                                glazurex.duckdb go nie rusza (`polacz_operacje`, inny plik: GLAZUREX_OPERACJE)
@@ -490,6 +514,11 @@ z uzasadnieniem.
   (http://localhost:8104/docs), w Dockerze i na mini-PC: `edge/sortownia/README.md`. Obraz ma własne
   `requirements.txt` (bez PyTorch). Synchronizację ze stacjami robi serwer (`GLAZUREX_STACJE_SORTOWNI`), ręcznie:
   `PYTHONPATH=api poetry run python -m api.contexts_boundaries.jakosc_bc.synchronizacja_sortowni`.
+- Moduł przy doku (`edge/dok/`): `PYTHONPATH=api poetry run python -m edge.dok` (http://localhost:8105/docs; zmienne
+  w `edge/dok/ustawienia.py`, przykłady w `edge/dok/README.md`). Synchronizację z modułami robi serwer
+  (`GLAZUREX_MODULY_DOKOW`), ręcznie: `PYTHONPATH=api poetry run python -m
+  api.contexts_boundaries.doki_bc.synchronizacja_dokow`. Strumień na żywo bez kamery: `ffmpeg -re -i <klip>.mp4 -c copy
+  -f mpegts -listen 1 http://127.0.0.1:8090/dok.ts` i `zrodlo` = ten adres (serwera RTSP tu nie ma).
 - PyTorch i LightGBM nie mogą liczyć w jednym procesie: każda przynosi własne `libomp.dylib` i na macOS proces kończy
   się błędem pamięci (kod 139) w obu kolejnościach importu. Moduły, które ładują obie, rozdzielasz na osobne procesy
   (tak robią `ai/fraud_model/evals/porownanie.py` i `versions/v3_lgbm`; opis w `ai/fraud_model/__init__.py`).

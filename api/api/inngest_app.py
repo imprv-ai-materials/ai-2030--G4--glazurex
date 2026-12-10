@@ -29,6 +29,11 @@ Funkcje nadużyć nie ponawiają błędu, którego ponawianie nie naprawi (brak 
   `jakosc_operacje.duckdb` i katalogu centralnego. Potem zakłada dla nich zadania w Label Studio
   (`jakosc_bc/synchronizacja_sortowni.py`). Każda stacja to osobny krok. Stacja albo Label Studio bez sieci to
   wynik `brak_polaczenia`, a nie błąd: następne uruchomienie zabierze resztę. Stacja działa bez serwera.
+- `doki-synchronizacja-liczen`: co 5 minut albo na zdarzenie `doki/liczenia.synchronizuj`. Zabiera zamknięte liczenia
+  z modułów przy dokach (`GLAZUREX_MODULY_DOKOW`, `edge/dok/`), sprawdza SHA-256 kolażu i klatek dowodowych, zapisuje
+  je w `liczenia_dok` i `liczenia_dok_przekroczenia` w `glazurex.duckdb` (symulacja WMS) i dopiero wtedy potwierdza
+  modułowi (`doki_bc/synchronizacja_dokow.py`). Każdy moduł to osobny krok; moduł bez sieci to `brak_polaczenia`.
+  Naraz działa jedna synchronizacja, bo DuckDB przyjmuje jednego piszącego.
 """
 
 import logging
@@ -45,6 +50,8 @@ HARMONOGRAM_DOJRZALOSCI = "TZ=Europe/Warsaw 0 6 * * *"
 HARMONOGRAM_RETRENINGU = "TZ=Europe/Warsaw 0 3 1 * *"
 HARMONOGRAM_SORTOWNI = "*/5 * * * *"
 ZDARZENIE_SORTOWNI = "jakosc/sortownia.synchronizuj"
+HARMONOGRAM_DOKOW = "*/5 * * * *"
+ZDARZENIE_DOKOW = "doki/liczenia.synchronizuj"
 ZDARZENIE_KOLEJKI = "ryzyko/kolejka.zbuduj"
 ZDARZENIE_DOJRZALOSCI = "ryzyko/dojrzalosc.policz"
 ZDARZENIE_RETRENINGU = "ryzyko/naduzycia.retrening"
@@ -173,4 +180,31 @@ def synchronizacja_sortowni(ctx: inngest.ContextSync) -> dict:
     return {"stacje": wyniki, "label_studio": ctx.step.run("label-studio", sync.utworz_zadania_ls)}
 
 
-FUNKCJE = [przeliczenie_segmentow, kolejka_dnia, dojrzalosc_etykiet, retrening_miesieczny, synchronizacja_sortowni]
+@klient.create_function(
+    fn_id="doki-synchronizacja-liczen",
+    name="Doki: liczenia z modułów przy dokach do liczenia_dok",
+    trigger=[inngest.TriggerCron(cron=HARMONOGRAM_DOKOW), inngest.TriggerEvent(event=ZDARZENIE_DOKOW)],
+    concurrency=[inngest.Concurrency(limit=1)],
+    retries=2,
+)
+def synchronizacja_dokow(ctx: inngest.ContextSync) -> dict:
+    from api.adapters.dok.klient import adresy_modulow
+    from api.contexts_boundaries.doki_bc import synchronizacja_dokow as sync
+
+    moduly = ctx.step.run("moduly", adresy_modulow)
+    return {
+        "moduly": [
+            ctx.step.run(f"modul-{i}", lambda adres=adres: sync.synchronizuj_modul(adres))
+            for i, adres in enumerate(moduly)
+        ]
+    }
+
+
+FUNKCJE = [
+    przeliczenie_segmentow,
+    kolejka_dnia,
+    dojrzalosc_etykiet,
+    retrening_miesieczny,
+    synchronizacja_sortowni,
+    synchronizacja_dokow,
+]

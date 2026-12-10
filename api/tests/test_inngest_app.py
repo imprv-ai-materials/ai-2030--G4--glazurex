@@ -160,3 +160,24 @@ def test_synchronizacja_sortowni_co_5_minut_kazda_stacja_osobnym_krokiem(inngest
     assert wynik.status is mocked.Status.COMPLETED, wynik.error
     assert [s["stan"] for s in wynik.output["stacje"]] == ["ok", "brak_polaczenia"]
     assert wynik.output["label_studio"]["nowe_zadania"] == 1
+
+
+def test_synchronizacja_dokow_co_5_minut_kazdy_modul_osobnym_krokiem(inngest_app):
+    f = inngest_app.synchronizacja_dokow
+    assert [t.cron for t in f._triggers if isinstance(t, inngest.TriggerCron)] == ["*/5 * * * *"]
+    assert [t.event for t in f._triggers if isinstance(t, inngest.TriggerEvent)] == ["doki/liczenia.synchronizuj"]
+    assert [c.limit for c in f._opts.concurrency] == [1] and f in inngest_app.FUNKCJE
+
+    wynik = mocked.trigger(
+        f,
+        inngest.Event(name=inngest_app.ZDARZENIE_DOKOW, data={}),
+        _KlientNagrywajacy(),
+        step_stubs={
+            "moduly": ["http://dok-modul-1:8105", "http://dok-modul-2:8105"],
+            "modul-0": {"stan": "ok", "nowe": 2},
+            "modul-1": {"stan": "brak_polaczenia", "nowe": 0},
+        },
+    )
+
+    assert wynik.status is mocked.Status.COMPLETED, wynik.error
+    assert [m["stan"] for m in wynik.output["moduly"]] == ["ok", "brak_polaczenia"]

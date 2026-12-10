@@ -13,8 +13,9 @@ to najlepsza epoka na walidacji zbioru wersji, `ziarno_1/…` drugi przebieg ucz
 numer epoki), `liczenie/…` progi pod liczbę obiektów (`wyniki_c4_progi.json`), `licznik_naiwny/…` naiwne liczniki
 na klipach walidacyjnych (`wyniki_c4_liczenie.json`, docs/c4_liczenie.md), `licznik/…` licznik ze śledzeniem v3a i v3b
 (`wyniki_c4_licznik.json`, docs/c4_licznik.md), `edge/…` moduł przy doku (v4_onnx: FPS całej ścieżki, błąd
-liczenia co 1 i co 2 klatkę, `wyniki_c4_edge.json`, docs/c4_edge.md). Tag `sprawdzian/<nazwa>` to werdykt
-sprawdzianu. Kopia artefaktów wersji trafia pod `model/`. Tag
+liczenia co 1 i co 2 klatkę, `wyniki_c4_edge.json`, docs/c4_edge.md), `dok_serwis/…` serwis modułu przy doku
+(FPS przy 2 operacjach, reguła niezgodności, `wyniki_c4_dok_serwis.json`, docs/c4_dok_serwis.md). Tag
+`sprawdzian/<nazwa>` to werdykt sprawdzianu. Kopia artefaktów wersji trafia pod `model/`. Tag
 `wyniki_sha256` (skrót plików wyników i modelu) sprawia, że ponowne uruchomienie z tymi samymi plikami niczego nie
 dubluje. Nowa wersja potrzebuje wpisu w `WERSJE` tutaj i w `OCENY` w `porownanie.py` (CLAUDE.md, zasada 4).
 """
@@ -48,6 +49,7 @@ SPRAWDZIANY_WERSJI = {
     "v4_onnx": ("D4", "D9"),
 }
 WYNIKI_EDGE = KATALOG / "wyniki_c4_edge.json"
+WYNIKI_DOK_SERWIS = KATALOG / "wyniki_c4_dok_serwis.json"
 WYNIKI_PROGOW = KATALOG / "wyniki_c4_progi.json"
 WYNIKI_LICZENIA = KATALOG / "wyniki_c4_liczenie.json"
 WYNIKI_LICZNIKA = KATALOG / "wyniki_c4_licznik.json"
@@ -204,7 +206,23 @@ def z_edge() -> tuple[dict[str, float], dict[str, str], dict[str, object], list[
         tagi[f"sprawdzian/{nazwa}"] = "obalił" if v["obalil"] else "nie obalił"
     tagi["sprawdzian/tensorrt_fp16"] = "nie policzono: brak GPU NVIDIA"
     parametry = {f"edge/srodowisko/{k}": v for k, v in w.get("srodowisko", {}).items()}
-    return metryki, tagi, parametry, [WYNIKI_EDGE, KATALOG / "tabele_c4_edge.md"]
+    pliki = [WYNIKI_EDGE, KATALOG / "tabele_c4_edge.md"]
+    if WYNIKI_DOK_SERWIS.exists():
+        d = _czytaj(WYNIKI_DOK_SERWIS)
+        s = d.get("sprawdziany", {})
+        if "K3" in s:
+            metryki["dok_serwis/fps_min_2_operacje"] = s["K3"]["fps_min"]
+            metryki["dok_serwis/fps_mediana_2_operacje"] = s["K3"]["fps_mediana"]
+        for nazwa in ("K4", "K5"):
+            if nazwa in s and s[nazwa].get("udzial_trafnych") is not None:
+                metryki[f"dok_serwis/{nazwa}/oznaczone"] = s[nazwa]["oznaczone"]
+                metryki[f"dok_serwis/{nazwa}/udzial_trafnych"] = s[nazwa]["udzial_trafnych"]
+        for nazwa, v in s.items():
+            tagi[f"sprawdzian/{nazwa}"] = "obalił" if v["obalil"] else "nie obalił"
+        if "regula" in d:
+            parametry["dok_serwis/prog_niezgodnosci_sztuk"] = d["regula"]["prog_sztuk"]
+        pliki += [WYNIKI_DOK_SERWIS, KATALOG / "tabele_c4_dok_serwis.md"]
+    return metryki, tagi, parametry, pliki
 
 
 def zapis_wersji_onnx(wersja: str) -> dict:
