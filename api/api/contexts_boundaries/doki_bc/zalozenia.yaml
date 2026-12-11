@@ -17,6 +17,10 @@
 # moduł przy doku (edge/dok/) zgłasza niezgodność do potwierdzenia, gdy liczba palet albo kartonów z licznika różni
 # się od dokumentu WMS o co najmniej `prog_sztuk`. Czeka na potwierdzenie kierownika centrum dystrybucyjnego
 # (docs/c4_dok_serwis.md).
+#
+# Sekcja `efekt_wms` to założenia rachunku efektu w PLN (docs/c4_wms.md, evals/c4_wms.py). Wartości z danych mają
+# `zrodlo` (zapytanie do wms_spory; skrypt sprawdza je przy każdym uruchomieniu i liczy na wartościach z danych),
+# wartości od ludzi mają `podal` i datę przekazania przez prowadzącego projekt. Żadnej kwoty nie wyliczamy sami.
 progi_detektora:
   v2c_grupowy:
     model: api/api/ai/detektor_dok/versions/v2c_grupowy/artefakty/best.pt
@@ -119,3 +123,38 @@ niezgodnosc_z_dokumentem:
   data: '2026-12-11'
   zatwierdzil: null
   stan: Czeka na potwierdzenie kierownika centrum dystrybucyjnego (docs/c4_dok_serwis.md)
+efekt_wms:
+  spory_rocznie:
+    wartosc: 360
+    zrodlo: wms_spory, liczba sporów zgłoszonych 2025-10-02…2026-09-30 (12 miesięcy WMS)
+  srednia_nota_pln:
+    wartosc: 1835
+    zrodlo: wms_spory, średnia kwota_noty_pln sporów rozstrzygniętych (spory w toku nie mają noty)
+  przegrane_bez_dowodu:
+    wartosc: 0.40
+    zrodlo: wms_spory, udział wyniku na_korzysc_przewoznika wśród sporów rozstrzygniętych
+  minuty_przegladu_na_spor:
+    wartosc: 46
+    zrodlo: wms_spory, średnia minuty_przegladu wszystkich sporów (0, gdy nagrania nie przeglądano)
+  przegrane_przy_dowodzie:
+    wartosc: 0.08
+    podal: Marek Dudek
+    data: '2026-12-11'
+    przekazal: prowadzący projekt
+    zatwierdzil: null
+  stawka_przegladu_pln_h:
+    wartosc: 85
+    podal: Marek Dudek
+    data: '2026-12-11'
+    przekazal: prowadzący projekt
+    zatwierdzil: null
+  koszt_sprzetu_pln:
+    wartosc: 35000
+    podal: Kamil Nowicki
+    data: '2026-12-11'
+    przekazal: prowadzący projekt
+    zakres: nie podano, ilu modułów i doków dotyczy ani czy obejmuje montaż
+    zatwierdzil: null
+  minuty_przegladu_przy_dowodzie:
+    wartosc: null
+    stan: brak wartości od właściciela; rachunek nie liczy oszczędności czasu przeglądu (docs/c4_wms.md)

@@ -9,6 +9,7 @@ Moduł niczego tu nie zapisuje (CLAUDE.md, zasada 1). Zwracamy też wpis magazyn
 import os
 from pathlib import Path
 
+import pandas as pd
 import pyarrow.parquet as pq
 
 from api.adapters.db.polaczenie import KATALOG_GLOWNY
@@ -47,3 +48,11 @@ def operacja(nr_operacji: str) -> dict | None:
         if wiersz.get(k) is not None:
             wiersz[k] = wiersz[k].isoformat()
     return wiersz
+
+
+SPORY = KATALOG_GLOWNY / "data" / "wms" / "wms_spory.parquet"
+
+
+def spory() -> pd.DataFrame:
+    """Wszystkie spory z przewoźnikami (`wms_spory`, stan na eksport: spory w toku bez noty i daty rozstrzygnięcia)."""
+    return pq.read_table(SPORY).to_pandas()

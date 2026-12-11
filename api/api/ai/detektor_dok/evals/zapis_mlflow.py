@@ -14,7 +14,8 @@ numer epoki), `liczenie/…` progi pod liczbę obiektów (`wyniki_c4_progi.json`
 na klipach walidacyjnych (`wyniki_c4_liczenie.json`, docs/c4_liczenie.md), `licznik/…` licznik ze śledzeniem v3a i v3b
 (`wyniki_c4_licznik.json`, docs/c4_licznik.md), `edge/…` moduł przy doku (v4_onnx: FPS całej ścieżki, błąd
 liczenia co 1 i co 2 klatkę, `wyniki_c4_edge.json`, docs/c4_edge.md), `dok_serwis/…` serwis modułu przy doku
-(FPS przy 2 operacjach, reguła niezgodności, `wyniki_c4_dok_serwis.json`, docs/c4_dok_serwis.md). Tag
+(FPS przy 2 operacjach, reguła niezgodności, `wyniki_c4_dok_serwis.json`, docs/c4_dok_serwis.md), `wms/…` skutek
+dla WMS na 200 operacjach i efekt w PLN (`wyniki_c4_wms.json`, docs/c4_wms.md). Tag
 `sprawdzian/<nazwa>` to werdykt sprawdzianu. Kopia artefaktów wersji trafia pod `model/`. Tag
 `wyniki_sha256` (skrót plików wyników i modelu) sprawia, że ponowne uruchomienie z tymi samymi plikami niczego nie
 dubluje. Nowa wersja potrzebuje wpisu w `WERSJE` tutaj i w `OCENY` w `porownanie.py` (CLAUDE.md, zasada 4).
@@ -50,6 +51,7 @@ SPRAWDZIANY_WERSJI = {
 }
 WYNIKI_EDGE = KATALOG / "wyniki_c4_edge.json"
 WYNIKI_DOK_SERWIS = KATALOG / "wyniki_c4_dok_serwis.json"
+WYNIKI_WMS = KATALOG / "wyniki_c4_wms.json"
 WYNIKI_PROGOW = KATALOG / "wyniki_c4_progi.json"
 WYNIKI_LICZENIA = KATALOG / "wyniki_c4_liczenie.json"
 WYNIKI_LICZNIKA = KATALOG / "wyniki_c4_licznik.json"
@@ -222,6 +224,29 @@ def z_edge() -> tuple[dict[str, float], dict[str, str], dict[str, object], list[
         if "regula" in d:
             parametry["dok_serwis/prog_niezgodnosci_sztuk"] = d["regula"]["prog_sztuk"]
         pliki += [WYNIKI_DOK_SERWIS, KATALOG / "tabele_c4_dok_serwis.md"]
+    if WYNIKI_WMS.exists():
+        d = _czytaj(WYNIKI_WMS)
+        if "porownanie" in d:
+            m = d["porownanie"]["wszystkie"]
+            for k in (
+                "zgloszenia",
+                "zgloszenia_prawdziwe",
+                "falszywe_alarmy",
+                "pominiete",
+                "licznik_zly",
+                "magazynier_zly",
+            ):
+                metryki[f"wms/{k}"] = m[k]
+            for nazwa, v in d["porownanie"]["sprawdziany"].items():
+                tagi[f"sprawdzian/{nazwa}"] = "obalił" if v["obalil"] else "nie obalił"
+        if "efekt" in d:
+            for wariant in ("A", "B"):
+                r = d["efekt"][f"wariant_{wariant}"]
+                metryki[f"wms/pln/{wariant}/korzysc_roczna"] = r["korzysc_roczna_pln"]
+                metryki[f"wms/pln/{wariant}/zwrot_miesiecy"] = r["zwrot_miesiecy"]
+            for nazwa, v in d["efekt"]["sprawdziany"].items():
+                tagi[f"sprawdzian/{nazwa}"] = "obalił" if v["obalil"] else "nie obalił"
+        pliki += [WYNIKI_WMS, KATALOG / "tabele_c4_wms.md"]
     return metryki, tagi, parametry, pliki
 
 

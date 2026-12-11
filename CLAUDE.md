@@ -95,7 +95,8 @@ api/
       doki_bc/                 operacje PZ/WZ, spory z przewoźnikami          → model ai/detektor_dok
                                zalozenia.yaml: `progi_detektora` (wyliczone przez evals/c4_progi.py) i `licznik_v3`
                                (evals/c4_licznik_v3.py); obie wyliczone z danych, niezatwierdzone;
-                               `niezgodnosc_z_dokumentem.prog_sztuk` (2, od prowadzącego, niezatwierdzony)
+                               `niezgodnosc_z_dokumentem.prog_sztuk` (2, od prowadzącego, niezatwierdzony); `efekt_wms`
+                               (założenia rachunku w PLN: z wms_spory albo od Marka Dudka i Kamila Nowickiego)
         licznik.py             licznik palet i kartonów w klipie (docs/c4_licznik.md): detektor przez base.py →
                                ByteTrack (pakiet `trackers`) osobno na klasę → v3a: liczba torów, v3b: przejazdy środka
                                dolnej krawędzi ramki przez linię z klipy_metadane, saldo wg typu (PZ do hali, WZ do
@@ -243,11 +244,15 @@ api/
                                dwa strumienie na żywo (ffmpeg HTTP), synchronizacja do liczenia_dok, reguła niezgodności
                                wobec liczenia ręcznego (walidacja i zapisane przewidywania testu), K1-K7
                                (docs/c4_dok_serwis.md)
+        evals/c4_wms.py        (detektor_dok) skutek modułu dla WMS (docs/c4_wms.md): 200 operacji przez serwis, potem
+                               liczenie ręczne (walidacja i test; test otwarty drugi raz za zgodą prowadzącego, pomiar
+                               skutku, bez strojenia) wobec dokumentu i wpisu magazyniera, W1-W7; efekt w PLN z sekcji
+                               `efekt_wms` w doki_bc/zalozenia.yaml i wms_spory
     data_platform/             budowa glazurex.duckdb z data/ (budowa_bazy.py), wspólne zapytania i kontrole danych
     adapters/                  połączenia ze światem: baza DuckDB (db/polaczenie.py), MLflow (mlflow/sledzenie.py),
                                kamera (kamera/strumien.py: obraz z rtsp:// albo pliku MP4 klatka po klatce, tempo
-                               nagrania na życzenie), WMS (pliki/wms.py: operacja z wms_operacje, tylko odczyt;
-                               GLAZUREX_WMS_OPERACJE), moduły przy dokach (dok/klient.py: GLAZUREX_MODULY_DOKOW,
+                               nagrania na życzenie), WMS (pliki/wms.py: operacja z wms_operacje i spory z wms_spory,
+                               tylko odczyt; GLAZUREX_WMS_OPERACJE), moduły przy dokach (dok/klient.py: GLAZUREX_MODULY_DOKOW,
                                GLAZUREX_DOK_TOKEN),
                                LLM (llm/openai_json.py: OpenAI przez endpoint UE, klucz z .env; tekst albo tekst
                                z obrazem JPEG, `wiadomosc_z_obrazem`), Mailo
@@ -320,7 +325,8 @@ data_work/                     robocze wyniki na danych, poza data/ i poza gitem
                                liczenie/: ramki detektora z każdej klatki 200 klipów (c4_liczenie.ramki_klipu);
                                licznik_v3/: logi i nagrania licznika dla ilustracji (c4_licznik_v3.py);
                                edge/: czasy każdej klatki i ramki detektora ONNX z pomiaru modułu przy doku (c4_edge.py);
-                               dok_serwis/: dane modułu `dok-symulacja` i logi z oceny serwisu (c4_dok_serwis.py)
+                               dok_serwis/: dane modułu `dok-symulacja` i logi z oceny serwisu (c4_dok_serwis.py);
+                               wms/: dane modułu `dok-wms` (200 operacji) i logi (c4_wms.py)
 eksport/mailo/                 listy segmentów dla Mailo (segmenty_RRRR-MM.csv); lokalnie, poza gitem
 glazurex.duckdb                tabela na każdy Parquet z data/ (schematy main i zamkniete) i tabele pochodne (np. cechy,
                                cechy_zdarzen, cechy_grafu, segmenty_historia, liczenia_dok i liczenia_dok_przekroczenia
