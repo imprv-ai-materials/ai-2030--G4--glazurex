@@ -31,6 +31,11 @@ curl -X POST localhost:8105/operacje -H 'Content-Type: application/json' \
           "linia": {"x1": 192, "y1": 165, "x2": 448, "y2": 165, "kierunek_do_hali": "0,1"}}'
 curl -X POST localhost:8105/operacje/OP0043293/zamknij
 
+# ekran przy doku (ui/app/dok) korzysta z: podglądu na żywo i korekty magazyniera po zakończeniu operacji
+curl -o podglad.jpg localhost:8105/operacje/OP0043293/podglad
+curl -X POST localhost:8105/operacje/OP0043293/korekta -H 'Content-Type: application/json' \
+     -d '{"palety": 5, "kartony": 36, "powod": "paleta_pietrowa", "kto": "MG05"}'
+
 # pojedyncza klatka albo klip bez zapisu dowodów
 curl -X POST localhost:8105/count -H 'Content-Type: image/jpeg' --data-binary @klatka.jpg
 curl -X POST 'localhost:8105/count?nr_operacji=OP0043293' -H 'Content-Type: video/mp4' --data-binary @klip.mp4
@@ -45,7 +50,10 @@ Plik linii doków (`GLAZUREX_DOK_LINIE`, YAML; współrzędne w pikselach klatki
 ## Dane na module
 
 `GLAZUREX_DOK_DANE` (domyślnie `edge/dok/dane/`, poza gitem): `dok.sqlite` (liczenia i przekroczenia),
-`dowody/<id liczenia>/` (klatki dowodowe i `kolaz.jpg`). Pliki zostają na module także po synchronizacji.
+`dowody/<id liczenia>/` (klatki dowodowe, `kolaz.jpg`, przy strumieniu na żywo też `nagranie.mp4`),
+`dogrywanie/<id korekty>/` (paczka do dogrywania danych: `klip.mp4`, surowe `klatki/`, ramki modelu w YOLO
+w `etykiety_modelu/`, `opis.json`; `korekty.py`). Pliki zostają na module także po synchronizacji. Serwer zabiera
+korekty i paczki przez `/sync/korekty` i `/sync/paczka/{id}/{plik}` (`doki_bc/dogrywanie.py`).
 
 ## Czego jeszcze nie ma
 

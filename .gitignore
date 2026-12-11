@@ -56,6 +56,10 @@ node_modules/
 /edge/dok/dane/
 # Dowody liczeń przy dokach zabrane z modułów przez serwer (contexts_boundaries/doki_bc/synchronizacja_dokow.py)
 /doki_dowody/
+# Praca ludzi przy dokach: korekty magazynierów i kolejka dogrywania (doki_bc/dogrywanie.py), paczki i eksporty
+/doki_operacje.duckdb
+/doki_operacje.duckdb.wal
+/doki_dogrywanie/
 /sortownia_zdjecia/
 
 # Robocze wyniki poza data/ (np. szkic ramek Grounding DINO dla zespołu anotacji): odtwarza je kod, zob. docs/c4_prelabel.md

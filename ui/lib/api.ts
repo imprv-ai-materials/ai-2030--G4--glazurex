@@ -1,11 +1,15 @@
 // Dostęp do API Glazurex (api/api/main.py) po stronie serwera Next.js. Przeglądarka nie łączy się z API sama.
 import type {
+  Dok,
   DzienKolejki,
   DzienKontrolera,
   KartySegmentow,
   KolejkaDnia,
   PlytkiKontrolera,
   RaportJakosci,
+  SporSzczegoly,
+  Spory,
+  StanDokow,
 } from "./typy";
 
 export function adresApi(): string {
@@ -112,4 +116,29 @@ export async function pobierzPlytki(dzien?: string): Promise<PobraniePlytek> {
 /** Raport dla kierownika jakości (`dzien` danych stacji; bez niego najnowszy). */
 export async function pobierzRaport(dzien?: string): Promise<{ ok: true; dane: RaportJakosci } | BladPobrania> {
   return pobierzJson<RaportJakosci>(`/jakosc/raport${dzien ? `?dzien=${encodeURIComponent(dzien)}` : ""}`, "raportu");
+}
+
+// --- Doki ---
+
+export type PobranieDokow = { ok: true; dane: StanDokow } | BladPobrania;
+export type PobranieDoku = { ok: true; dane: Dok } | BladPobrania;
+export type PobranieSporow = { ok: true; dane: Spory } | BladPobrania;
+export type PobranieSporu = { ok: true; dane: SporSzczegoly } | BladPobrania;
+
+/** Stan wszystkich doków (z modułów przy dokach). */
+export function pobierzDoki(): Promise<PobranieDokow> {
+  return pobierzJson<StanDokow>("/doki", "stanu doków");
+}
+
+/** Jeden dok: operacja na żywo albo ostatnia, magazynierzy i powody korekty. */
+export function pobierzDok(idDoku: number): Promise<PobranieDoku> {
+  return pobierzJson<Dok>(`/doki/${idDoku}`, "stanu doku");
+}
+
+export function pobierzSpory(): Promise<PobranieSporow> {
+  return pobierzJson<Spory>("/spory", "listy operacji do sprawdzenia");
+}
+
+export function pobierzSpor(nrOperacji: string): Promise<PobranieSporu> {
+  return pobierzJson<SporSzczegoly>(`/spory/${encodeURIComponent(nrOperacji)}`, "operacji");
 }

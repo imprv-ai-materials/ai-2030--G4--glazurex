@@ -108,7 +108,15 @@ api/
         synchronizacja_dokow.py  serwer zabiera z modułów przy dokach (edge/dok/) zamknięte liczenia, kolaże i klatki
                                dowodowe (sprawdza SHA-256; doki_dowody/), zapisuje `liczenia_dok` i
                                `liczenia_dok_przekroczenia` w glazurex.duckdb (symulacja WMS) i potwierdza modułowi;
-                               brak sieci to `brak_polaczenia` (funkcja Inngest `doki-synchronizacja-liczen`)
+                               brak sieci to `brak_polaczenia` (funkcja Inngest `doki-synchronizacja-liczen`); zabiera
+                               też korekty magazynierów z paczkami (dogrywanie.py)
+        dogrywanie.py          korekty magazynierów z ekranu przy doku: paczki do dogrywania (klip, klatki, ramki
+                               modelu) z modułów do doki_dogrywanie/ ze sprawdzeniem SHA-256, tabela `korekty_dok`
+                               i widok `kolejka_dogrywania_dok` w doki_operacje.duckdb, eksport do anotacji w YOLO
+                               (`python -m …doki_bc.dogrywanie eksport`; docs/c4_ekran_doku.md)
+        ekran.py               ekran przy doku (stan doków z modułów na żywo, podgląd, korekta przekazywana modułowi)
+                               i spory dla kierownika centrum dystrybucyjnego (liczenia_dok, WMS, wms_spory, korekty,
+                               kolaż, tekst dla przewoźnika); API: /doki…, /spory…
         zalozenia.yaml         (w każdym _bc) wartości od właściciela kontekstu, na start pusty
     ai/                        modele, jeden katalog na model
       segmentacja/  fraud_model/  wady_model/  detektor_dok/
@@ -270,7 +278,9 @@ api/
     main.py                    API FastAPI (`pypyr start_api`, port 8101): endpointy, np. GET /segment/{id_czlonka},
                                POST /score (decyzja o zdarzeniu ryzyka), GET /kolejka i POST /kolejka/{id}/decyzja
                                (kolejka analityka), GET /kontroler/plytki, POST /kontroler/plytki/{stacja}/{id}/korekta
-                               i GET /jakosc/raport (sortownia), i funkcje Inngest pod /api/inngest
+                               i GET /jakosc/raport (sortownia), GET /doki, GET /doki/{id}, GET /doki/operacje/{nr}/
+                               podglad, POST /doki/operacje/{nr}/korekta (ekran przy doku), GET /spory, /spory/{nr},
+                               /spory/{nr}/kolaz (spory), i funkcje Inngest pod /api/inngest
     inngest_app.py             funkcje Inngest (zadania w tle); serwuje je main.py, serwer Inngest woła
                                app:8101/api/inngest; segmenty co miesiąc, kolejka analityka codziennie o 00:30,
                                raport dojrzałości etykiet o 06:00, retrening nadużyć 1. dnia miesiąca o 03:00,
@@ -291,8 +301,10 @@ edge/                          kod przy urządzeniach, poza API
                                pliku linii doków) liczy na żywo (operacja.py: v4_onnx, licznik v3b strojony), przy
                                każdym przekroczeniu linii zapisuje klatkę dowodową (dowody.py), po zamknięciu kolaż,
                                SHA-256 i porównanie z dokumentem (niezgodność od progu z doki_bc/zalozenia.yaml);
-                               POST /count (klatka albo klip); działa bez sieci: SQLite i pliki w magazyn.py
-                               (edge/dok/dane/, poza gitem), /sync/* dla serwera; bez Dockera
+                               POST /count (klatka albo klip); GET /operacje/{nr}/podglad (klatka z ramkami dla ekranu
+                               przy doku), POST /operacje/{nr}/korekta (korekta magazyniera po zakończeniu z paczką do
+                               dogrywania: korekty.py); działa bez sieci: SQLite i pliki w magazyn.py (edge/dok/dane/,
+                               poza gitem), /sync/* dla serwera (liczenia, korekty, paczki); bez Dockera
 ui/                            panel Next.js (pnpm, `ui/package.json`, port 3100); dane tylko z API
   app/segmenty/                ekran kart segmentów; app/lista/[kod]/ pobiera listę do Mailo przez API
   app/kolejka/                 kolejka analityka ryzyka (100 zgłoszeń dnia, bez p i oznaczenia eksploracji);
@@ -300,6 +312,12 @@ ui/                            panel Next.js (pnpm, `ui/package.json`, port 3100
   app/kontroler/               ekran kontrolera sortowni: duże zdjęcie z mapą uwagi, werdykt i pewność modelu, przyciski
                                decyzji (korekta/ zapisuje kliknięcie, zdjecie/ przekazuje zdjęcia z API)
   app/jakosc/                  raport dla kierownika jakości i brygadzistki prostym językiem
+  app/dok/                     ekran przy doku dla magazyniera (EkranDoku.tsx, lib/doki.ts): wybór doku, obraz na żywo
+                               z ramkami i numerami, duże liczby palet i kartonów, dokument obok, czerwony alert przy
+                               różnicy od progu, „Koryguj” (liczba, powód, numer); stan/, podglad/, korekta/ przekazują
+                               dane z API i do API (docs/c4_ekran_doku.md)
+  app/spory/                   spory z przewoźnikami dla kierownika centrum dystrybucyjnego (WidokSporu.tsx): lista,
+                               widok operacji z kolażem do pobrania (kolaz/), SHA-256 i tekstem dla przewoźnika
   components/  lib/  tests/    komponenty, typy odpowiedzi API i formatowanie po polsku, testy vitest
 dev/                           pipeline'y pypyr (install, format, lint, test, precommit, start_mlflow, start_api,
                                start_strumien, stop_strumien, start_label_studio, stop_label_studio)
@@ -326,13 +344,19 @@ data_work/                     robocze wyniki na danych, poza data/ i poza gitem
                                licznik_v3/: logi i nagrania licznika dla ilustracji (c4_licznik_v3.py);
                                edge/: czasy każdej klatki i ramki detektora ONNX z pomiaru modułu przy doku (c4_edge.py);
                                dok_serwis/: dane modułu `dok-symulacja` i logi z oceny serwisu (c4_dok_serwis.py);
-                               wms/: dane modułu `dok-wms` (200 operacji) i logi (c4_wms.py)
+                               wms/: dane modułu `dok-wms` (200 operacji) i logi (c4_wms.py); ekran/: próba ekranu
+                               przy doku (dane modułu, baza korekt, zrzuty ekranu)
 eksport/mailo/                 listy segmentów dla Mailo (segmenty_RRRR-MM.csv); lokalnie, poza gitem
 glazurex.duckdb                tabela na każdy Parquet z data/ (schematy main i zamkniete) i tabele pochodne (np. cechy,
                                cechy_zdarzen, cechy_grafu, segmenty_historia, liczenia_dok i liczenia_dok_przekroczenia
                                z modułów przy dokach); budowana lokalnie, poza gitem; budowa od zera usuwa tabele pochodne
 doki_dowody/                   kolaże i klatki dowodowe zabrane z modułów przy dokach (<moduł>/<id liczenia>/); poza
                                gitem (GLAZUREX_DOKI_DOWODY)
+doki_operacje.duckdb           dane pracy ludzi przy dokach: korekty magazynierów (korekty_dok), widok
+                               kolejka_dogrywania_dok i eksport_dogrywania; poza gitem, budowa glazurex.duckdb go nie
+                               rusza (`polacz_doki`, inny plik: GLAZUREX_DOKI_OPERACJE)
+doki_dogrywanie/               paczki do dogrywania z modułów (<moduł>/<id korekty>/) i eksporty do anotacji
+                               (eksport/<znacznik>/: images, labels YOLO, manifest.csv); poza gitem (GLAZUREX_DOKI_DOGRYWANIE)
 ryzyko_operacje.duckdb         dane pracy zespołu ryzyka, których nie da się odtworzyć z data/: kolejka_analityka,
                                decyzje_analitykow (etykiety do retreningu), dojrzalosc_*; poza gitem, budowa
                                glazurex.duckdb go nie rusza (`polacz_operacje`, inny plik: GLAZUREX_OPERACJE)
@@ -546,7 +570,8 @@ z uzasadnieniem.
   `PYTHONPATH=api poetry run python -m api.contexts_boundaries.marketing_bc.przeliczenie_miesieczne --miesiac RRRR-MM`.
 - Panel (`ui/`, Node ≥ 20.19, pnpm): `pnpm --dir ui install`, potem `pnpm --dir ui dev` (http://localhost:3100,
   karty segmentów pod /segmenty, kolejka analityka pod /kolejka, ekran kontrolera pod /kontroler, raport jakości pod
-  /jakosc) albo `build` i `start`; testy `pnpm --dir ui test`, typy `pnpm --dir ui typecheck`.
+  /jakosc, ekran przy doku pod /dok, spory pod /spory; ekran przy doku potrzebuje API z `GLAZUREX_MODULY_DOKOW`)
+  albo `build` i `start`; testy `pnpm --dir ui test`, typy `pnpm --dir ui typecheck`.
   Panel bierze dane z API (`GLAZUREX_API_URL`, domyślnie http://127.0.0.1:8101), więc najpierw `pypyr start_api`.
 - Strumień zdarzeń ryzyka: `poetry run pypyr start_strumien` stawia Redpandę (API Kafki, localhost:19092) i Redis
   (localhost:16379); porty hosta nie są domyślne, bo 6379 zajmują usługi innych projektów. Odtworzenie Q1 2026 i

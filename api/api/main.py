@@ -28,6 +28,14 @@ Endpointy:
 - `GET /jakosc/raport?dzien=…&dzien_audytu=…`: raport dla kierownika jakości. Zawiera płytki do kontrolera w każdej
   godzinie zmiany wobec limitu z `zalozenia.yaml`, korekty kontrolerów oraz wady krytyczne zatrzymane na sortowni
   według audytu wyjściowego MES (1, 7 i 30 dni).
+- `GET /doki`: stan każdego doku z modułów przy dokach (`doki_bc/ekran.py`): operacja, która trwa (albo ostatnia),
+  licznik palet i kartonów, dokument, ostatnia korekta; `GET /doki/{id_doku}`: jeden dok z listą magazynierów
+  i powodów korekty; `GET /doki/operacje/{nr}/podglad`: ostatnia klatka z ramkami i identyfikatorami (JPEG z modułu);
+  `POST /doki/operacje/{nr}/korekta`: korekta magazyniera (nowa liczba palet i kartonów, powód, kto) zapisana na
+  module razem z paczką do dogrywania danych (klip, klatki).
+- `GET /spory`: operacje z niezgodnością z dokumentem, ze sporem w WMS albo z korektą (dane na serwerze po
+  synchronizacji); `GET /spory/{nr}`: widok sporu dla kierownika centrum dystrybucyjnego z tekstem dla przewoźnika;
+  `GET /spory/{nr}/kolaz`: kolaż klatek dowodowych (JPEG).
 - `POST /score`: ocena zdarzenia ryzyka na żywo (`ryzyko_bc/ocena.py`): cechy z Redis (stan konsumenta strumienia
   i migawka grafu), p aktywnej wersji modelu nadużyć z `ai/fraud_model/current.yaml`, decyzja z `ryzyko_bc/decyzja.py`
   (blokada, kolejka albo przepuść) i trzy powody prostym językiem. Gdy odpowiedź nie powstanie w 100 ms albo ocena się
@@ -50,6 +58,7 @@ import inngest.fast_api
 from pydantic import BaseModel, Field
 
 from api import inngest_app
+from api.contexts_boundaries.doki_bc import ekran as doki
 from api.contexts_boundaries.jakosc_bc import kontroler
 from api.contexts_boundaries.marketing_bc import karty_segmentow as ks
 from api.contexts_boundaries.marketing_bc import segment_czlonka as sc
@@ -645,3 +654,121 @@ def raport_jakosci(
         return zrodlo.raport(dzien, dzien_audytu)
     except duckdb.IOException as blad:
         raise _blad_kontrolera(blad) from blad
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# Doki: ekran przy doku i widok sporu (doki_bc/ekran.py)
+# --------------------------------------------------------------------------------------------------------------------
+
+WZOR_OPERACJI = r"^OP[0-9A-Za-z_-]{1,30}$"
+
+
+class NowaKorektaDoku(BaseModel):
+    palety: int = Field(ge=0, le=999, examples=[20])
+    kartony: int = Field(ge=0, le=999, examples=[26])
+    powod: str = Field(examples=["paleta_pietrowa"])
+    opis_powodu: str | None = Field(default=None, max_length=500)
+    kto: str = Field(pattern=r"^[A-Za-z0-9_-]{1,32}$", examples=["MG05"])
+
+
+def zrodlo_dokow() -> doki.ZrodloDokow:
+    return doki.ZrodloDokow()
+
+
+def _blad_dokow(blad: doki.BladDokow) -> fastapi.HTTPException:
+    naglowki = {"Retry-After": "5"} if blad.status == 503 else None
+    return fastapi.HTTPException(status_code=blad.status, detail=blad.komunikat, headers=naglowki)
+
+
+@app.get("/doki", summary="Stan doków: operacja, licznik, dokument (z modułów przy dokach)", tags=["doki"])
+def stan_dokow(zrodlo: Annotated[doki.ZrodloDokow, fastapi.Depends(zrodlo_dokow)]) -> dict:
+    return zrodlo.doki()
+
+
+@app.get(
+    "/doki/{id_doku}", summary="Jeden dok: operacja na żywo albo ostatnia, magazynierzy, powody korekty", tags=["doki"]
+)
+def stan_doku(
+    id_doku: Annotated[int, fastapi.Path(ge=1, le=99)],
+    zrodlo: Annotated[doki.ZrodloDokow, fastapi.Depends(zrodlo_dokow)],
+    szczegoly: Annotated[bool, fastapi.Query(description="false: bez magazynierów i powodów (odświeżanie)")] = True,
+) -> dict:
+    try:
+        return zrodlo.dok(id_doku, szczegoly)
+    except doki.BladDokow as blad:
+        raise _blad_dokow(blad) from blad
+
+
+@app.get(
+    "/doki/operacje/{nr_operacji}/podglad",
+    response_class=fastapi.responses.Response,
+    responses={200: {"content": {"image/jpeg": {}}}},
+    summary="Ostatnia klatka z ramkami i identyfikatorami",
+    tags=["doki"],
+)
+def podglad_doku(
+    nr_operacji: Annotated[str, fastapi.Path(pattern=WZOR_OPERACJI)],
+    zrodlo: Annotated[doki.ZrodloDokow, fastapi.Depends(zrodlo_dokow)],
+) -> fastapi.responses.Response:
+    try:
+        tresc = zrodlo.podglad(nr_operacji)
+    except doki.BladDokow as blad:
+        raise _blad_dokow(blad) from blad
+    return fastapi.responses.Response(tresc, media_type="image/jpeg", headers={"Cache-Control": "no-store"})
+
+
+@app.post(
+    "/doki/operacje/{nr_operacji}/korekta",
+    summary="Korekta magazyniera (zapis na module z paczką do dogrywania)",
+    tags=["doki"],
+)
+def korekta_doku(
+    nr_operacji: Annotated[str, fastapi.Path(pattern=WZOR_OPERACJI)],
+    nowa: NowaKorektaDoku,
+    zrodlo: Annotated[doki.ZrodloDokow, fastapi.Depends(zrodlo_dokow)],
+) -> dict:
+    try:
+        return zrodlo.korekta(nr_operacji, nowa.model_dump())
+    except doki.BladDokow as blad:
+        raise _blad_dokow(blad) from blad
+
+
+@app.get("/spory", summary="Operacje do sprawdzenia: niezgodność z dokumentem, spór w WMS albo korekta", tags=["doki"])
+def lista_sporow(zrodlo: Annotated[doki.ZrodloDokow, fastapi.Depends(zrodlo_dokow)]) -> dict:
+    try:
+        return zrodlo.spory()
+    except doki.BladDokow as blad:
+        raise _blad_dokow(blad) from blad
+
+
+@app.get(
+    "/spory/{nr_operacji}",
+    summary="Widok sporu: operacja, dokument, licznik, korekta, tekst dla przewoźnika",
+    tags=["doki"],
+)
+def widok_sporu(
+    nr_operacji: Annotated[str, fastapi.Path(pattern=WZOR_OPERACJI)],
+    zrodlo: Annotated[doki.ZrodloDokow, fastapi.Depends(zrodlo_dokow)],
+) -> dict:
+    try:
+        return zrodlo.spor(nr_operacji)
+    except doki.BladDokow as blad:
+        raise _blad_dokow(blad) from blad
+
+
+@app.get(
+    "/spory/{nr_operacji}/kolaz",
+    response_class=fastapi.responses.FileResponse,
+    responses={200: {"content": {"image/jpeg": {}}}},
+    summary="Kolaż klatek dowodowych operacji",
+    tags=["doki"],
+)
+def kolaz_sporu(
+    nr_operacji: Annotated[str, fastapi.Path(pattern=WZOR_OPERACJI)],
+    zrodlo: Annotated[doki.ZrodloDokow, fastapi.Depends(zrodlo_dokow)],
+) -> fastapi.responses.FileResponse:
+    try:
+        sciezka = zrodlo.kolaz(nr_operacji)
+    except doki.BladDokow as blad:
+        raise _blad_dokow(blad) from blad
+    return fastapi.responses.FileResponse(sciezka, media_type="image/jpeg", filename=f"kolaz_{nr_operacji}.jpg")

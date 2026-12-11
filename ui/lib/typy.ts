@@ -242,3 +242,104 @@ export type RaportJakosci = {
   audyt: AudytOkresu[];
   audyt_linie: AudytOkresu[];
 };
+
+// --- Doki: ekran przy doku (GET /doki, GET /doki/{id_doku}) i spory (GET /spory, GET /spory/{nr}) ---
+
+export type StanOperacji = "liczy" | "zrodlo_zakonczone" | "zamkniete" | "blad";
+export type WynikPorownania = "zgodne" | "niezgodnosc_do_potwierdzenia" | "brak_dokumentu";
+
+export type KorektaDoku = {
+  id?: number;
+  id_korekty?: number;
+  kto: string;
+  kiedy: string;
+  palety: number;
+  kartony: number;
+  powod: string;
+  opis_powodu: string | null;
+  palety_licznik?: number;
+  kartony_licznik?: number;
+  blad_paczki?: string | null;
+  klatki_paczki?: number | null;
+};
+
+export type PoKorekcie = {
+  palety: number | null;
+  kartony: number | null;
+  roznica_palet: number | null;
+  roznica_kartonow: number | null;
+  wynik: WynikPorownania;
+  zrodlo: "korekta" | "licznik";
+};
+
+export type OperacjaDoku = {
+  id_doku: number | null;
+  modul: string | null;
+  nr_operacji: string;
+  nr_dokumentu: string | null;
+  typ: "PZ" | "WZ" | null;
+  stan: StanOperacji | null;
+  palety: number | null;
+  kartony: number | null;
+  palety_wg_dokumentu: number | null;
+  kartony_wg_dokumentu: number | null;
+  prog_niezgodnosci: number | null;
+  wynik: WynikPorownania | null;
+  po_korekcie: PoKorekcie | null;
+  korekta: KorektaDoku | null;
+  liczba_korekt: number;
+  klatki: number | null;
+  start: string | null;
+  koniec: string | null;
+  przerwane?: boolean | null;
+  blad?: string | null;
+};
+
+export type StanDokow = { doki: OperacjaDoku[]; niedostepne_moduly: number; moduly: number };
+
+export type Dok = OperacjaDoku & { magazynierzy: string[]; powody: Record<string, string> };
+
+export type ZapisanaKorektaDoku = OperacjaDoku & { zapisana_korekta: KorektaDoku | null };
+
+export type SporWms = {
+  id_sporu: string;
+  strona_zglaszajaca: string;
+  data_zgloszenia: string | null;
+  roznica_palet: number | null;
+  roznica_kartonow: number | null;
+  wynik: string;
+  kwota_noty_pln: number | null;
+};
+
+export type Spor = {
+  nr_operacji: string;
+  nr_dokumentu: string | null;
+  typ: "PZ" | "WZ" | null;
+  id_doku: number | null;
+  data: string | null;
+  przewoznik: string | null;
+  id_przewoznika: string | null;
+  palety_wg_dokumentu: number | null;
+  kartony_wg_dokumentu: number | null;
+  palety_licznik: number | null;
+  kartony_licznik: number | null;
+  palety: number | null;
+  kartony: number | null;
+  palety_wpisane: number | null;
+  kartony_wpisane: number | null;
+  wynik_licznika: WynikPorownania | null;
+  prog_niezgodnosci: number | null;
+  korekta: (KorektaDoku & { liczba_korekt?: number }) | null;
+  spor_wms: SporWms | null;
+  przekroczenia: number;
+  przekroczenia_zaliczone: number;
+  sha256_kolazu: string | null;
+  ma_kolaz: boolean;
+  modul: string;
+  koniec_liczenia: string | null;
+  wersja_modelu: string | null;
+};
+
+export type Spory = { spory: Spor[]; policzone_operacje: number };
+
+export type SporSzczegoly = Spor & { tekst_dla_przewoznika: string };

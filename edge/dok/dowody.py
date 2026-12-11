@@ -125,3 +125,22 @@ def kolaz(miniatury: list[dict], naglowek: list[str], katalog: Path) -> np.ndarr
         _napis(pusty, "Brak przekroczen linii w tej operacji.", (8, 36), 0.6)
         wiersze_obrazu = [pusty]
     return np.vstack([gora, *wiersze_obrazu])
+
+
+def podglad(
+    rgb: np.ndarray, linia, sledzone: list[tuple[str, int, tuple[float, float, float, float]]], napis: str
+) -> bytes:
+    """Klatka na żywo dla ekranu przy doku (JPEG): linia, ramki z identyfikatorami (P12, K7) i jeden wiersz napisu."""
+    obraz = cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
+    if linia is not None:
+        cv2.line(obraz, (int(linia.x1), int(linia.y1)), (int(linia.x2), int(linia.y2)), (0, 255, 0), 2, cv2.LINE_AA)
+    for klasa, id_toru, (x0, y0, x1, y1) in sledzone:
+        kolor = KOLORY.get(klasa, (200, 200, 200))
+        cv2.rectangle(obraz, (int(x0), int(y0)), (int(x1), int(y1)), kolor, 2)
+        _napis(obraz, f"{SKROT.get(klasa, '?')}{id_toru}", (int(x0) + 2, max(12, int(y0) - 4)), 0.45)
+    pasek = obraz[:22].copy()
+    cv2.rectangle(pasek, (0, 0), (obraz.shape[1], 22), (0, 0, 0), -1)
+    obraz[:22] = cv2.addWeighted(pasek, 0.6, obraz[:22], 0.4, 0)
+    _napis(obraz, napis, (6, 16), 0.5)
+    ok, bajty = cv2.imencode(".jpg", obraz, [cv2.IMWRITE_JPEG_QUALITY, 75])
+    return bajty.tobytes() if ok else b""

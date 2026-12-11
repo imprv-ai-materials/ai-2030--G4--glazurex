@@ -32,6 +32,7 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
 
+import cv2
 import numpy as np
 import yaml
 
@@ -43,6 +44,7 @@ from edge.dok import dowody
 from edge.dok.magazyn import Magazyn
 
 METADANE_KLIPOW = "data/wideo/klipy_metadane.parquet"
+CO_ILE_PODGLAD = 3  # klatka podglądu co 3 klatki źródła (5 na sekundę przy 15 fps kamery)
 ROZMIAR_LINII = (640, 360)
 WYNIKI = ("zgodne", "niezgodnosc_do_potwierdzenia", "brak_dokumentu")
 
@@ -199,6 +201,8 @@ class LiczenieOperacji:
         self.klatki, self.przekroczen, self._sekundy = 0, 0, 0.0
         self.stan_liczenia, self.blad, self.przerwane = "liczy", None, False
         self._zamykanie, self._zamkniete = False, False
+        self.podglad: bytes | None = None  # ostatnia klatka z ramkami dla ekranu przy doku (JPEG)
+        self._nagranie = None  # surowe nagranie strumienia na żywo (do paczki korekty)
         self._blokada = threading.Lock()
         self._blokada_zamkniecia = threading.Lock()
         self.katalog = magazyn.katalog_liczenia(self.id)
@@ -246,13 +250,32 @@ class LiczenieOperacji:
             f"Na zywo: palety {stan['paleta']['saldo']}, kartony {stan['karton']['saldo']}",
         ]
 
-    def _zapisz_przekroczenia(self, nr: int, rgb: np.ndarray, sledzone) -> None:
+    @staticmethod
+    def _lista(sledzone) -> list[tuple[str, int, tuple[float, float, float, float]]]:
         if not len(sledzone):
-            return
-        lista = [
+            return []
+        return [
             (KLASY[int(k)], int(t), tuple(float(v) for v in xyxy))
             for xyxy, k, t in zip(sledzone.xyxy, sledzone.class_id, sledzone.tracker_id)
         ]
+
+    def _zapisz_podglad(self, nr: int, rgb: np.ndarray, lista: list) -> None:
+        s = self.licznik.stan()
+        napis = (
+            f"Dok {self.dane.id_doku if self.dane.id_doku is not None else '?'} | {self.dane.typ} | "
+            f"palety {s['paleta']['saldo']} | kartony {s['karton']['saldo']} | klatka {nr}"
+        )
+        self.podglad = dowody.podglad(rgb, self.linia, lista, napis)
+
+    def _nagrywaj(self, rgb: np.ndarray) -> None:
+        if self._nagranie is None:
+            sciezka = self.katalog / "nagranie.mp4"
+            h, w = rgb.shape[:2]
+            self._nagranie = cv2.VideoWriter(str(sciezka), cv2.VideoWriter_fourcc(*"mp4v"), self.strumien.fps, (w, h))
+            self.magazyn.zmien_liczenie(self.id, plik_nagrania=self.magazyn.wzgledna(sciezka))
+        self._nagranie.write(cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR))
+
+    def _zapisz_przekroczenia(self, nr: int, rgb: np.ndarray, lista: list) -> None:
         for klasa, id_toru, ramka in lista:
             tor = self.licznik.tory[klasa].get(id_toru)
             if tor is None or not tor.przekroczenia or tor.przekroczenia[-1][0] != nr:
@@ -283,6 +306,7 @@ class LiczenieOperacji:
 
     def _petla(self) -> None:
         start = time.perf_counter()
+        ostatnia = None
         try:
             for nr, rgb in self.strumien.klatki():
                 tablica, _ = self.detektor.wykryj_tablica(rgb, self.ust.prog_detekcji)
@@ -290,13 +314,24 @@ class LiczenieOperacji:
                     Ramka(KLASY[int(k)], float(p), float(a), float(b), float(c), float(d))
                     for a, b, c, d, p, k in tablica
                 ]
+                if self.strumien.na_zywo:
+                    self._nagrywaj(rgb)
                 with self._blokada:
-                    sledzone = self.licznik.krok(nr, ramki)
-                    self._zapisz_przekroczenia(nr, rgb, sledzone)
+                    lista = self._lista(self.licznik.krok(nr, ramki))
+                    self._zapisz_przekroczenia(nr, rgb, lista)
+                    if nr % CO_ILE_PODGLAD == 0:
+                        self._zapisz_podglad(nr, rgb, lista)
                     self.klatki = nr + 1
                     self._sekundy = time.perf_counter() - start
+                ostatnia = (nr, rgb, lista)
+            if ostatnia is not None:  # ostatnia klatka zostaje na ekranie po końcu liczenia
+                with self._blokada:
+                    self._zapisz_podglad(*ostatnia)
         except Exception as blad:  # noqa: BLE001 (błąd liczenia zapisujemy przy operacji, serwis działa dalej)
             self.blad = f"{type(blad).__name__}: {blad}"
+        finally:
+            if self._nagranie is not None:
+                self._nagranie.release()
         self._sekundy = time.perf_counter() - start
         if self.blad:
             self.stan_liczenia = "blad"
@@ -317,6 +352,10 @@ class LiczenieOperacji:
         return {
             "id_liczenia": self.id,
             "nr_operacji": self.dane.nr_operacji,
+            "nr_dokumentu": self.dane.nr_dokumentu,
+            "id_doku": self.dane.id_doku,
+            "typ": self.dane.typ,
+            "prog_niezgodnosci": self.prog,
             "stan": self.stan_liczenia,
             "palety": s["paleta"]["saldo"],
             "kartony": s["karton"]["saldo"],

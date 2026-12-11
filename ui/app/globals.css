@@ -928,3 +928,332 @@ h3 {
     grid-template-areas: "plytka" "werdykt" "lista";
   }
 }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Ekran przy doku (app/dok) i spory z przewoźnikami (app/spory). Duże liczby i przyciski: magazynier patrzy z odległości
+   i klika palcem, często w rękawicach.
+   --------------------------------------------------------------------------------------------------------------- */
+
+.naglowek-doku {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+}
+
+.ekran-doku {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(320px, 2fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .ekran-doku {
+    grid-template-columns: 1fr;
+  }
+}
+
+.obraz-doku img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #000;
+  border-radius: 8px;
+  display: block;
+}
+
+.stan-operacji {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.stan-operacji.trwa {
+  color: var(--akcent-tekst);
+}
+
+.liczniki-para {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.licznik-doku {
+  border: 1px solid var(--ramka);
+  border-radius: 10px;
+  background: var(--tlo-karty);
+  padding: 0.75rem 1rem;
+  text-align: center;
+}
+
+.licznik-doku .nazwa {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.licznik-doku .wartosc {
+  margin: 0;
+  font-size: 5.5rem;
+  line-height: 1.05;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.licznik-doku .dokument {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--atrament-2);
+}
+
+.porownanie-doku {
+  margin: 1rem 0;
+  padding: 0.9rem 1.1rem;
+  border-radius: 10px;
+  font-size: 1.15rem;
+  border: 2px solid var(--ramka);
+  background: var(--neutralnie-tlo);
+}
+
+.porownanie-doku p {
+  margin: 0.2rem 0;
+}
+
+.porownanie-doku .tytul {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.porownanie-doku.roznica {
+  background: var(--zle-tlo);
+  border-color: var(--zle);
+  color: var(--zle);
+}
+
+.porownanie-doku.zgodne {
+  background: var(--dobrze-tlo);
+  border-color: var(--dobrze);
+}
+
+.porownanie-doku.trwa {
+  background: var(--info-tlo);
+}
+
+.przycisk-koryguj,
+.przycisk-zapisz {
+  font-size: 1.4rem;
+  font-weight: 700;
+  padding: 0.8rem 2.2rem;
+  border-radius: 10px;
+  border: 2px solid var(--akcent);
+  background: var(--akcent);
+  color: #fff;
+  cursor: pointer;
+}
+
+.przycisk-koryguj:disabled {
+  background: var(--neutralnie-tlo);
+  border-color: var(--linia);
+  color: var(--atrament-3);
+  cursor: not-allowed;
+}
+
+.formularz-korekty {
+  border: 2px solid var(--akcent);
+  border-radius: 10px;
+  padding: 1rem;
+  background: var(--tlo-karty);
+}
+
+.formularz-korekty h2 {
+  margin-top: 0;
+}
+
+.formularz-korekty fieldset {
+  border: 0;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+.formularz-korekty legend {
+  font-weight: 600;
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
+}
+
+.formularz-korekty .powod {
+  display: block;
+  font-size: 1.1rem;
+  padding: 0.45rem 0.25rem;
+  cursor: pointer;
+}
+
+.formularz-korekty .powod input {
+  width: 1.3rem;
+  height: 1.3rem;
+  vertical-align: middle;
+}
+
+.opis-powodu textarea {
+  display: block;
+  width: 100%;
+  font-size: 1.05rem;
+  margin-top: 0.3rem;
+}
+
+.plus-minus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.plus-minus button {
+  font-size: 2rem;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 8px;
+  border: 1px solid var(--ramka);
+  background: var(--neutralnie-tlo);
+  color: var(--atrament);
+  cursor: pointer;
+}
+
+.plus-minus input {
+  width: 5.5rem;
+  font-size: 2.5rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.przyciski-korekty {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin: 0.75rem 0;
+}
+
+.przyciski-korekty button {
+  font-size: 1.1rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.kafle-dokow {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 1rem;
+}
+
+.kafel-doku {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1rem;
+  border-radius: 10px;
+  border: 2px solid var(--ramka);
+  background: var(--tlo-karty);
+  color: var(--atrament);
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+
+.kafel-doku .numer {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.kafel-doku .stan {
+  font-weight: 600;
+}
+
+.kafel-doku.roznica {
+  border-color: var(--zle);
+  background: var(--zle-tlo);
+}
+
+.kafel-doku.trwa .stan {
+  color: var(--akcent-tekst);
+}
+
+.tabela-sporow,
+.tabela-sporu {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+}
+
+.tabela-sporow th,
+.tabela-sporow td,
+.tabela-sporu th,
+.tabela-sporu td {
+  border-bottom: 1px solid var(--linia);
+  padding: 0.5rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabela-sporu td {
+  font-size: 1.3rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.wiersz-roznica {
+  background: var(--zle-tlo);
+}
+
+.roznica-liczby {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--zle);
+}
+
+.kolaz-sporu img {
+  max-width: 100%;
+  border: 1px solid var(--ramka);
+  border-radius: 6px;
+}
+
+.przycisk-pobierz {
+  display: inline-block;
+  font-size: 1.15rem;
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  background: var(--akcent);
+  color: #fff;
+  text-decoration: none;
+}
+
+.skrot {
+  word-break: break-all;
+  font-family: ui-monospace, monospace;
+}
+
+.tekst-przewoznika > p {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  padding: 0.75rem 1rem;
+  background: var(--tlo-karty);
+  border: 1px solid var(--ramka);
+  border-radius: 8px;
+}
+
+@media print {
+  .pasek,
+  .nie-drukuj {
+    display: none;
+  }
+
+  .kolaz-sporu img {
+    max-width: 100%;
+    page-break-inside: avoid;
+  }
+}

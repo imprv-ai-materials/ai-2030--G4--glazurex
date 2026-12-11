@@ -3,7 +3,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Panel · Glazurex",
-  description: "Karty segmentów, kolejka analityków ryzyka, ekran kontrolera sortowni i raport jakości",
+  description:
+    "Karty segmentów, kolejka analityków ryzyka, ekran kontrolera sortowni, raport jakości, ekran przy doku i spory z przewoźnikami",
 };
 
 export default function Uklad({ children }: { children: React.ReactNode }) {
@@ -17,6 +18,8 @@ export default function Uklad({ children }: { children: React.ReactNode }) {
             <a href="/kolejka">Kolejka analityka (ryzyko)</a>
             <a href="/kontroler">Płytki do kontrolera (sortownia)</a>
             <a href="/jakosc">Raport jakości</a>
+            <a href="/dok">Ekran przy doku</a>
+            <a href="/spory">Spory z przewoźnikami</a>
           </nav>
         </div>
         {children}

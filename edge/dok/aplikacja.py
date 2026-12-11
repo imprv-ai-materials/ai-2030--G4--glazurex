@@ -37,13 +37,14 @@ import numpy as np
 import yaml
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel, Field
 
 from api.adapters.kamera.strumien import BladStrumienia, Strumien
 from api.ai.detektor_dok.base import KLASY, Ramka
 from api.contexts_boundaries.doki_bc.licznik import KIERUNEK_OCZEKIWANY, Licznik, Ustawienia
 from edge.dok import dowody
+from edge.dok import korekty as kor
 from edge.dok.magazyn import Magazyn
 from edge.dok.operacja import (
     BrakDanychOperacji,
@@ -95,6 +96,18 @@ class StartOperacji(BaseModel):
 
 class Potwierdzenie(BaseModel):
     id: list[str]
+
+
+class PotwierdzenieKorekt(BaseModel):
+    id: list[int]
+
+
+class Korekta(BaseModel):
+    palety: int = Field(..., ge=0, le=kor.MAKS_SZTUK)
+    kartony: int = Field(..., ge=0, le=kor.MAKS_SZTUK)
+    powod: str = Field(..., description=", ".join(kor.POWODY))
+    opis_powodu: str | None = None
+    kto: str = Field(..., description="numer magazyniera z WMS, np. MG05")
 
 
 def wczytaj_zalozenia(sciezka: Path) -> tuple[Ustawienia, int, dict]:
@@ -164,6 +177,16 @@ def utworz_aplikacje(
         liczenie = stan["aktywne"].get(nr_operacji)
         return liczenie if liczenie is not None and liczenie.stan_liczenia in ("liczy", "zrodlo_zakonczone") else None
 
+    def z_korekta(zapis: dict) -> dict:
+        """Zapis liczenia z ostatnią korektą magazyniera i liczbami, które obowiązują po niej."""
+        korekty = stan["magazyn"].korekty(zapis["id"])
+        ostatnia = korekty[-1] if korekty else None
+        return zapis | {
+            "korekta": ostatnia,
+            "liczba_korekt": len(korekty),
+            "po_korekcie": kor.po_korekcie(zapis, ostatnia) if zapis.get("stan") == "zamkniete" else None,
+        }
+
     def wynik_operacji(nr_operacji: str) -> dict:
         liczenie = aktywne(nr_operacji)
         if liczenie is not None:
@@ -171,7 +194,7 @@ def utworz_aplikacje(
         zapis = stan["magazyn"].ostatnie_liczenie_operacji(nr_operacji)
         if zapis is None:
             raise HTTPException(status_code=404, detail=f"Moduł nie liczył operacji {nr_operacji}.")
-        return zapis
+        return z_korekta(zapis)
 
     @app.post("/operacje", status_code=202, summary="Start liczenia operacji na żywo")
     def start(zadanie: StartOperacji) -> dict:
@@ -215,7 +238,7 @@ def utworz_aplikacje(
 
     @app.get("/operacje", summary="Ostatnie liczenia modułu")
     def lista(limit: int = 50) -> list[dict]:
-        zapisane = stan["magazyn"].liczenia(max(1, min(limit, 500)))
+        zapisane = [z_korekta(z) for z in stan["magazyn"].liczenia(max(1, min(limit, 500)))]
         for z in zapisane:
             liczenie = aktywne(z["nr_operacji"])
             if liczenie is not None and liczenie.id == z["id"]:
@@ -251,6 +274,33 @@ def utworz_aplikacje(
         if sciezka is None:
             raise HTTPException(status_code=404, detail="Kolaż powstaje po zamknięciu operacji.")
         return FileResponse(sciezka, media_type="image/jpeg")
+
+    @app.get("/operacje/{nr_operacji}/podglad", summary="Ostatnia klatka z ramkami i identyfikatorami (JPEG)")
+    def podglad(nr_operacji: str) -> Response:
+        liczenie = stan["aktywne"].get(nr_operacji)
+        if liczenie is None or not liczenie.podglad:
+            raise HTTPException(status_code=404, detail="Podgląd jest tylko dla operacji liczonej od startu modułu.")
+        return Response(liczenie.podglad, media_type="image/jpeg", headers={"Cache-Control": "no-store"})
+
+    @app.post("/operacje/{nr_operacji}/korekta", summary="Korekta magazyniera i paczka do dogrywania danych")
+    async def korekta(nr_operacji: str, dane: Korekta) -> dict:
+        zapis = _zapis_operacji(nr_operacji)
+        try:
+            nowa = await run_in_threadpool(
+                kor.zapisz_korekte, stan["magazyn"], zapis, dane.model_dump(), stan["detektor_count"]
+            )
+        except kor.BladKorekty as blad:
+            kod = 409 if isinstance(blad, kor.OperacjaNieZamknieta) else 422
+            raise HTTPException(status_code=kod, detail=str(blad)) from blad
+        return z_korekta(stan["magazyn"].liczenie(zapis["id"])) | {"zapisana_korekta": nowa}
+
+    @app.get("/operacje/{nr_operacji}/korekty", summary="Wszystkie korekty ostatniego liczenia operacji")
+    def lista_korekt(nr_operacji: str) -> list[dict]:
+        return stan["magazyn"].korekty(_zapis_operacji(nr_operacji)["id"])
+
+    @app.get("/powody-korekty", summary="Powody korekty do wyboru na ekranie przy doku")
+    def powody() -> dict:
+        return kor.POWODY
 
     @app.get("/operacje/{nr_operacji}/przekroczenia", summary="Przekroczenia linii z klatkami dowodowymi")
     def przekroczenia(nr_operacji: str) -> list[dict]:
@@ -397,6 +447,23 @@ def utworz_aplikacje(
         if sciezka is None:
             raise HTTPException(status_code=404, detail="Nie ma takiego pliku.")
         return FileResponse(sciezka, media_type="image/jpeg")
+
+    @app.get("/sync/korekty", summary="Korekty z paczką bez potwierdzenia serwera", dependencies=[Depends(token)])
+    def korekty_oczekujace(limit: int = 20) -> list[dict]:
+        return stan["magazyn"].korekty_oczekujace(max(1, min(limit, 200)))
+
+    @app.get(
+        "/sync/paczka/{id_korekty}/{nazwa:path}", summary="Plik paczki do dogrywania", dependencies=[Depends(token)]
+    )
+    def plik_paczki(id_korekty: int, nazwa: str) -> FileResponse:
+        sciezka = stan["magazyn"].plik_paczki(id_korekty, nazwa)
+        if sciezka is None:
+            raise HTTPException(status_code=404, detail="Nie ma takiego pliku w paczce.")
+        return FileResponse(sciezka)
+
+    @app.post("/sync/korekty/potwierdz", summary="Serwer zapisał te korekty u siebie", dependencies=[Depends(token)])
+    def potwierdz_korekty(potwierdzenie: PotwierdzenieKorekt) -> dict:
+        return {"potwierdzone": stan["magazyn"].potwierdz_korekty(potwierdzenie.id)}
 
     @app.post("/sync/potwierdz", summary="Serwer zapisał te liczenia u siebie", dependencies=[Depends(token)])
     def potwierdz(potwierdzenie: Potwierdzenie) -> dict:

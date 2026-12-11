@@ -5,6 +5,10 @@
 - `przekroczenia`: każde przekroczenie linii przez tor (także to, które ostatecznie się nie liczy) z klatką dowodową
   (`dowody/<id liczenia>/…jpg`) i jej SHA-256. Po zamknięciu operacji `zaliczone` mówi, czy przekroczenie weszło
   do wyniku, a `powod`, dlaczego nie.
+- `korekty`: poprawki magazyniera z ekranu przy doku (nowa liczba palet i kartonów, powód, kto, kiedy). Każda korekta
+  to nowy wiersz; obowiązuje ostatnia. Do każdej moduł składa paczkę do dogrywania danych (`dogrywanie/<id>/`: klip,
+  surowe klatki, ramki modelu jako podpowiedź do anotacji, opis; `korekty.py`).
+- Przy strumieniu na żywo moduł zapisuje surowe nagranie operacji (`plik_nagrania`), bo do paczki potrzebny jest klip.
 
 Serwer zabiera zamknięte liczenia bez potwierdzenia (`oczekujace`), pobiera kolaż i klatki dowodowe, a po zapisaniu
 u siebie potwierdza (`potwierdz`). Wiersze i pliki zostają na module także po synchronizacji. SQLite w trybie WAL,
@@ -69,7 +73,27 @@ CREATE TABLE IF NOT EXISTS przekroczenia (
     powod TEXT
 );
 CREATE INDEX IF NOT EXISTS przekroczenia_liczenia ON przekroczenia (id_liczenia, nr_klatki);
+CREATE TABLE IF NOT EXISTS korekty (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_liczenia TEXT NOT NULL REFERENCES liczenia (id),
+    nr_operacji TEXT NOT NULL,
+    kto TEXT NOT NULL,
+    kiedy TEXT NOT NULL,
+    palety_licznik INTEGER NOT NULL,
+    kartony_licznik INTEGER NOT NULL,
+    palety INTEGER NOT NULL,
+    kartony INTEGER NOT NULL,
+    powod TEXT NOT NULL,
+    opis_powodu TEXT,
+    katalog_paczki TEXT,
+    pliki_paczki TEXT,
+    klatki_paczki INTEGER,
+    blad_paczki TEXT,
+    zsynchronizowano TEXT
+);
+CREATE INDEX IF NOT EXISTS korekty_liczenia ON korekty (id_liczenia, id);
 """
+NOWE_KOLUMNY = {"liczenia": {"plik_nagrania": "TEXT"}}
 POLA_JSON = ("zrodla_danych", "linia", "ustawienia_licznika", "szczegoly")
 
 
@@ -82,6 +106,11 @@ class Magazyn:
         with self._polacz() as con:
             con.execute("PRAGMA journal_mode=WAL")
             con.executescript(SCHEMAT)
+            for tabela, kolumny in NOWE_KOLUMNY.items():
+                istniejace = {w[1] for w in con.execute(f"PRAGMA table_info({tabela})")}
+                for kolumna, typ in kolumny.items():
+                    if kolumna not in istniejace:
+                        con.execute(f"ALTER TABLE {tabela} ADD COLUMN {kolumna} {typ}")
 
     def _polacz(self) -> sqlite3.Connection:
         con = sqlite3.connect(self.baza, timeout=10)
@@ -206,3 +235,66 @@ class Magazyn:
                 " count(*) FILTER (WHERE stan = 'zamkniete' AND zsynchronizowano IS NULL) FROM liczenia"
             ).fetchone()
         return {"liczenia": w[0], "zamkniete": w[1], "niezgodnosci": w[2], "oczekujace_na_serwer": w[3]}
+
+    # --- korekty magazyniera ---
+
+    @staticmethod
+    def _korekta(wiersz: sqlite3.Row) -> dict:
+        d = dict(wiersz)
+        d["pliki_paczki"] = json.loads(d["pliki_paczki"]) if d.get("pliki_paczki") else {}
+        return d
+
+    def dodaj_korekte(self, wiersz: dict) -> int:
+        with self._polacz() as con:
+            kursor = con.execute(
+                f"INSERT INTO korekty ({', '.join(wiersz)}) VALUES ({', '.join('?' * len(wiersz))})",
+                list(wiersz.values()),
+            )
+            return int(kursor.lastrowid)
+
+    def zmien_korekte(self, id_korekty: int, **pola) -> None:
+        if "pliki_paczki" in pola:
+            pola["pliki_paczki"] = json.dumps(pola["pliki_paczki"], ensure_ascii=False)
+        with self._polacz() as con:
+            con.execute(
+                f"UPDATE korekty SET {', '.join(f'{k} = ?' for k in pola)} WHERE id = ?", [*pola.values(), id_korekty]
+            )
+
+    def korekta(self, id_korekty: int) -> dict | None:
+        with self._polacz() as con:
+            w = con.execute("SELECT * FROM korekty WHERE id = ?", [id_korekty]).fetchone()
+        return self._korekta(w) if w else None
+
+    def korekty(self, id_liczenia: str) -> list[dict]:
+        with self._polacz() as con:
+            wiersze = con.execute("SELECT * FROM korekty WHERE id_liczenia = ? ORDER BY id", [id_liczenia]).fetchall()
+        return [self._korekta(w) for w in wiersze]
+
+    def korekty_oczekujace(self, limit: int = 20) -> list[dict]:
+        """Korekty z gotową paczką, których serwer jeszcze nie potwierdził, z modułem i numerem liczenia."""
+        with self._polacz() as con:
+            wiersze = con.execute(
+                "SELECT k.*, l.modul, l.id_doku, l.nr_dokumentu, l.typ, l.palety_wg_dokumentu, l.kartony_wg_dokumentu"
+                " FROM korekty k JOIN liczenia l ON l.id = k.id_liczenia"
+                " WHERE k.zsynchronizowano IS NULL AND k.katalog_paczki IS NOT NULL ORDER BY k.id LIMIT ?",
+                [int(limit)],
+            ).fetchall()
+        return [self._korekta(w) for w in wiersze]
+
+    def potwierdz_korekty(self, ids: list[int]) -> int:
+        kiedy = datetime.now().isoformat(timespec="seconds")
+        with self._polacz() as con:
+            zmiany = con.executemany(
+                "UPDATE korekty SET zsynchronizowano = ? WHERE id = ? AND zsynchronizowano IS NULL",
+                [(kiedy, int(i)) for i in ids],
+            )
+            return zmiany.rowcount
+
+    def plik_paczki(self, id_korekty: int, nazwa: str) -> Path | None:
+        """Plik z paczki do dogrywania, tylko jeśli jest na liście plików paczki i w jej katalogu."""
+        k = self.korekta(id_korekty)
+        if k is None or not k.get("katalog_paczki") or nazwa not in k["pliki_paczki"]:
+            return None
+        katalog = (self.katalog / k["katalog_paczki"]).resolve()
+        sciezka = (katalog / nazwa).resolve()
+        return sciezka if sciezka.is_relative_to(katalog) and sciezka.exists() else None

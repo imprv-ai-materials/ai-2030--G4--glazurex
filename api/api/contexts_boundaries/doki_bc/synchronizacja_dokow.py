@@ -8,7 +8,8 @@ w `inngest_app.py`) łączy się z nim, gdy jest sieć. Każde uruchomienie moż
    w katalogu głównym: `<moduł>/<id liczenia>/kolaz.jpg` i `…/<klatka>.jpg`) i sprawdza ich SHA-256 z modułu.
    Liczenia z niezgodnym skrótem nie zapisuje ani nie potwierdza (wraca w `bledy`, moduł odda je przy następnym razie);
 3. zapisuje liczenie w `liczenia_dok`, a przekroczenia w `liczenia_dok_przekroczenia` (już zapisane pomija);
-4. dopiero wtedy potwierdza je modułowi (`/sync/potwierdz`).
+4. dopiero wtedy potwierdza je modułowi (`/sync/potwierdz`);
+5. zabiera korekty magazynierów z paczkami do dogrywania (`dogrywanie.synchronizuj_korekty`, `doki_operacje.duckdb`).
 
 Moduł bez sieci to `stan: brak_polaczenia`, a nie błąd. `glazurex.duckdb` ma jednego piszącego, więc funkcja Inngest
 działa w jednym egzemplarzu naraz. Uwaga: budowa `glazurex.duckdb` od zera usuwa te tabele razem z innymi pochodnymi
@@ -30,6 +31,7 @@ import duckdb
 
 from api.adapters.db.polaczenie import KATALOG_GLOWNY, SCIEZKA_BAZY, polacz
 from api.adapters.dok.klient import BrakPolaczenia, KlientModulu, adresy_modulow
+from api.contexts_boundaries.doki_bc import dogrywanie
 from api.contexts_boundaries.jakosc_bc.synchronizacja_sortowni import POPRAWNA_STACJA, przygotuj_schemat
 
 SCHEMAT = """
@@ -204,6 +206,8 @@ def synchronizuj_modul(
     katalog: Path | None = None,
     porcja: int = 20,
     max_porcji: int = 50,
+    polaczenie_korekt: Callable[[], duckdb.DuckDBPyConnection] | None = None,
+    katalog_korekt: Path | None = None,
 ) -> dict:
     klient = klient or KlientModulu(adres)
     katalog = katalog or katalog_dowodow()
@@ -241,6 +245,12 @@ def synchronizuj_modul(
                 wynik["potwierdzone"] += klient.potwierdz([lc["id"] for lc in gotowe])
             if len(liczenia) < porcja:
                 break
+        # korekty magazynierów i paczki do dogrywania (doki_operacje.duckdb, doki_dogrywanie/)
+        korekty = dogrywanie.synchronizuj_korekty(
+            klient, modul, polaczenie_korekt or dogrywanie.polacz, katalog_korekt, porcja, max_porcji
+        )
+        wynik["korekty"] = {k: v for k, v in korekty.items() if k != "bledy"}
+        wynik["bledy"] += korekty["bledy"]
     except BrakPolaczenia as blad:
         return wynik | {"stan": "brak_polaczenia", "blad": str(blad)}
     return wynik | {"stan": "ok" if not wynik["bledy"] else "ok_z_bledami"}

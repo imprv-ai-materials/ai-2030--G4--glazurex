@@ -19,7 +19,11 @@ class BrakPolaczenia(ConnectionError):
 
 
 class BladStacji(RuntimeError):
-    """Stacja odpowiedziała błędem HTTP."""
+    """Stacja odpowiedziała błędem HTTP (`status`: kod HTTP, `szczegol`: pole `detail` odpowiedzi, gdy było)."""
+
+    def __init__(self, komunikat: str, status: int | None = None, szczegol: str | None = None) -> None:
+        super().__init__(komunikat)
+        self.status, self.szczegol = status, szczegol
 
 
 def adresy_stacji() -> list[str]:
@@ -41,7 +45,16 @@ class KlientStacji:
             with urllib.request.urlopen(zadanie, timeout=self.czas_s) as odpowiedz:
                 return odpowiedz.read()
         except urllib.error.HTTPError as blad:
-            raise BladStacji(f"{metoda} {url}: {blad.code} {blad.read().decode(errors='replace')[:300]}") from blad
+            tresc = blad.read().decode(errors="replace")
+            try:
+                szczegol = json.loads(tresc).get("detail")
+            except (ValueError, AttributeError):
+                szczegol = None
+            raise BladStacji(
+                f"{metoda} {url}: {blad.code} {tresc[:300]}",
+                status=blad.code,
+                szczegol=szczegol if isinstance(szczegol, str) else None,
+            ) from blad
         except (urllib.error.URLError, socket.timeout, ConnectionError, OSError) as blad:
             raise BrakPolaczenia(f"{self.adres}: {getattr(blad, 'reason', blad)}") from blad
 

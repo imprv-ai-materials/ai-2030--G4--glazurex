@@ -2,6 +2,7 @@
 
 import hashlib
 import time
+from pathlib import Path
 
 import cv2
 import duckdb
@@ -67,6 +68,8 @@ def klient(tmp_path, monkeypatch):
         ]
     ).to_parquet(wms)
     monkeypatch.setenv("GLAZUREX_WMS_OPERACJE", str(wms))
+    monkeypatch.setenv("GLAZUREX_DOKI_OPERACJE", str(tmp_path / "doki_operacje.duckdb"))
+    monkeypatch.setenv("GLAZUREX_DOKI_DOGRYWANIE", str(tmp_path / "doki_dogrywanie"))
     app = utworz_aplikacje(UstawieniaModulu(modul="dok-test", katalog_danych=tmp_path / "dane"), UdawanyDetektor)
     with TestClient(app) as k:
         yield k
@@ -163,6 +166,15 @@ class KlientTestowy:
     def potwierdz(self, ids):
         return self.k.post("/sync/potwierdz", json={"id": ids}).json()["potwierdzone"]
 
+    def korekty_oczekujace(self, limit=20):
+        return self.k.get("/sync/korekty", params={"limit": limit}).json()
+
+    def plik_paczki(self, id_korekty, nazwa):
+        return self.k.get(f"/sync/paczka/{id_korekty}/{nazwa}").content
+
+    def potwierdz_korekty(self, ids):
+        return self.k.post("/sync/korekty/potwierdz", json={"id": ids}).json()["potwierdzone"]
+
 
 def test_synchronizacja_do_liczenia_dok(klient, klip, tmp_path):
     klient.post("/operacje", json={"nr_operacji": "OP-T1", "zrodlo": str(klip), "linia": LINIA})
@@ -224,3 +236,73 @@ def test_porownanie_z_dokumentem():
     assert porownaj(8, 5, dane, 2)["wynik"] == "niezgodnosc_do_potwierdzenia"
     assert porownaj(10, 7, dane, 2)["roznica_kartonow"] == 2
     assert porownaj(1, 1, DaneOperacji("OP", "PZ", None), 2)["wynik"] == "brak_dokumentu"
+
+
+# --- ekran przy doku: podgląd, korekta magazyniera, paczka do dogrywania ---
+
+KOREKTA = {"palety": 2, "kartony": 0, "powod": "paleta_pietrowa", "kto": "MG05"}
+
+
+def test_podglad_i_korekta_dopiero_po_zamknieciu(klient, klip):
+    zadanie = {"nr_operacji": "OP-T1", "zrodlo": str(klip), "linia": LINIA, "tempo_rzeczywiste": True}
+    assert klient.post("/operacje", json=zadanie).status_code == 202
+    time.sleep(0.5)
+    podglad = klient.get("/operacje/OP-T1/podglad")
+    assert podglad.status_code == 200 and podglad.headers["content-type"] == "image/jpeg"
+    assert cv2.imdecode(np.frombuffer(podglad.content, np.uint8), cv2.IMREAD_COLOR).shape == (360, 640, 3)
+    assert klient.post("/operacje/OP-T1/korekta", json=KOREKTA).status_code == 409
+    w = _czekaj(klient, "OP-T1")
+    assert w["korekta"] is None and w["po_korekcie"]["zrodlo"] == "licznik"
+
+
+def test_korekta_paczka_do_dogrywania_synchronizacja_i_eksport(klient, klip, tmp_path):
+    from api.contexts_boundaries.doki_bc import dogrywanie
+
+    klient.post("/operacje", json={"nr_operacji": "OP-T1", "zrodlo": str(klip), "linia": LINIA})
+    _czekaj(klient, "OP-T1")
+    zla = klient.post("/operacje/OP-T1/korekta", json=KOREKTA | {"powod": "inny"})
+    assert zla.status_code == 422 and "opisz" in zla.json()["detail"]
+    r = klient.post("/operacje/OP-T1/korekta", json=KOREKTA)
+    assert r.status_code == 200, r.text
+    w = r.json()
+    k = w["zapisana_korekta"]
+    assert (k["palety_licznik"], k["palety"], k["blad_paczki"]) == (1, 2, None)
+    assert w["po_korekcie"] == {
+        "palety": 2, "kartony": 0, "roznica_palet": -1, "roznica_kartonow": 0, "wynik": "zgodne", "zrodlo": "korekta"
+    }  # fmt: skip
+    # paczka: klip, surowe klatki co 15 + klatka przekroczenia, podpowiedzi modelu w YOLO, opis
+    przekroczenie = klient.get("/operacje/OP-T1/przekroczenia").json()[0]["nr_klatki"]
+    oczekiwane = sorted({0, 15, 30, przekroczenie})
+    assert k["klatki_paczki"] == len(oczekiwane)
+    assert {
+        "klip.mp4",
+        "opis.json",
+        f"klatki/{oczekiwane[0]:06d}.jpg",
+        f"etykiety_modelu/{oczekiwane[0]:06d}.txt",
+    } <= set(k["pliki_paczki"])
+    etykieta = klient.get(f"/sync/paczka/{k['id']}/etykiety_modelu/{przekroczenie:06d}.txt").text.split()
+    assert etykieta[0] == "0" and len(etykieta) == 5  # paleta, środek i rozmiar w ułamkach klatki
+    assert klient.get(f"/sync/paczka/{k['id']}/../dok.sqlite").status_code != 200  # nic spoza paczki
+
+    def baza():
+        con = duckdb.connect(str(tmp_path / "glazurex.duckdb"))
+        przygotuj_schemat(con, sync.SCHEMAT)
+        return con
+
+    wynik = sync.synchronizuj_modul("x", KlientTestowy(klient), baza, tmp_path / "dowody")
+    assert wynik["stan"] == "ok" and wynik["korekty"]["nowe"] == 1 and wynik["korekty"]["potwierdzone"] == 1
+    assert klient.get("/sync/korekty").json() == []
+    with dogrywanie.polacz() as con:
+        assert con.execute("SELECT nr_operacji, palety, powod, kto FROM kolejka_dogrywania_dok").fetchall() == [
+            ("OP-T1", 2, "paleta_pietrowa", "MG05")
+        ]
+    eksport = dogrywanie.eksportuj()
+    assert (eksport["korekty"], eksport["klatki"]) == (1, len(oczekiwane))
+    katalog = Path(eksport["katalog"])
+    assert (
+        len(list((katalog / "images").glob("*.jpg")))
+        == len(list((katalog / "labels").glob("*.txt")))
+        == len(oczekiwane)
+    )
+    assert (katalog / "klasy.txt").read_text().split() == ["paleta", "karton", "wozek_widlowy", "osoba"]
+    assert dogrywanie.eksportuj()["korekty"] == 0  # drugi eksport nie powtarza tych samych korekt

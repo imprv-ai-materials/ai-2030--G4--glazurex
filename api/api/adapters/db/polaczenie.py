@@ -10,6 +10,9 @@
   oceny puli zdjęć w kolejnych rundach active learningu, zdjęcia wysłane do oceny w Label Studio i oceny odczytane
   z Label Studio (etykiety do douczania modelu wad). Ten sam powód osobnego pliku co wyżej; `GLAZUREX_JAKOSC_OPERACJE`
   wskazuje inny plik (np. do testów).
+- `doki_operacje.duckdb` (`polacz_doki`): dane pracy ludzi przy dokach, których nie da się odtworzyć z `data/`:
+  korekty magazynierów z ekranu przy doku i kolejka dogrywania danych do anotacji. Ten sam powód osobnego pliku co
+  wyżej; `GLAZUREX_DOKI_OPERACJE` wskazuje inny plik.
 """
 
 import os
@@ -22,6 +25,7 @@ KATALOG_DANYCH = KATALOG_GLOWNY / "data"
 SCIEZKA_BAZY = KATALOG_GLOWNY / "glazurex.duckdb"
 SCIEZKA_OPERACJI = Path(os.environ.get("GLAZUREX_OPERACJE") or KATALOG_GLOWNY / "ryzyko_operacje.duckdb")
 SCIEZKA_JAKOSCI = Path(os.environ.get("GLAZUREX_JAKOSC_OPERACJE") or KATALOG_GLOWNY / "jakosc_operacje.duckdb")
+SCIEZKA_DOKOW = KATALOG_GLOWNY / "doki_operacje.duckdb"
 
 
 def polacz(sciezka_bazy: Path = SCIEZKA_BAZY, tylko_odczyt: bool = True) -> duckdb.DuckDBPyConnection:
@@ -52,6 +56,17 @@ def polacz_jakosc(sciezka: Path | None = None, tylko_odczyt: bool = False) -> du
     mogły wskazać inny plik.
     """
     sciezka = Path(sciezka or os.environ.get("GLAZUREX_JAKOSC_OPERACJE") or SCIEZKA_JAKOSCI)
+    if tylko_odczyt:
+        return duckdb.connect(str(sciezka), read_only=True) if sciezka.exists() else None
+    return duckdb.connect(str(sciezka), read_only=False)
+
+
+def polacz_doki(sciezka: Path | None = None, tylko_odczyt: bool = False) -> duckdb.DuckDBPyConnection | None:
+    """Baza pracy ludzi przy dokach (korekty magazynierów, kolejka dogrywania), domyślnie do zapisu.
+
+    Ścieżkę czytamy przy każdym wywołaniu (`GLAZUREX_DOKI_OPERACJE`), żeby testy mogły wskazać inny plik.
+    """
+    sciezka = Path(sciezka or os.environ.get("GLAZUREX_DOKI_OPERACJE") or SCIEZKA_DOKOW)
     if tylko_odczyt:
         return duckdb.connect(str(sciezka), read_only=True) if sciezka.exists() else None
     return duckdb.connect(str(sciezka), read_only=False)
