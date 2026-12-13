@@ -7,10 +7,28 @@ zdjęć płytek i liczenie palet z kamer nad dokami.
 
 Na start repozytorium ma tylko dane i narzędzia. Kod, bazę i raporty buduje agent, lekcja po lekcji.
 
+## Strona firmy Glazurex
+
+**[imprv-ai-materials.github.io/ai-2030--G4--glazurex](https://imprv-ai-materials.github.io/ai-2030--G4--glazurex/)**
+
+Zanim napiszesz pierwszy prompt, poznaj firmę. Strona to wewnętrzny katalog wiedzy Glazurexu:
+
+- ludzie i ich role;
+- cztery projekty;
+- systemy i katalog danych z opisem tabel;
+- salony, reguły antyfraudowe i przewoźnicy;
+- historia firmy;
+- film „Kurs w dwie i pół minuty”.
+
+To ta sama wiedza, którą ma pracownik firmy. Firma, ludzie i systemy są fikcyjne.
+
+Strona leży w `website/`: jeden plik `index.html`, bez budowania i bez serwera, więc możesz też otworzyć go lokalnie w przeglądarce. Workflow `.github/workflows/pages.yml` publikuje ją w GitHub Pages przy każdym pushu do `main`, który zmienia `website/`. Folder jest generowany z materiałów kursu, więc nie edytuj go ręcznie.
+
 ## Co tu jest
 
 | Co | Gdzie |
 |---|---|
+| Strona firmy Glazurex (GitHub Pages) | `website/`, `.github/workflows/pages.yml` |
 | Dane Glazurexu (Parquet, zdjęcia płytek, klipy z doków), opis tabel | `data/`, [data/README.md](data/README.md) |
 | Skille dla Claude Code (praca krok po kroku, TDD, przegląd kodu, modelowanie domeny…) | `.claude/skills/` |
 | Devcontainer: Python 3.12, Poetry, Node 20, pnpm, ffmpeg, Claude Code, serwer Inngest | `.devcontainer/` |
