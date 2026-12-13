@@ -297,7 +297,10 @@ def podsumuj(nazwa: str, sciezka_czasow: Path) -> dict:
     ok = df[df["status"] == 200]
     czas_s = df["start"].max() - df["start"].min()
     wynik = {
-        "ustawienia": {k: (str(v) if isinstance(v, Path) else v) for k, v in PRZEBIEGI[nazwa].items()},
+        "ustawienia": {
+            k: (v.relative_to(KATALOG_GLOWNY).as_posix() if isinstance(v, Path) else v)
+            for k, v in PRZEBIEGI[nazwa].items()
+        },
         "zapytania": int(len(df)),
         "bledy_http": int((df["status"] != 200).sum()),
         "czas_trwania_s": round(float(czas_s), 1),
